@@ -547,6 +547,13 @@ export enum UserPermission {
     /** Read worker profiles and operational availability inside the caller's tenant. */
     MOBILITY_WORKER_READ = 'mobility:worker:read',
 
+    /**
+     * Read a worker in a company the request names in `tenantId`, rather than the token's own. A platform permission:
+     * held only by a service credential in Iveri's operator workspace, beside `mobility:worker:read`, so a product sold
+     * to many companies (taxi, delivery) resolves the driver or courier on each company's ride or job from one key.
+     */
+    MOBILITY_WORKER_READ_ANY = 'mobility:worker:read-any',
+
     /** Enrol workers, amend their capabilities, and suspend or reactivate them. */
     MOBILITY_WORKER_MANAGE = 'mobility:worker:manage',
 
@@ -565,6 +572,12 @@ export enum UserPermission {
      */
     MOBILITY_WORKER_RATING_SUBMIT = 'mobility:worker:rating:submit',
 
+    /**
+     * Record a rating for an assignment in a company the request names in `tenantId`. A platform permission, held beside
+     * `mobility:worker:rating:submit` only by a product's operator-workspace key.
+     */
+    MOBILITY_WORKER_RATING_SUBMIT_ANY = 'mobility:worker:rating:submit-any',
+
     /** Read a worker's latest raw coordinate. Separate because location is sensitive operational data. */
     MOBILITY_WORKER_LOCATION_READ = 'mobility:worker:location:read',
 
@@ -574,11 +587,30 @@ export enum UserPermission {
     /** Read dispatch aggregate state and its pickup coordinate inside the caller's tenant. */
     MOBILITY_DISPATCH_READ = 'mobility:dispatch:read',
 
+    /**
+     * Read a dispatch and its assignment in a company the request names in `tenantId`. A platform permission, held beside
+     * `mobility:dispatch:read` only by a product's operator-workspace key.
+     */
+    MOBILITY_DISPATCH_READ_ANY = 'mobility:dispatch:read-any',
+
     /** Submit a dispatch request for a vertical-owned ride or delivery job. */
     MOBILITY_DISPATCH_CREATE = 'mobility:dispatch:create',
 
+    /**
+     * Submit a dispatch into a company the request names in `tenantId`. A platform permission, held beside
+     * `mobility:dispatch:create` only by a product's operator-workspace key. The dispatch is filed in, and offered only
+     * to the workers of, the company it names.
+     */
+    MOBILITY_DISPATCH_CREATE_ANY = 'mobility:dispatch:create-any',
+
     /** Cancel, expire, or manually operate a dispatch; intentionally not granted to ordinary submitters. */
     MOBILITY_DISPATCH_OPERATE = 'mobility:dispatch:operate',
+
+    /**
+     * Cancel a dispatch or release an assignment in a company the request names in `tenantId`. A platform permission,
+     * held beside `mobility:dispatch:operate` only by a product's operator-workspace key.
+     */
+    MOBILITY_DISPATCH_OPERATE_ANY = 'mobility:dispatch:operate-any',
 
     /** Read only the dispatch offers addressed to the caller's own worker profile. */
     MOBILITY_DISPATCH_OFFER_READ = 'mobility:dispatch-offer:read',
@@ -958,6 +990,11 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.PROFILE_READ_ANY,
     UserPermission.REALTIME_SUBSCRIPTION_GRANT_ISSUE_ANY,
     UserPermission.REALTIME_EVENT_PUBLISH_ANY,
+    UserPermission.MOBILITY_WORKER_READ_ANY,
+    UserPermission.MOBILITY_WORKER_RATING_SUBMIT_ANY,
+    UserPermission.MOBILITY_DISPATCH_READ_ANY,
+    UserPermission.MOBILITY_DISPATCH_CREATE_ANY,
+    UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
 ]);
 
 /** Whether a permission acts across companies, and so may only be held in Iveri's operator workspace. */
