@@ -36,6 +36,8 @@ describe('hr contract', () => {
         expect(values.every((value) => /^[a-z]+(-[a-z]+)*$/.test(value))).toBe(true);
         expect(HrRefusal.LICENCE_SEATS).toBe('licence-seats');
         expect(HrRefusal.TIME_OFF_OVERLAP).toBe('time-off-overlap');
+        expect(HrRefusal.ALREADY_DECIDED).toBe('already-decided');
+        expect(HrRefusal.WITHDRAWN).toBe('withdrawn');
     });
 
     it('keeps the work place wire values', () => {

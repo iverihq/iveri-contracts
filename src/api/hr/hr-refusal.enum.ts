@@ -26,8 +26,13 @@ export enum HrRefusal {
     LEAVE_STARTED = 'leave-started',
     /** The request can no longer be cancelled. */
     NOT_CANCELLABLE = 'not-cancellable',
-    /** Somebody has already decided it: a request, a correction, a letter or a probation. */
+    /** Somebody has already decided it: a request, a correction, a letter, a claim or a probation. */
     ALREADY_DECIDED = 'already-decided',
+    /**
+     * It was taken back before anybody decided it, so there is nothing left to decide: a claim or a letter the person
+     * withdrew, or time off called off while it was waiting.
+     */
+    WITHDRAWN = 'withdrawn',
     /** The person has left the company. */
     PERSON_LEFT = 'person-left',
     /** Some of those days are already in a plan. */
