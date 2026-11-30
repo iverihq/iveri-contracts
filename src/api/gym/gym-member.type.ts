@@ -38,6 +38,8 @@ export interface GymMember extends GymMemberSummary {
     isEmailConfirmed: boolean;
     isWaiverSigned: boolean;
     status: GymResourceStatus;
+    /** Until when they cannot book for themselves after repeated no-shows, or null. The desk is not held to it. */
+    bookingPausedUntil: Nullable<IsoDateTime>;
     updatedAt: IsoDateTime;
 }
 

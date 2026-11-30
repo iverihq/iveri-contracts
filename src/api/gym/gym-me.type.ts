@@ -32,6 +32,11 @@ export interface GymMyProfile {
     isWaiverSigned: boolean;
     /** What still has to be signed, or null when nothing does. */
     waiverToSign: Nullable<GymWaiver>;
+    /**
+     * Until when booking a class or joining a waitlist is paused after repeated no-shows, or null when it is not.
+     * The same rule refuses a booking with `no-show-blocked`; the desk can still book them.
+     */
+    bookingPausedUntil: Nullable<IsoDateTime>;
 }
 
 export interface JoinGymRequest {
