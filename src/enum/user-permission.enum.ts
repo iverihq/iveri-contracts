@@ -184,6 +184,13 @@ export enum UserPermission {
     CONDUIT_DISPATCH_SEND = 'conduit:dispatch:send',
     /** Redrive a dead-lettered dispatch, or cancel one still pending. */
     CONDUIT_DISPATCH_OPERATE = 'conduit:dispatch:operate',
+    /**
+     * Submit an outbound request for a company the request names in `tenantId`, rather than the token's own. A platform
+     * permission, held beside {@link UserPermission.CONDUIT_DISPATCH_SEND} only by a service credential in Iveri's
+     * operator workspace, so one product (`unibox-api`) sends each company's replies through that company's own
+     * connections. The connection is looked up in the named company, so it can never reach another company's.
+     */
+    CONDUIT_DISPATCH_SEND_ANY = 'conduit:dispatch:send-any',
 
     // ══ commerce-api ═════════════════════════════════════════════════════════
 
@@ -305,6 +312,12 @@ export enum UserPermission {
      * reading the inbox over HTTP, because it is the same data arriving by another route.
      */
     UNIBOX_REALTIME_PUBLISH = 'unibox:realtime:publish',
+    /**
+     * Publish a conversation event into a company the request names in `tenantId`, rather than the token's own. A
+     * platform permission, held beside {@link UserPermission.UNIBOX_REALTIME_PUBLISH} only by `unibox-api`'s credential in
+     * Iveri's operator workspace, so each company's inbox hears its own conversations from one key.
+     */
+    UNIBOX_REALTIME_PUBLISH_ANY = 'unibox:realtime:publish-any',
 
     // ── AI runtime ──────────────────────────────────────────────────────────
     /** Allows a trusted service principal to submit bounded conversation context for generation. */
@@ -995,6 +1008,8 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MOBILITY_DISPATCH_READ_ANY,
     UserPermission.MOBILITY_DISPATCH_CREATE_ANY,
     UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
+    UserPermission.CONDUIT_DISPATCH_SEND_ANY,
+    UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
 ]);
 
 /** Whether a permission acts across companies, and so may only be held in Iveri's operator workspace. */
