@@ -31,6 +31,8 @@ export interface PublicGym {
     currency: string;
     bookingHorizonDays: number;
     cancelCutoffMinutes: number;
+    /** Within this many minutes of a class starting, a full class takes nobody onto its waitlist. */
+    waitlistCutoffMinutes: number;
 }
 
 export interface PublicGymBranch {
