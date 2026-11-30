@@ -150,6 +150,13 @@ export interface GetDispatchesQuery {
  * target. Accepting a URL would make this an authenticated open proxy sitting inside our network.
  */
 export interface SubmitDispatchBody {
+    /**
+     * The company to send for, when it is not the token's own. Accepted only from a token holding
+     * `conduit:dispatch:send-any` issued in Iveri's operator workspace; anything else naming one is a 403. The connection
+     * is looked up in the company named, so a dispatch can only ever leave through that company's own connections.
+     */
+    tenantId?: UUID;
+
     /** Which connection to send through, by its tenant-scoped key. */
     connectionKey: string;
 

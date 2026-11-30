@@ -31,12 +31,14 @@ export const MAX_REALTIME_EVENT_NAME_LENGTH = 128;
 /**
  * The body a publishing service POSTs to `unibox-realtime`.
  *
- * **There is no `tenantId` field, and that absence is the security model.** The tenant comes
- * from the publisher's own access token, so a compromised or buggy publisher cannot address
- * another tenant's subscribers — it can only ever reach its own. A body field would make
- * cross-tenant delivery a validation rule someone has to remember to write.
+ * **The tenant comes from the publisher's own access token**, so a company's own credential can only ever reach that
+ * company's subscribers. `tenantId` is the one exception, and it is not a body field anyone may fill: it is accepted
+ * only from a token holding `unibox:realtime:publish-any` issued in Iveri's operator workspace, and anything else naming
+ * one is a 403 rather than an event quietly published for the token's own company.
  */
 export interface PublishConversationEventBody {
+    /** The company whose inbox hears the event, when it is not the token's own. See the interface comment. */
+    tenantId?: UUID;
     conversationId: UUID;
     event: RealtimeConversationEvent;
     /** Identifiers only. Never message content — see {@link RealtimeConversationEvent}. */
