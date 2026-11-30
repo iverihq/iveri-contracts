@@ -656,11 +656,32 @@ export enum UserPermission {
     /** Read delivery job and quote data in the caller's tenant; endpoints still check ownership. */
     DELIVERY_JOB_READ = 'delivery:job:read',
 
+    /**
+     * Read a delivery job in a company the request names in `tenantId`. A platform permission, held beside
+     * `delivery:job:read` only by a product's operator-workspace key, so a shop or a restaurant sold to many companies
+     * follows each company's parcel from one key.
+     */
+    DELIVERY_JOB_READ_ANY = 'delivery:job:read-any',
+
     /** Create a delivery job and receive its quote. The sender-facing grant. */
     DELIVERY_JOB_CREATE = 'delivery:job:create',
 
+    /**
+     * Request and confirm a delivery job in a company the request names in `tenantId`. A platform permission, held
+     * beside `delivery:job:create` only by a product's operator-workspace key. The job is filed in, priced by and
+     * offered only to the couriers of the company it names, and counted against that company's Delivery licence.
+     */
+    DELIVERY_JOB_CREATE_ANY = 'delivery:job:create-any',
+
     /** Confirm or cancel a delivery job; operator actions on another sender's job require this grant. */
     DELIVERY_JOB_OPERATE = 'delivery:job:operate',
+
+    /**
+     * Operate a named company's deliveries as that company, with no sender behind the job. A platform permission, held
+     * beside `delivery:job:operate` only by a product's operator-workspace key; without it, `delivery:job:operate`
+     * does not reach into a company a request names.
+     */
+    DELIVERY_JOB_OPERATE_ANY = 'delivery:job:operate-any',
 
     /** Read and advance only jobs assigned to the caller's own courier worker. */
     DELIVERY_JOB_DELIVER = 'delivery:job:deliver',
@@ -1010,6 +1031,9 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
     UserPermission.CONDUIT_DISPATCH_SEND_ANY,
     UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
+    UserPermission.DELIVERY_JOB_READ_ANY,
+    UserPermission.DELIVERY_JOB_CREATE_ANY,
+    UserPermission.DELIVERY_JOB_OPERATE_ANY,
 ]);
 
 /** Whether a permission acts across companies, and so may only be held in Iveri's operator workspace. */
