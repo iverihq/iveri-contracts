@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — A person's email address says whether it is confirmed
+## 0.136.0 — A person's email address says whether it is confirmed
 
 **What changed.** In `@iveri/contracts/identity`, `Principal` (and so `AuthSession.principal`) gains a required
 `emailVerifiedAt: Nullable<IsoDateTime>`. New request bodies: `RegisterShopperBody` (with an optional `localeCode` for
