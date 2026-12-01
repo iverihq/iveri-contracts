@@ -1,6 +1,7 @@
 import type { UserPermission } from '../../enum/user-permission.enum.js';
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
+import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { MembershipStatus } from './membership-status.enum.js';
@@ -264,3 +265,13 @@ export interface PublicProfile {
 
     avatarUrl: Nullable<string>;
 }
+
+/**
+ * `GET /users/profiles?permission=`: the public profiles of a company's **active** members whose roles grant
+ * `permission`, ordered by name. Behind {@link UserPermission.PROFILE_DIRECTORY_READ}; `tenantId` names another company
+ * only beside `profile:directory:read-any` from Iveri's operator workspace.
+ *
+ * An invited, suspended or removed person is absent, so a caller holding an id this list does not name knows the person
+ * cannot do the thing asked about here any more — the list is the answer, not a cache to patch.
+ */
+export type ProfileDirectoryPage = Paginated<PublicProfile>;

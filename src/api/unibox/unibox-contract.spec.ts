@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { UniboxNoteKind, UniboxRefusal } from './index.js';
+import { isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
+
+import { type UniboxAgent, UniboxNoteKind, UniboxRefusal } from './index.js';
 
 describe('unibox contract', () => {
     it('keeps the refusal reasons a client translates', () => {
@@ -20,5 +22,22 @@ describe('unibox contract', () => {
 
     it('keeps the system note kinds a client words', () => {
         expect(Object.values(UniboxNoteKind)).toEqual(['status-changed', 'handed-over', 'snooze-ended']);
+    });
+
+    it('names an agent with the public half of a profile only', () => {
+        // The picker's whole point is that an agent needs no `user:read` to fill it, so nothing beyond a name and a face
+        // may arrive here: an email or a role would rebuild the staff directory this route exists to avoid.
+        const agent: UniboxAgent = {
+            userId: '00000000-0000-4000-8000-000000000000',
+            displayName: 'Nino',
+            avatarUrl: null,
+        };
+
+        expect(Object.keys(agent).sort()).toEqual(['avatarUrl', 'displayName', 'userId']);
+    });
+
+    it('keeps listing a company directory from another company a platform permission', () => {
+        expect(isPlatformPermission(UserPermission.PROFILE_DIRECTORY_READ_ANY)).toBe(true);
+        expect(isPlatformPermission(UserPermission.PROFILE_DIRECTORY_READ)).toBe(false);
     });
 });
