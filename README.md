@@ -311,6 +311,9 @@ Conduit's outbox.
 - Version `0.136.0` adds `Principal.emailVerifiedAt` (required, null until the address is confirmed) and the email
   confirmation bodies `RegisterShopperBody`, `RequestEmailConfirmationBody` and `ConfirmEmailBody` under
   `@iveri/contracts/identity`.
+- Version `0.137.0` adds a gym plan's free guest visits: `GymPlan.guestVisitsPerMonth`, the membership's guest
+  counters, `GymGuestVisit`, `RecordGymGuestVisitRequest`, and the `GymRefusal` members `guest-passes-used` and
+  `guest-pass-not-current`.
 - Version `0.134.0` adds `delivery:job:create-any`, `delivery:job:read-any` and `delivery:job:operate-any`, so a shop's
   and a restaurant's operator-workspace keys ask for, confirm and follow a courier in the company a request names.
 - Version `0.131.0` adds `mobility:dispatch:create-any`, `mobility:dispatch:read-any`, `mobility:dispatch:operate-any`,
