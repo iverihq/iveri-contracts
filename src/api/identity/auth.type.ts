@@ -1,4 +1,5 @@
 import type { UserPermission } from '../../enum/user-permission.enum.js';
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
@@ -30,6 +31,46 @@ export interface LoginBody {
 
     email: string;
     password: string;
+}
+
+/**
+ * `POST /auth/register` — somebody creates their own account in a company that opened registration (a shopper, a
+ * diner). There is deliberately no role field: the request cannot name one.
+ *
+ * Registering emails a link that confirms the address, in `localeCode`'s language. Until it is used the address is an
+ * identifier and not a proven contact: see {@link Principal.emailVerifiedAt}.
+ */
+export interface RegisterShopperBody {
+    tenantSlug: string;
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+
+    /** The language of the confirmation email. Unset falls back to the workspace's source locale. */
+    localeCode?: Nullable<string>;
+}
+
+/**
+ * `POST /auth/me/email-confirmation` — the signed-in person asks for a new confirmation link for their own address.
+ * Answered 202 with no body. A spent or expired link is replaced by asking here; a newer link spends the older ones.
+ * Asking when the address is already confirmed sends nothing and still answers 202.
+ */
+export interface RequestEmailConfirmationBody {
+    /** The language of the email. Unset falls back to the workspace's source locale. */
+    localeCode?: Nullable<string>;
+}
+
+/**
+ * `POST /auth/email-confirmation/confirm` — confirm an address from the emailed link. Public: the link may be opened
+ * on another device, signed out. Answered 204. Every bad link (unknown, spent by a newer one, expired, or for an
+ * address the account no longer has) is one 401, except a link whose address is already confirmed, which answers
+ * 204 again, so pressing the link twice is not an error.
+ */
+export interface ConfirmEmailBody {
+    /** The workspace the link names. Resolves the tenant before the token is looked up within it. */
+    tenantSlug: string;
+    confirmationToken: string;
 }
 
 /** `POST /auth/refresh` and `POST /auth/logout`. */
@@ -126,6 +167,18 @@ export interface Principal {
     userId: Nullable<UUID>;
 
     email: Nullable<string>;
+
+    /**
+     * When the person proved they receive mail at {@link email}, or null while they have not (and for an API key).
+     *
+     * Set by using an emailed confirmation link, by accepting an invitation (somebody in the company typed the address,
+     * and the person holds the link), and by completing an emailed password reset. **Until it is set the address is an
+     * identifier, not a contact**: anybody may register with an address that is not theirs, so nothing may send an
+     * order confirmation, a receipt or anything else personal to it. Read from the database on every `GET /auth/me`,
+     * so it changes without signing in again; the copy inside a session is as of when it was issued.
+     */
+    emailVerifiedAt: Nullable<IsoDateTime>;
+
     firstName: Nullable<string>;
     lastName: Nullable<string>;
 
