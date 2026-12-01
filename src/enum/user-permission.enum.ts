@@ -53,6 +53,23 @@ export enum UserPermission {
      */
     PROFILE_READ_ANY = 'profile:read-any',
 
+    /**
+     * List the public profiles of a company's active members who hold one named permission — the same name and photo
+     * {@link UserPermission.PROFILE_READ} answers for one person, never an email, phone or role.
+     *
+     * Deliberately neither `USER_READ` nor `PROFILE_READ`. The first is the staff directory with emails; the second is
+     * held by shoppers and passengers so they can see who is driving, and a list on it would let any of them enumerate
+     * a company's people. This is what a product shows in a picker ("assign to…") without handing anybody either.
+     */
+    PROFILE_DIRECTORY_READ = 'profile:directory:read',
+
+    /**
+     * List those profiles in a company the request names in `tenantId`. A platform permission, held beside
+     * {@link UserPermission.PROFILE_DIRECTORY_READ} only by a service credential in Iveri's operator workspace, so a
+     * product sold to many companies (Unibox's agent picker) names each company's people from one key.
+     */
+    PROFILE_DIRECTORY_READ_ANY = 'profile:directory:read-any',
+
     // ── Membership ──────────────────────────────────────────────────────────
     MEMBERSHIP_READ = 'membership:read',
     /** Suspend or reactivate someone's access without deleting their account. */
@@ -1022,6 +1039,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.NOTIFICATION_SEND_ANY,
     UserPermission.CHAT_EMBED_MANAGE_ANY,
     UserPermission.PROFILE_READ_ANY,
+    UserPermission.PROFILE_DIRECTORY_READ_ANY,
     UserPermission.REALTIME_SUBSCRIPTION_GRANT_ISSUE_ANY,
     UserPermission.REALTIME_EVENT_PUBLISH_ANY,
     UserPermission.MOBILITY_WORKER_READ_ANY,
