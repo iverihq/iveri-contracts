@@ -43,6 +43,12 @@ export interface GymMembership {
     freezeDaysAllowed: number;
     freezeDaysUsed: number;
     memberCanFreeze: boolean;
+    /** Copied from the plan when sold: free guest visits each calendar month on the club's clock. 0 means none. */
+    guestVisitsPerMonth: number;
+    /** Guest visits recorded against this membership in the current calendar month. */
+    guestVisitsUsedThisMonth: number;
+    /** The calendar date the guest count starts again (the first of next month), or null when there is no allowance. */
+    guestVisitsResetOn: Nullable<string>;
     freezes: GymMembershipFreeze[];
     currency: string;
     priceMinor: number;
@@ -98,4 +104,22 @@ export interface GymExpiringMembership {
     phone: Nullable<string>;
     name: LocalizedText;
     endsOn: string;
+}
+
+/**
+ * A guest a member brought, recorded by the desk against the member's membership. It counts against the membership's
+ * monthly guest allowance. Nothing else about the guest is kept: they have agreed to nothing.
+ */
+export interface GymGuestVisit {
+    id: UUID;
+    membershipId: UUID;
+    /** The calendar date of the visit, on the club's clock. */
+    visitedOn: string;
+    /** Optional, and cleared after a retention window; the visit itself stays, because it is the count. */
+    guestFirstName: Nullable<string>;
+    createdAt: IsoDateTime;
+}
+
+export interface RecordGymGuestVisitRequest {
+    guestFirstName?: Nullable<string>;
 }
