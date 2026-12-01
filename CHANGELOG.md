@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — A person's email address says whether it is confirmed
+
+**What changed.** In `@iveri/contracts/identity`, `Principal` (and so `AuthSession.principal`) gains a required
+`emailVerifiedAt: Nullable<IsoDateTime>`. New request bodies: `RegisterShopperBody` (with an optional `localeCode` for
+the confirmation email), `RequestEmailConfirmationBody` (`POST /auth/me/email-confirmation`) and `ConfirmEmailBody`
+(`POST /auth/email-confirmation/confirm`).
+
+**Who is affected.** `iveri-identity-api`, which builds the principal, and any fixture that builds a principal by hand.
+
+**Moving across.** An API key and an unconfirmed person send `emailVerifiedAt: null`. A client that sends anything
+personal to the address (an order confirmation, a receipt) waits until it is set.
 ## 0.113.0 — A gym session says who gave up its one place
 
 **What changed.** In `@iveri/contracts/gym`, `GymSession` (and so `GymSessionDetail` and `GymMemberBooking.session`)
