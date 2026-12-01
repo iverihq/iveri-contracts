@@ -39,6 +39,11 @@ export interface GymPlan {
     freezeDaysAllowed: number;
     /** Whether a member may freeze this themselves or has to ask at the desk. */
     memberCanFreeze: boolean;
+    /**
+     * Free guest visits a member on this plan may bring each calendar month, on the club's clock. 0 means none. Unused
+     * visits do not carry over, and nothing is charged for them.
+     */
+    guestVisitsPerMonth: number;
     activation: GymPlanActivation;
     /** Whether it is on the website and in the app. A staff-only plan can still be sold at the desk. */
     isPublic: boolean;
@@ -65,6 +70,7 @@ export interface CreateGymPlanRequest {
     accessHours?: Nullable<GymWeeklyPeriod[]>;
     freezeDaysAllowed?: number;
     memberCanFreeze?: boolean;
+    guestVisitsPerMonth?: number;
     activation?: GymPlanActivation;
     isPublic?: boolean;
     isFeatured?: boolean;

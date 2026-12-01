@@ -48,4 +48,8 @@ export enum GymRefusal {
     LINK_EXPIRED = 'link-expired',
     /** The member has already signed this version of the waiver. */
     WAIVER_SIGNED = 'waiver-signed',
+    /** This month's free guest visits are used; `details.resetsOn` is the date the count starts again. */
+    GUEST_PASSES_USED = 'guest-passes-used',
+    /** Guest visits ride on a membership that is current today, so not a frozen, ended, unpaid or future one. */
+    GUEST_PASS_NOT_CURRENT = 'guest-pass-not-current',
 }

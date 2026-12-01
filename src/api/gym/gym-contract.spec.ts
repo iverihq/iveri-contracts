@@ -87,6 +87,8 @@ describe('gym contract', () => {
             'already-a-member',
             'link-expired',
             'waiver-signed',
+            'guest-passes-used',
+            'guest-pass-not-current',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
