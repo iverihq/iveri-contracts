@@ -311,7 +311,10 @@ Conduit's outbox.
 - Version `0.136.0` adds `Principal.emailVerifiedAt` (required, null until the address is confirmed) and the email
   confirmation bodies `RegisterShopperBody`, `RequestEmailConfirmationBody` and `ConfirmEmailBody` under
   `@iveri/contracts/identity`.
-- Version `0.137.0` adds `profile:directory:read` and `profile:directory:read-any` with `ProfileDirectoryPage` under
+- Version `0.137.0` adds a gym plan's free guest visits: `GymPlan.guestVisitsPerMonth`, the membership's guest
+  counters, `GymGuestVisit`, `RecordGymGuestVisitRequest`, and the `GymRefusal` members `guest-passes-used` and
+  `guest-pass-not-current`.
+- Version `0.138.0` adds `profile:directory:read` and `profile:directory:read-any` with `ProfileDirectoryPage` under
   `@iveri/contracts/identity` (the names of a company's members who hold a permission), and `UniboxAgent` /
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.134.0` adds `delivery:job:create-any`, `delivery:job:read-any` and `delivery:job:operate-any`, so a shop's

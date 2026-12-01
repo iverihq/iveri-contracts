@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.137.0 — A gym plan carries free guest visits
+
+**What changed.** In `@iveri/contracts/gym`, `GymPlan` gains a required `guestVisitsPerMonth: number` (optional on the
+create and update requests), and `GymMembership` gains the required `guestVisitsPerMonth`, `guestVisitsUsedThisMonth`
+and `guestVisitsResetOn: Nullable<string>`. New: `GymGuestVisit`, `RecordGymGuestVisitRequest`, and the
+`GymRefusal` members `guest-passes-used` and `guest-pass-not-current`.
+
+**Who is affected.** `gym-api`, which builds both shapes, and any fixture that builds a plan or a membership by hand.
+
+**Moving across.** A plan with no allowance sends `guestVisitsPerMonth: 0`, and its memberships send
+`guestVisitsResetOn: null`. A client's refusal table maps the two new reasons or lets them fall back to the API text.
+
 ## 0.136.0 — A person's email address says whether it is confirmed
 
 **What changed.** In `@iveri/contracts/identity`, `Principal` (and so `AuthSession.principal`) gains a required
