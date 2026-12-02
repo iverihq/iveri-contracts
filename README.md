@@ -212,6 +212,9 @@ frontend build pulls and commits; `RenderBody`/`RenderedMessage` is what a backe
 needs a string in the _recipient's_ language. `Locale`, `Namespace`, `Message` with its
 `MessageVariable` declarations, `Translation`, `Release` and `ReleaseDiff` carry the authoring
 surface the translator panel is written against, with `TranslationStatus` and `VariableType`.
+`TranslationMemory` (what other messages already say for the same source text) and
+`TranslationConsistencyPage` (source texts translated more than one way in a locale) are the
+translator aids, with `TranslationMatchKind`.
 
 `Locale` is a row rather than an enum on purpose — see the type's own note. Nothing in the
 platform branches on _which_ language a string is in, so encoding the set in a type would make

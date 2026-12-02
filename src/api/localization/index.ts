@@ -4,6 +4,8 @@ export * from './message.type.js';
 export * from './namespace.type.js';
 export * from './release.type.js';
 export * from './render.type.js';
+export * from './translation-match-kind.enum.js';
+export * from './translation-memory.type.js';
 export * from './translation-status.enum.js';
 export * from './translation.type.js';
 export * from './variable-type.enum.js';
