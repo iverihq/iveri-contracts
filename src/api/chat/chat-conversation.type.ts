@@ -35,6 +35,8 @@ export interface ChatLastMessagePreview {
      */
     systemVariables: Nullable<Record<string, string>>;
     senderName: Nullable<string>;
+    /** The sender deleted their Baasi account, so `senderName` is empty; see {@link ChatPersonCard.isErased}. */
+    senderIsErased: boolean;
     isOwn: boolean;
     isDeleted: boolean;
     sentAt: IsoDateTime;
@@ -98,6 +100,11 @@ export interface ChatParticipant {
     lastReadSeq: Nullable<number>;
     lastActiveAt: Nullable<IsoDateTime>;
     isMe: boolean;
+    /**
+     * They deleted their Baasi account: their name and photograph are gone, so `displayName` is empty and a client says
+     * "Deleted account" in its own words. Never true of an outside app's user, whose app may bring the same id back.
+     */
+    isErased: boolean;
 }
 
 export interface ChatConversation extends ChatConversationSummary {

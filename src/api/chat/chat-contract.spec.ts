@@ -35,6 +35,7 @@ import {
     ChatUsageMetric,
     type ChatCall,
     type ChatLastMessagePreview,
+    type ChatPersonCard,
     type OpenServerChatRequest,
     type EmbeddedChatParticipant,
 } from './index.js';
@@ -151,11 +152,25 @@ describe('chat contract', () => {
             systemKey: 'chat.system.group-created',
             systemVariables: { actor: 'Nino' },
             senderName: null,
+            senderIsErased: false,
             isOwn: false,
             isDeleted: false,
             sentAt: '2026-11-11T10:00:00.000Z',
         };
         expect(preview.systemVariables).toEqual({ actor: 'Nino' });
+    });
+
+    it('says a person deleted their account rather than leaving a client to guess from an empty name', () => {
+        const card: ChatPersonCard = {
+            userId: '00000000-0000-4000-8000-000000000001',
+            externalId: null,
+            displayName: '',
+            handle: null,
+            avatar: null,
+            lastActiveAt: null,
+            isErased: true,
+        };
+        expect(card.isErased).toBe(true);
     });
 
     it('keeps child safety among the reasons', () => {

@@ -10,6 +10,11 @@ export interface ChatMessageSender {
     /** The name this conversation shows: a product's label for an embedded one. */
     displayName: string;
     avatar: Nullable<ChatImage>;
+    /**
+     * They deleted their Baasi account: their name and photograph are gone, so `displayName` is empty and a client says
+     * "Deleted account" in its own words. Never true of an outside app's user, whose app may bring the same id back.
+     */
+    isErased: boolean;
 }
 
 /** The message a reply points at, enough to draw the quote above it. */
@@ -17,6 +22,8 @@ export interface ChatReplyPreview {
     id: UUID;
     seq: number;
     senderName: Nullable<string>;
+    /** The sender deleted their Baasi account, so `senderName` is empty; see {@link ChatMessageSender.isErased}. */
+    senderIsErased: boolean;
     kind: ChatMessageKind;
     excerpt: Nullable<string>;
     isDeleted: boolean;
