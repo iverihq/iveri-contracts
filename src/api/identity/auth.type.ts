@@ -246,6 +246,18 @@ export interface UpdateProfileBody {
 }
 
 /**
+ * `DELETE /auth/me` — a person deletes the account they made for themselves (a shopper, a diner, a gym member).
+ *
+ * The current password is asked again, so a stolen access token cannot delete an account. Answered 204: the person is
+ * removed from the company and everything identifying them is erased, exactly as when a company removes somebody. Only
+ * an account made through `POST /auth/register` that holds nothing beyond that may be deleted this way; anybody else is
+ * refused with `IdentityRefusal.NOT_SELF_REGISTERED` and is removed by their company.
+ */
+export interface DeleteOwnAccountBody {
+    password: string;
+}
+
+/**
  * What one person may see about another. Returned by `GET /users/:userId/profile` behind
  * {@link UserPermission.PROFILE_READ}.
  *
