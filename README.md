@@ -322,6 +322,9 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.141.0` adds `TranslationMemory`, `TranslationMemorySuggestion`, `TranslationUse`, the
+  `TranslationConsistencyPage`/`Group`/`Variant` shapes and the `TranslationMatchKind` enum under
+  `@iveri/contracts/localization`, for translation memory and the consistency report.
 - Version `0.140.0` adds `DeleteOwnAccountBody` and the `IdentityRefusal` enum (`password-incorrect`,
   `not-self-registered`) under `@iveri/contracts/identity`, for deleting one's own account at `DELETE /auth/me`.
 - Version `0.134.0` adds `delivery:job:create-any`, `delivery:job:read-any` and `delivery:job:operate-any`, so a shop's
