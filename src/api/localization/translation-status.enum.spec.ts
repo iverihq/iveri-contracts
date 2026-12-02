@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { TranslationMatchKind } from './translation-match-kind.enum.js';
 import { TranslationStatus } from './translation-status.enum.js';
 import { VariableType } from './variable-type.enum.js';
 
@@ -12,6 +13,14 @@ describe('localization enums', () => {
     ])('pins the wire value of %s', (member, value) => {
         // Stored on translation rows and filtered on by the panel's URL-backed query. Changing
         // one silently reclassifies every row already written with the old value.
+        expect(member).toBe(value);
+    });
+
+    it.each([
+        [TranslationMatchKind.EXACT, 'exact'],
+        [TranslationMatchKind.SIMILAR, 'similar'],
+    ])('pins the wire value of %s', (member, value) => {
+        // The panel orders and labels suggestions on it.
         expect(member).toBe(value);
     });
 
