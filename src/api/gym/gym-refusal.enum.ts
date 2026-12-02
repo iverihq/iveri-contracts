@@ -52,4 +52,9 @@ export enum GymRefusal {
     GUEST_PASSES_USED = 'guest-passes-used',
     /** Guest visits ride on a membership that is current today, so not a frozen, ended, unpaid or future one. */
     GUEST_PASS_NOT_CURRENT = 'guest-pass-not-current',
+    /**
+     * Only a trainer who has a personal session with the member (booked, attended or missed) writes notes about them;
+     * the screen was stale, for example the only session was called off.
+     */
+    NOT_THEIR_TRAINER = 'not-their-trainer',
 }
