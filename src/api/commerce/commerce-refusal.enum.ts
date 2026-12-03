@@ -2,7 +2,7 @@
  * A Commerce refusal a person can act on, sent as `details.reason` so a client says it in the reader's language rather
  * than showing the API's English.
  *
- * Two audiences read these. The first six reach a shopper through `commerce-storefront-api`, which passes on the reason
+ * Two audiences read these. The first six, and `review-not-purchased`, reach a shopper through `commerce-storefront-api`, which passes on the reason
  * and nothing else; the rest are the merchant's, in the panel. **A detail named here is the merchant's**: the shopfront
  * never forwards one, because `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish.
  */
@@ -50,4 +50,6 @@ export enum CommerceRefusal {
     REFUND_FAILED = 'refund-failed',
     /** A refund of this order is still being confirmed with the bank; it finishes on its own. */
     REFUND_PENDING = 'refund-pending',
+    /** Only a shopper with a delivered order holding the product may review it. */
+    REVIEW_NOT_PURCHASED = 'review-not-purchased',
 }
