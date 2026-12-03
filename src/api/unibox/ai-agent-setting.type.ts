@@ -8,6 +8,12 @@ export const AI_AGENT_INSTRUCTIONS_MAX_LENGTH = 4000;
 /** The most MCP servers one company's AI agent may use. */
 export const AI_AGENT_MAX_MCP_SERVERS = 10;
 
+/** The smallest daily allowance of tokens a company may set; below it no single run could finish. */
+export const AI_AGENT_DAILY_TOKEN_CAP_MIN = 1_000;
+
+/** The largest daily allowance of tokens a company may set (what one integer column holds, rounded down). */
+export const AI_AGENT_DAILY_TOKEN_CAP_MAX = 2_000_000_000;
+
 /**
  * Whether a company's AI agent answers its customers, and with what.
  *
@@ -27,6 +33,13 @@ export interface AiAgentSetting {
 
     mcpServerIds: UUID[];
 
+    /**
+     * Input and output tokens the agent may spend in one day (a calendar day in UTC), or null for no limit. Once the
+     * day's spend reaches it, no new run starts until midnight UTC and the conversations it would have answered are left
+     * for a person; a run already going when it is crossed finishes.
+     */
+    dailyTokenCap: Nullable<number>;
+
     updatedAt: Nullable<IsoDateTime>;
 }
 
@@ -39,4 +52,10 @@ export interface UpdateAiAgentSettingBody {
 
     /** Up to {@link AI_AGENT_MAX_MCP_SERVERS} distinct ids. */
     mcpServerIds: UUID[];
+
+    /**
+     * Between {@link AI_AGENT_DAILY_TOKEN_CAP_MIN} and {@link AI_AGENT_DAILY_TOKEN_CAP_MAX}, or null for no limit.
+     * Absent keeps the stored allowance, so a client that does not know it cannot clear it.
+     */
+    dailyTokenCap?: Nullable<number>;
 }
