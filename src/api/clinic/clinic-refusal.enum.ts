@@ -17,4 +17,6 @@ export enum ClinicRefusal {
     ONLINE_REFUND_PENDING = 'online-refund-pending',
     /** This clinic cannot give online payments back from here; the money goes back from the payment provider. */
     ONLINE_REFUND_UNAVAILABLE = 'online-refund-unavailable',
+    /** The date is further ahead than the clinic takes bookings; `details.bookingHorizonDays` says how far. */
+    BEYOND_BOOKING_HORIZON = 'beyond-booking-horizon',
 }

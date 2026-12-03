@@ -57,6 +57,7 @@ describe('clinic contract', () => {
             'online-refund-failed',
             'online-refund-pending',
             'online-refund-unavailable',
+            'beyond-booking-horizon',
         ]);
     });
 
