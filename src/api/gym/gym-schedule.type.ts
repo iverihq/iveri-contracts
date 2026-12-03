@@ -63,6 +63,10 @@ export interface GymSession {
     startsAt: IsoDateTime;
     endsAt: IsoDateTime;
     capacity: number;
+    /** The room lets members choose their numbered place; always false for personal training. */
+    placeChoice: boolean;
+    /** The room's places per row, to draw it as a grid; null draws a plain list. */
+    placeColumns: Nullable<number>;
     bookedCount: number;
     waitlistCount: number;
     status: GymSessionStatus;
@@ -143,6 +147,37 @@ export interface CreateGymPersonalSessionRequest {
 
 export interface CreateGymBookingRequest {
     memberId: UUID;
+    /**
+     * The place to give, where the room lets members choose (`placeChoice`). Omitted, the lowest free place is given.
+     * A place somebody holds is refused with `GymRefusal.PLACE_TAKEN`.
+     */
+    spotNumber?: number;
+}
+
+/** A member taking a place in a class. Both fields are optional; a body is not needed at all. */
+export interface BookMyGymSessionRequest {
+    /** As `CreateGymBookingRequest.spotNumber`; ignored where the room gives places itself. */
+    spotNumber?: number;
+}
+
+/** Moving a confirmed place to another free one in the same class, before it starts. */
+export interface MoveGymBookingPlaceRequest {
+    spotNumber: number;
+}
+
+/**
+ * Which places of a class are taken, for a member choosing one. It names nobody: only the numbers, and which one is the
+ * reader's own.
+ */
+export interface GymSessionPlaces {
+    sessionId: UUID;
+    placeChoice: boolean;
+    capacity: number;
+    placeColumns: Nullable<number>;
+    /** Every place held by somebody else, ascending. */
+    takenSpotNumbers: number[];
+    /** The reader's own place, or null when they hold none. */
+    mySpotNumber: Nullable<number>;
 }
 
 export interface SetGymAttendanceRequest {

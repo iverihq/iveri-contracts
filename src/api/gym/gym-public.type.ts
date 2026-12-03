@@ -106,6 +106,10 @@ export interface PublicGymSession {
     startsAt: IsoDateTime;
     endsAt: IsoDateTime;
     capacity: number;
+    /** The room lets members choose their numbered place. */
+    placeChoice: boolean;
+    /** Places per row, to draw the room as a grid; null draws a plain list. */
+    placeColumns: Nullable<number>;
     placesLeft: number;
     waitlistCount: number;
 }
