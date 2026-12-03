@@ -44,4 +44,10 @@ export enum CommerceRefusal {
      * first; `details.currentStatus` says where it is (merchant only).
      */
     ORDER_MOVED_ON = 'order-moved-on',
+    /** Only a cancelled order that was paid online can be refunded here, and only once. */
+    NOT_REFUNDABLE = 'not-refundable',
+    /** The bank refused to give the money back, or could not; nothing was returned. Asking again tries once more. */
+    REFUND_FAILED = 'refund-failed',
+    /** A refund of this order is still being confirmed with the bank; it finishes on its own. */
+    REFUND_PENDING = 'refund-pending',
 }

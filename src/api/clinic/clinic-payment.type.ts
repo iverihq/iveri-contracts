@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
 import type { ClinicCourse, MyClinicCourse } from './clinic-course.type.js';
+import type { ClinicOnlineRefundStatus } from './clinic-online-refund-status.enum.js';
 import type { ClinicPaymentMethod } from './clinic-payment-method.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
@@ -25,7 +26,7 @@ export interface ClinicPayment {
     /** Why money was given back. Only a refund has one. */
     reason: Nullable<string>;
     note: Nullable<string>;
-    /** How much of this can still be given back. Always zero on a refund. */
+    /** How much of this can still be given back. Always zero on a refund; less any online refund still pending. */
     refundableMinor: number;
     /** Who took it at the desk, or `null` for a deposit paid online, which nobody recorded by hand. */
     recordedByName: Nullable<string>;
@@ -52,6 +53,27 @@ export interface ClinicBonusBalance {
     amountMinor: number;
 }
 
+/**
+ * Money a client paid online, being given back through the bank. Only `succeeded` puts a line in the ledger; until then
+ * it is this, so the desk can see a refund on its way or one the bank refused.
+ */
+export interface ClinicOnlineRefund {
+    id: UUID;
+    /** The `online` ledger line being given back. */
+    paymentId: UUID;
+    /** Positive: how much is being given back. */
+    amountMinor: number;
+    currency: string;
+    status: ClinicOnlineRefundStatus;
+    reason: string;
+    /** The ledger's negative line, once the bank confirmed. */
+    refundPaymentId: Nullable<UUID>;
+    requestedByName: Nullable<string>;
+    createdAt: IsoDateTime;
+    /** When the bank's answer was recorded, either way. */
+    settledAt: Nullable<IsoDateTime>;
+}
+
 /** What reception needs at the desk for one visit. */
 export interface ClinicVisitPayments {
     appointmentId: UUID;
@@ -65,6 +87,8 @@ export interface ClinicVisitPayments {
     paidMinor: number;
     dueMinor: number;
     payments: ClinicPayment[];
+    /** Online payments of this visit being given back through the bank, newest first, whatever their state. */
+    onlineRefunds: ClinicOnlineRefund[];
     /** This client's bonus in the visit's currency. */
     bonusBalanceMinor: number;
     /** This client's courses that can pay for a line of this visit. */

@@ -22,6 +22,9 @@ describe('commerce contract', () => {
             'not-packed',
             'couriers-off',
             'order-moved-on',
+            'not-refundable',
+            'refund-failed',
+            'refund-pending',
         ]);
     });
 });

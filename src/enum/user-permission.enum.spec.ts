@@ -78,6 +78,14 @@ describe('UserPermission', () => {
         expect(UserPermission.BILLING_PAYMENT_CHECKOUT).not.toBe(UserPermission.BILLING_PAYMENT_READ);
     });
 
+    it('keeps giving money back apart from operating the merchant account', () => {
+        // A clinic or a shop gives a payment back with `refund` alone. `manage` also charges a saved card and writes
+        // the merchant's bank credentials, so folding the two together would hand both to every product that refunds.
+        expect(UserPermission.BILLING_PAYMENT_REFUND).toBe('billing:payment:refund');
+        expect(UserPermission.BILLING_PAYMENT_REFUND).not.toBe(UserPermission.BILLING_PAYMENT_MANAGE);
+        expect(UserPermission.BILLING_PAYMENT_REFUND).not.toBe(UserPermission.BILLING_PAYMENT_CHECKOUT);
+    });
+
     it.each([
         ['CONDUIT_', 'conduit:'],
         ['COMMERCE_', 'commerce:'],

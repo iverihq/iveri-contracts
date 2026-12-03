@@ -11,4 +11,10 @@ export enum ClinicRefusal {
     SESSION_GAP = 'session-gap',
     /** The chosen specialist does not perform this treatment at this branch. */
     SPECIALIST_INELIGIBLE = 'specialist-ineligible',
+    /** The bank refused to give the online payment back, or could not; nothing was returned and nothing recorded. */
+    ONLINE_REFUND_FAILED = 'online-refund-failed',
+    /** A refund of this online payment is still being confirmed with the bank; wait for it before asking again. */
+    ONLINE_REFUND_PENDING = 'online-refund-pending',
+    /** This clinic cannot give online payments back from here; the money goes back from the payment provider. */
+    ONLINE_REFUND_UNAVAILABLE = 'online-refund-unavailable',
 }

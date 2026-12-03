@@ -8,6 +8,7 @@ import {
     ClinicPaymentMethod,
     ClinicRecordAccessAction,
     ClinicRecordMethod,
+    ClinicOnlineRefundStatus,
     ClinicRefusal,
     ClinicResourceStatus,
 } from './index.js';
@@ -38,6 +39,7 @@ describe('clinic contract', () => {
 
     it('keeps the deposit wire values', () => {
         expect(Object.values(ClinicDepositStatus)).toEqual(['not_required', 'pending', 'paid', 'failed', 'expired']);
+        expect(Object.values(ClinicOnlineRefundStatus)).toEqual(['pending', 'succeeded', 'failed']);
     });
 
     it('keeps the refusal reasons a client translates', () => {
@@ -46,6 +48,9 @@ describe('clinic contract', () => {
             'not-booked',
             'session-gap',
             'specialist-ineligible',
+            'online-refund-failed',
+            'online-refund-pending',
+            'online-refund-unavailable',
         ]);
     });
 
