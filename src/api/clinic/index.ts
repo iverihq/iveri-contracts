@@ -17,6 +17,7 @@ export * from './clinic-gallery.type.js';
 export * from './clinic-media.type.js';
 export * from './clinic-newsletter-channel.enum.js';
 export * from './clinic-newsletter.type.js';
+export * from './clinic-online-refund-status.enum.js';
 export * from './clinic-payment-method.enum.js';
 export * from './clinic-payment.type.js';
 export * from './clinic-profile.type.js';

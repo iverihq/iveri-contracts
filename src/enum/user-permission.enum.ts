@@ -398,7 +398,19 @@ export enum UserPermission {
      */
     BILLING_PAYMENT_CHECKOUT = 'billing:payment:checkout',
     /**
-     * Operate refunds, recurring authorizations and charges, and merchant credentials.
+     * Give money back from a verified payment, in full or in part. **Separate from `manage` for the same reason as
+     * `checkout`:** a clinic giving a deposit back, or a shop refunding an order it cancelled, needs this one thing,
+     * and `manage` would also let it charge a saved card again and read or write the merchant's bank credentials.
+     *
+     * **Moved rather than added**, like `checkout`: nothing outside billing called the refund route before this, so
+     * narrowing it cost no backfill. `manage` no longer opens it. It carries no read; the refund's own answer is the
+     * outcome, and `billing:payment:read` still reads the session it belongs to.
+     */
+    BILLING_PAYMENT_REFUND = 'billing:payment:refund',
+    /**
+     * Operate recurring authorizations and charges, reconciliation, and merchant credentials.
+     *
+     * Refunds moved to {@link UserPermission.BILLING_PAYMENT_REFUND} on the same terms.
      *
      * Creating a payment session moved to {@link UserPermission.BILLING_PAYMENT_CHECKOUT}. That was
      * affordable as a move rather than an addition because **nothing in the fleet called that route
