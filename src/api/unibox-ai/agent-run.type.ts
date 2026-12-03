@@ -47,6 +47,13 @@ export interface AgentRunRequest {
 
     /** The company's MCP servers the agent may call. An id naming no active server is skipped. */
     mcpServerIds?: UUID[];
+
+    /**
+     * The company's daily allowance of tokens (`AiAgentSetting.dailyTokenCap`), null or absent for none. The runtime
+     * counts the day (UTC) from its own run rows and refuses to start a run once the allowance is spent
+     * (`cap-reached`), or while runs still going could spend the rest of it (`cap-pending`).
+     */
+    dailyTokenCap?: Nullable<number>;
 }
 
 /**
@@ -60,6 +67,10 @@ export interface AgentRunRequest {
  * - `refused`: the model declined to answer.
  * - `unavailable`: no model provider is configured, so nothing can be generated.
  * - `failed`: the model provider failed.
+ * - `cap-reached`: the company's tokens for the day (UTC) have reached its daily allowance; nothing was generated and
+ *   nothing is until the day ends. The conversation is left for a person.
+ * - `cap-pending`: runs still going could spend the rest of the day's allowance; nothing was generated. Asking again
+ *   once they have finished may be answered.
  */
 export enum AgentRunOutcome {
     ANSWERED = 'answered',
@@ -70,6 +81,8 @@ export enum AgentRunOutcome {
     REFUSED = 'refused',
     UNAVAILABLE = 'unavailable',
     FAILED = 'failed',
+    CAP_REACHED = 'cap-reached',
+    CAP_PENDING = 'cap-pending',
 }
 
 /**
@@ -93,6 +106,39 @@ export interface AgentRunResult {
     toolCallCount: number;
 
     completedAt: IsoDateTime;
+}
+
+/**
+ * `GET /api/v1/agent-runs/today`: what the company's AI agent has spent today, a day being a calendar day in UTC. Counted
+ * from the run rows, so a run still going counts only once it has finished.
+ */
+export interface AgentRunDailySpend {
+    /** The day, `YYYY-MM-DD` in UTC. */
+    day: string;
+
+    /** Input and output tokens of the runs finished today. */
+    tokens: number;
+    inputTokens: number;
+    outputTokens: number;
+
+    /** Runs that called the model today. */
+    runCount: number;
+
+    /** Messages the agent did not answer today because the daily allowance was spent (`cap-reached`). */
+    capReachedCount: number;
+
+    /** When the day ends and the allowance starts again: the next midnight UTC. */
+    resetsAt: IsoDateTime;
+}
+
+/**
+ * What `unibox-ai` meters into `iveri-billing-api` for each company, one report per finished run and metric: the
+ * metric names billing stores, under the `unibox` product's prefix. Input and output are apart because a model
+ * provider prices them apart. **Counted, never enforced by billing**: the company's daily allowance is the only limit.
+ */
+export enum UniboxAiUsageMetric {
+    INPUT_TOKENS = 'unibox.ai-input-tokens',
+    OUTPUT_TOKENS = 'unibox.ai-output-tokens',
 }
 
 /** @deprecated The acceptance stage `POST /api/v1/agent-runs` answered before runs generated; see {@link AgentRunOutcome}. */
