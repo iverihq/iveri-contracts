@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Next — A clinic can give a deposit back when a client cancels in time
+## 0.146.0 — A clinic can give a deposit back when a client cancels in time
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `depositRefundCutoffHours:
 Nullable<number>` and `takesDeposits: boolean`; `PublicClinic` gains `depositRefundCutoffHours`; `ClinicAppointment`
