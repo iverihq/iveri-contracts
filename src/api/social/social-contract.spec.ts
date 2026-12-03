@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
     SOCIAL_HANDLE_PATTERN,
+    SOCIAL_LIMITS,
     SocialActivityKind,
     SocialCaseDecision,
     SocialFollowState,
     SocialMemberStatus,
     SocialModerationReason,
     SocialReportReason,
+    SocialRefusal,
     SocialReportTarget,
     SocialVideoState,
 } from './index.js';
@@ -40,6 +42,19 @@ describe('social contract', () => {
 
     it('keeps the video states', () => {
         expect(Object.values(SocialVideoState)).toEqual(['processing', 'ready', 'failed']);
+    });
+
+    it('keeps a poll between two and four answers, open from an hour to a week', () => {
+        expect([SOCIAL_LIMITS.POLL_OPTIONS_MIN, SOCIAL_LIMITS.POLL_OPTIONS_MAX]).toEqual([2, 4]);
+        expect([SOCIAL_LIMITS.POLL_HOURS_MIN, SOCIAL_LIMITS.POLL_HOURS_DEFAULT, SOCIAL_LIMITS.POLL_HOURS_MAX]).toEqual([
+            1, 24, 168,
+        ]);
+    });
+
+    it('keeps the poll refusals', () => {
+        expect(Object.values(SocialRefusal)).toEqual(
+            expect.arrayContaining(['poll-with-media', 'poll-closed', 'poll-already-voted', 'poll-own']),
+        );
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {
