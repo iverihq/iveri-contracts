@@ -21,6 +21,11 @@ export interface RestaurantKitchenLine {
 export interface RestaurantKitchenTicket {
     orderId: UUID;
     number: number;
+    /**
+     * Which round of its bill this order is: 1 for the first, 2 for the next a table ordered, and so on. Cancelled
+     * orders are not counted. A takeaway or a delivery is always 1.
+     */
+    round: number;
     stationId: UUID;
     channel: RestaurantChannel;
     tableLabel: string | null;

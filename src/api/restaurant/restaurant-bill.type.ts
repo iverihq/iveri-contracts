@@ -13,6 +13,13 @@ export interface RestaurantPayment {
     /** Negative for a refund. */
     amountMinor: number;
     tipMinor: number;
+    /**
+     * The cash the diner handed over, when the till recorded it: at least the amount and the tip. Null for a card, an
+     * online payment, a refund, and cash taken without counting what was handed over.
+     */
+    tenderedMinor: number | null;
+    /** What was given back from `tenderedMinor`, worked out by the server. Null whenever `tenderedMinor` is. */
+    changeMinor: number | null;
     /** The payment a refund gives back. */
     refundOfId: UUID | null;
     note: string | null;
@@ -65,6 +72,8 @@ export interface RecordRestaurantPaymentRequest {
     method: RestaurantPaymentMethod.CASH | RestaurantPaymentMethod.CARD;
     amountMinor: number;
     tipMinor?: number;
+    /** Cash only: what the diner handed over, at least `amountMinor` plus `tipMinor`. The change is the rest. */
+    tenderedMinor?: number | null;
     note?: string | null;
 }
 
