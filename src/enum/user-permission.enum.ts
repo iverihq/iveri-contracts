@@ -339,6 +339,12 @@ export enum UserPermission {
     // ── AI runtime ──────────────────────────────────────────────────────────
     /** Allows a trusted service principal to submit bounded conversation context for generation. */
     UNIBOX_AI_RUN = 'unibox:ai:run',
+    /**
+     * Ask for an agent run in a company the request names in `tenantId`, rather than the token's own. A platform
+     * permission, held beside {@link UserPermission.UNIBOX_AI_RUN} only by `unibox-api`'s credential in Iveri's operator
+     * workspace, so one key answers every company's inbound messages, each with that company's own MCP servers.
+     */
+    UNIBOX_AI_RUN_ANY = 'unibox:ai:run-any',
 
     // ── MCP registry ────────────────────────────────────────────────────────
     /** Read tenant MCP server metadata; credential values are never returned. */
@@ -1061,6 +1067,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
     UserPermission.CONDUIT_DISPATCH_SEND_ANY,
     UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
+    UserPermission.UNIBOX_AI_RUN_ANY,
     UserPermission.DELIVERY_JOB_READ_ANY,
     UserPermission.DELIVERY_JOB_CREATE_ANY,
     UserPermission.DELIVERY_JOB_OPERATE_ANY,

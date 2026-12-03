@@ -1,4 +1,5 @@
 export * from './agent.type.js';
+export * from './ai-agent-setting.type.js';
 export * from './canned-reply.type.js';
 export * from './channel-platform.enum.js';
 export * from './channel.type.js';
