@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.150.0 — Polls on Ezo posts
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `poll: Nullable<SocialPoll>`, and a
+case's post evidence gains the required `poll: Nullable<SocialCaseEvidencePoll>`.
+
+**Who is affected.** `social-api`, which builds both, and any fixture that builds them by hand.
+
+**Moving across.** A post without a poll sends `poll: null`; so does the evidence of a reported post without one.
+
 ## 0.149.0 — A gym member chooses their place in a class
 
 **What changed.** In `@iveri/contracts/gym`, `GymRoom`, `GymSession` and `PublicGymSession` gain the required
