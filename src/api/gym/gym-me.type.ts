@@ -114,6 +114,8 @@ export interface GymMyBooking {
     waitlistPosition: Nullable<number>;
     session: PublicGymSession;
     canCancel: boolean;
+    /** A confirmed place in a class whose room lets members choose, before it starts: it can move to a free one. */
+    canChangePlace: boolean;
     /** Cancelling now would keep what the booking cost. */
     isLateCancel: boolean;
     /**

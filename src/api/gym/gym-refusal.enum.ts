@@ -57,4 +57,9 @@ export enum GymRefusal {
      * the screen was stale, for example the only session was called off.
      */
     NOT_THEIR_TRAINER = 'not-their-trainer',
+    /**
+     * Somebody else holds that numbered place in the class (or took it a moment ago). The member or the desk picks
+     * another; the class itself may still have room.
+     */
+    PLACE_TAKEN = 'place-taken',
 }
