@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.149.0 — A gym member chooses their place in a class
+
+**What changed.** In `@iveri/contracts/gym`, `GymRoom`, `GymSession` and `PublicGymSession` gain the required
+`placeChoice: boolean` and `placeColumns: Nullable<number>`, and `GymMyBooking` gains the required `canChangePlace:
+boolean`.
+
+**Who is affected.** `gym-api`, which builds all of these, and any fixture that builds them by hand.
+
+**Moving across.** A room where members do not choose sends `placeChoice: false` and `placeColumns: null`; a booking
+that cannot move sends `canChangePlace: false`.
+
 ## 0.146.0 — A clinic can give a deposit back when a client cancels in time
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `depositRefundCutoffHours:
