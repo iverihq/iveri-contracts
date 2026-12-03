@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
 import type { ClinicCourse, MyClinicCourse } from './clinic-course.type.js';
+import type { ClinicOnlineRefundOrigin } from './clinic-online-refund-origin.enum.js';
 import type { ClinicOnlineRefundStatus } from './clinic-online-refund-status.enum.js';
 import type { ClinicPaymentMethod } from './clinic-payment-method.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -65,9 +66,13 @@ export interface ClinicOnlineRefund {
     amountMinor: number;
     currency: string;
     status: ClinicOnlineRefundStatus;
+    /** Somebody at the desk, or the clinic's own rule when a client cancelled early enough. */
+    origin: ClinicOnlineRefundOrigin;
+    /** Why, as the desk wrote it. The clinic's rule writes a fixed English line, which a client shows by `origin`. */
     reason: string;
     /** The ledger's negative line, once the bank confirmed. */
     refundPaymentId: Nullable<UUID>;
+    /** Who asked at the desk, or `null` for the clinic's own rule. */
     requestedByName: Nullable<string>;
     createdAt: IsoDateTime;
     /** When the bank's answer was recorded, either way. */

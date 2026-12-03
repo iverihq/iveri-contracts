@@ -31,6 +31,13 @@ export interface ClinicProfile {
     clientCancelCutoffHours: number;
     /** How far ahead a client can book. */
     bookingHorizonDays: number;
+    /**
+     * A client who cancels at least this many hours before a visit gets its online deposit back automatically, in full.
+     * `null`, the default, gives nothing back on its own: reception decides with the Refund button.
+     */
+    depositRefundCutoffHours: Nullable<number>;
+    /** Whether this deployment takes online deposits for this clinic. The deposit settings mean nothing without it. */
+    takesDeposits: boolean;
     /** The share of money paid that comes back as bonus. Zero means the clinic runs no bonus programme. */
     bonusEarnPercent: number;
     createdAt: IsoDateTime;
@@ -50,4 +57,6 @@ export interface SaveClinicProfileRequest {
     clientCancelCutoffHours: number;
     bookingHorizonDays: number;
     bonusEarnPercent?: number;
+    /** Omitted keeps what is stored; `null` turns the automatic refund off. Refused where no deposits are taken. */
+    depositRefundCutoffHours?: Nullable<number>;
 }

@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import {
     ClinicAppointmentStatus,
+    ClinicCancellationDeposit,
+    ClinicDepositOnCancel,
     ClinicDepositStatus,
     ClinicLeadKind,
     ClinicLeadStatus,
     ClinicPaymentMethod,
     ClinicRecordAccessAction,
     ClinicRecordMethod,
+    ClinicOnlineRefundOrigin,
     ClinicOnlineRefundStatus,
     ClinicRefusal,
     ClinicResourceStatus,
@@ -40,6 +43,9 @@ describe('clinic contract', () => {
     it('keeps the deposit wire values', () => {
         expect(Object.values(ClinicDepositStatus)).toEqual(['not_required', 'pending', 'paid', 'failed', 'expired']);
         expect(Object.values(ClinicOnlineRefundStatus)).toEqual(['pending', 'succeeded', 'failed']);
+        expect(Object.values(ClinicOnlineRefundOrigin)).toEqual(['desk', 'client-cancellation']);
+        expect(Object.values(ClinicDepositOnCancel)).toEqual(['kept', 'refund-pending', 'refunded', 'refund-failed']);
+        expect(Object.values(ClinicCancellationDeposit)).toEqual(['none', 'given-back', 'kept-late', 'kept']);
     });
 
     it('keeps the refusal reasons a client translates', () => {

@@ -23,6 +23,8 @@ export interface PublicClinic {
     phone: Nullable<string>;
     email: Nullable<string>;
     bookingHorizonDays: number;
+    /** A client cancelling at least this many hours ahead gets an online deposit back, or `null` when they never do. */
+    depositRefundCutoffHours: Nullable<number>;
 }
 
 export interface PublicSpecialty {
