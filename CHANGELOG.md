@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.151.0 — An in-app notification can open a page
+
+**What changed.** In `@iveri/contracts/notification`, `InAppNotification` gains the required `link: Nullable<string>`.
+
+**Who is affected.** `iveri-notification-api`, which builds it, and any fixture that builds it by hand.
+
+**Moving across.** A notification that points nowhere sends `link: null`.
+
 ## 0.150.0 — Polls on Ezo posts
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `poll: Nullable<SocialPoll>`, and a
