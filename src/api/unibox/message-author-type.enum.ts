@@ -15,7 +15,8 @@ export enum MessageAuthorType {
     AGENT = 'agent',
 
     /**
-     * The AI agent. Reserved for `unibox-ai`; nothing writes it yet.
+     * The AI agent. `unibox-api` writes it for a reply `unibox-ai` composed, sent through the company's channel like an
+     * agent's; `authorUserId` is null.
      *
      * Distinct from `AGENT` because "did a person say this?" is the question a human asks before
      * taking over, and because a customer who later asks whether they were talking to a bot
