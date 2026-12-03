@@ -4,6 +4,8 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
 import type { ClinicAppointmentLine } from './clinic-appointment.type.js';
+import type { ClinicCancellationDeposit } from './clinic-cancellation-deposit.enum.js';
+import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
 import type { ClinicScreeningAnswerRequest, SignClinicConsentRequest } from './clinic-record.type.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -34,12 +36,27 @@ export interface MyClinicAppointment {
      * a visit that was no longer happening.
      */
     cancelledAt: Nullable<IsoDateTime>;
+    /** What became of a paid deposit when the client cancelled, or `null` when nothing was decided. */
+    depositOnCancel: Nullable<ClinicDepositOnCancel>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     /** Whether the clinic's rules still let this client cancel it themselves. */
     canCancel: boolean;
     /** Whether this visit is over and has not been reviewed yet. */
     canReview: boolean;
+}
+
+/**
+ * What cancelling one of my visits now would do with its deposit (`GET /me/appointments/:id/cancellation`). Read just
+ * before the client confirms; the clinic decides again when the cancellation arrives, by its own clock.
+ */
+export interface MyClinicCancellation {
+    deposit: ClinicCancellationDeposit;
+    /** What would come back or be kept, in minor units of `currency`. Zero with `none`. */
+    depositMinor: number;
+    currency: string;
+    /** How many hours before the visit a cancellation still gets the deposit back, or `null` when it never does. */
+    depositRefundCutoffHours: Nullable<number>;
 }
 
 /** Another time for a visit already booked. Everything agreed for it stays as it was. */

@@ -2,6 +2,19 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Next — A clinic can give a deposit back when a client cancels in time
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `depositRefundCutoffHours:
+Nullable<number>` and `takesDeposits: boolean`; `PublicClinic` gains `depositRefundCutoffHours`; `ClinicAppointment`
+and `MyClinicAppointment` gain `depositOnCancel: Nullable<ClinicDepositOnCancel>`; `ClinicOnlineRefund` gains
+`origin: ClinicOnlineRefundOrigin`. New: `MyClinicCancellation`, `ClinicCancellationDeposit`, and the optional
+`SaveClinicProfileRequest.depositRefundCutoffHours`.
+
+**Who is affected.** `clinic-api`, which builds all of these, and any fixture that builds them by hand.
+
+**Moving across.** A clinic that gives nothing back automatically sends `depositRefundCutoffHours: null`; a visit
+nobody decided anything for sends `depositOnCancel: null`; every refund asked at the desk is `origin: 'desk'`.
+
 ## 0.137.0 — A gym plan carries free guest visits
 
 **What changed.** In `@iveri/contracts/gym`, `GymPlan` gains a required `guestVisitsPerMonth: number` (optional on the

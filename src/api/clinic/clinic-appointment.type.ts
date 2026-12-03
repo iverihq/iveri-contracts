@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
+import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
@@ -49,6 +50,11 @@ export interface ClinicAppointment {
      * a visit that was no longer happening.
      */
     cancelledAt: Nullable<IsoDateTime>;
+    /**
+     * What became of a paid deposit when the client cancelled the visit themselves: `kept` is one the desk may still
+     * give back by hand. `null` when nothing was decided, which includes every visit the clinic cancelled.
+     */
+    depositOnCancel: Nullable<ClinicDepositOnCancel>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;
