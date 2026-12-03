@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { SocialImage } from './social-image.type.js';
 import type { SocialMemberCard } from './social-member.type.js';
+import type { CreateSocialPollRequest, SocialPoll } from './social-poll.type.js';
 import type { SocialVideo } from './social-video.type.js';
 
 export interface SocialPost {
@@ -13,6 +14,8 @@ export interface SocialPost {
     images: SocialImage[];
     /** A post carries photographs or one video, never both. */
     video: Nullable<SocialVideo>;
+    /** A post with a poll carries no photograph or video. */
+    poll: Nullable<SocialPoll>;
     commentsDisabled: boolean;
     likeCount: number;
     commentCount: number;
@@ -32,9 +35,12 @@ export interface CreateSocialPostMedia {
 export interface CreateSocialPostRequest {
     caption?: Nullable<string>;
     media?: CreateSocialPostMedia[];
+    /** Words may go with a poll; photographs and a video may not. */
+    poll?: Nullable<CreateSocialPollRequest>;
     commentsDisabled?: boolean;
 }
 
+/** A poll is fixed once posted, so an edit cannot reach it. */
 export interface UpdateSocialPostRequest {
     caption?: Nullable<string>;
     commentsDisabled?: boolean;

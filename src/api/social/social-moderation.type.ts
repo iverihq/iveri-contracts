@@ -43,7 +43,14 @@ export interface SocialCaseEvidence {
     imageUrls: string[];
     /** A reported video's poster only. Playing it goes through `SocialCaseVideoView`, which is logged. */
     videos: SocialCaseVideo[];
+    /** A reported post's poll, its question and answers. How anybody voted is not part of a case. */
+    poll: Nullable<SocialCaseEvidencePoll>;
     createdAt: Nullable<IsoDateTime>;
+}
+
+export interface SocialCaseEvidencePoll {
+    question: string;
+    options: string[];
 }
 
 export interface SocialCaseVideo {

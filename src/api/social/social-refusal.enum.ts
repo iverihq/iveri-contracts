@@ -28,6 +28,14 @@ export enum SocialRefusal {
     /** A post carries photographs or one video, never both and never two videos. */
     POST_MEDIA_MIXED = 'post-media-mixed',
     POST_EMPTY = 'post-empty',
+    /** A post with a poll carries words at most, never a photograph or a video. */
+    POLL_WITH_MEDIA = 'poll-with-media',
+    /** The poll has closed, so it takes no more votes. */
+    POLL_CLOSED = 'poll-closed',
+    /** A vote is final: this member already chose another answer. */
+    POLL_ALREADY_VOTED = 'poll-already-voted',
+    /** Nobody votes in their own poll. */
+    POLL_OWN = 'poll-own',
     COMMENTS_DISABLED = 'comments-disabled',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',
     CANNOT_MESSAGE = 'cannot-message',

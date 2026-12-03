@@ -17,6 +17,14 @@ export const SOCIAL_LIMITS = {
     VIDEO_BYTES_MAX: 100 * 1024 * 1024,
     /** A longer video is refused, never cut short. */
     VIDEO_SECONDS_MAX: 60,
+    POLL_QUESTION_MAX: 140,
+    POLL_OPTION_MAX: 80,
+    POLL_OPTIONS_MIN: 2,
+    POLL_OPTIONS_MAX: 4,
+    POLL_HOURS_MIN: 1,
+    /** Seven days. */
+    POLL_HOURS_MAX: 168,
+    POLL_HOURS_DEFAULT: 24,
     MINIMUM_AGE: 16,
 } as const;
 
