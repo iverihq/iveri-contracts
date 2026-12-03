@@ -170,6 +170,15 @@ export interface InAppNotification {
 
     body: string;
 
+    /**
+     * Where opening it takes the reader, as a path inside the app that shows the inbox (`/orders?order=…`), never a URL.
+     *
+     * Null for a notification type that points nowhere. Only a built-in template names the variable it comes from, and
+     * the value is refused at submit unless it starts with a single `/`, so an inbox row can never send its reader to
+     * another site.
+     */
+    link: Nullable<string>;
+
     readAt: Nullable<IsoDateTime>;
 
     createdAt: IsoDateTime;
