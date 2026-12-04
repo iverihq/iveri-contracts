@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TaxiRefusal, TaxiRideStatus } from './index.js';
+import { TaxiCancellationReason, TaxiExpiryKind, TaxiRefusal, TaxiRideStatus } from './index.js';
 
 describe('taxi contract', () => {
     it('keeps the ride status wire values', () => {
@@ -26,5 +26,17 @@ describe('taxi contract', () => {
             'ride-moved-on',
             'schedule-window',
         ]);
+    });
+
+    it('keeps the cancellation reasons and expiry kinds the company panel counts', () => {
+        expect(Object.values(TaxiCancellationReason)).toEqual([
+            'changed-plans',
+            'waited-too-long',
+            'wrong-pickup',
+            'found-another-ride',
+            'driver-asked',
+            'other',
+        ]);
+        expect(Object.values(TaxiExpiryKind)).toEqual(['quote-not-accepted', 'no-driver-found', 'dispatch-failed']);
     });
 });
