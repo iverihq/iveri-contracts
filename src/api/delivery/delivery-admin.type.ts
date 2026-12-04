@@ -4,6 +4,7 @@ import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
+import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
 /** A stop as the sender gave it. There is no address search, so it is coordinates only. */
 export interface DeliveryPoint {
@@ -43,6 +44,13 @@ export interface DeliveryBoardJob {
     hasProof: boolean;
     /** The name the courier entered for whoever took the parcel; null without proof or past its retention window. */
     recipientName: Nullable<string>;
+    /** When the courier said they could not hand it over; null unless the job is returning or returned. */
+    undeliveredAt: Nullable<IsoDateTime>;
+    undeliveredReason: Nullable<DeliveryUndeliveredReason>;
+    /** The courier's own words; null when they wrote none or past the location retention window. */
+    undeliveredNote: Nullable<string>;
+    /** When the parcel was back at the pickup. */
+    returnedAt: Nullable<IsoDateTime>;
 }
 
 /**
@@ -51,9 +59,9 @@ export interface DeliveryBoardJob {
  */
 export interface DeliveryBoard {
     since: IsoDateTime;
-    /** Looking for a courier, assigned, picked up or in transit. Waiting quotes are not work yet. */
+    /** Looking for a courier, assigned, picked up, in transit or on its way back. Waiting quotes are not work yet. */
     active: DeliveryBoardJob[];
-    /** Delivered, cancelled, expired, quote-expired or failed since `since`. */
+    /** Delivered, returned, cancelled, expired, quote-expired or failed since `since`. */
     finished: DeliveryBoardJob[];
 }
 
@@ -128,6 +136,8 @@ export interface DeliveryDailyTotals {
     expired: number;
     /** Mobility refused the request: a fault on Iveri's side rather than the company's. */
     failed: number;
+    /** The courier could not hand it over and took it back (returning or returned). */
+    returned: number;
     /** Sum of the quoted fees of that day's delivered jobs, per currency. */
     deliveredQuotedFees: DeliveryQuotedFeeTotal[];
 }
