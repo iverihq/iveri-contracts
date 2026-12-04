@@ -89,6 +89,16 @@ export interface Message {
     dispatchId: Nullable<UUID>;
 
     /**
+     * The failed reply this one sends again, set only by `POST /conversations/:id/messages/:messageId/resend`.
+     *
+     * Sending again writes a **new** message rather than re-dispatching the failed one: the failed row stays in the thread
+     * as the record of what did not go out and why, and the contact receives the words now, after anything said since.
+     * At most one message sends a given reply again, so a client shows "Sent again" on a failed reply that one points at
+     * and offers Send again only on a failed reply none does.
+     */
+    resendOfMessageId: Nullable<UUID>;
+
+    /**
      * When the message was said, according to the provider — not when we stored it.
      *
      * These differ by however long a provider queued a webhook, which after an outage is hours.
@@ -143,6 +153,17 @@ export interface SendMessageBody {
      */
     idempotencyKey?: Nullable<string>;
 }
+
+/**
+ * `POST /api/v1/conversations/:id/messages/:messageId/resend` takes no body and answers the new {@link Message}.
+ *
+ * Only a failed reply can be sent again (`reply-not-failed` otherwise). The new message carries the same words,
+ * attachments and author, goes through the channel exactly as a reply does, and is dispatched to Conduit under its own
+ * id: the failed reply's key would only give back the dispatch that already failed. Asking twice answers the message
+ * the first call wrote. The AI agent's reply is not sent again once a person has taken the conversation over
+ * (`handed-over`).
+ */
+export type ResendMessageResponse = Message;
 
 /**
  * `POST /api/v1/conversations/:id/notes` — a private note in the thread.
