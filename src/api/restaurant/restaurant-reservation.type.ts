@@ -11,6 +11,15 @@ export interface RestaurantReservationTable {
     seats: number;
 }
 
+/**
+ * How the same diner's other bookings at this restaurant ended, so the book can tell a regular from somebody who has
+ * not come twice. Counted across every branch, and never including the booking it is shown on.
+ */
+export interface RestaurantReservationGuestHistory {
+    completed: number;
+    noShows: number;
+}
+
 export interface RestaurantReservation {
     id: UUID;
     branchId: UUID;
@@ -28,6 +37,8 @@ export interface RestaurantReservation {
     completedAt: IsoDateTime | null;
     cancelledAt: IsoDateTime | null;
     cancelReason: string | null;
+    /** Null for a booking staff took for somebody with no account here, whose earlier visits cannot be told apart. */
+    guestHistory: RestaurantReservationGuestHistory | null;
     createdAt: IsoDateTime;
     version: number;
 }
@@ -90,4 +101,16 @@ export interface MyRestaurantReservation {
     partySize: number;
     note: string | null;
     canCancel: boolean;
+    /** Whether the diner can still move it to another time or party size online. */
+    canMove: boolean;
+}
+
+/**
+ * A diner moving their own booking. It stays the same booking, so the restaurant keeps its note and history, and the
+ * new time must be one the booking's own slots offered. Left out, the party size and the note stay as they were.
+ */
+export interface MoveMyRestaurantReservationRequest {
+    startsAt: IsoDateTime;
+    partySize?: number;
+    note?: string | null;
 }
