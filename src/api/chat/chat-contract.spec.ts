@@ -144,7 +144,7 @@ describe('chat contract', () => {
     });
 
     it('keeps the message kinds', () => {
-        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'system']);
+        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'poll', 'system']);
     });
 
     it('keeps the decisions a moderator has', () => {
