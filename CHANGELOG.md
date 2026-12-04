@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.156.0 — A courier who cannot deliver brings the parcel back
+
+**What changed.** In `@iveri/contracts/delivery`, `DeliveryJobStatus` gains `returning` and `returned`, the board job
+gains `undeliveredAt`, `undeliveredReason`, `undeliveredNote` and `returnedAt`, and `DeliveryDailyTotals` gains the
+required `returned` count. New: `DeliveryUndeliveredReason`.
+
+**Who is affected.** `delivery-api`, which builds these; and every service that maps a delivery job's status:
+`commerce-api` and `restaurant-api` read an unknown status as "searching" until they map the two new ones.
+
+**Moving across.** Map `returned` to the courier never having delivered (undeliverable) and `returning` to a parcel
+still on the road; a day with no returns sends `returned: 0`.
+
 ## 0.155.0 — Gym challenges, polls and forwarding in Baasi, restaurant booking moves, clinic review replies, Ezo pins
 
 **What changed, beyond the Ezo section below.** `@iveri/contracts/chat`: `ChatMessage` gains the required
