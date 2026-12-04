@@ -31,6 +31,8 @@ export * from './clinic-record-method.enum.js';
 export * from './clinic-refusal.enum.js';
 export * from './clinic-record.type.js';
 export * from './clinic-resource-status.enum.js';
+export * from './clinic-review-limits.constant.js';
+export * from './clinic-review-reply.type.js';
 export * from './clinic-review-status.enum.js';
 export * from './clinic-review.type.js';
 export * from './clinic-room.type.js';
