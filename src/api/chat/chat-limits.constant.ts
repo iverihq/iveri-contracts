@@ -16,6 +16,21 @@ export const CHAT_MENTIONS_PER_MESSAGE = 50;
 /** How many messages one conversation can hold pinned at once. */
 export const CHAT_PINNED_MESSAGE_LIMIT = 10;
 
+/** How many conversations one message can be forwarded to at once. */
+export const CHAT_FORWARD_TARGETS = 5;
+
+/** The longest poll question. */
+export const CHAT_POLL_QUESTION_MAX_LENGTH = 300;
+
+/** The longest poll answer. */
+export const CHAT_POLL_OPTION_MAX_LENGTH = 100;
+
+/** The fewest answers a poll offers. */
+export const CHAT_POLL_MIN_OPTIONS = 2;
+
+/** The most answers a poll offers. */
+export const CHAT_POLL_MAX_OPTIONS = 10;
+
 /** How long after sending a message its author may still change it. */
 export const CHAT_EDIT_WINDOW_HOURS = 48;
 
