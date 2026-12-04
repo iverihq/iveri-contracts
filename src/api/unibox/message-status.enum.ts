@@ -5,9 +5,13 @@
  * {@link MessageStatus.NONE} respectively — the states below describe our side of a send, and a
  * message that arrived has no send to describe.
  *
- * The three post-send states mirror what the messaging platforms report back through their status
+ * `delivered` and `read` mirror what the messaging platforms report back through their status
  * webhooks, and they arrive **through the inbound pipeline** (§11): a provider telling us a
  * message was read is just another webhook. Nothing polls for them.
+ *
+ * Conduit's own outcome is different: `unibox-api` asks Conduit how each dispatch it submitted
+ * ended. Conduit `delivered` (the provider's API accepted it) becomes {@link MessageStatus.SENT},
+ * never `delivered`; Conduit `dead-lettered` or `cancelled` becomes {@link MessageStatus.FAILED}.
  */
 export enum MessageStatus {
     /** Not applicable — an internal note. */
@@ -25,7 +29,7 @@ export enum MessageStatus {
      */
     QUEUED = 'queued',
 
-    /** The provider accepted it. */
+    /** The provider accepted it: Conduit delivered the dispatch, or the provider said so. */
     SENT = 'sent',
 
     /** The provider says it reached the contact's device. */
@@ -37,8 +41,9 @@ export enum MessageStatus {
     /**
      * It will not be sent. Terminal.
      *
-     * Set when Conduit dead-letters the dispatch, or when the send is refused outright — an
-     * inactive channel, a closed messaging window. `failureReason` carries the why, because
+     * Set when Conduit dead-letters or cancels the dispatch, or when the send is refused outright — an
+     * inactive channel, a closed messaging window. A dead-lettered reply an operator redrives in
+     * Conduit and that is then delivered moves on to `sent`. `failureReason` carries the why, because
      * "failed" alone sends an agent to ask an engineer.
      */
     FAILED = 'failed',

@@ -208,6 +208,13 @@ export enum UserPermission {
      * connections. The connection is looked up in the named company, so it can never reach another company's.
      */
     CONDUIT_DISPATCH_SEND_ANY = 'conduit:dispatch:send-any',
+    /**
+     * Read one dispatch of a company the request names in `tenantId`, rather than the token's own. A platform
+     * permission, held beside {@link UserPermission.CONDUIT_DISPATCH_READ} only by a service credential in Iveri's
+     * operator workspace, so the product that sent a company's message (`unibox-api`) can learn whether Conduit
+     * delivered it, dead-lettered it or had it cancelled. Only `GET /dispatches/:id` honours it.
+     */
+    CONDUIT_DISPATCH_READ_ANY = 'conduit:dispatch:read-any',
 
     // ══ commerce-api ═════════════════════════════════════════════════════════
 
@@ -1066,6 +1073,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MOBILITY_DISPATCH_CREATE_ANY,
     UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
     UserPermission.CONDUIT_DISPATCH_SEND_ANY,
+    UserPermission.CONDUIT_DISPATCH_READ_ANY,
     UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
     UserPermission.UNIBOX_AI_RUN_ANY,
     UserPermission.DELIVERY_JOB_READ_ANY,
