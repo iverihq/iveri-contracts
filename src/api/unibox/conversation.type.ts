@@ -47,6 +47,9 @@ export interface Conversation {
      * Per conversation, not per agent. A shared inbox is shared: two agents looking at the same
      * queue should see the same numbers, and per-agent unread counts turn "has anyone dealt with
      * this" into a question the UI cannot answer.
+     *
+     * An inbound message adds one; {@link MarkConversationReadBody} brings it down to the messages
+     * newer than the one an agent was shown. Snoozing, closing and replying leave it alone.
      */
     unreadCount: number;
 
@@ -170,4 +173,17 @@ export interface UpdateConversationAssigneeBody {
 export interface HandoverConversationBody {
     /** Defaults to the caller. Naming someone else is a handover *to* them. */
     userId?: Nullable<UUID>;
+}
+
+/**
+ * `POST /api/v1/conversations/:id/read` — an agent has been shown the thread up to a message.
+ *
+ * Names the newest message the agent was shown rather than meaning "everything", so a customer
+ * message that lands between the thread loading and this call stays unread: the count becomes the
+ * inbound messages after that one (in the thread's own order), and never goes up. Answers the
+ * conversation.
+ */
+export interface MarkConversationReadBody {
+    /** The newest message of this conversation the agent was shown. */
+    throughMessageId: UUID;
 }
