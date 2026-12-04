@@ -1,4 +1,6 @@
+import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
+import type { UUID } from '../../type/uuid.type.js';
 
 import type { TranslationMatchKind } from './translation-match-kind.enum.js';
 import type { TranslationStatus } from './translation-status.enum.js';
@@ -63,6 +65,30 @@ export interface TranslationConsistencyVariant {
 
     /** At most twenty of the messages, approved ones first. */
     uses: TranslationUse[];
+
+    /**
+     * Whether this spelling is the glossary's preferred translation (whitespace collapsed, case
+     * kept). Always false when the group has no glossary term or the term has no translation here.
+     */
+    isPreferred: boolean;
+}
+
+/** The glossary term a consistency group's source text is, so the review can start from it. */
+export interface TranslationConsistencyGlossary {
+    termId: UUID;
+
+    /** The term as the glossary writes it. */
+    term: string;
+
+    doNotTranslate: boolean;
+
+    /**
+     * The preferred translation in the report's locale: the term itself when it is not translated,
+     * null when the glossary has none for this locale yet.
+     */
+    preferred: Nullable<string>;
+
+    note: Nullable<string>;
 }
 
 /**
@@ -81,10 +107,18 @@ export interface TranslationConsistencyGroup {
 
     /** Most used first. Always two or more. */
     variants: TranslationConsistencyVariant[];
+
+    /**
+     * The glossary term whose text this source text is, compared ignoring case and spacing, or null.
+     * Only a whole source text counts here; a term inside a longer sentence is the editor's to show.
+     */
+    glossary: Nullable<TranslationConsistencyGlossary>;
 }
 
 /**
- * `GET /api/v1/translation-consistency?localeCode=&namespaceKey=`.
+ * `GET /api/v1/translation-consistency?localeCode=&namespaceKey=&glossaryOnly=`.
+ *
+ * `glossaryOnly=true` keeps the groups whose source text is a glossary term.
  *
  * Groups ordered by how many messages they touch. With `namespaceKey`, only groups with at least
  * one message in that namespace — but each group still lists every variant in the workspace,
