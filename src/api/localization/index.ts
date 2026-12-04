@@ -1,4 +1,5 @@
 export * from './bundle.type.js';
+export * from './glossary.type.js';
 export * from './locale.type.js';
 export * from './message.type.js';
 export * from './namespace.type.js';
