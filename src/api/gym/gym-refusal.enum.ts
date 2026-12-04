@@ -62,4 +62,13 @@ export enum GymRefusal {
      * another; the class itself may still have room.
      */
     PLACE_TAKEN = 'place-taken',
+    /**
+     * The challenge has started, so its metric, target and dates are fixed: changing them would move somebody's finish
+     * under them. The wording, the reward and archiving still change.
+     */
+    CHALLENGE_STARTED = 'challenge-started',
+    /** The member has not reached the challenge's target (yet), so there is no reward to hand over. */
+    CHALLENGE_NOT_COMPLETED = 'challenge-not-completed',
+    /** The challenge names no reward, so there is nothing to record as handed over. */
+    CHALLENGE_NO_REWARD = 'challenge-no-reward',
 }
