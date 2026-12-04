@@ -7,6 +7,7 @@ import {
     SocialCaseDecision,
     SocialFollowState,
     SocialMemberStatus,
+    SocialPollOutcome,
     SocialModerationReason,
     SocialReportReason,
     SocialRefusal,
@@ -38,6 +39,11 @@ describe('social contract', () => {
 
     it('keeps a moderation notice in the activity kinds', () => {
         expect(Object.values(SocialActivityKind)).toContain('moderation-notice');
+    });
+
+    it('keeps a closed poll in the activity kinds, and how one ends', () => {
+        expect(Object.values(SocialActivityKind)).toContain('poll-closed');
+        expect(Object.values(SocialPollOutcome)).toEqual(['leader', 'tie', 'no-votes']);
     });
 
     it('keeps the video states', () => {
