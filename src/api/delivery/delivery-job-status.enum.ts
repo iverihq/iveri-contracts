@@ -15,6 +15,13 @@ export enum DeliveryJobStatus {
     IN_TRANSIT = 'in-transit',
     /** Handed over, with the recipient's name and a photograph as proof. */
     DELIVERED = 'delivered',
+    /**
+     * The courier could not hand it over and is taking it back to the pickup; the job's reason says why. The courier
+     * still has the parcel, so the job is not over.
+     */
+    RETURNING = 'returning',
+    /** Back at the pickup. Nothing is re-attempted on its own: the sender asks again if they want to. */
+    RETURNED = 'returned',
     /** The sender never accepted the quote before it ran out. */
     QUOTE_EXPIRED = 'quote-expired',
     /** Mobility found no courier. */

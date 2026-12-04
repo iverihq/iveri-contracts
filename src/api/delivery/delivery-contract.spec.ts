@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DeliveryJobStatus, DeliveryRefusal } from './index.js';
+import { DeliveryJobStatus, DeliveryRefusal, DeliveryUndeliveredReason } from './index.js';
 
 describe('delivery contract', () => {
     it('keeps the job status wire values', () => {
@@ -11,10 +11,21 @@ describe('delivery contract', () => {
             'picked-up',
             'in-transit',
             'delivered',
+            'returning',
+            'returned',
             'quote-expired',
             'expired',
             'failed',
             'cancelled',
+        ]);
+    });
+
+    it('keeps the reasons a courier gives for not handing a parcel over', () => {
+        expect(Object.values(DeliveryUndeliveredReason)).toEqual([
+            'recipient-absent',
+            'address-not-found',
+            'refused',
+            'other',
         ]);
     });
 
