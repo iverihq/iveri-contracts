@@ -26,4 +26,14 @@ export enum UniboxRefusal {
     DISPATCH_REFUSED = 'dispatch-refused',
     /** Conduit could not be reached, so the reply was not handed over. Trying again may work. */
     DISPATCH_UNAVAILABLE = 'dispatch-unavailable',
+    /**
+     * Send again was asked of a message that is not a failed reply: it was sent after all, is still on its way, or is
+     * not a reply. Carries `currentStatus`.
+     */
+    REPLY_NOT_FAILED = 'reply-not-failed',
+    /**
+     * Send again was asked of the AI agent's reply in a conversation a person has taken over since, where the AI agent
+     * no longer speaks.
+     */
+    HANDED_OVER = 'handed-over',
 }

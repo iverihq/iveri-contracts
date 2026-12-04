@@ -17,6 +17,8 @@ describe('unibox contract', () => {
             'rate-limited',
             'dispatch-refused',
             'dispatch-unavailable',
+            'reply-not-failed',
+            'handed-over',
         ]);
     });
 
