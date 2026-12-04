@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicMediaImage } from './clinic-media.type.js';
 import type { ClinicSocialLinks } from './clinic-profile.type.js';
+import type { ClinicReviewReply } from './clinic-review-reply.type.js';
 import type { ClinicWorkingPeriod } from './clinic-staff.type.js';
 import type { ClinicTreatmentContent } from './clinic-treatment.type.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -119,6 +120,8 @@ export interface PublicReview {
     staffMemberId: UUID;
     specialistName: string;
     createdAt: IsoDateTime;
+    /** The clinic's answer, or null. */
+    reply: Nullable<ClinicReviewReply>;
 }
 
 /** The newest published reviews, and what all of those matching the filter add up to. */
