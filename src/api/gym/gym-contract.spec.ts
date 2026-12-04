@@ -4,6 +4,8 @@ import {
     GymBookingRefusal,
     GymBookingStatus,
     GymCheckInOutcome,
+    GymChallengeMetric,
+    GymChallengePhase,
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
@@ -91,6 +93,9 @@ describe('gym contract', () => {
             'guest-pass-not-current',
             'not-their-trainer',
             'place-taken',
+            'challenge-started',
+            'challenge-not-completed',
+            'challenge-no-reward',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -108,5 +113,10 @@ describe('gym contract', () => {
 
     it('keeps the ways of paying', () => {
         expect(Object.values(GymPaymentMethod).sort()).toEqual(['card', 'cash', 'online', 'transfer']);
+    });
+
+    it('keeps what a challenge counts and where it stands, which clients translate', () => {
+        expect(Object.values(GymChallengeMetric).sort()).toEqual(['active-days', 'classes']);
+        expect(Object.values(GymChallengePhase).sort()).toEqual(['ended', 'running', 'upcoming']);
     });
 });

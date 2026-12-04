@@ -3,6 +3,8 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { TaxiCancellationReason } from './taxi-cancellation-reason.enum.js';
+import type { TaxiExpiryKind } from './taxi-expiry-kind.enum.js';
 import type { TaxiRideStatus } from './taxi-ride-status.enum.js';
 
 /** A place as the passenger gave it. There is no address search, so it is coordinates only. */
@@ -39,7 +41,20 @@ export interface TaxiBoardRide {
     startedAt: Nullable<IsoDateTime>;
     completedAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
+    /** Where exactly the passenger said they would wait; null when they said nothing or past the retention window. */
+    pickupNote: Nullable<string>;
+    /** Why the passenger cancelled, when they said; null on any other ride. */
+    cancellationReason: Nullable<TaxiCancellationReason>;
+    /** Why an expired ride ended without a trip; null on any other ride. */
+    expiryKind: Nullable<TaxiExpiryKind>;
 }
+
+/**
+ * `GET /company/rides?status=&passengerUserId=&driverUserId=&from=&to=&limit=&offset=`: every ride the company was
+ * asked for, newest first, for finding the one a passenger or driver is calling about. `from` and `to` are instants
+ * bounding when the ride was asked for. Waiting quotes are listed too, since a passenger may call about one.
+ */
+export type TaxiCompanyRidesPage = Paginated<TaxiBoardRide>;
 
 /**
  * `GET /company/board?since=`: what is happening now, and what finished since `since` (the start of the company's
@@ -122,10 +137,35 @@ export interface TaxiDailyTotals {
     completedQuotedFares: TaxiQuotedFareTotal[];
 }
 
-/** `GET /company/reports/daily?days=&timeZone=`: oldest day first, every day present, zeroes included. */
+/** How many of the period's cancelled rides gave one reason; `reason` null counts those that gave none. */
+export interface TaxiCancellationCount {
+    reason: Nullable<TaxiCancellationReason>;
+    rides: number;
+}
+
+/** How many of the period's expired rides ended one way. */
+export interface TaxiExpiryCount {
+    kind: TaxiExpiryKind;
+    rides: number;
+}
+
+/**
+ * Why the period's rides ended without a trip. Every reason and kind is present, zeroes included, so the counts add up
+ * to the days' `cancelled` and `expired`.
+ */
+export interface TaxiLostRides {
+    cancellations: TaxiCancellationCount[];
+    expiries: TaxiExpiryCount[];
+}
+
+/**
+ * `GET /company/reports/daily?days=&timeZone=`: oldest day first, every day present, zeroes included. A ride no driver
+ * was ever sent to keeps counting after its row is deleted (24 hours after it ended): only its count is kept.
+ */
 export interface TaxiDailyReport {
     timeZone: string;
     from: string;
     to: string;
     days: TaxiDailyTotals[];
+    lostRides: TaxiLostRides;
 }
