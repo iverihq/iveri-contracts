@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    CLINIC_REVIEW_REPLY_MAX_LENGTH,
     ClinicAppointmentStatus,
     ClinicCancellationDeposit,
     ClinicDepositOnCancel,
@@ -58,7 +59,38 @@ describe('clinic contract', () => {
             'online-refund-pending',
             'online-refund-unavailable',
             'beyond-booking-horizon',
+            'cancel-closed',
+            'move-closed',
+            'already-reviewed',
+            'consent-changed',
+            'deposit-not-due',
+            'visit-moved-on',
+            'not-checked-in',
+            'session-logged',
+            'entry-corrected',
+            'screening-missing',
+            'consent-missing',
+            'visit-not-held',
+            'visit-paid',
+            'more-than-due',
+            'course-used-up',
+            'course-not-applicable',
+            'course-part-settled',
+            'course-retired',
+            'already-refunded',
+            'more-than-refundable',
+            'bonus-insufficient',
+            'last-option',
+            'deposits-unavailable',
+            'unpublish-first',
+            'article-address-taken',
+            'picture-too-large',
+            'picture-unreadable',
         ]);
+    });
+
+    it('keeps the review reply limit', () => {
+        expect(CLINIC_REVIEW_REPLY_MAX_LENGTH).toBe(2000);
     });
 
     it('keeps the clinical record wire values', () => {

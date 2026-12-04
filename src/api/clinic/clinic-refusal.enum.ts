@@ -19,4 +19,58 @@ export enum ClinicRefusal {
     ONLINE_REFUND_UNAVAILABLE = 'online-refund-unavailable',
     /** The date is further ahead than the clinic takes bookings; `details.bookingHorizonDays` says how far. */
     BEYOND_BOOKING_HORIZON = 'beyond-booking-horizon',
+    /** The visit can no longer be cancelled online (too close to its time, or no longer booked); the clinic can. */
+    CANCEL_CLOSED = 'cancel-closed',
+    /** The visit can no longer be moved online (too close to its time, or no longer booked); the clinic can. */
+    MOVE_CLOSED = 'move-closed',
+    /** This visit has already been reviewed; there is one review per visit. */
+    ALREADY_REVIEWED = 'already-reviewed',
+    /** The consent form changed while it was being read; the new version has to be read before signing. */
+    CONSENT_CHANGED = 'consent-changed',
+    /** The visit is not waiting for a deposit any more (paid, or the time was released). */
+    DEPOSIT_NOT_DUE = 'deposit-not-due',
+    /** Somebody changed the visit first; `details.currentStatus` is what it is now. */
+    VISIT_MOVED_ON = 'visit-moved-on',
+    /** A session is written up only once the client has checked in. */
+    NOT_CHECKED_IN = 'not-checked-in',
+    /** This session has already been written up; correct the entry instead. */
+    SESSION_LOGGED = 'session-logged',
+    /** This entry has already been corrected; correct the newest one. */
+    ENTRY_CORRECTED = 'entry-corrected',
+    /** The screening questions have not been answered for this visit. */
+    SCREENING_MISSING = 'screening-missing',
+    /** The treatment's current consent form has not been signed for this visit. */
+    CONSENT_MISSING = 'consent-missing',
+    /** The visit was cancelled or nobody came, so nothing can be paid towards it. */
+    VISIT_NOT_HELD = 'visit-not-held',
+    /** The visit is already paid in full. */
+    VISIT_PAID = 'visit-paid',
+    /** The amount is more than the visit still owes; `details.dueMinor` is what it owes. */
+    MORE_THAN_DUE = 'more-than-due',
+    /** The course has no sessions left. */
+    COURSE_USED_UP = 'course-used-up',
+    /** The course covers nothing on this visit. */
+    COURSE_NOT_APPLICABLE = 'course-not-applicable',
+    /** The part of the visit the course covers is already paid for. */
+    COURSE_PART_SETTLED = 'course-part-settled',
+    /** The course is no longer sold. */
+    COURSE_RETIRED = 'course-retired',
+    /** This payment has already been given back in full. */
+    ALREADY_REFUNDED = 'already-refunded',
+    /** The amount is more than is left to give back; `details.remainingMinor` is what is left. */
+    MORE_THAN_REFUNDABLE = 'more-than-refundable',
+    /** The client does not hold that much bonus. */
+    BONUS_INSUFFICIENT = 'bonus-insufficient',
+    /** A treatment keeps at least one option, so its last one cannot be removed. */
+    LAST_OPTION = 'last-option',
+    /** This clinic does not take payments online, so it cannot ask for a deposit or set a rule for one. */
+    DEPOSITS_UNAVAILABLE = 'deposits-unavailable',
+    /** The clinic's public address changes only while it is unpublished. */
+    UNPUBLISH_FIRST = 'unpublish-first',
+    /** Another article already uses this address. */
+    ARTICLE_ADDRESS_TAKEN = 'article-address-taken',
+    /** The picture is larger than allowed; `details.maxMegabytes` says how large it may be. */
+    PICTURE_TOO_LARGE = 'picture-too-large',
+    /** The picture is not a JPEG, PNG or WebP, or could not be read. */
+    PICTURE_UNREADABLE = 'picture-unreadable',
 }
