@@ -4,5 +4,7 @@ export enum ChatMessageKind {
     PHOTO = 'photo',
     FILE = 'file',
     VOICE = 'voice',
+    /** A question with answers the people in a group choose between; the question is the message's body. */
+    POLL = 'poll',
     SYSTEM = 'system',
 }

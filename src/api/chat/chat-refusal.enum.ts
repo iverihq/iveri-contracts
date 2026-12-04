@@ -15,6 +15,10 @@ export enum ChatRefusal {
     MESSAGE_PIN_LIMIT = 'message-pin-limit',
     /** Only the group's owners and admins write here. */
     ADMINS_ONLY = 'admins-only',
+    /** The poll is closed and takes no more votes. */
+    POLL_CLOSED = 'poll-closed',
+    /** Polls are for groups people made themselves, and forwarding is between conversations people started. */
+    NOT_IN_THIS_CONVERSATION = 'not-in-this-conversation',
     LAST_OWNER = 'last-owner',
     INVITATION_EXPIRED = 'invitation-expired',
     SUSPENDED = 'suspended',

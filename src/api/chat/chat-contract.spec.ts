@@ -18,6 +18,9 @@ import {
     CHAT_QUICK_REACTIONS,
     CHAT_MENTIONS_PER_MESSAGE,
     CHAT_PINNED_MESSAGE_LIMIT,
+    CHAT_POLL_MIN_OPTIONS,
+    CHAT_POLL_MAX_OPTIONS,
+    CHAT_FORWARD_TARGETS,
     CHAT_GROUP_DESCRIPTION_MAX_LENGTH,
     ChatCallDirection,
     ChatCallEndReason,
@@ -48,6 +51,14 @@ describe('chat contract', () => {
         expect(CHAT_PINNED_MESSAGE_LIMIT).toBe(10);
         expect(CHAT_MENTIONS_PER_MESSAGE).toBe(50);
         expect(CHAT_GROUP_DESCRIPTION_MAX_LENGTH).toBe(500);
+    });
+
+    it('keeps the poll and forwarding names and limits clients draw against', () => {
+        // A stored message kind and a refusal clients translate: renaming one breaks every saved poll and every message.
+        expect(ChatMessageKind.POLL).toBe('poll');
+        expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
+        expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
+        expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
     });
 
     it('names a call in the history from my side of it', () => {
@@ -133,7 +144,7 @@ describe('chat contract', () => {
     });
 
     it('keeps the message kinds', () => {
-        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'system']);
+        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'poll', 'system']);
     });
 
     it('keeps the decisions a moderator has', () => {

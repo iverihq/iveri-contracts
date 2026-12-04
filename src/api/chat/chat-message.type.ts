@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChatAttachment, ChatImage } from './chat-attachment.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
+import type { ChatRefusal } from './chat-refusal.enum.js';
 
 export interface ChatMessageSender {
     userId: UUID;
@@ -35,6 +36,30 @@ export interface ChatMention {
     displayName: string;
 }
 
+/** One answer of a poll, as one reader sees it. */
+export interface ChatPollOption {
+    /** Its place in the poll, from 0. A vote names answers by it. */
+    index: number;
+    text: string;
+    voteCount: number;
+    isMine: boolean;
+}
+
+/** A poll in a group. The question is the message's `body`. */
+export interface ChatPoll {
+    options: ChatPollOption[];
+    /** Whether somebody may choose more than one answer. */
+    allowsMultiple: boolean;
+    /** Nobody, its author included, can see who chose what: only the counts. Chosen when the poll is made. */
+    isAnonymous: boolean;
+    /** How many people have voted, each counted once however many answers they chose. */
+    voterCount: number;
+    /** Set once its author, or a group owner or admin, closed it. A closed poll keeps its votes and takes no more. */
+    closedAt: Nullable<IsoDateTime>;
+    /** Whether this reader may close it: its author while it is open, or a group owner or admin. */
+    canClose: boolean;
+}
+
 export interface ChatReactionSummary {
     emoji: string;
     count: number;
@@ -64,6 +89,13 @@ export interface ChatMessage {
      * `@` and the name as typed; a client draws each `@displayName` it finds here as a mention.
      */
     mentions: ChatMention[];
+    /** A poll's answers and votes when `kind` is `poll` and it is not deleted, otherwise null. */
+    poll: Nullable<ChatPoll>;
+    /**
+     * Somebody forwarded it here from another conversation. Who first wrote it is never carried: the people here may
+     * not know them, and they did not choose to speak here.
+     */
+    isForwarded: boolean;
     /** Set while the message is pinned at the top of its conversation. */
     pinnedAt: Nullable<IsoDateTime>;
     isOwn: boolean;
@@ -92,6 +124,67 @@ export interface SendChatMessageRequest {
      * name somebody left with does not fail the send. At most `CHAT_MENTIONS_PER_MESSAGE`.
      */
     mentionUserIds?: UUID[];
+    /** A poll in a group people made themselves, with no body and no attachments. */
+    poll?: CreateChatPollRequest;
+}
+
+/** A poll to send, in place of a body and attachments. */
+export interface CreateChatPollRequest {
+    /** At most `CHAT_POLL_QUESTION_MAX_LENGTH`. */
+    question: string;
+    /** `CHAT_POLL_MIN_OPTIONS` to `CHAT_POLL_MAX_OPTIONS` answers, each at most `CHAT_POLL_OPTION_MAX_LENGTH`, no two alike. */
+    options: string[];
+    allowsMultiple?: boolean;
+    /** Defaults to true: nobody sees who chose what unless the author asks for it. */
+    isAnonymous?: boolean;
+}
+
+/** A vote, replacing any earlier one. An empty list takes the vote back. */
+export interface VoteChatPollRequest {
+    /** The answers chosen, by `ChatPollOption.index`; one unless the poll allows several. */
+    optionIndexes: number[];
+}
+
+/** Who chose each answer of a poll that is not anonymous. */
+export interface ChatPollVoters {
+    options: ChatPollOptionVoters[];
+}
+
+export interface ChatPollOptionVoters {
+    index: number;
+    voters: ChatPollVoter[];
+}
+
+export interface ChatPollVoter {
+    userId: UUID;
+    displayName: string;
+    avatar: Nullable<ChatImage>;
+    /** See {@link ChatMessageSender.isErased}. */
+    isErased: boolean;
+}
+
+/** One conversation to forward a message into. */
+export interface ForwardChatMessageTarget {
+    conversationId: UUID;
+    /** Chosen by the client per target, so a retry forwards nothing twice. */
+    clientMessageId: UUID;
+}
+
+/** Forward a message into up to `CHAT_FORWARD_TARGETS` conversations, each a direct or group conversation. */
+export interface ForwardChatMessageRequest {
+    targets: ForwardChatMessageTarget[];
+}
+
+/** What happened in each conversation, in the order asked. One refused target leaves the others sent. */
+export interface ForwardChatMessageResult {
+    results: ForwardChatMessageOutcome[];
+}
+
+export interface ForwardChatMessageOutcome {
+    conversationId: UUID;
+    /** The new message, or the first one again on a retry; null when refused. */
+    message: Nullable<ChatMessage>;
+    refusal: Nullable<ChatRefusal>;
 }
 
 export interface EditChatMessageRequest {
