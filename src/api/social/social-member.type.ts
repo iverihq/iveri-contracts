@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialFollowState } from './social-follow-state.enum.js';
 import type { SocialMemberStatus } from './social-member-status.enum.js';
 
@@ -84,4 +85,6 @@ export interface SocialPreferences {
     emailOnComment: boolean;
     /** Whether somebody you do not follow can start a conversation at all. */
     allowMessageRequests: boolean;
+    /** Who may comment on this member's posts. */
+    commentAudience: SocialCommentAudience;
 }

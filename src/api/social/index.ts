@@ -4,6 +4,7 @@ export * from './social-activity.type.js';
 export * from './social-appeal-status.enum.js';
 export * from './social-case-decision.enum.js';
 export * from './social-case-status.enum.js';
+export * from './social-comment-audience.enum.js';
 export * from './social-conversation.type.js';
 export * from './social-export-status.enum.js';
 export * from './social-follow-state.enum.js';

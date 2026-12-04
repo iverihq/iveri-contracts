@@ -25,6 +25,8 @@ export const SOCIAL_LIMITS = {
     /** Seven days. */
     POLL_HOURS_MAX: 168,
     POLL_HOURS_DEFAULT: 24,
+    /** Posts pinned to the top of one profile. */
+    PINNED_POSTS_MAX: 3,
     MINIMUM_AGE: 16,
 } as const;
 
