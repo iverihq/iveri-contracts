@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.154.0 — A failed Unibox reply can be sent again
+
+**What changed.** In `@iveri/contracts/unibox`, `Message` gains the required `resendOfMessageId: Nullable<UUID>`.
+
+**Who is affected.** `unibox-api`, which builds it, and any fixture that builds a `Message` by hand.
+
+**Moving across.** A message that is not a resend sends `resendOfMessageId: null`.
+
 ## 0.151.0 — An in-app notification can open a page
 
 **What changed.** In `@iveri/contracts/notification`, `InAppNotification` gains the required `link: Nullable<string>`.
