@@ -5,6 +5,7 @@ import {
     SOCIAL_LIMITS,
     SocialActivityKind,
     SocialCaseDecision,
+    SocialCommentAudience,
     SocialFollowState,
     SocialMemberStatus,
     SocialPollOutcome,
@@ -61,6 +62,12 @@ describe('social contract', () => {
         expect(Object.values(SocialRefusal)).toEqual(
             expect.arrayContaining(['poll-with-media', 'poll-closed', 'poll-already-voted', 'poll-own']),
         );
+    });
+
+    it('keeps who may comment, and the refusals for comments and pins', () => {
+        expect(Object.values(SocialCommentAudience)).toEqual(['everyone', 'followers', 'following']);
+        expect(Object.values(SocialRefusal)).toEqual(expect.arrayContaining(['comments-limited', 'pin-limit']));
+        expect(SOCIAL_LIMITS.PINNED_POSTS_MAX).toBe(3);
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {

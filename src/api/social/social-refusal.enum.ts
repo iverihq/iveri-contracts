@@ -37,6 +37,10 @@ export enum SocialRefusal {
     /** Nobody votes in their own poll. */
     POLL_OWN = 'poll-own',
     COMMENTS_DISABLED = 'comments-disabled',
+    /** The author lets only their followers, or only people they follow, comment, and this member is neither. */
+    COMMENTS_LIMITED = 'comments-limited',
+    /** A profile already has as many pinned posts as it may; one has to be unpinned first. */
+    PIN_LIMIT = 'pin-limit',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',
     CANNOT_MESSAGE = 'cannot-message',
     /** Messages are held by Baasi, which this deployment cannot reach or is not configured for. */

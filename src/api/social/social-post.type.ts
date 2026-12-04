@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialImage } from './social-image.type.js';
 import type { SocialMemberCard } from './social-member.type.js';
 import type { CreateSocialPollRequest, SocialPoll } from './social-poll.type.js';
@@ -17,6 +18,18 @@ export interface SocialPost {
     /** A post with a poll carries no photograph or video. */
     poll: Nullable<SocialPoll>;
     commentsDisabled: boolean;
+    /** Who the author lets comment on their posts. */
+    commentAudience: SocialCommentAudience;
+    /**
+     * Whether this reader may comment here now: comments are on, and the reader is the author or in
+     * the author's audience. Always false for a visitor with no account.
+     */
+    viewerCanComment: boolean;
+    /**
+     * When the author pinned it to the top of their profile, if they did. A profile shows at most
+     * `SOCIAL_LIMITS.PINNED_POSTS_MAX`, the most recently pinned first.
+     */
+    pinnedAt: Nullable<IsoDateTime>;
     likeCount: number;
     commentCount: number;
     viewerLiked: boolean;

@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — Ezo pins posts to a profile and lets a member choose who may comment
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `commentAudience: SocialCommentAudience`,
+`viewerCanComment: boolean` and `pinnedAt: Nullable<IsoDateTime>`, and `SocialPreferences` gains the required
+`commentAudience: SocialCommentAudience`. New: `SocialCommentAudience`, `SocialRefusal.COMMENTS_LIMITED`
+(`comments-limited`), `SocialRefusal.PIN_LIMIT` (`pin-limit`) and `SOCIAL_LIMITS.PINNED_POSTS_MAX` (3).
+
+**Who is affected.** `social-api`, which builds both, and any fixture that builds them by hand.
+
+**Moving across.** A post nobody pinned sends `pinnedAt: null`; a member who chose nothing has `commentAudience:
+'everyone'`. A visitor with no account reads `viewerCanComment: false`.
+
 ## 0.154.0 — A failed Unibox reply can be sent again
 
 **What changed.** In `@iveri/contracts/unibox`, `Message` gains the required `resendOfMessageId: Nullable<UUID>`.
