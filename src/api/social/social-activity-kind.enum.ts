@@ -10,4 +10,6 @@ export enum SocialActivityKind {
     FOLLOW_ACCEPTED = 'follow-accepted',
     /** Staff decided something about this member or what they posted. */
     MODERATION_NOTICE = 'moderation-notice',
+    /** The member's own poll has closed. Only its author is told, once. */
+    POLL_CLOSED = 'poll-closed',
 }
