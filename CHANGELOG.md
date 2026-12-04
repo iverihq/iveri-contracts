@@ -2,7 +2,20 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — Ezo pins posts to a profile and lets a member choose who may comment
+## 0.155.0 — Gym challenges, polls and forwarding in Baasi, restaurant booking moves, clinic review replies, Ezo pins
+
+**What changed, beyond the Ezo section below.** `@iveri/contracts/chat`: `ChatMessage` gains the required
+`poll: Nullable<ChatPoll>` and `isForwarded: boolean`. `@iveri/contracts/clinic`: `ClinicReview` and `PublicReview` gain
+the required `reply: Nullable<ClinicReviewReply>`. `@iveri/contracts/restaurant`: `MyRestaurantReservation` gains the
+required `canMove: boolean`, and `RestaurantReservation` the required `guestHistory`. Gym challenges are additions only.
+
+**Who is affected.** `chat-api` and every `@iveri/chat-kit` fixture that builds a `ChatMessage`; `clinic-api`;
+`restaurant-api`; and any fixture that builds these by hand.
+
+**Moving across.** A message without a poll sends `poll: null` and `isForwarded: false`; a review nobody answered sends
+`reply: null`; a booking that cannot move sends `canMove: false`; a guest with no history sends `guestHistory: null`.
+
+### Ezo pins posts to a profile and lets a member choose who may comment
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `commentAudience: SocialCommentAudience`,
 `viewerCanComment: boolean` and `pinnedAt: Nullable<IsoDateTime>`, and `SocialPreferences` gains the required

@@ -324,6 +324,10 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.155.0` adds gym-wide challenges (`GymChallenge`, `GymMyChallenge`, standings and three `GymRefusal`
+  members), polls in Baasi groups and message forwarding (`ChatMessageKind.POLL`, `ChatPoll`, forwarding shapes and
+  refusals), a diner moving their own restaurant booking and a guest's history on the booking book, the clinic's public
+  reply to a review and 27 `ClinicRefusal` members, and Ezo's pinned posts and comment audience.
 - Version `0.154.0` lets an agent send a failed Unibox reply again: `Message.resendOfMessageId`,
   `ResendMessageResponse`, and the `UniboxRefusal` members `reply-not-failed` and `handed-over`.
 - Version `0.153.0` adds `UserPermission.CONDUIT_DISPATCH_READ_ANY` (`conduit:dispatch:read-any`, a platform
