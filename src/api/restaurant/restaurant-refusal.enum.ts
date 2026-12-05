@@ -46,6 +46,11 @@ export enum RestaurantRefusal {
     BOOKING_FINISHED = 'booking-finished',
     /** The booking cannot make that move from where it is now, usually because somebody else moved it first. */
     BOOKING_MOVED_ON = 'booking-moved-on',
+    /**
+     * The restaurant pauses online booking for somebody after repeated no-shows; `pausedUntil` says until when. Staff
+     * can still book them.
+     */
+    BOOKING_PAUSED = 'booking-paused',
     /** The order is completed or cancelled. */
     ORDER_FINISHED = 'order-finished',
     /** The order cannot make that move from where it is now, usually because somebody else moved it first. */
