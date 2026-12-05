@@ -324,6 +324,8 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.158.0` adds `deliveryUndeliveredReason` on `RestaurantOrder` and `RestaurantDinerOrder`, and
+  `deliveryUndeliveredNote` on `RestaurantOrder` only.
 - Version `0.157.0` adds `RestaurantDeliveryState` members `returning` and `returned`.
 - Version `0.156.0` adds the delivery statuses `returning` and `returned`, `DeliveryUndeliveredReason` and the
   undelivered fields on a board job, for a courier who cannot hand a parcel over.
