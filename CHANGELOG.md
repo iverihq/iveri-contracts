@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — Ezo archives a post, and an edit can describe its photographs again
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `archivedAt: Nullable<IsoDateTime>`.
+New: `UpdateSocialPostMedia` and the optional `UpdateSocialPostRequest.media`.
+
+**Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand.
+
+**Moving across.** A post not archived sends `archivedAt: null`.
+
 ## 0.158.0 — A restaurant says why a delivery came back
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantOrder` gains the required
