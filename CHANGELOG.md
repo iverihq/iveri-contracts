@@ -2,14 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — Ezo archives a post, and an edit can describe its photographs again
+## 0.160.0 — Gym desk sales; the Unibox note for a message the AI agent left
 
-**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `archivedAt: Nullable<IsoDateTime>`.
-New: `UpdateSocialPostMedia` and the optional `UpdateSocialPostRequest.media`.
+**What changed.** In `@iveri/contracts/gym`, `GymTakingsReport` gains the required `salesNetMinor: number`. The gym
+product and sale shapes and the Unibox note kind are additions only.
 
-**Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand.
+**Who is affected.** `gym-api`, which builds the takings report, and any fixture that builds one by hand.
 
-**Moving across.** A post not archived sends `archivedAt: null`.
+**Moving across.** A day with no desk sales sends `salesNetMinor: 0`.
 
 ## 0.159.0 — Taxi ride issues and a per-driver report; Ezo archives a post
 
@@ -19,6 +19,15 @@ The taxi shapes are additions only.
 **Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand.
 
 **Moving across.** A post that is not archived sends `archivedAt: null`.
+
+### Ezo archives a post, and an edit can describe its photographs again
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `archivedAt: Nullable<IsoDateTime>`.
+New: `UpdateSocialPostMedia` and the optional `UpdateSocialPostRequest.media`.
+
+**Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand.
+
+**Moving across.** A post not archived sends `archivedAt: null`.
 
 ## 0.158.0 — A restaurant says why a delivery came back
 
