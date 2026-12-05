@@ -324,6 +324,8 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.159.0` adds taxi ride issues a passenger reports and the company resolves, a per-driver report and two
+  `TaxiRefusal` members, and Ezo's archived posts (`SocialPost.archivedAt`) and media described again in an edit.
 - Version `0.158.0` adds `deliveryUndeliveredReason` on `RestaurantOrder` and `RestaurantDinerOrder`, and
   `deliveryUndeliveredNote` on `RestaurantOrder` only.
 - Version `0.157.0` adds `RestaurantDeliveryState` members `returning` and `returned`.
