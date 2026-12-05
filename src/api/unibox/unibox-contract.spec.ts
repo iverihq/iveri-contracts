@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
 
-import { type UniboxAgent, UniboxNoteKind, UniboxRefusal } from './index.js';
+import { type UniboxAgent, UniboxAiNotAnsweredReason, UniboxNoteKind, UniboxRefusal } from './index.js';
 
 describe('unibox contract', () => {
     it('keeps the refusal reasons a client translates', () => {
@@ -23,7 +23,13 @@ describe('unibox contract', () => {
     });
 
     it('keeps the system note kinds a client words', () => {
-        expect(Object.values(UniboxNoteKind)).toEqual(['status-changed', 'handed-over', 'snooze-ended']);
+        expect(Object.values(UniboxNoteKind)).toEqual([
+            'status-changed',
+            'handed-over',
+            'snooze-ended',
+            'ai-not-answered',
+        ]);
+        expect(Object.values(UniboxAiNotAnsweredReason)).toEqual(['allowance-used', 'no-answer', 'unavailable']);
     });
 
     it('names an agent with the public half of a profile only', () => {
