@@ -31,6 +31,7 @@ export * from './gym-payment-method.enum.js';
 export * from './gym-payment.type.js';
 export * from './gym-plan-activation.enum.js';
 export * from './gym-plan.type.js';
+export * from './gym-product.type.js';
 export * from './gym-profile.type.js';
 export * from './gym-promo-code.type.js';
 export * from './gym-public.type.js';

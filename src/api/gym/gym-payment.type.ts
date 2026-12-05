@@ -51,8 +51,11 @@ export interface GymTakingsReport {
     date: string;
     branchId: UUID;
     currency: string;
+    /** Each method counts membership payments and the desk's product sales together, as the drawer holds them. */
     lines: GymTakingsLine[];
     totalMinor: number;
+    /** How much of `totalMinor` was product sales, net of what was given back. */
+    salesNetMinor: number;
 }
 
 export interface GymOwingMembership {
