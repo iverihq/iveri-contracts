@@ -30,6 +30,12 @@ export interface SocialPost {
      * `SOCIAL_LIMITS.PINNED_POSTS_MAX`, the most recently pinned first.
      */
     pinnedAt: Nullable<IsoDateTime>;
+    /**
+     * When its author archived it. An archived post is its author's alone: gone from their profile,
+     * the Yard and every list, kept with its likes and comments, and put back where it was on
+     * unarchiving. Others never receive one, so for them this is always null.
+     */
+    archivedAt: Nullable<IsoDateTime>;
     likeCount: number;
     commentCount: number;
     viewerLiked: boolean;
@@ -53,10 +59,21 @@ export interface CreateSocialPostRequest {
     commentsDisabled?: boolean;
 }
 
-/** A poll is fixed once posted, so an edit cannot reach it. */
+/** A new description for one photograph or the video already on the post; null clears it. */
+export interface UpdateSocialPostMedia {
+    id: UUID;
+    altText: Nullable<string>;
+}
+
+/**
+ * A poll is fixed once posted, so an edit cannot reach it, and photographs and a video stay as they
+ * are: only what they are described as may change.
+ */
 export interface UpdateSocialPostRequest {
     caption?: Nullable<string>;
     commentsDisabled?: boolean;
+    /** Only the media named changes; each id must already be on this post. */
+    media?: UpdateSocialPostMedia[];
 }
 
 export interface SocialComment {
