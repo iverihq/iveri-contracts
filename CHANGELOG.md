@@ -11,6 +11,15 @@ New: `UpdateSocialPostMedia` and the optional `UpdateSocialPostRequest.media`.
 
 **Moving across.** A post not archived sends `archivedAt: null`.
 
+## 0.159.0 — Taxi ride issues and a per-driver report; Ezo archives a post
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `archivedAt: Nullable<IsoDateTime>`.
+The taxi shapes are additions only.
+
+**Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand.
+
+**Moving across.** A post that is not archived sends `archivedAt: null`.
+
 ## 0.158.0 — A restaurant says why a delivery came back
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantOrder` gains the required
