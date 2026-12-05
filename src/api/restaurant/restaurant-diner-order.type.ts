@@ -1,6 +1,7 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
+import type { DeliveryUndeliveredReason } from '../delivery/delivery-undelivered-reason.enum.js';
 
 import type { RestaurantChannel } from './restaurant-channel.enum.js';
 import type { RestaurantDeliveryState } from './restaurant-delivery-state.enum.js';
@@ -86,6 +87,8 @@ export interface RestaurantDinerOrder {
     status: RestaurantOrderStatus;
     paymentStatus: RestaurantOrderPaymentStatus;
     deliveryState: RestaurantDeliveryState | null;
+    /** Why the courier could not hand it over, for the diner's own sentence. The courier's note is never here. */
+    deliveryUndeliveredReason: DeliveryUndeliveredReason | null;
     deliveryAddress: RestaurantDeliveryAddress | null;
     customerName: string | null;
     note: string | null;
