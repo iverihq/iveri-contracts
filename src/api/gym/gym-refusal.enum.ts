@@ -71,4 +71,6 @@ export enum GymRefusal {
     CHALLENGE_NOT_COMPLETED = 'challenge-not-completed',
     /** The challenge names no reward, so there is nothing to record as handed over. */
     CHALLENGE_NO_REWARD = 'challenge-no-reward',
+    /** A product in the sale was taken off sale while the desk had it on screen. The desk sells it without that line. */
+    PRODUCT_OFF_SALE = 'product-off-sale',
 }
