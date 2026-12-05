@@ -21,4 +21,11 @@ export enum TaxiRefusal {
     PLACES_FULL = 'places-full',
     /** The passenger already has a saved place with that name. */
     PLACE_NAME_TAKEN = 'place-name-taken',
+    /** A problem was already reported for this ride; there is one report per ride. */
+    ISSUE_ALREADY_REPORTED = 'issue-already-reported',
+    /**
+     * Only a completed ride can have a problem reported, and only for a while after it ended; `details.days` says how
+     * long.
+     */
+    ISSUE_WINDOW = 'issue-window',
 }

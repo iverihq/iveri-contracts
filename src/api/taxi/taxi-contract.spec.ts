@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { TaxiCancellationReason, TaxiExpiryKind, TaxiRefusal, TaxiRideStatus } from './index.js';
+import {
+    TaxiCancellationReason,
+    TaxiExpiryKind,
+    TaxiRefusal,
+    TaxiRideIssueKind,
+    TaxiRideIssueStatus,
+    TaxiRideStatus,
+} from './index.js';
 
 describe('taxi contract', () => {
     it('keeps the ride status wire values', () => {
@@ -18,6 +25,8 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'issue-already-reported',
+            'issue-window',
             'not-assigned-driver',
             'not-cancellable',
             'place-name-taken',
@@ -38,5 +47,17 @@ describe('taxi contract', () => {
             'other',
         ]);
         expect(Object.values(TaxiExpiryKind)).toEqual(['quote-not-accepted', 'no-driver-found', 'dispatch-failed']);
+    });
+
+    it('keeps the ride issue kinds and statuses the company panel counts', () => {
+        expect(Object.values(TaxiRideIssueKind)).toEqual([
+            'lost-item',
+            'driver-conduct',
+            'route-or-fare',
+            'vehicle',
+            'safety',
+            'other',
+        ]);
+        expect(Object.values(TaxiRideIssueStatus)).toEqual(['open', 'resolved']);
     });
 });
