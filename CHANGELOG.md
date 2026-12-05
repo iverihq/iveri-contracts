@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.158.0 — A restaurant says why a delivery came back
+
+**What changed.** In `@iveri/contracts/restaurant`, `RestaurantOrder` gains the required
+`deliveryUndeliveredReason: DeliveryUndeliveredReason | null` and `deliveryUndeliveredNote: string | null`, and
+`RestaurantDinerOrder` gains the required `deliveryUndeliveredReason`.
+
+**Who is affected.** `restaurant-api`, which builds both, and any fixture that builds them by hand.
+
+**Moving across.** An order whose delivery came back carries the courier's reason; every other order sends `null`.
+
 ## 0.156.0 — A courier who cannot deliver brings the parcel back
 
 **What changed.** In `@iveri/contracts/delivery`, `DeliveryJobStatus` gains `returning` and `returned`, the board job
