@@ -14,6 +14,11 @@ export interface RestaurantCustomer {
     emailConfirmedAt: IsoDateTime | null;
     orderCount: number;
     reservationCount: number;
+    /**
+     * Until when this diner cannot book online after repeated no-shows, under the restaurant's own rule; null when they
+     * can (and always null while the rule is off). Staff are not held to it.
+     */
+    bookingPausedUntil: IsoDateTime | null;
     createdAt: IsoDateTime;
 }
 

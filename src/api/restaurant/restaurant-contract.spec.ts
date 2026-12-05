@@ -87,6 +87,7 @@ describe('restaurant contract', () => {
             'no-table-fits',
             'booking-finished',
             'booking-moved-on',
+            'booking-paused',
             'order-finished',
             'order-moved-on',
             'not-in-kitchen',

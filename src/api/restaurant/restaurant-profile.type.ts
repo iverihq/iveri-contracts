@@ -26,6 +26,14 @@ export interface RestaurantProfile {
     coverUrl: string | null;
     socialLinks: RestaurantSocialLink[];
     isPublished: boolean;
+    /**
+     * Online booking pauses for a diner who missed this many bookings (`no-show`) within
+     * `bookingNoShowWindowDays`; 0 turns the rule off, and it is off until a restaurant sets it.
+     */
+    bookingNoShowLimit: number;
+    bookingNoShowWindowDays: number;
+    /** How long the pause lasts after the latest no-show. It also ends when the counted no-shows leave the window. */
+    bookingNoShowPauseDays: number;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -41,4 +49,8 @@ export interface UpdateRestaurantProfileRequest {
     siteUrl?: string | null;
     socialLinks?: RestaurantSocialLink[];
     isPublished: boolean;
+    /** Each left out keeps what is stored. */
+    bookingNoShowLimit?: number;
+    bookingNoShowWindowDays?: number;
+    bookingNoShowPauseDays?: number;
 }
