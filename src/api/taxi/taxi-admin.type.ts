@@ -5,6 +5,8 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { TaxiCancellationReason } from './taxi-cancellation-reason.enum.js';
 import type { TaxiExpiryKind } from './taxi-expiry-kind.enum.js';
+import type { TaxiRideIssueKind } from './taxi-ride-issue-kind.enum.js';
+import type { TaxiRideIssueStatus } from './taxi-ride-issue-status.enum.js';
 import type { TaxiRideStatus } from './taxi-ride-status.enum.js';
 
 /** A place as the passenger gave it. There is no address search, so it is coordinates only. */
@@ -168,4 +170,58 @@ export interface TaxiDailyReport {
     to: string;
     days: TaxiDailyTotals[];
     lostRides: TaxiLostRides;
+}
+
+/**
+ * A problem a passenger reported about one of their completed rides: one per ride. `note` is null when they wrote
+ * nothing, and once the ride is past the location retention window.
+ */
+export interface TaxiRideIssue {
+    id: UUID;
+    rideId: UUID;
+    kind: TaxiRideIssueKind;
+    note: Nullable<string>;
+    status: TaxiRideIssueStatus;
+    createdAt: IsoDateTime;
+    resolvedAt: Nullable<IsoDateTime>;
+}
+
+/** `POST /rides/:rideId/issue`: what the passenger reports. */
+export interface ReportTaxiRideIssueRequest {
+    kind: TaxiRideIssueKind;
+    note?: string;
+}
+
+/** An issue as the company sees it, with the ride it is about. */
+export interface TaxiCompanyRideIssue extends TaxiRideIssue {
+    ride: TaxiBoardRide;
+}
+
+/** `GET /company/issues?status=&limit=&offset=`: open ones oldest first, resolved ones newest first. */
+export type TaxiCompanyRideIssuesPage = Paginated<TaxiCompanyRideIssue>;
+
+/**
+ * One driver's completed rides in a report's period, keyed by their Mobility worker. Fares are quoted, not earned;
+ * `tripMinutes` runs from the start of each trip to its end.
+ */
+export interface TaxiDriverPeriodTotals {
+    driverWorkerId: UUID;
+    driverUserId: Nullable<UUID>;
+    completedRides: number;
+    distanceMeters: number;
+    tripMinutes: number;
+    completedQuotedFares: TaxiQuotedFareTotal[];
+    /** Issues passengers reported about this driver's rides in the period. */
+    issues: number;
+}
+
+/**
+ * `GET /company/reports/drivers?days=&timeZone=`: every driver who completed a ride in the period, most rides first.
+ * A ride counts on the day it was asked for, as in the daily report.
+ */
+export interface TaxiDriverReport {
+    timeZone: string;
+    from: string;
+    to: string;
+    drivers: TaxiDriverPeriodTotals[];
 }
