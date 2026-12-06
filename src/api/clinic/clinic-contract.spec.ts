@@ -86,6 +86,7 @@ describe('clinic contract', () => {
             'article-address-taken',
             'picture-too-large',
             'picture-unreadable',
+            'branch-closed',
         ]);
     });
 

@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { PublicBranchClosure } from './clinic-location-closure.type.js';
 import type { ClinicMediaImage } from './clinic-media.type.js';
 import type { ClinicSocialLinks } from './clinic-profile.type.js';
 import type { ClinicReviewReply } from './clinic-review-reply.type.js';
@@ -45,6 +46,8 @@ export interface PublicBranch {
     openingHours: ClinicWorkingPeriod[];
     latitude: Nullable<number>;
     longitude: Nullable<number>;
+    /** Closures that have not ended, soonest first, starting within the next year. */
+    closures: PublicBranchClosure[];
 }
 
 export interface PublicTreatmentOption {
