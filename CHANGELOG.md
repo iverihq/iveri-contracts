@@ -2,7 +2,26 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — Hidden words and a pinned comment on Ezo
+## 0.165.0 — Ezo hidden words and a pinned comment; gym class ratings; a taxi company's reply
+
+### Gym class ratings
+
+**What changed.** In `@iveri/contracts/gym`, `GymMyBooking` gains the required `rating: Nullable<GymClassRating>` and
+`ratingOpenUntil: Nullable<IsoDateTime>`. The sales and rating reports are additions.
+
+**Who is affected.** `gym-api`, and any fixture that builds a `GymMyBooking` (`gym-web`, `gym-app`).
+
+**Moving across.** A booking with no rating and no open window sends both as `null`.
+
+### Taxi
+
+**What changed.** In `@iveri/contracts/taxi`, `TaxiRideIssue` gains the required `reply: Nullable<string>`.
+
+**Who is affected.** `taxi-api`, and any fixture that builds a `TaxiRideIssue`.
+
+**Moving across.** An issue the company resolved without a reply, or has not resolved, sends `reply: null`.
+
+### Hidden words and a pinned comment on Ezo
 
 **What changed.** In `@iveri/contracts/social`, `SocialComment` gains the required `isPinned` and `isHidden`, and
 `SocialPreferences` the required `hiddenWords: string[]`. `SOCIAL_LIMITS.HIDDEN_WORDS_MAX` and `HIDDEN_WORD_MAX` are

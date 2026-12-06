@@ -324,6 +324,8 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.165.0` adds Ezo's hidden words and pinned comment, gym counter sales and class rating reports, members'
+  class ratings, two `GymRefusal` values, and a taxi company's reply on a resolved ride issue.
 - Version `0.164.0` adds an optional `isMarkedUnread` to `ChatConversation` and `UpdateMyChatSettingsRequest`.
 - Version `0.163.0` adds `conduit:dispatch:operate-any`, `CancelDispatchBody`, `Dispatch.cancelledByUserId` and
   `cancelReason`, and `UniboxRefusal.ORIGINAL_STILL_SENDING`.
