@@ -27,6 +27,9 @@ export const SOCIAL_LIMITS = {
     POLL_HOURS_DEFAULT: 24,
     /** Posts pinned to the top of one profile. */
     PINNED_POSTS_MAX: 3,
+    /** Words or phrases one member may hide from comments on their posts. */
+    HIDDEN_WORDS_MAX: 50,
+    HIDDEN_WORD_MAX: 40,
     MINIMUM_AGE: 16,
 } as const;
 

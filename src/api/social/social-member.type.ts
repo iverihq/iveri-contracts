@@ -87,4 +87,9 @@ export interface SocialPreferences {
     allowMessageRequests: boolean;
     /** Who may comment on this member's posts. */
     commentAudience: SocialCommentAudience;
+    /**
+     * Words or phrases that hold back somebody else's comment on this member's posts, matched without
+     * regard to case anywhere in the comment, so a stem also catches its endings.
+     */
+    hiddenWords: string[];
 }

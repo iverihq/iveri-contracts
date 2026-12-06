@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — Hidden words and a pinned comment on Ezo
+
+**What changed.** In `@iveri/contracts/social`, `SocialComment` gains the required `isPinned` and `isHidden`, and
+`SocialPreferences` the required `hiddenWords: string[]`. `SOCIAL_LIMITS.HIDDEN_WORDS_MAX` and `HIDDEN_WORD_MAX` are
+additions.
+
+**Who is affected.** `social-api`, which builds both shapes, and any fixture that builds a `SocialComment` or
+`SocialPreferences` by hand (`social-web`, `social-app`).
+
+**Moving across.** A comment nobody pinned or held back sends both flags `false`; a member with no hidden words sends `[]`.
+
 ## 0.163.0 — A cancelled dispatch says who cancelled it and why
 
 **What changed.** In `@iveri/contracts/conduit`, `Dispatch` gains the required `cancelledByUserId: Nullable<UUID>` and

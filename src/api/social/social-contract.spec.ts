@@ -70,6 +70,11 @@ describe('social contract', () => {
         expect(SOCIAL_LIMITS.PINNED_POSTS_MAX).toBe(3);
     });
 
+    it('keeps the limits on hidden words', () => {
+        expect(SOCIAL_LIMITS.HIDDEN_WORDS_MAX).toBe(50);
+        expect(SOCIAL_LIMITS.HIDDEN_WORD_MAX).toBe(40);
+    });
+
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {
         expect(SOCIAL_HANDLE_PATTERN.test(handle)).toBe(true);
     });
