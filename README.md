@@ -324,6 +324,8 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.162.0` adds the days a clinic branch is closed (`ClinicLocationClosure`, `PublicBranch.closures`,
+  `ClinicRefusal.BRANCH_CLOSED`).
 - Version `0.161.0` adds the restaurant's optional no-show pause on online booking (`RestaurantProfile.bookingNoShow*`,
   `RestaurantCustomer.bookingPausedUntil`, `RestaurantRefusal.BOOKING_PAUSED`).
 - Version `0.160.0` adds gym desk products and sales (`GymProduct`, `GymSale`, `RecordGymSaleRequest`,
