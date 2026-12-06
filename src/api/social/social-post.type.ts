@@ -88,6 +88,13 @@ export interface SocialComment {
     isOwn: boolean;
     /** The commenter and the post's author may both delete it. */
     canDelete: boolean;
+    /** The one comment its post's author pinned to the top of the thread. */
+    isPinned: boolean;
+    /**
+     * Held back because it contains one of the post author's hidden words. Only that author is ever told:
+     * everybody else either does not see the comment or, for its own writer, sees it as usual.
+     */
+    isHidden: boolean;
     createdAt: IsoDateTime;
 }
 
