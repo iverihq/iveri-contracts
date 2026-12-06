@@ -97,6 +97,8 @@ describe('gym contract', () => {
             'challenge-not-completed',
             'challenge-no-reward',
             'product-off-sale',
+            'rating-not-open',
+            'rating-closed',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
