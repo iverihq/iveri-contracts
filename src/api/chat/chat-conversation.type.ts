@@ -73,6 +73,11 @@ export interface ChatConversationSummary {
     mutedUntil: Nullable<IsoDateTime>;
     isPinned: boolean;
     isArchived: boolean;
+    /**
+     * I marked it unread to come back to it: drawn as unread however many messages I have read, until I open it
+     * (reading it clears the mark). Absent from a chat-api older than the mark, which reads as not marked.
+     */
+    isMarkedUnread?: boolean;
     /** A group where only its owners and admins write. Everybody else reads, reacts and joins its calls. */
     onlyAdminsCanSend: boolean;
     /** Whether I can send here now. When false, `refusal` says why. */
@@ -173,6 +178,8 @@ export interface UpdateMyChatSettingsRequest {
     mutedUntil?: Nullable<IsoDateTime>;
     isPinned?: boolean;
     isArchived?: boolean;
+    /** `true` marks the conversation unread; `false` takes the mark away. Reading it takes the mark away too. */
+    isMarkedUnread?: boolean;
 }
 
 /**
