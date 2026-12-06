@@ -11,6 +11,7 @@ export * from './clinic-device.type.js';
 export * from './clinic-lead-kind.enum.js';
 export * from './clinic-lead-status.enum.js';
 export * from './clinic-lead.type.js';
+export * from './clinic-location-closure.type.js';
 export * from './clinic-location.type.js';
 export * from './clinic-my-appointment.type.js';
 export * from './clinic-article.type.js';

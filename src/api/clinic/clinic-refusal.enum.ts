@@ -73,4 +73,6 @@ export enum ClinicRefusal {
     PICTURE_TOO_LARGE = 'picture-too-large',
     /** The picture is not a JPEG, PNG or WebP, or could not be read. */
     PICTURE_UNREADABLE = 'picture-unreadable',
+    /** The branch is closed on that day; `details.closedOn` is the day, in the branch's zone. */
+    BRANCH_CLOSED = 'branch-closed',
 }
