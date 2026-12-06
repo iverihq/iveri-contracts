@@ -174,7 +174,8 @@ export interface TaxiDailyReport {
 
 /**
  * A problem a passenger reported about one of their completed rides: one per ride. `note` is null when they wrote
- * nothing, and once the ride is past the location retention window.
+ * nothing, and once the ride is past the location retention window; `reply` is what the company wrote back when it
+ * resolved it, null when it wrote nothing, and cleared with the note.
  */
 export interface TaxiRideIssue {
     id: UUID;
@@ -184,12 +185,21 @@ export interface TaxiRideIssue {
     status: TaxiRideIssueStatus;
     createdAt: IsoDateTime;
     resolvedAt: Nullable<IsoDateTime>;
+    reply: Nullable<string>;
 }
 
 /** `POST /rides/:rideId/issue`: what the passenger reports. */
 export interface ReportTaxiRideIssueRequest {
     kind: TaxiRideIssueKind;
     note?: string;
+}
+
+/**
+ * `POST /company/issues/:issueId/resolve`: an optional line the passenger reads, such as where to collect what they
+ * left. Resolving one already resolved changes nothing, the reply included.
+ */
+export interface ResolveTaxiRideIssueRequest {
+    reply?: string;
 }
 
 /** An issue as the company sees it, with the ride it is about. */
