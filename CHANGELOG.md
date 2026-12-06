@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.162.0 — A clinic branch can be closed for days
+
+**What changed.** In `@iveri/contracts/clinic`, `PublicBranch` gains the required `closures` list. The closure shape and
+`ClinicRefusal.BRANCH_CLOSED` are additions.
+
+**Who is affected.** `clinic-api`, which builds `PublicBranch`, and any fixture that builds one by hand.
+
+**Moving across.** A branch with no closed days sends `closures: []`.
+
 ## 0.161.0 — A restaurant can pause online booking after repeated no-shows
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantProfile` gains the required `bookingNoShowLimit`,
