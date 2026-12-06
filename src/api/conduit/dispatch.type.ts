@@ -84,8 +84,30 @@ export interface Dispatch {
     /** Set when an operator redrove this. */
     redrivenByUserId: Nullable<UUID>;
 
+    /**
+     * The person who cancelled this, when one did; null when it was not cancelled, or a service cancelled it (its
+     * `cancelReason` then names the product and why).
+     */
+    cancelledByUserId: Nullable<UUID>;
+
+    /** Why it was cancelled, as the canceller wrote it; null when it was not cancelled or no reason was given. */
+    cancelReason: Nullable<string>;
+
     completedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
+}
+
+/**
+ * `POST /api/v1/dispatches/:id/cancel`. Cancels a dispatch that is `pending` or `dead-lettered`; one `in-flight` or
+ * already finished is refused, because a request on the wire cannot be unsent. Cancelling a dead letter closes it: it
+ * is never redriven, and the log shows it cancelled, by whom and why.
+ *
+ * A service in Iveri's operator workspace holding `conduit:dispatch:operate-any` beside `conduit:dispatch:operate` may
+ * name the company in `?tenantId=`, so the product that sent a company's message can close its dead letter.
+ */
+export interface CancelDispatchBody {
+    /** Why, in the canceller's words; at most 500 characters. */
+    reason?: Nullable<string>;
 }
 
 /**

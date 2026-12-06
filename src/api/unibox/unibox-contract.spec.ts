@@ -19,6 +19,7 @@ describe('unibox contract', () => {
             'dispatch-unavailable',
             'reply-not-failed',
             'handed-over',
+            'original-still-sending',
         ]);
     });
 

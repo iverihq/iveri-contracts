@@ -36,4 +36,9 @@ export enum UniboxRefusal {
      * no longer speaks.
      */
     HANDED_OVER = 'handed-over',
+    /**
+     * Send again was asked of a failed reply whose own dispatch Conduit is sending right now (an operator redrove it):
+     * sending it again as well could reach the customer twice. Wait for that attempt to end.
+     */
+    ORIGINAL_STILL_SENDING = 'original-still-sending',
 }

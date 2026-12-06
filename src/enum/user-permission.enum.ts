@@ -199,7 +199,7 @@ export enum UserPermission {
      * able to redrive a backlog.
      */
     CONDUIT_DISPATCH_SEND = 'conduit:dispatch:send',
-    /** Redrive a dead-lettered dispatch, or cancel one still pending. */
+    /** Redrive a dead-lettered dispatch, or cancel one still pending or dead-lettered. */
     CONDUIT_DISPATCH_OPERATE = 'conduit:dispatch:operate',
     /**
      * Submit an outbound request for a company the request names in `tenantId`, rather than the token's own. A platform
@@ -215,6 +215,14 @@ export enum UserPermission {
      * delivered it, dead-lettered it or had it cancelled. Only `GET /dispatches/:id` honours it.
      */
     CONDUIT_DISPATCH_READ_ANY = 'conduit:dispatch:read-any',
+    /**
+     * Cancel one dispatch of a company the request names in `tenantId`, rather than the token's own. A platform
+     * permission, held beside {@link UserPermission.CONDUIT_DISPATCH_OPERATE} only by a service credential in Iveri's
+     * operator workspace, so the product that sent a company's message (`unibox-api`) can close the dead letter of a
+     * reply it is sending again, and an operator cannot later redrive it into a second copy. Only
+     * `POST /dispatches/:id/cancel` honours it.
+     */
+    CONDUIT_DISPATCH_OPERATE_ANY = 'conduit:dispatch:operate-any',
 
     // ══ commerce-api ═════════════════════════════════════════════════════════
 
@@ -1074,6 +1082,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MOBILITY_DISPATCH_OPERATE_ANY,
     UserPermission.CONDUIT_DISPATCH_SEND_ANY,
     UserPermission.CONDUIT_DISPATCH_READ_ANY,
+    UserPermission.CONDUIT_DISPATCH_OPERATE_ANY,
     UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
     UserPermission.UNIBOX_AI_RUN_ANY,
     UserPermission.DELIVERY_JOB_READ_ANY,
