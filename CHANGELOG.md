@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.163.0 — A cancelled dispatch says who cancelled it and why
+
+**What changed.** In `@iveri/contracts/conduit`, `Dispatch` gains the required `cancelledByUserId: Nullable<UUID>` and
+`cancelReason: Nullable<string>`; `CancelDispatchBody` takes an optional `reason`. `conduit:dispatch:operate-any` is a
+platform permission, outside `ALL_USER_PERMISSIONS`. `UniboxRefusal.ORIGINAL_STILL_SENDING` is an addition.
+
+**Who is affected.** `conduit-api`, which builds `Dispatch`, and any fixture that builds one by hand
+(`conduit-tenant-admin-web`'s specs). `iveri-identity-api` must take this release before the permission can be granted.
+
+**Moving across.** A dispatch nobody cancelled sends both fields as `null`.
+
 ## 0.162.0 — A clinic branch can be closed for days
 
 **What changed.** In `@iveri/contracts/clinic`, `PublicBranch` gains the required `closures` list. The closure shape and
