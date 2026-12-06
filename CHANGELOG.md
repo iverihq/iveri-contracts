@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.161.0 — A restaurant can pause online booking after repeated no-shows
+
+**What changed.** In `@iveri/contracts/restaurant`, `RestaurantProfile` gains the required `bookingNoShowLimit`,
+`bookingNoShowWindowDays` and `bookingNoShowPauseDays` (numbers, `0` is off), and `RestaurantCustomer` gains the required
+`bookingPausedUntil: IsoDateTime | null`. The profile update body takes the three as optional fields.
+
+**Who is affected.** `restaurant-api`, which builds both, and any fixture that builds them by hand.
+
+**Moving across.** A restaurant that has not turned the pause on sends `0` for all three, and a customer who is not
+paused sends `bookingPausedUntil: null`.
+
 ## 0.160.0 — Gym desk sales; the Unibox note for a message the AI agent left
 
 **What changed.** In `@iveri/contracts/gym`, `GymTakingsReport` gains the required `salesNetMinor: number`. The gym
