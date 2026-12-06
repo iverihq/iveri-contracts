@@ -123,6 +123,31 @@ export interface GymMyBooking {
      * It stays set after the training ends, because the two can still read it.
      */
     chatConversationId: Nullable<UUID>;
+    /** The member's own rating of this class, once given. Always null for a personal session. */
+    rating: Nullable<GymClassRating>;
+    /**
+     * Until when the member can rate this class, or change or remove the rating: set only for a class they were
+     * marked at that is over and whose rating window is still open; null otherwise.
+     */
+    ratingOpenUntil: Nullable<IsoDateTime>;
+}
+
+/**
+ * A member's rating of a class they attended. The gym's managers read it with the member's name, so it can be followed
+ * up; the trainer is not shown who rated.
+ */
+export interface GymClassRating {
+    /** Stars, 1 to 5. */
+    rating: number;
+    comment: Nullable<string>;
+    ratedAt: IsoDateTime;
+}
+
+export interface RateGymClassRequest {
+    /** Stars, 1 to 5. */
+    rating: number;
+    /** At most `GYM_CLASS_RATING_COMMENT_MAX_LENGTH` characters; empty or null keeps no comment. */
+    comment?: Nullable<string>;
 }
 
 export interface CreateMyGymPersonalSessionRequest {

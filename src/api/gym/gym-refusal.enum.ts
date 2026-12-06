@@ -73,4 +73,11 @@ export enum GymRefusal {
     CHALLENGE_NO_REWARD = 'challenge-no-reward',
     /** A product in the sale was taken off sale while the desk had it on screen. The desk sells it without that line. */
     PRODUCT_OFF_SALE = 'product-off-sale',
+    /**
+     * Only a class the member was marked at can be rated, once it is over: not a personal session, not a class they
+     * missed or gave up, not one still to come.
+     */
+    RATING_NOT_OPEN = 'rating-not-open',
+    /** Ratings close a set number of days after the class (`details.closedAt` says when this one closed). */
+    RATING_CLOSED = 'rating-closed',
 }

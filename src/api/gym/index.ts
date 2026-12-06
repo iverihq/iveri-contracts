@@ -9,6 +9,7 @@ export * from './gym-check-in-outcome.enum.js';
 export * from './gym-check-in-refusal.enum.js';
 export * from './gym-class-access.enum.js';
 export * from './gym-class-level.enum.js';
+export * from './gym-class-rating.constant.js';
 export * from './gym-class-type.type.js';
 export * from './gym-common.type.js';
 export * from './gym-door.type.js';
