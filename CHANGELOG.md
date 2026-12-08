@@ -2,6 +2,20 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased
+
+### Who may comment on one Ezo post
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required
+`postCommentAudience: Nullable<SocialCommentAudience>`, and `commentAudience` now names the audience in force on that
+post (its own choice, or else the author's setting). `CreateSocialPostRequest.commentAudience` and
+`UpdateSocialPostRequest.commentAudience` (nullable: back to the author's setting) are additions.
+
+**Who is affected.** `social-api`, which builds `SocialPost`, and any fixture that builds one by hand (`social-web`,
+`social-app`, `social-tenant-admin-web`).
+
+**Moving across.** A post that follows its author's setting sends `postCommentAudience: null`.
+
 ## 0.168.0 — Days a gym branch is closed
 
 **What changed.** In `@iveri/contracts/gym`, `PublicGymBranch` gains the required

@@ -14,6 +14,8 @@ import {
     SocialRefusal,
     SocialReportTarget,
     SocialVideoState,
+    type CreateSocialPostRequest,
+    type UpdateSocialPostRequest,
 } from './index.js';
 
 describe('social contract', () => {
@@ -68,6 +70,14 @@ describe('social contract', () => {
         expect(Object.values(SocialCommentAudience)).toEqual(['everyone', 'followers', 'following']);
         expect(Object.values(SocialRefusal)).toEqual(expect.arrayContaining(['comments-limited', 'pin-limit']));
         expect(SOCIAL_LIMITS.PINNED_POSTS_MAX).toBe(3);
+    });
+
+    it('lets one post choose who may comment, and go back to the setting for all posts', () => {
+        const create: CreateSocialPostRequest = { caption: 'Hi', commentAudience: SocialCommentAudience.FOLLOWERS };
+        const reset: UpdateSocialPostRequest = { commentAudience: null };
+
+        expect(create.commentAudience).toBe('followers');
+        expect(reset.commentAudience).toBeNull();
     });
 
     it('keeps the limits on hidden words', () => {

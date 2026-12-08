@@ -18,8 +18,10 @@ export interface SocialPost {
     /** A post with a poll carries no photograph or video. */
     poll: Nullable<SocialPoll>;
     commentsDisabled: boolean;
-    /** Who the author lets comment on their posts. */
+    /** Who may comment here: the post's own choice, or else the author's for all their posts. */
     commentAudience: SocialCommentAudience;
+    /** The post's own choice of who may comment, or null when it follows the author's setting. */
+    postCommentAudience: Nullable<SocialCommentAudience>;
     /**
      * Whether this reader may comment here now: comments are on, and the reader is the author or in
      * the author's audience. Always false for a visitor with no account.
@@ -57,6 +59,8 @@ export interface CreateSocialPostRequest {
     /** Words may go with a poll; photographs and a video may not. */
     poll?: Nullable<CreateSocialPollRequest>;
     commentsDisabled?: boolean;
+    /** Who may comment on this post; leave it out to follow your setting for all your posts. */
+    commentAudience?: SocialCommentAudience;
 }
 
 /** A new description for one photograph or the video already on the post; null clears it. */
@@ -72,6 +76,8 @@ export interface UpdateSocialPostMedia {
 export interface UpdateSocialPostRequest {
     caption?: Nullable<string>;
     commentsDisabled?: boolean;
+    /** Who may comment on this post; null puts it back to your setting for all your posts. */
+    commentAudience?: Nullable<SocialCommentAudience>;
     /** Only the media named changes; each id must already be on this post. */
     media?: UpdateSocialPostMedia[];
 }
