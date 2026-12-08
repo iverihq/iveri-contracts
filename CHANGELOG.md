@@ -2,9 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased
-
-### Who may comment on one Ezo post
+## 0.169.0 — Who may comment on one Ezo post
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required
 `postCommentAudience: Nullable<SocialCommentAudience>`, and `commentAudience` now names the audience in force on that
