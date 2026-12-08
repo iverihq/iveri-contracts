@@ -15,6 +15,11 @@ export interface ClinicClient {
      * treatment name.
      */
     emailConfirmedAt: Nullable<IsoDateTime>;
+    /**
+     * Until when this client cannot book online after repeated no-shows, under the clinic's own rule; null when they
+     * can (and always null while the rule is off). Reception is not held to it.
+     */
+    bookingPausedUntil: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }

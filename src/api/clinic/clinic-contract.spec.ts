@@ -87,6 +87,7 @@ describe('clinic contract', () => {
             'picture-too-large',
             'picture-unreadable',
             'branch-closed',
+            'booking-paused',
         ]);
     });
 

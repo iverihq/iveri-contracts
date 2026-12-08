@@ -75,4 +75,9 @@ export enum ClinicRefusal {
     PICTURE_UNREADABLE = 'picture-unreadable',
     /** The branch is closed on that day; `details.closedOn` is the day, in the branch's zone. */
     BRANCH_CLOSED = 'branch-closed',
+    /**
+     * The clinic pauses online booking for a client after repeated no-shows; `details.pausedUntil` says until when.
+     * Reception can still book them.
+     */
+    BOOKING_PAUSED = 'booking-paused',
 }

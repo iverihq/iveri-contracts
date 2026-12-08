@@ -40,6 +40,14 @@ export interface ClinicProfile {
     takesDeposits: boolean;
     /** The share of money paid that comes back as bonus. Zero means the clinic runs no bonus programme. */
     bonusEarnPercent: number;
+    /**
+     * Online booking pauses for a client who missed this many visits (`no-show`) within `bookingNoShowWindowDays`;
+     * 0 turns the rule off, and it is off until a clinic sets it. Reception is never held to it.
+     */
+    bookingNoShowLimit: number;
+    bookingNoShowWindowDays: number;
+    /** How long the pause lasts after the latest no-show. It also ends when the counted no-shows leave the window. */
+    bookingNoShowPauseDays: number;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -59,4 +67,8 @@ export interface SaveClinicProfileRequest {
     bonusEarnPercent?: number;
     /** Omitted keeps what is stored; `null` turns the automatic refund off. Refused where no deposits are taken. */
     depositRefundCutoffHours?: Nullable<number>;
+    /** Each left out keeps what is stored. */
+    bookingNoShowLimit?: number;
+    bookingNoShowWindowDays?: number;
+    bookingNoShowPauseDays?: number;
 }
