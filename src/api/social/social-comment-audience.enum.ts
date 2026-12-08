@@ -1,5 +1,6 @@
 /**
- * Who may comment on a member's posts, chosen once for all of them.
+ * Who may comment on a member's posts, chosen once for all of them, and on any one post that has its own
+ * choice (`SocialPost.postCommentAudience`).
  *
  * Turning comments off on one post (`commentsDisabled`) still applies on top of this, and the author
  * may always comment on their own post.
