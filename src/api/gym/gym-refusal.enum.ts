@@ -80,4 +80,9 @@ export enum GymRefusal {
     RATING_NOT_OPEN = 'rating-not-open',
     /** Ratings close a set number of days after the class (`details.closedAt` says when this one closed). */
     RATING_CLOSED = 'rating-closed',
+    /**
+     * The branch is closed that day (`details.closedOn`, the day, `YYYY-MM-DD`): nothing is put on the timetable or booked
+     * then, by a member or by the desk. Whoever needs the day takes the closure back.
+     */
+    CLOSED_DAY = 'closed-day',
 }

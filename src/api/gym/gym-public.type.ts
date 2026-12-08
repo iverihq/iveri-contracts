@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
+import type { PublicGymBranchClosure } from './gym-branch-closure.type.js';
 import type { GymBusyLevel } from './gym-busy-level.enum.js';
 import type { GymClassAccess } from './gym-class-access.enum.js';
 import type { GymClassLevel } from './gym-class-level.enum.js';
@@ -48,6 +49,8 @@ export interface PublicGymBranch {
     photo: Nullable<GymMediaImage>;
     /** Never a head count: that is a claim the door cannot back. */
     busyLevel: GymBusyLevel;
+    /** Days the branch is closed that have not ended yet and start within a year, earliest first. */
+    closures: PublicGymBranchClosure[];
 }
 
 export interface PublicGymPlan {
