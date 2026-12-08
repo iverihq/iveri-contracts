@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.168.0 — Days a gym branch is closed
+
+**What changed.** In `@iveri/contracts/gym`, `PublicGymBranch` gains the required
+`closures: PublicGymBranchClosure[]`. `GymBranchClosure`, `CreateGymBranchClosureRequest`,
+`GYM_BRANCH_CLOSURE_MAX_DAYS` and `GymRefusal.CLOSED_DAY` are additions.
+
+**Who is affected.** `gym-api`, and any fixture that builds a `PublicGymBranch` (`gym-web`, `gym-app`).
+
+**Moving across.** A branch with no closed days ahead sends `closures: []`.
+
 ## 0.166.0 — A clinic can pause online booking after repeated no-shows; days a restaurant branch is closed; delivery's per-courier report
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `bookingNoShowLimit`,
