@@ -84,6 +84,11 @@ export interface MyClinicBookingStatus {
     needsConsent: boolean;
     /** When this client's next session may start, or `null` when nothing they have booked limits it. */
     nextSessionFrom: Nullable<IsoDateTime>;
+    /**
+     * Until when this client cannot book online after repeated no-shows, or `null` when they can. Moving a visit they
+     * already hold is not affected.
+     */
+    bookingPausedUntil: Nullable<IsoDateTime>;
 }
 
 export interface SaveMyClinicClientRequest {
