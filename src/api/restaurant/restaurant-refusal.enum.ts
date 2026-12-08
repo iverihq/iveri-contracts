@@ -20,6 +20,11 @@ export enum RestaurantRefusal {
     TIME_UNAVAILABLE = 'time-unavailable',
     /** The branch is closed at the time chosen. */
     CLOSED_AT_TIME = 'closed-at-time',
+    /**
+     * The branch is closed that whole day, a holiday say, so nothing can be ordered or booked online for it;
+     * `details.closedOn` is the day (`YYYY-MM-DD`).
+     */
+    CLOSED_ON_DAY = 'closed-on-day',
     /** The address is further than the branch delivers. */
     OUT_OF_DELIVERY_RANGE = 'out-of-delivery-range',
     /** The branch has stopped trading, so nothing can be ordered or booked there. */

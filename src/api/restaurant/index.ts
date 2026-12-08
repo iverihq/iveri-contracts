@@ -1,6 +1,7 @@
 export * from './restaurant-allergen.enum.js';
 export * from './restaurant-bill-status.enum.js';
 export * from './restaurant-bill.type.js';
+export * from './restaurant-branch-closure.type.js';
 export * from './restaurant-branch.type.js';
 export * from './restaurant-channel.enum.js';
 export * from './restaurant-customer.type.js';
