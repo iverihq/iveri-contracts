@@ -149,3 +149,32 @@ export interface DeliveryDailyReport {
     to: string;
     days: DeliveryDailyTotals[];
 }
+
+/**
+ * One courier's work in a report's period, keyed by their Mobility worker: the jobs requested in the period that they
+ * delivered or brought back. Fees are quoted, not earned; `deliveryMinutes` runs from collection to the door, summed over
+ * the delivered jobs so a client can average it.
+ */
+export interface DeliveryCourierPeriodTotals {
+    courierWorkerId: UUID;
+    /** Null only in the moment after acceptance while Delivery resolves the worker to a person. */
+    courierUserId: Nullable<UUID>;
+    deliveredJobs: number;
+    /** Jobs they could not hand over and took back (returning or returned). */
+    returnedJobs: number;
+    /** Straight-line distance of the delivered jobs, as quoted. */
+    deliveredDistanceMeters: number;
+    deliveryMinutes: number;
+    deliveredQuotedFees: DeliveryQuotedFeeTotal[];
+}
+
+/**
+ * `GET /company/reports/couriers?days=&timeZone=`: every courier who delivered or brought back a job in the period,
+ * most delivered first. A job counts on the day it was asked for, as in the daily report.
+ */
+export interface DeliveryCourierReport {
+    timeZone: string;
+    from: string;
+    to: string;
+    couriers: DeliveryCourierPeriodTotals[];
+}
