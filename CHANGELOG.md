@@ -2,6 +2,19 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.166.0 — A clinic can pause online booking after repeated no-shows; delivery's per-courier report
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `bookingNoShowLimit`,
+`bookingNoShowWindowDays` and `bookingNoShowPauseDays` (optional on `SaveClinicProfileRequest`), and `ClinicClient` and
+`MyClinicBookingStatus` the required `bookingPausedUntil: Nullable<IsoDateTime>`. `ClinicRefusal.BOOKING_PAUSED` is an
+addition. In `@iveri/contracts/delivery`, `DeliveryCourierPeriodTotals` and `DeliveryCourierReport` are additions.
+
+**Who is affected.** `clinic-api`, and any fixture that builds a `ClinicProfile`, `ClinicClient` or
+`MyClinicBookingStatus` by hand (`clinic-web`, `clinic-app`, `clinic-tenant-admin-web`). Delivery's consumers are not.
+
+**Moving across.** A clinic that has not turned the pause on sends the three numbers as `0`; a client who is not paused
+sends `bookingPausedUntil: null`.
+
 ## 0.165.0 — Ezo hidden words and a pinned comment; gym class ratings; a taxi company's reply
 
 ### Gym class ratings
