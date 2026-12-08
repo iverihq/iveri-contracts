@@ -330,7 +330,7 @@ Conduit's outbox.
   delivery's per-courier report.
 - Version `0.165.0` adds Ezo's hidden words and pinned comment, gym counter sales and class rating reports, members'
   class ratings, two `GymRefusal` values, and a taxi company's reply on a resolved ride issue.
-- Version `0.166.0` adds `ChatDraft` and an optional `draft` on `ChatConversation` and `UpdateMyChatSettingsRequest`.
+- Version `0.167.0` adds `ChatDraft` and an optional `draft` on `ChatConversation` and `UpdateMyChatSettingsRequest`.
 - Version `0.164.0` adds an optional `isMarkedUnread` to `ChatConversation` and `UpdateMyChatSettingsRequest`.
 - Version `0.163.0` adds `conduit:dispatch:operate-any`, `CancelDispatchBody`, `Dispatch.cancelledByUserId` and
   `cancelReason`, and `UniboxRefusal.ORIGINAL_STILL_SENDING`.
