@@ -42,6 +42,12 @@ export interface ChatLastMessagePreview {
     sentAt: IsoDateTime;
 }
 
+/** What I started writing in a conversation and have not sent, kept for me on every device I use. */
+export interface ChatDraft {
+    text: string;
+    updatedAt: IsoDateTime;
+}
+
 /** One row of an inbox. */
 export interface ChatConversationSummary {
     id: UUID;
@@ -78,6 +84,11 @@ export interface ChatConversationSummary {
      * (reading it clears the mark). Absent from a chat-api older than the mark, which reads as not marked.
      */
     isMarkedUnread?: boolean;
+    /**
+     * What I started writing here and have not sent, seen only by me. Sending a message clears it. Absent from a
+     * chat-api older than drafts, which reads as none.
+     */
+    draft?: Nullable<ChatDraft>;
     /** A group where only its owners and admins write. Everybody else reads, reacts and joins its calls. */
     onlyAdminsCanSend: boolean;
     /** Whether I can send here now. When false, `refusal` says why. */
@@ -180,6 +191,11 @@ export interface UpdateMyChatSettingsRequest {
     isArchived?: boolean;
     /** `true` marks the conversation unread; `false` takes the mark away. Reading it takes the mark away too. */
     isMarkedUnread?: boolean;
+    /**
+     * Keeps what I am writing, at most `CHAT_MESSAGE_MAX_LENGTH`. `null`, or text that is only blank, clears it; the
+     * last device to save wins.
+     */
+    draft?: Nullable<string>;
 }
 
 /**
