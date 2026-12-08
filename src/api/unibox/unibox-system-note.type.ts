@@ -21,6 +21,12 @@ export enum UniboxNoteKind {
      * once per stretch: not again for the same reason until a reply goes out.
      */
     AI_NOT_ANSWERED = 'ai-not-answered',
+    /**
+     * The AI agent passed the conversation to the company's people: the customer asked for a person, or the question
+     * needs one. Carries `reason`. From here on the AI agent does not answer in this conversation, exactly as after a
+     * person's hand-over, but nobody in particular has it yet.
+     */
+    AI_HANDED_OVER = 'ai-handed-over',
 }
 
 /** Why the AI agent left a customer message for a person. */
@@ -31,6 +37,14 @@ export enum UniboxAiNotAnsweredReason {
     NO_ANSWER = 'no-answer',
     /** The AI agent could not be reached, timed out or failed, or the message waited too long to be answered. */
     UNAVAILABLE = 'unavailable',
+}
+
+/** Why the AI agent passed a conversation to the company's people. */
+export enum UniboxAiHandOverReason {
+    /** The customer asked to speak to a person. */
+    CUSTOMER_ASKED = 'customer-asked',
+    /** The question needs a person: a complaint, a refund, or something the AI agent has no way to answer. */
+    NEEDS_PERSON = 'needs-person',
 }
 
 export interface UniboxStatusChangedNote {
@@ -57,6 +71,12 @@ export interface UniboxAiNotAnsweredNote {
     reason: UniboxAiNotAnsweredReason;
 }
 
+export interface UniboxAiHandedOverNote {
+    kind: UniboxNoteKind.AI_HANDED_OVER;
+
+    reason: UniboxAiHandOverReason;
+}
+
 /**
  * What a system line in a thread says, as data.
  *
@@ -64,4 +84,8 @@ export interface UniboxAiNotAnsweredNote {
  * before every client has a sentence for it.
  */
 export type UniboxSystemNote =
-    UniboxStatusChangedNote | UniboxHandedOverNote | UniboxSnoozeEndedNote | UniboxAiNotAnsweredNote;
+    | UniboxStatusChangedNote
+    | UniboxHandedOverNote
+    | UniboxSnoozeEndedNote
+    | UniboxAiNotAnsweredNote
+    | UniboxAiHandedOverNote;
