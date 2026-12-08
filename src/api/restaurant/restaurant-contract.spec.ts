@@ -12,6 +12,7 @@ import {
     RestaurantRefusal,
     RestaurantResourceStatus,
     RestaurantServiceRequestKind,
+    type PublicRestaurantBranchClosure,
     type RestaurantOrderChatStaff,
 } from './index.js';
 
@@ -74,6 +75,7 @@ describe('restaurant contract', () => {
             'closed-now',
             'time-unavailable',
             'closed-at-time',
+            'closed-on-day',
             'out-of-delivery-range',
             'branch-closed',
             'order-not-payable',
@@ -99,5 +101,11 @@ describe('restaurant contract', () => {
             'unpublish-first',
             'setup-incomplete',
         ]);
+    });
+
+    it('tells a diner only the days and the reason a branch is closed', () => {
+        const closure: PublicRestaurantBranchClosure = { startsOn: '2027-01-01', endsOn: '2027-01-02', reason: null };
+
+        expect(Object.keys(closure).sort()).toEqual(['endsOn', 'reason', 'startsOn']);
     });
 });

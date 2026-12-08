@@ -3,6 +3,7 @@ import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { RestaurantAllergen } from './restaurant-allergen.enum.js';
 import type { RestaurantBillStatus } from './restaurant-bill-status.enum.js';
+import type { PublicRestaurantBranchClosure } from './restaurant-branch-closure.type.js';
 import type { RestaurantOpeningPeriod } from './restaurant-branch.type.js';
 import type { RestaurantDietaryTag } from './restaurant-dietary-tag.enum.js';
 import type { RestaurantLineStatus } from './restaurant-line-status.enum.js';
@@ -49,6 +50,8 @@ export interface PublicRestaurantBranch {
     deliveryFreeOverMinor: number | null;
     serviceChargeBasisPoints: number;
     reservationMaxPartySize: number;
+    /** Days the branch is closed that have not ended yet, starting within the next year, soonest first. */
+    closures: PublicRestaurantBranchClosure[];
 }
 
 export interface PublicRestaurantModifierOption {
