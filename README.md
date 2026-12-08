@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.169.0` lets one Ezo post choose who may comment.
 - Version `0.168.0` adds days a gym branch is closed.
 - Version `0.167.0` adds Unibox's AI agent handing a conversation to a person and a preview of what it would answer, and
   a draft kept per conversation in Baasi.
