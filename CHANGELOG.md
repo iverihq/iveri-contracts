@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## 0.166.0 — A clinic can pause online booking after repeated no-shows; delivery's per-courier report
+## 0.166.0 — A clinic can pause online booking after repeated no-shows; days a restaurant branch is closed; delivery's per-courier report
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicProfile` gains the required `bookingNoShowLimit`,
 `bookingNoShowWindowDays` and `bookingNoShowPauseDays` (optional on `SaveClinicProfileRequest`), and `ClinicClient` and
@@ -14,6 +14,17 @@ addition. In `@iveri/contracts/delivery`, `DeliveryCourierPeriodTotals` and `Del
 
 **Moving across.** A clinic that has not turned the pause on sends the three numbers as `0`; a client who is not paused
 sends `bookingPausedUntil: null`.
+
+### Days a restaurant branch is closed
+
+**What changed.** In `@iveri/contracts/restaurant`, `PublicRestaurantBranch` gains the required
+`closures: PublicRestaurantBranchClosure[]`. `RestaurantBranchClosure`, `CreateRestaurantBranchClosureRequest` and
+`RestaurantRefusal.CLOSED_ON_DAY` are additions.
+
+**Who is affected.** `restaurant-api`, and any fixture that builds a `PublicRestaurantBranch` (`restaurant-web`,
+`restaurant-app`).
+
+**Moving across.** A branch with no closed days ahead sends `closures: []`.
 
 ## 0.165.0 — Ezo hidden words and a pinned comment; gym class ratings; a taxi company's reply
 
