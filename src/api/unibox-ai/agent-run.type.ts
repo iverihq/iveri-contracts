@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { ConversationStatus } from '../unibox/conversation-status.enum.js';
 import type { MessageAuthorType } from '../unibox/message-author-type.enum.js';
 import type { MessageContentType } from '../unibox/message-content-type.enum.js';
+import type { UniboxAiHandOverReason } from '../unibox/unibox-system-note.type.js';
 
 /** A bounded message snapshot supplied to the agent runtime for one run. */
 export interface AgentContextMessage {
@@ -54,6 +55,14 @@ export interface AgentRunRequest {
      * (`cap-reached`), or while runs still going could spend the rest of it (`cap-pending`).
      */
     dailyTokenCap?: Nullable<number>;
+
+    /**
+     * A run somebody started from the AI agent's settings to see what it would say (`AiAgentPreviewRequest` in
+     * `@iveri/contracts/unibox`), not an answer to a customer. `conversationId` and `triggerMessageId` are then ids
+     * `unibox-api` made for the preview and name nothing in the inbox. It spends from the allowance and is metered like
+     * any run, but a refusal for the allowance is not counted as a customer message left unanswered.
+     */
+    isPreview?: boolean;
 }
 
 /**
@@ -71,6 +80,9 @@ export interface AgentRunRequest {
  *   nothing is until the day ends. The conversation is left for a person.
  * - `cap-pending`: runs still going could spend the rest of the day's allowance; nothing was generated. Asking again
  *   once they have finished may be answered.
+ * - `escalated`: the model passed the conversation to the company's people (the customer asked for a person, or the
+ *   question needs one). Carries `handOverReason`, and `replyText` when the model wrote a line telling the customer so.
+ *   The caller hands the conversation over; the AI agent does not answer in it again.
  */
 export enum AgentRunOutcome {
     ANSWERED = 'answered',
@@ -83,6 +95,7 @@ export enum AgentRunOutcome {
     FAILED = 'failed',
     CAP_REACHED = 'cap-reached',
     CAP_PENDING = 'cap-pending',
+    ESCALATED = 'escalated',
 }
 
 /**
@@ -93,8 +106,14 @@ export interface AgentRunResult {
     runId: UUID;
     outcome: AgentRunOutcome;
 
-    /** The reply to send. Set only when `outcome` is `answered`. */
+    /**
+     * The reply to send. Always set when `outcome` is `answered`; set when it is `escalated` and the model wrote a line
+     * for the customer (that a colleague will reply); null otherwise.
+     */
     replyText: Nullable<string>;
+
+    /** Why the model passed the conversation to a person. Set only when `outcome` is `escalated`. */
+    handOverReason?: Nullable<UniboxAiHandOverReason>;
 
     /** The model that ran, null when none did. */
     model: Nullable<string>;

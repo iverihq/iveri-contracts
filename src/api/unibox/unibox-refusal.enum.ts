@@ -41,4 +41,6 @@ export enum UniboxRefusal {
      * sending it again as well could reach the customer twice. Wait for that attempt to end.
      */
     ORIGINAL_STILL_SENDING = 'original-still-sending',
+    /** The AI agent could not be reached or would not run, so a preview has no answer. Trying again may work. */
+    AI_UNAVAILABLE = 'ai-unavailable',
 }

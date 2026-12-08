@@ -80,6 +80,11 @@ export interface Conversation {
      * a future agent loop reads, and it exists before there is a loop to read it.
      */
     handedOverAt: Nullable<IsoDateTime>;
+
+    /**
+     * The person the conversation was handed to. Null on a hand-over by the AI agent itself
+     * (`UniboxNoteKind.AI_HANDED_OVER`), which passes it to the company's people without choosing one.
+     */
     handedOverToUserId: Nullable<UUID>;
 
     closedAt: Nullable<IsoDateTime>;
