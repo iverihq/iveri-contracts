@@ -1,3 +1,4 @@
+export * from './bff/index.js';
 export * from './chat-app-console.type.js';
 export * from './chat-app-conversation-mode.enum.js';
 export * from './chat-app-push.type.js';
