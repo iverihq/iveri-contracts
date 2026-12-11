@@ -75,3 +75,4 @@ export * from './hr-time-off.type.js';
 export * from './hr-work-day.type.js';
 export * from './hr-work-place.enum.js';
 export * from './localized-text.type.js';
+export * from './bff/index.js';

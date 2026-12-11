@@ -9,6 +9,7 @@ import {
     HrLeaveRequestStatus,
     HrReferralOutcome,
     HrRefusal,
+    HrViewGap,
     HrWorkPlace,
 } from './index.js';
 
@@ -47,6 +48,10 @@ describe('hr contract', () => {
     it('keeps the application source and referral outcome wire values', () => {
         expect(Object.values(HrApplicationSource)).toEqual(['careers', 'added', 'referral']);
         expect(Object.values(HrReferralOutcome)).toEqual(['in-progress', 'hired', 'closed']);
+    });
+
+    it('keeps the view gaps a BFF marks a missing part with', () => {
+        expect(Object.values(HrViewGap)).toEqual(['unavailable', 'not-allowed', 'not-configured']);
     });
 
     it('keeps pay apart from the employee record', () => {
