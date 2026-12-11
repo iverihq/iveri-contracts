@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.171.0` adds the BFF view shapes of the Baasi phone app (`ChatAppSessionView` under `@iveri/contracts/chat`) and the HR phone app (`HrAppHomeView`, `HrAppTeamView`, `HrTimeOffView`, `HrWaitingView` and their parts under `@iveri/contracts/hr`).
 - Version `0.170.0` adds the gym app BFF view shapes (`GymAppCatalogueView`, `GymAppHomeView`, `GymAppClassesView`, `GymAppAccountView`, `GymAppTrainView`, `GYM_APP_RECENT_WORKOUTS`) under `@iveri/contracts/gym`.
 - Version `0.169.0` lets one Ezo post choose who may comment.
 - Version `0.168.0` adds days a gym branch is closed.
