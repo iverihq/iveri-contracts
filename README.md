@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.175.0` adds the HR phone app's growth, expenses and plan BFF view shapes (`HrAppGrowthView`, `HrAppExpensesView`, `HrAppPlanView`) under `@iveri/contracts/hr`.
 - Version `0.174.0` adds the Baasi backoffice BFF view shapes (`ChatBackofficePlansView`, `ChatBackofficeAppPlanView`, `ChatBackofficeAppRow`, `ChatBackofficeOfferedPlan`, `ChatBackofficeMovePlanRequest`, `ChatBackofficeViewGap`) under `@iveri/contracts/chat`.
 - Version `0.173.0` adds the HR company panel BFF view shapes (`HrTenantAdminOverviewView`, `HrTenantAdminTimeOffView`) under `@iveri/contracts/hr`.
 - Version `0.172.0` adds the HR backoffice BFF view shapes (`HrBackofficeCompanyRow`, `HrBackofficeCompaniesView`, `HrBackofficeCompanyView`) under `@iveri/contracts/hr`.
