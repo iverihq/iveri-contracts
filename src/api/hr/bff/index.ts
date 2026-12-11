@@ -3,6 +3,8 @@ export * from './hr-app-team-view.type.js';
 export * from './hr-backoffice-companies-view.type.js';
 export * from './hr-backoffice-company-row.type.js';
 export * from './hr-backoffice-company-view.type.js';
+export * from './hr-tenant-admin-overview-view.type.js';
+export * from './hr-tenant-admin-time-off-view.type.js';
 export * from './hr-time-off-view.type.js';
 export * from './hr-unread-count.type.js';
 export * from './hr-view-gap.enum.js';
