@@ -1,3 +1,4 @@
+export * from './bff/index.js';
 export * from './gym-booking-refusal.enum.js';
 export * from './gym-booking-status.enum.js';
 export * from './gym-branch.type.js';
