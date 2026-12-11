@@ -1,4 +1,7 @@
+export * from './hr-app-expenses-view.type.js';
+export * from './hr-app-growth-view.type.js';
 export * from './hr-app-home-view.type.js';
+export * from './hr-app-plan-view.type.js';
 export * from './hr-app-team-view.type.js';
 export * from './hr-backoffice-companies-view.type.js';
 export * from './hr-backoffice-company-row.type.js';
