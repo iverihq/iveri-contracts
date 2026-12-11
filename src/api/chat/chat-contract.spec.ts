@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
     CHAT_APP_MAX_ACTIVE_SECRETS,
+    ChatBackofficeViewGap,
+    type ChatBackofficeAppPlanView,
     CHAT_APP_MAX_WEBHOOKS,
     CHAT_WEBHOOK_SECRET_PREFIX,
     CHAT_WEBHOOK_SIGNATURE_HEADER,
@@ -289,5 +291,20 @@ describe('chat contract', () => {
 
     it.each(['аna', 'ANA', '.ana', 'ana.', 'a na', 'ნინო', 'ab'])('refuses the handle %s', (handle) => {
         expect(CHAT_HANDLE_PATTERN.test(handle)).toBe(false);
+    });
+
+    it('marks only a name as a part the backoffice plans screens can be drawn without', () => {
+        // Billing's parts (usage, assignment, plans) are the screen; a missing one is the whole answer's 503.
+        expect(Object.values(ChatBackofficeViewGap).sort()).toEqual(['not-allowed', 'unavailable']);
+
+        const view: Required<ChatBackofficeAppPlanView> = {
+            appId: '00000000-0000-4000-8000-000000000000',
+            name: null,
+            nameGap: ChatBackofficeViewGap.UNAVAILABLE,
+            usage: {} as ChatBackofficeAppPlanView['usage'],
+            assignment: {} as ChatBackofficeAppPlanView['assignment'],
+            offeredPlans: [],
+        };
+        expect(Object.keys(view).filter((key) => view[key as keyof typeof view] === null)).toEqual(['name']);
     });
 });
