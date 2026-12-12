@@ -14,6 +14,7 @@ import {
     SocialRefusal,
     SocialReportTarget,
     SocialVideoState,
+    SocialWebViewGap,
     type CreateSocialPostRequest,
     type UpdateSocialPostRequest,
 } from './index.js';
@@ -92,5 +93,9 @@ describe('social contract', () => {
     // A Cyrillic letter drawn the same as a Latin one is how a handle impersonates somebody.
     it.each(['аna', 'ANA', '.ana', 'ana.', 'a na', 'ნინო'])('refuses the handle %s', (handle) => {
         expect(SOCIAL_HANDLE_PATTERN.test(handle)).toBe(false);
+    });
+
+    it('keeps the reasons a part of a website screen can be missing', () => {
+        expect(Object.values(SocialWebViewGap)).toEqual(['unavailable', 'not-allowed']);
     });
 });

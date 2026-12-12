@@ -4,3 +4,7 @@ export * from './social-backoffice-company-row.type.js';
 export * from './social-backoffice-company-view.type.js';
 export * from './social-backoffice-view-gap.enum.js';
 export * from './social-tenant-admin-overview-view.type.js';
+export * from './social-web-profile-view.type.js';
+export * from './social-web-view-gap.enum.js';
+export * from './social-web-view-part.type.js';
+export * from './social-web-yard-view.type.js';
