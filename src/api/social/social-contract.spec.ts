@@ -4,6 +4,7 @@ import {
     SOCIAL_HANDLE_PATTERN,
     SOCIAL_LIMITS,
     SocialActivityKind,
+    SocialAppViewGap,
     SocialCaseDecision,
     SocialCommentAudience,
     SocialFollowState,
@@ -26,6 +27,15 @@ describe('social contract', () => {
 
     it('keeps the follow states', () => {
         expect(Object.values(SocialFollowState)).toEqual(['none', 'requested', 'following']);
+    });
+
+    it("keeps the social app's view gap wire values", () => {
+        expect(Object.values(SocialAppViewGap)).toEqual([
+            'unavailable',
+            'not-allowed',
+            'not-configured',
+            'profile-missing',
+        ]);
     });
 
     it('keeps the kinds of thing that can be reported', () => {
