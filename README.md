@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.178.0` adds the Ezo website and phone app BFF view shapes (`SocialWeb…View` and `SocialApp…View` with their parts and gaps) under `@iveri/contracts/social`, and optional socket tickets on realtime grants: `socketExpiresAt` on `IssueRealtimeSubscriptionGrantBody`, `REALTIME_TICKET_HANDSHAKE_SECONDS` and `MAX_REALTIME_TICKET_SOCKET_SECONDS` under `@iveri/contracts/realtime`. Bearer grants are unchanged.
 - Version `0.177.0` adds the Ezo staff panel BFF view shape (`SocialTenantAdminOverviewView`) under `@iveri/contracts/social`.
 - Version `0.176.0` adds the Ezo backoffice BFF view shapes (`SocialBackofficeCompaniesView`, `SocialBackofficeCompanyView`, `SocialBackofficeCompanyRow`, `SocialBackofficeCompanyPart`, `SocialBackofficeViewGap`) under `@iveri/contracts/social`.
 - Version `0.175.0` adds the HR phone app's growth, expenses and plan BFF view shapes (`HrAppGrowthView`, `HrAppExpensesView`, `HrAppPlanView`) under `@iveri/contracts/hr`.
