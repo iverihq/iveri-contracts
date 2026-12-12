@@ -1,3 +1,4 @@
+export * from './bff/index.js';
 export * from './social-account.type.js';
 export * from './social-activity-kind.enum.js';
 export * from './social-activity.type.js';

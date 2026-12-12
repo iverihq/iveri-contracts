@@ -23,6 +23,16 @@ export const DEFAULT_REALTIME_GRANT_TTL_SECONDS = 120;
 export const MAX_REALTIME_GRANT_TTL_SECONDS = 300;
 export const REALTIME_GRANT_AUDIENCE = 'iveri-realtime-subscription';
 export const REALTIME_GRANT_ISSUER = 'iveri-realtime';
+/**
+ * How long after it is signed a grant that opens a socket (a socket ticket) may be presented at the handshake. It is
+ * admitted once, on any replica.
+ */
+export const REALTIME_TICKET_HANDSHAKE_SECONDS = 60;
+/**
+ * The longest a socket opened with a ticket stays open, whatever `socketExpiresAt` asked for. It closes then, and the
+ * page asks its backend-for-frontend for a fresh ticket, which is what refreshes the person's session.
+ */
+export const MAX_REALTIME_TICKET_SOCKET_SECONDS = 60 * 60;
 
 /**
  * Requested by an owning API only after it has authorized a person to read the resource.
@@ -40,6 +50,14 @@ export interface IssueRealtimeSubscriptionGrantBody {
     resourceType: RealtimeResourceType;
     resourceId: UUID;
     ttlSeconds?: number;
+    /**
+     * Set when the person's client holds no access token, as a browser behind a cookie backend-for-frontend does: the
+     * grant then also opens the socket (it is a **socket ticket**). The owning API sets it to the expiry of the
+     * person's own access token, and the socket closes then (at most {@link MAX_REALTIME_TICKET_SOCKET_SECONDS} away).
+     * A ticket is presented within {@link REALTIME_TICKET_HANDSHAKE_SECONDS} and admitted once. Without it, a grant
+     * only subscribes a socket the person opened with their own access token, as before.
+     */
+    socketExpiresAt?: IsoDateTime;
 }
 
 export interface RealtimeSubscriptionGrantResponse {
@@ -60,6 +78,10 @@ export interface RealtimeSubscriptionGrantClaims {
     exp: number;
     iss: typeof REALTIME_GRANT_ISSUER;
     aud: typeof REALTIME_GRANT_AUDIENCE;
+    /** A socket ticket's handshake deadline, in seconds since the epoch. Absent on a grant that opens no socket. */
+    hxp?: number;
+    /** When a socket opened with this ticket closes, in seconds since the epoch. Present exactly when `hxp` is. */
+    sxp?: number;
 }
 
 /**
