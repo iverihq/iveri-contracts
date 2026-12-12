@@ -5,8 +5,10 @@ import { RealtimeResourceType } from './realtime-resource-type.enum.js';
 import {
     MAX_REALTIME_EVENT_BYTES,
     MAX_REALTIME_GRANT_TTL_SECONDS,
+    MAX_REALTIME_TICKET_SOCKET_SECONDS,
     REALTIME_GRANT_AUDIENCE,
     REALTIME_GRANT_ISSUER,
+    REALTIME_TICKET_HANDSHAKE_SECONDS,
 } from './realtime.type.js';
 
 describe('shared realtime contract', () => {
@@ -53,6 +55,11 @@ describe('shared realtime contract', () => {
         expect(MAX_REALTIME_GRANT_TTL_SECONDS).toBe(300);
         expect(REALTIME_GRANT_ISSUER).toBe('iveri-realtime');
         expect(REALTIME_GRANT_AUDIENCE).toBe('iveri-realtime-subscription');
+    });
+
+    it('keeps a socket ticket to one minute and its socket bounded', () => {
+        expect(REALTIME_TICKET_HANDSHAKE_SECONDS).toBe(60);
+        expect(MAX_REALTIME_TICKET_SOCKET_SECONDS).toBe(3600);
     });
 
     it('caps events at an identifier-only payload size', () => {
