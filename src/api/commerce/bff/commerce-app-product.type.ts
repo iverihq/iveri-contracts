@@ -1,8 +1,8 @@
 import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 
-import type { CommerceAppImage } from './commerce-app-image.interface.js';
-import type { CommerceAppVariant } from './commerce-app-variant.interface.js';
+import type { CommerceAppImage } from './commerce-app-image.type.js';
+import type { CommerceAppVariant } from './commerce-app-variant.type.js';
 
 /**
  * A product as `commerce-storefront-api` publishes it to a shopper, deliberately narrower than Commerce's own

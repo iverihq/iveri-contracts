@@ -1,4 +1,4 @@
-import type { CommerceAppShelfItem } from './commerce-app-shelf-item.interface.js';
+import type { CommerceAppShelfItem } from './commerce-app-shelf-item.type.js';
 
 /**
  * Several products by slug in one answer from `commerce-app-bff`, for the screens that hold slugs and read the live

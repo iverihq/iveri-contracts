@@ -1,7 +1,7 @@
-import type { CommerceAppCategory } from './commerce-app-category.interface.js';
-import type { CommerceAppProductsPage } from './commerce-app-products-page.interface.js';
-import type { CommerceAppShopProfile } from './commerce-app-shop-profile.interface.js';
-import type { CommerceAppViewPart } from './commerce-app-view-part.interface.js';
+import type { CommerceAppCategory } from './commerce-app-category.type.js';
+import type { CommerceAppProductsPage } from './commerce-app-products-page.type.js';
+import type { CommerceAppShopProfile } from './commerce-app-shop-profile.type.js';
+import type { CommerceAppViewPart } from './commerce-app-view-part.type.js';
 
 /**
  * The home tab as it opens, in one answer from `commerce-app-bff`: the shop's newest products, its own name and

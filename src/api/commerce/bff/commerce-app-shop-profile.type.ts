@@ -1,6 +1,6 @@
 import type { Nullable } from '../../../type/nil.type.js';
 
-import type { CommerceAppDeliveryPrice } from './commerce-app-delivery-price.interface.js';
+import type { CommerceAppDeliveryPrice } from './commerce-app-delivery-price.type.js';
 
 /**
  * Who the shop is, as its merchant set it in the panel (`GET /catalog/shop`). Every field is null when the merchant set

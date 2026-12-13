@@ -1,8 +1,8 @@
 import type { StorefrontProductReviewsPage } from '../storefront-product-reviews-page.type.js';
 
-import type { CommerceAppProduct } from './commerce-app-product.interface.js';
-import type { CommerceAppProductsPage } from './commerce-app-products-page.interface.js';
-import type { CommerceAppViewPart } from './commerce-app-view-part.interface.js';
+import type { CommerceAppProduct } from './commerce-app-product.type.js';
+import type { CommerceAppProductsPage } from './commerce-app-products-page.type.js';
+import type { CommerceAppViewPart } from './commerce-app-view-part.type.js';
 
 /**
  * A product's screen as it opens, in one answer from `commerce-app-bff`: the product, the shop's newest products for

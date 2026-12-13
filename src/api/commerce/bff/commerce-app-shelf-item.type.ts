@@ -1,6 +1,6 @@
 import type { Nullable } from '../../../type/nil.type.js';
 
-import type { CommerceAppProduct } from './commerce-app-product.interface.js';
+import type { CommerceAppProduct } from './commerce-app-product.type.js';
 import type { CommerceAppViewGap } from './commerce-app-view-gap.enum.js';
 
 /**
