@@ -98,6 +98,11 @@ export interface ChatMessage {
     isForwarded: boolean;
     /** Set while the message is pinned at the top of its conversation. */
     pinnedAt: Nullable<IsoDateTime>;
+    /**
+     * I starred it to find again, which nobody else sees. Absent from a chat-api older than stars, which reads as not
+     * starred.
+     */
+    isStarred?: boolean;
     isOwn: boolean;
     editedAt: Nullable<IsoDateTime>;
     isDeleted: boolean;
@@ -203,6 +208,63 @@ export interface ChatPinnedMessage {
     pinnedAt: IsoDateTime;
     /** Who pinned it, under the name this conversation shows them by. */
     pinnedByName: Nullable<string>;
+}
+
+/** Somebody who reacted to a message, under the name this conversation shows them by. */
+export interface ChatReactor {
+    userId: UUID;
+    displayName: string;
+    avatar: Nullable<ChatImage>;
+    /** See {@link ChatMessageSender.isErased}. */
+    isErased: boolean;
+}
+
+/** The people behind one emoji's count, in the order they reacted. */
+export interface ChatReactionPeople {
+    emoji: string;
+    people: ChatReactor[];
+}
+
+/**
+ * Who reacted to a message with what (`GET /messages/:id/reactions`), each emoji in the order of
+ * {@link ChatMessage.reactions}. A person has one reaction per message, so each is named once.
+ */
+export interface ChatMessageReactors {
+    reactions: ChatReactionPeople[];
+}
+
+/** A message I starred, enough to list it and open its conversation at it. */
+export interface ChatStarredMessage {
+    conversationId: UUID;
+    /** The conversation's name as a message search hit carries it. */
+    conversationTitle: string;
+    messageId: UUID;
+    seq: number;
+    /** Null for a system notice, which cannot be starred, so never in practice. */
+    senderName: Nullable<string>;
+    /** See {@link ChatMessageSender.isErased}. */
+    senderIsErased: boolean;
+    /** Whether I wrote it. */
+    isOwn: boolean;
+    kind: ChatMessageKind;
+    /** The start of its text, or of a poll's question; null for a photo, a file or a voice note sent with none. */
+    excerpt: Nullable<string>;
+    sentAt: IsoDateTime;
+    starredAt: IsoDateTime;
+}
+
+/** `GET /me/starred`: the messages I starred, most recently starred first. */
+export interface ChatStarredMessagePage {
+    messages: ChatStarredMessage[];
+    /** Pass back as `cursor` for the next page. */
+    nextCursor: Nullable<string>;
+}
+
+/** `GET /me/starred`. */
+export interface ChatStarredMessagesQuery {
+    cursor?: string;
+    /** At most 100. */
+    limit?: number;
 }
 
 export interface ReactToChatMessageRequest {

@@ -40,6 +40,8 @@ import {
     ChatUsageMetric,
     type ChatCall,
     type ChatLastMessagePreview,
+    type ChatReactor,
+    type ChatStarredMessage,
     type ChatPersonCard,
     type OpenServerChatRequest,
     type EmbeddedChatParticipant,
@@ -263,6 +265,37 @@ describe('chat contract', () => {
 
     it('offers six quick reactions', () => {
         expect(CHAT_QUICK_REACTIONS).toHaveLength(6);
+    });
+
+    it('names a reactor as the conversation shows them, with no handle, email or phone', () => {
+        const reactor: Required<ChatReactor> = {
+            userId: '5f0c3c1e-2d6f-4c55-9a3e-2b7f0f1a9c11',
+            displayName: 'Nino',
+            avatar: null,
+            isErased: false,
+        };
+
+        expect(Object.keys(reactor).sort()).toEqual(['avatar', 'displayName', 'isErased', 'userId']);
+    });
+
+    it('lists a starred message by an excerpt, never its attachments or reactions', () => {
+        // A starred list is a way back to a message, read only by the person who starred it.
+        const starred: Required<ChatStarredMessage> = {
+            conversationId: '5f0c3c1e-2d6f-4c55-9a3e-2b7f0f1a9c11',
+            conversationTitle: 'Saturday hike',
+            messageId: '6a1d4d2f-3e70-4d66-8b4f-3c8f1f2b0d22',
+            seq: 12,
+            senderName: 'Giorgi',
+            senderIsErased: false,
+            isOwn: false,
+            kind: ChatMessageKind.TEXT,
+            excerpt: 'Meet at nine',
+            sentAt: '2026-12-14T09:00:00.000Z',
+            starredAt: '2026-12-14T10:00:00.000Z',
+        };
+
+        expect(Object.keys(starred)).not.toContain('attachments');
+        expect(Object.keys(starred)).not.toContain('reactions');
     });
 
     it('gives an embedded participant no way to carry a phone number or an email address', () => {
