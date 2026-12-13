@@ -1,3 +1,4 @@
+export * from './bff/index.js';
 export * from './commerce-refusal.enum.js';
 export * from './merchant-product-review.type.js';
 export * from './merchant-product-reviews-page.type.js';
