@@ -1,8 +1,8 @@
 import type { IsoDateTime } from '../../../type/iso-date-time.type.js';
 
-import type { CommerceTenantAdminOrderCounts } from './commerce-tenant-admin-order-counts.interface.js';
-import type { CommerceTenantAdminRunningLow } from './commerce-tenant-admin-running-low.interface.js';
-import type { CommerceTenantAdminViewPart } from './commerce-tenant-admin-view-part.interface.js';
+import type { CommerceTenantAdminOrderCounts } from './commerce-tenant-admin-order-counts.type.js';
+import type { CommerceTenantAdminRunningLow } from './commerce-tenant-admin-running-low.type.js';
+import type { CommerceTenantAdminViewPart } from './commerce-tenant-admin-view-part.type.js';
 
 /**
  * The shop panel's overview (commerce-tenant-admin-web), in one answer from `commerce-tenant-admin-bff`, where it used to

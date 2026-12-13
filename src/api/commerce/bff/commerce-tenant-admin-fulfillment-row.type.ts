@@ -1,6 +1,6 @@
 import type { Nullable } from '../../../type/nil.type.js';
 
-import type { CommerceTenantAdminViewGap } from './commerce-tenant-admin-view-gap.interface.js';
+import type { CommerceTenantAdminViewGap } from './commerce-tenant-admin-view-gap.type.js';
 
 /**
  * One order on the shop panel's Fulfillment page with its shipment, which carries the courier's state.

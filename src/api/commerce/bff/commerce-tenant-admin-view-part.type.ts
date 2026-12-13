@@ -1,6 +1,6 @@
 import type { Nullable } from '../../../type/nil.type.js';
 
-import type { CommerceTenantAdminViewGap } from './commerce-tenant-admin-view-gap.interface.js';
+import type { CommerceTenantAdminViewGap } from './commerce-tenant-admin-view-gap.type.js';
 
 /**
  * A part of a commerce panel screen view that the screen can be drawn without. Exactly one of `data` and `gap` is

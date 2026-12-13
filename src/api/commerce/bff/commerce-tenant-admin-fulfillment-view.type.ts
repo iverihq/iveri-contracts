@@ -1,4 +1,4 @@
-import type { CommerceTenantAdminFulfillmentRow } from './commerce-tenant-admin-fulfillment-row.interface.js';
+import type { CommerceTenantAdminFulfillmentRow } from './commerce-tenant-admin-fulfillment-row.type.js';
 
 /**
  * The shop panel's Fulfillment page, in one answer from `commerce-tenant-admin-bff`, where it used to be the order list
