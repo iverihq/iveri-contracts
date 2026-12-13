@@ -43,3 +43,4 @@ export * from './clinic-specialty.type.js';
 export * from './clinic-staff.type.js';
 export * from './clinic-treatment.type.js';
 export * from './localized-text.type.js';
+export * from './bff/index.js';
