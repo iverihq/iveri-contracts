@@ -10,3 +10,4 @@ export * from './shopper-review-state.type.js';
 export * from './storefront-product-review.type.js';
 export * from './storefront-product-reviews-page.type.js';
 export * from './write-product-review-body.type.js';
+export * from './bff/index.js';
