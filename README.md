@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.193.0` adds the gym staff panel BFF view shapes (overview and door) under `@iveri/contracts/gym`.
 - Version `0.192.0` adds the gym backoffice BFF view shapes (`GymBackofficeCompaniesView`, `GymBackofficeCompanyView`, `GymBackofficeCompanyRow`, `GymBackofficeCompanyPart`, `GymBackofficeViewGap`) under `@iveri/contracts/gym`.
 - Version `0.191.0` adds the restaurant company panel and backoffice BFF view shapes under `@iveri/contracts/restaurant`.
 - Version `0.190.0` adds the delivery website BFF courier offers view shapes (`DeliveryWebCourierOffersView`, `DeliveryWebCourierOffer`, `DeliveryWebOfferPickup`, `DeliveryWebViewPart`, `DeliveryWebViewGap`) under `@iveri/contracts/delivery`.
