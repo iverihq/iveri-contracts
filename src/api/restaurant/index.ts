@@ -31,3 +31,4 @@ export * from './restaurant-review-status.enum.js';
 export * from './restaurant-review.type.js';
 export * from './restaurant-service-request.type.js';
 export * from './restaurant-table.type.js';
+export * from './bff/index.js';
