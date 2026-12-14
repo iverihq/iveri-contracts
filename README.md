@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.186.0` adds the taxi website BFF view shapes (`TaxiWebDriverOffersView`, `TaxiWebDriverOffer`, `TaxiWebOfferPickup`, `TaxiWebViewPart`, `TaxiWebViewGap`) under `@iveri/contracts/taxi`.
 - Version `0.185.0` adds the taxi company panel and backoffice BFF view shapes (`TaxiTenantAdmin…` and `TaxiBackoffice…` views, parts and gaps) under `@iveri/contracts/taxi`.
 - Version `0.184.0` adds the taxi phone app BFF view shapes (`TaxiAppPassengerView`, `TaxiAppDriverView`, `TaxiAppDriverOffersView` and the parts they carry as `TaxiApp…`, `TaxiAppViewPart`, `TaxiAppViewGap`) under `@iveri/contracts/taxi`.
 - Version `0.183.0` adds who reacted to a Baasi message (`ChatReactor`, `ChatReactionPeople`, `ChatMessageReactors`) and starred messages (optional `ChatMessage.isStarred`, `ChatStarredMessage`, `ChatStarredMessagePage`, `ChatStarredMessagesQuery`) under `@iveri/contracts/chat`.
