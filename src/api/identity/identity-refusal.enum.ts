@@ -30,4 +30,35 @@ export enum IdentityRefusal {
      * on an invitation being accepted. Answered 403, and only after the password has been checked.
      */
     ACCOUNT_INACTIVE = 'account-inactive',
+    /**
+     * A second-step code that is wrong, or an authenticator code already used. On `POST /auth/login/two-factor` answered
+     * 401 with `details.attemptsLeft`; on the `/auth/me/two-factor` routes 403 (the session is fine, the code is not);
+     * when confirming a new authenticator app 400, so the person tries the next code.
+     */
+    TWO_FACTOR_CODE_INCORRECT = 'two-factor-code-incorrect',
+    /** The sign-in's second step ran out (ten minutes) or was already used. Sign in again with the password. 401. */
+    TWO_FACTOR_CHALLENGE_EXPIRED = 'two-factor-challenge-expired',
+    /** Five wrong codes ended this sign-in. Sign in again with the password. 401. */
+    TWO_FACTOR_ATTEMPTS_EXHAUSTED = 'two-factor-attempts-exhausted',
+    /**
+     * `POST /auth/refresh`: the workspace requires two-factor and this session was started with a password alone, so it
+     * is not renewed. Sign in again; the person is asked to set up an authenticator app. 401.
+     */
+    TWO_FACTOR_ENROLLMENT_REQUIRED = 'two-factor-enrollment-required',
+    /** Emailed codes are not possible: the address is not confirmed, or (at sign-in) the person has not turned them on. 400. */
+    TWO_FACTOR_EMAIL_UNAVAILABLE = 'two-factor-email-unavailable',
+    /** The sign-in's second step does not offer the method answered with. 400. */
+    TWO_FACTOR_METHOD_UNAVAILABLE = 'two-factor-method-unavailable',
+    /** A code was emailed less than a minute ago; `details.retryAfterSeconds` says when another may be asked for. 409. */
+    TWO_FACTOR_EMAIL_CODE_COOLDOWN = 'two-factor-email-code-cooldown',
+    /** An authenticator app is already on; turn it off first to replace it. 409. */
+    TWO_FACTOR_ALREADY_ENABLED = 'two-factor-already-enabled',
+    /** The authenticator setup ran out (ten minutes) or was replaced; start it again. 404. */
+    TWO_FACTOR_SETUP_EXPIRED = 'two-factor-setup-expired',
+    /** The workspace requires two-factor, so the person's last method cannot be turned off. 409. */
+    TWO_FACTOR_REQUIRED = 'two-factor-required',
+    /** Nothing to act on: no method is on (recovery codes), or emailed codes are off (asking for one). 409. */
+    TWO_FACTOR_NOT_ENABLED = 'two-factor-not-enabled',
+    /** `PUT /tenants/current/security` in Iveri's operator workspace, which always requires two-factor. 409. */
+    TWO_FACTOR_POLICY_LOCKED = 'two-factor-policy-locked',
 }
