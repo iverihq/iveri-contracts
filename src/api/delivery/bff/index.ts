@@ -17,3 +17,8 @@ export * from './delivery-tenant-admin-overview-view.type.js';
 export * from './delivery-tenant-admin-reports-view.type.js';
 export * from './delivery-tenant-admin-view-gap.enum.js';
 export * from './delivery-tenant-admin-view-part.type.js';
+export * from './delivery-web-courier-offer.type.js';
+export * from './delivery-web-courier-offers-view.type.js';
+export * from './delivery-web-offer-pickup.type.js';
+export * from './delivery-web-view-gap.enum.js';
+export * from './delivery-web-view-part.type.js';
