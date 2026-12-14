@@ -1,6 +1,6 @@
 {
   "name": "@iveri/contracts",
-  "version": "0.183.0",
+  "version": "0.184.0",
   "description": "Wire contracts shared by every Iveri backend and frontend. Zero runtime dependencies.",
   "license": "MIT",
   "repository": {
