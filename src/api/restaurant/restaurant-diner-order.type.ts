@@ -38,6 +38,17 @@ export interface PlaceRestaurantOrderRequest {
     customerPhone: string;
     /** Required for delivery, refused otherwise. */
     deliveryAddress?: RestaurantDeliveryAddressRequest | null;
+    /**
+     * Where the bank's page sends the diner back to after an online payment. Only an address on one of the restaurant's
+     * own allowed origins is used; anything else, or nothing, returns them to the restaurant's website. Arriving there
+     * says nothing about the payment: the order is read again.
+     */
+    returnUrl?: string | null;
+}
+
+/** Opening the payment page again, optionally naming where the bank's page returns to (as on placing). */
+export interface PayRestaurantOrderRequest {
+    returnUrl?: string | null;
 }
 
 /** Everything the server would charge for a basket, before anybody commits to it. */
