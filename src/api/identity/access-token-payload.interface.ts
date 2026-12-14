@@ -1,6 +1,7 @@
 import type { UserPermission } from '../../enum/user-permission.enum.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { AuthenticationMethod } from './authentication-method.enum.js';
 import type { PrincipalType } from './principal-type.enum.js';
 
 /**
@@ -46,6 +47,19 @@ export interface AccessTokenPayload {
 
     /** Permissions resolved from the principal's roles — or from the API key's grant — at issue time. */
     perms: UserPermission[];
+
+    /**
+     * How the person signed in (RFC 8176 `amr`): `['pwd']`, or `['pwd', 'otp' | 'email' | 'recovery']` after a second
+     * step. Set on every person's token; absent from a service token and from tokens issued before two-factor existed,
+     * which a reader treats as a password alone. Renewing with a refresh token keeps the sign-in's methods.
+     */
+    amr?: AuthenticationMethod[];
+
+    /**
+     * The session (the refresh-token chain) this token was issued in, so identity can sign a person out everywhere but
+     * here. Absent from a service token. Opaque to every other service.
+     */
+    sid?: UUID;
 
     /** Issued-at, seconds since epoch. Set by the signer. */
     iat?: number;
