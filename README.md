@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.190.0` adds the delivery website BFF courier offers view shapes (`DeliveryWebCourierOffersView`, `DeliveryWebCourierOffer`, `DeliveryWebOfferPickup`, `DeliveryWebViewPart`, `DeliveryWebViewGap`) under `@iveri/contracts/delivery`.
 - Version `0.189.0` adds the delivery company panel and backoffice BFF view shapes (`DeliveryTenantAdmin…`, `DeliveryBackoffice…`) under `@iveri/contracts/delivery`, and the restaurant phone app BFF view shapes (`RestaurantAppHomeView`, `RestaurantAppAccountView`, `RESTAURANT_APP_RECENT_ORDER_COUNT`, `RestaurantAppOrderView`, `RestaurantAppViewPart`, `RestaurantAppViewGap`) under `@iveri/contracts/restaurant`.
 - Version `0.188.0` adds the delivery courier app BFF view shapes (`DeliveryAppCourierView`, `DeliveryAppCourierOffersView`, `DeliveryAppCourierOffer`, `DeliveryAppOfferPickup`, `DeliveryAppJob`, `DeliveryAppJobsPage`, `DeliveryAppViewPart`, `DeliveryAppViewGap`) under `@iveri/contracts/delivery`.
 - Version `0.187.0` adds the restaurant website BFF view shapes (`RestaurantWebAccountView`, `RestaurantWebTableView`) under `@iveri/contracts/restaurant`.
