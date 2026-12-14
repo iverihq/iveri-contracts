@@ -1,0 +1,48 @@
+import type { Nullable } from '../../../type/nil.type.js';
+import type { Paginated } from '../../../type/paginated.type.js';
+import type { UUID } from '../../../type/uuid.type.js';
+import type { TaxiCancellationReason } from '../taxi-cancellation-reason.enum.js';
+import type { TaxiRideStatus } from '../taxi-ride-status.enum.js';
+
+/**
+ * A ride as `taxi-api` answers it to its passenger or its driver (`/rides`, `/rides/driver`), carried by `taxi-app-bff`
+ * unchanged.
+ *
+ * - **The four coordinates are null together** once the ride is past Taxi's location retention window, never because
+ *   they were optional: the row stays as the receipt.
+ * - **`ratingScore` is always null when the driver reads it**: a driver is not shown the score a passenger gave them.
+ */
+export interface TaxiAppRide {
+    id: UUID;
+    passengerUserId: UUID;
+    status: TaxiRideStatus;
+    pickupLatitude: Nullable<number>;
+    pickupLongitude: Nullable<number>;
+    dropoffLatitude: Nullable<number>;
+    dropoffLongitude: Nullable<number>;
+    quotedDistanceMeters: number;
+    quotedFareMinor: number;
+    quotedFareCurrency: string;
+    quoteExpiresAt: string;
+    /** Null for a ride wanted now. */
+    scheduledFor: Nullable<string>;
+    ratingScore: Nullable<number>;
+    dispatchId: Nullable<UUID>;
+    assignmentId: Nullable<UUID>;
+    driverWorkerId: Nullable<UUID>;
+    driverArrivingAt: Nullable<string>;
+    startedAt: Nullable<string>;
+    completedAt: Nullable<string>;
+    assignmentReleasedAt: Nullable<string>;
+    cancelledAt: Nullable<string>;
+    /** The Baasi conversation between the passenger and the driver, once Taxi has opened it. */
+    chatConversationId: Nullable<UUID>;
+    pickupNote: Nullable<string>;
+    cancellationReason: Nullable<TaxiCancellationReason>;
+    version: number;
+    createdAt: string;
+    updatedAt: string;
+}
+
+/** One page of a person's rides, newest first, as `taxi-api` pages them. */
+export type TaxiAppRidesPage = Paginated<TaxiAppRide>;
