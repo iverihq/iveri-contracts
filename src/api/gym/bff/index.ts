@@ -9,3 +9,7 @@ export * from './gym-backoffice-company-part.type.js';
 export * from './gym-backoffice-company-row.type.js';
 export * from './gym-backoffice-company-view.type.js';
 export * from './gym-backoffice-view-gap.enum.js';
+export * from './gym-tenant-admin-door-view.type.js';
+export * from './gym-tenant-admin-overview-view.type.js';
+export * from './gym-tenant-admin-view-gap.enum.js';
+export * from './gym-tenant-admin-view-part.type.js';
