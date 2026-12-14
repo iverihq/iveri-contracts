@@ -4,3 +4,8 @@ export * from './gym-app-classes-view.type.js';
 export * from './gym-app-home-view.type.js';
 export * from './gym-app-recent-workouts.constant.js';
 export * from './gym-app-train-view.type.js';
+export * from './gym-backoffice-companies-view.type.js';
+export * from './gym-backoffice-company-part.type.js';
+export * from './gym-backoffice-company-row.type.js';
+export * from './gym-backoffice-company-view.type.js';
+export * from './gym-backoffice-view-gap.enum.js';
