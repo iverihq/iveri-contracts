@@ -6,7 +6,8 @@ import type { TaxiBackofficeViewGap } from './taxi-backoffice-view-gap.enum.js';
 
 /**
  * Taxi's totals across every company, from `taxi-backoffice-bff`: `taxi-api`'s ride figures (the screen; `metrics`
- * holds those only) and Mobility's drivers summed over every company, marked when Mobility is down.
+ * holds those only) and Mobility's drivers summed over every company, marked when Mobility is down. `tenantCount` is the
+ * companies with a ride or a taxi driver (only those with a ride while Mobility is down).
  */
 export interface TaxiBackofficeOverviewView extends BackofficeOverview {
     /** Every company's taxi drivers together. Read only while `driversGap` is null. */
