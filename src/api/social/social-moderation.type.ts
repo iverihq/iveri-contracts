@@ -134,6 +134,11 @@ export interface SocialStaffMember extends SocialMemberCard {
 }
 
 export interface SocialStaffMemberDetail extends SocialStaffMember {
+    /**
+     * The member's identity user id, which identity's member routes take (`POST /users/:userId/two-factor/reset`).
+     * On the detail only: a list of members has no use for it, and staff act on one member at a time.
+     */
+    userId: UUID;
     notices: SocialStaffNotice[];
 }
 
