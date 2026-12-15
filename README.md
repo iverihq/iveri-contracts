@@ -324,6 +324,7 @@ Conduit's outbox.
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
+- Version `0.198.0` adds `userId` (the person's identity user id) to `SocialStaffMemberDetail`, so a staff panel can act on a member through identity.
 - Version `0.197.0` adds resetting somebody else's two-factor to `@iveri/contracts/identity`: the permissions `user:two-factor:reset` and `user:two-factor:reset-any` (a platform permission), `ResetMemberTwoFactorBody`, `ResetTenantMemberTwoFactorBody`, `TwoFactorReset`, and the refusals `two-factor-reset-self`, `two-factor-reset-exceeds-caller` and `two-factor-reset-operator-workspace`.
 - Version `0.196.0` adds two-factor sign-in to `@iveri/contracts/identity`: `LoginResult` (session, challenge or enrollment), the challenge, settings and recovery-code shapes, new `IdentityRefusal` reasons, and `amr`/`sid` on `AccessTokenPayload`. `POST /auth/login`, `/auth/register` and `/auth/accept-invitation` now answer `LoginResult`.
 - Version `0.195.0` adds `IdentityRefusal` members `credentials-incorrect`, `workspace-inactive` and `account-inactive` for sign-in refusals (the last two only after the password was checked).
