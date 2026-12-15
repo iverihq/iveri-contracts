@@ -20,6 +20,9 @@ describe('identity refusals', () => {
             'two-factor-not-enabled',
             'two-factor-policy-locked',
             'two-factor-required',
+            'two-factor-reset-exceeds-caller',
+            'two-factor-reset-operator-workspace',
+            'two-factor-reset-self',
             'two-factor-setup-expired',
             'workspace-inactive',
         ]);

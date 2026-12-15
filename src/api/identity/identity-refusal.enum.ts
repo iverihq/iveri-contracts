@@ -61,4 +61,19 @@ export enum IdentityRefusal {
     TWO_FACTOR_NOT_ENABLED = 'two-factor-not-enabled',
     /** `PUT /tenants/current/security` in Iveri's operator workspace, which always requires two-factor. 409. */
     TWO_FACTOR_POLICY_LOCKED = 'two-factor-policy-locked',
+    /**
+     * `POST /users/:userId/two-factor/reset`: the caller named themselves. Their own two-factor is changed at
+     * `/auth/me/two-factor`, with the password and a code, so a stolen admin session cannot strip it. 403.
+     */
+    TWO_FACTOR_RESET_SELF = 'two-factor-reset-self',
+    /**
+     * `POST /users/:userId/two-factor/reset`: the member holds a permission the caller does not (an admin resetting an
+     * owner). Somebody who outranks the caller resets it, or Iveri's operators do. 403.
+     */
+    TWO_FACTOR_RESET_EXCEEDS_CALLER = 'two-factor-reset-exceeds-caller',
+    /**
+     * `POST /platform/tenants/:tenantId/two-factor-resets` naming Iveri's own operator workspace: its people are reset
+     * from inside it, by somebody who outranks them, never through the route that acts on companies. 409.
+     */
+    TWO_FACTOR_RESET_OPERATOR_WORKSPACE = 'two-factor-reset-operator-workspace',
 }
