@@ -30,6 +30,19 @@ export enum UserPermission {
     USER_INVITE = 'user:invite',
     USER_UPDATE = 'user:update',
     USER_REMOVE = 'user:remove',
+    /**
+     * Turn off another member's two-factor sign-in, for somebody who lost their authenticator app and every recovery
+     * code: their methods and recovery codes are deleted, their sessions end, and they sign in with the password and set
+     * it up again. Seeded on `OWNER` and `ADMIN`. Never reaches a member who holds a permission the caller does not, and
+     * never the caller themselves (their own settings are `/auth/me/two-factor`).
+     */
+    USER_TWO_FACTOR_RESET = 'user:two-factor:reset',
+    /**
+     * Reset a member's two-factor in a company the route names, beside {@link UserPermission.USER_TWO_FACTOR_RESET}. A
+     * platform permission: Iveri's operators use it for a company whose owner is locked out, which nobody inside that
+     * company can undo.
+     */
+    USER_TWO_FACTOR_RESET_ANY = 'user:two-factor:reset-any',
 
     // ── Profile ─────────────────────────────────────────────────────────────
     /**
@@ -1073,6 +1086,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.CHAT_EMBED_MANAGE_ANY,
     UserPermission.PROFILE_READ_ANY,
     UserPermission.PROFILE_DIRECTORY_READ_ANY,
+    UserPermission.USER_TWO_FACTOR_RESET_ANY,
     UserPermission.REALTIME_SUBSCRIPTION_GRANT_ISSUE_ANY,
     UserPermission.REALTIME_EVENT_PUBLISH_ANY,
     UserPermission.MOBILITY_WORKER_READ_ANY,

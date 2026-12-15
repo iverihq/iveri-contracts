@@ -8,4 +8,5 @@ export * from './principal-type.enum.js';
 export * from './tenant-security.type.js';
 export * from './tenant-status.enum.js';
 export * from './two-factor-method.enum.js';
+export * from './two-factor-reset.type.js';
 export * from './two-factor.type.js';
