@@ -1,0 +1,131 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+
+import type { ParcelCategorySource } from './parcel-category-source.enum.js';
+import type { ParcelLariValue } from './parcel-money.type.js';
+import type { ParcelOrderStatus } from './parcel-order-status.enum.js';
+import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
+import type { ParcelStatus } from './parcel-status.enum.js';
+
+/** One shipment a shop reports for an order, with the tracking matching reads first. */
+export interface ParcelShopShipment {
+    tracking: Nullable<string>;
+    carrier: Nullable<string>;
+    shopShipmentId: Nullable<string>;
+    shippedOn: Nullable<string>;
+    deliveredOn: Nullable<string>;
+    shopStatus: Nullable<string>;
+}
+
+/**
+ * One line of an order. `listPriceMinor` and `pricePaidMinor` are for the whole line (all of `quantity`), not per unit.
+ */
+export interface ParcelOrderItem {
+    id: UUID;
+    orderId: UUID;
+    name: string;
+    variant: Nullable<string>;
+    quantity: number;
+    listPriceMinor: Nullable<number>;
+    pricePaidMinor: number;
+    article: Nullable<string>;
+    photoUrl: Nullable<string>;
+    photoAttachmentId: Nullable<UUID>;
+    link: Nullable<string>;
+    categoryId: Nullable<UUID>;
+    categorySource: Nullable<ParcelCategorySource>;
+    /** How many of `quantity` are already in parcels. */
+    assignedQuantity: number;
+}
+
+export interface SaveParcelOrderItemRequest {
+    name: string;
+    variant?: Nullable<string>;
+    quantity: number;
+    listPriceMinor?: Nullable<number>;
+    pricePaidMinor: number;
+    article?: Nullable<string>;
+    photoUrl?: Nullable<string>;
+    link?: Nullable<string>;
+    categoryId?: Nullable<UUID>;
+}
+
+/** One purchase from one shop. Amounts are in the order's own currency. */
+export interface ParcelOrder {
+    id: UUID;
+    shopId: UUID;
+    shopAccountId: Nullable<UUID>;
+    /** The shop's order number, unique per shop in a household. */
+    number: string;
+    orderedOn: string;
+    personId: UUID;
+    seller: Nullable<string>;
+    currency: string;
+    goodsTotalMinor: Nullable<number>;
+    discountMinor: Nullable<number>;
+    shippingMinor: Nullable<number>;
+    totalPaidMinor: number;
+    totalPaidLari: ParcelLariValue;
+    status: ParcelOrderStatus;
+    shipToForwarderAccountId: Nullable<UUID>;
+    shipToWarehouseId: Nullable<UUID>;
+    /** The order's country and way of shipping, from its ship-to warehouse. */
+    countryCode: Nullable<string>;
+    mode: Nullable<ParcelShippingMode>;
+    categoryId: Nullable<UUID>;
+    shipments: ParcelShopShipment[];
+    items: ParcelOrderItem[];
+    attachmentIds: UUID[];
+    /**
+     * Computed, never stored: the shop says it reached the warehouse more than `notYetArrivedDays` ago and no parcel
+     * holds any of its items.
+     */
+    isNotYetArrived: boolean;
+    /** Where its items are now, from their parcels; empty while none is in a parcel. */
+    parcelStatuses: ParcelStatus[];
+    createdAt: IsoDateTime;
+    updatedAt: IsoDateTime;
+}
+
+export interface SaveParcelOrderRequest {
+    shopId: UUID;
+    shopAccountId?: Nullable<UUID>;
+    number: string;
+    orderedOn: string;
+    personId: UUID;
+    seller?: Nullable<string>;
+    currency: string;
+    goodsTotalMinor?: Nullable<number>;
+    discountMinor?: Nullable<number>;
+    shippingMinor?: Nullable<number>;
+    totalPaidMinor: number;
+    status: ParcelOrderStatus;
+    shipToForwarderAccountId?: Nullable<UUID>;
+    shipToWarehouseId?: Nullable<UUID>;
+    categoryId?: Nullable<UUID>;
+    shipments?: ParcelShopShipment[];
+    /** The order's lines. Sent whole on save; a line left out of an update is removed if no parcel holds it. */
+    items: SaveParcelOrderItemRequest[];
+}
+
+/**
+ * The filters an order list takes, as query parameters. Every one is optional; `q` searches the order number, shop,
+ * item names, articles and trackings.
+ */
+export interface ParcelOrderListQuery {
+    personId?: UUID;
+    countryCode?: string;
+    shopId?: UUID;
+    forwarderId?: UUID;
+    status?: ParcelOrderStatus;
+    mode?: ParcelShippingMode;
+    from?: string;
+    to?: string;
+    minTotalMinor?: number;
+    maxTotalMinor?: number;
+    notYetArrived?: boolean;
+    q?: string;
+    cursor?: string;
+    limit?: number;
+}
