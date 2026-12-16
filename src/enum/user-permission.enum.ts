@@ -194,6 +194,12 @@ export enum UserPermission {
      * the credential at all, and the three carry the same risk.
      */
     CONDUIT_CONNECTION_MANAGE = 'conduit:connection:manage',
+    /**
+     * Ask a connection for something and wait for the answer: `POST /connections/:id/fetch`, for a connector's `GET`
+     * operations only, so it can read (an exchange rate, a tracking status) and never change anything at a provider.
+     * Held by a product's own service key, beside its connection, never by a person.
+     */
+    CONDUIT_CONNECTION_FETCH = 'conduit:connection:fetch',
 
     // ── Dispatch (outbound) ─────────────────────────────────────────────────
     /**
@@ -1038,6 +1044,16 @@ export enum UserPermission {
     CHAT_APP_MANAGE = 'chat:app:manage',
 
     // ── Iveri's own operators ───────────────────────────────────────────────
+    // Kvali (parcel)
+
+    /**
+     * Keep Kvali's shared catalogue, which every household reads: countries, shops, forwarders with their warehouses
+     * and tariffs, customs rules and categories. Cross-company: Iveri's staff hold it in the operator workspace and
+     * change the catalogue of the Kvali workspace. A household holds no permission at all; `parcel-api` authorizes
+     * its rows by membership.
+     */
+    PARCEL_CATALOG_MANAGE_ANY = 'parcel:catalog:manage-any',
+
     // Held only in Iveri's operator workspace, never by a company: see `PLATFORM_PERMISSIONS`.
 
     /** List every company on Iveri and read one: its status, its people count and its owner. */
@@ -1080,6 +1096,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.PLATFORM_LICENCE_MANAGE,
     UserPermission.PLATFORM_LICENCE_CHECK,
     UserPermission.PLATFORM_BACKOFFICE_READ,
+    UserPermission.PARCEL_CATALOG_MANAGE_ANY,
     UserPermission.BILLING_USAGE_RECORD_ANY,
     UserPermission.BILLING_USAGE_READ_ANY,
     UserPermission.NOTIFICATION_SEND_ANY,

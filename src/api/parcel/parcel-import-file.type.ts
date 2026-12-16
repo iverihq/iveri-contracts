@@ -1,0 +1,200 @@
+import type { Nullable } from '../../type/nil.type.js';
+
+/**
+ * The version-1 import and export file: one JSON document per household.
+ *
+ * Its keys and enum values are snake_case, as the format was written and proven against real data; the API's own
+ * shapes stay camelCase and kebab-case. `ref`s are local to the file. Every documented key is present, as `null` when
+ * unknown, and an importer ignores keys it does not know. Amounts are decimals in the file and become minor units on
+ * import. The rules are in `iveri-infra/docs/parcel-plan.md` ("Import format"); `parcel-api` validates a file against
+ * them and answers a dry run with every refusal.
+ */
+export const PARCEL_IMPORT_FORMAT = 'parcel-import';
+export const PARCEL_IMPORT_VERSION = 1;
+
+export type ParcelFileParcelStatus = 'expected' | 'at_warehouse' | 'in_transit' | 'arrived' | 'delivered' | 'lost';
+
+export type ParcelFileOrderStatus =
+    'placed' | 'shipped' | 'at_warehouse' | 'arrived' | 'delivered' | 'refunded' | 'cancelled' | 'lost';
+
+export type ParcelFileLinkMethod = 'tracking' | 'declaration' | 'suggested' | 'manual';
+
+export type ParcelFileCategorySource = 'name' | 'declaration' | 'guess' | 'manual';
+
+export type ParcelFileChargeKind = 'transport_fee' | 'customs_duty' | 'home_delivery' | 'insurance' | 'other';
+
+export type ParcelFileLedgerKind =
+    'goods' | 'shop_shipping' | 'transport_fee' | 'customs_duty' | 'insurance' | 'home_delivery' | 'refund' | 'other';
+
+/** A decimal amount and its currency, as the file writes money. */
+export interface ParcelFileMoney {
+    amount: number;
+    currency: string;
+}
+
+export interface ParcelFilePerson {
+    ref: string;
+    name: string;
+}
+
+export interface ParcelFileForwarderAccount {
+    ref: string;
+    person: string;
+    /** A forwarder key from the catalogue: `kiwipost`. */
+    forwarder: string;
+    room: string;
+    login_label: Nullable<string>;
+    /** Warehouse keys: `kiwipost:CN:air`. */
+    warehouses: string[];
+}
+
+export interface ParcelFileShopAccount {
+    ref: string;
+    /** The shop's main domain: `adidas.com`. */
+    shop: string;
+    login_label: Nullable<string>;
+}
+
+export interface ParcelFileShipment {
+    tracking: Nullable<string>;
+    carrier: Nullable<string>;
+    shop_shipment: Nullable<string>;
+    shipped: Nullable<string>;
+    delivered: Nullable<string>;
+    shop_status: Nullable<string>;
+}
+
+export interface ParcelFileOrderItem {
+    ref: string;
+    name: string;
+    variant: Nullable<string>;
+    qty: number;
+    /** For the whole line, all of `qty`. */
+    list_price: Nullable<number>;
+    /** For the whole line, all of `qty`. */
+    price_paid: number;
+    article: Nullable<string>;
+    photo_url: Nullable<string>;
+    photo: Nullable<string>;
+    shop_status: Nullable<string>;
+    category: Nullable<string>;
+    category_source: Nullable<ParcelFileCategorySource>;
+}
+
+export interface ParcelFileOrder {
+    ref: string;
+    shop: string;
+    shop_account: Nullable<string>;
+    number: string;
+    date: string;
+    /** Who the purchase is for; the ship-to account's person when missing. */
+    person: Nullable<string>;
+    seller: Nullable<string>;
+    currency: string;
+    goods_total: Nullable<number>;
+    discount: Nullable<number>;
+    shipping: Nullable<number>;
+    total_paid: number;
+    status: ParcelFileOrderStatus;
+    ship_to: Nullable<{ forwarder_account: string; warehouse: Nullable<string> }>;
+    shipments: ParcelFileShipment[];
+    /** Paths relative to `attachments_base`. */
+    invoices: string[];
+    items: ParcelFileOrderItem[];
+}
+
+export interface ParcelFileParcelItem {
+    order_item: string;
+    qty: number;
+    method: ParcelFileLinkMethod;
+}
+
+export interface ParcelFileFee extends ParcelFileMoney {
+    paid: boolean;
+    date: Nullable<string>;
+    /** The forwarder's own price when it set the fee in another currency; `amount` is what was paid. */
+    billed?: Nullable<ParcelFileMoney>;
+}
+
+export interface ParcelFileDeclaration {
+    sent: boolean;
+    shop: Nullable<string>;
+    category: Nullable<string>;
+    value: Nullable<number>;
+    currency: Nullable<string>;
+    description: Nullable<string>;
+    lines: Nullable<
+        { description: string; category: Nullable<string>; qty: Nullable<number>; value: Nullable<number> }[]
+    >;
+    attachments: string[];
+    note?: Nullable<string>;
+}
+
+export interface ParcelFileParcel {
+    ref: string;
+    forwarder_account: string;
+    forwarder_id: Nullable<string>;
+    tracking: string;
+    other_trackings?: string[];
+    warehouse: Nullable<string>;
+    status: ParcelFileParcelStatus;
+    weight_kg: Nullable<number>;
+    flight: Nullable<string>;
+    received: Nullable<string>;
+    eta: Nullable<string>;
+    arrived: Nullable<string>;
+    fee: Nullable<ParcelFileFee>;
+    items: ParcelFileParcelItem[];
+    declaration: Nullable<ParcelFileDeclaration>;
+}
+
+export interface ParcelFileCharge {
+    ref: string;
+    parcel: Nullable<string>;
+    kind: ParcelFileChargeKind;
+    amount: number;
+    currency: string;
+    paid: boolean;
+    date: Nullable<string>;
+}
+
+export interface ParcelFileRefund {
+    ref: string;
+    order: string;
+    date: Nullable<string>;
+    amount: number;
+    currency: string;
+    items: { order_item: string; qty: number }[];
+}
+
+/** Only amounts with no source row: manual payments and corrections. The rest of the ledger is derived on import. */
+export interface ParcelFileLedgerEntry {
+    ref: string;
+    date: string;
+    amount: number;
+    currency: string;
+    kind: ParcelFileLedgerKind;
+    person: Nullable<string>;
+    category: Nullable<string>;
+    note: Nullable<string>;
+    order?: Nullable<string>;
+    parcel?: Nullable<string>;
+    charge?: Nullable<string>;
+}
+
+export interface ParcelImportFileV1 {
+    format: typeof PARCEL_IMPORT_FORMAT;
+    version: typeof PARCEL_IMPORT_VERSION;
+    exported_at: string;
+    household: { name: string };
+    people: ParcelFilePerson[];
+    forwarder_accounts: ParcelFileForwarderAccount[];
+    shop_accounts: ParcelFileShopAccount[];
+    orders: ParcelFileOrder[];
+    parcels: ParcelFileParcel[];
+    charges: ParcelFileCharge[];
+    refunds: ParcelFileRefund[];
+    ledger_entries: ParcelFileLedgerEntry[];
+    /** Relative to the file's own location. */
+    attachments_base: Nullable<string>;
+}

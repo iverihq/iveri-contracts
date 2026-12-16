@@ -96,6 +96,10 @@
       "types": "./dist/api/commerce/index.d.ts",
       "default": "./dist/api/commerce/index.js"
     },
+    "./parcel": {
+      "types": "./dist/api/parcel/index.d.ts",
+      "default": "./dist/api/parcel/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,

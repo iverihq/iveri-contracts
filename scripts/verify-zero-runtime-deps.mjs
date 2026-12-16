@@ -24,7 +24,8 @@ for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']
 }
 
 /** `from '…'`, `import '…'` and `import('…')` — every form an emitted module can load another by. */
-const SPECIFIER = /(?:\bfrom\s+|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g;
+// The lookbehind keeps a string that merely ends in `import` (`'parcel-import'`) from reading as an import.
+const SPECIFIER = /(?<![\w-])(?:from\s+|import\s*\(?\s*)['"]([^'"]+)['"]/g;
 
 /**
  * Every specifier the emitted output refers to. Declarations are scanned as well as JavaScript:
