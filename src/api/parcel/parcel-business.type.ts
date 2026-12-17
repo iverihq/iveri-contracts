@@ -21,6 +21,8 @@ export interface ParcelBusiness {
     /** The markup pricing help suggests when none is asked for, in basis points (5000 = 50 %). */
     defaultMarkupBasisPoints: number;
     isActive: boolean;
+    /** `YYYY-MM-DD`: parcels arrived on or after it are offered for stock (`ParcelStockArrival`). */
+    arrivalsSince: string;
     createdAt: IsoDateTime;
 }
 
@@ -28,6 +30,8 @@ export interface SaveParcelBusinessRequest {
     name: string;
     defaultMarkupBasisPoints?: number;
     isActive?: boolean;
+    /** Absent on creation: the day the business is created. */
+    arrivalsSince?: string;
 }
 
 /** One way a product is sold (a size, a colour), with its own stock. A product always has at least one. */

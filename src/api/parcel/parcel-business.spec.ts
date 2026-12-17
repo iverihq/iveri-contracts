@@ -6,6 +6,7 @@ import {
     ParcelBusinessReportTable,
     ParcelCostSplitBasis,
     ParcelLedgerKind,
+    ParcelRefusal,
     ParcelSaleChannel,
     ParcelStockMovementKind,
 } from './index.js';
@@ -31,6 +32,10 @@ describe('parcel reseller contract', () => {
         expect(Object.values(ParcelLedgerKind)).toEqual(
             expect.arrayContaining(['sale', 'sale-refund', 'business-expense']),
         );
+    });
+
+    it('names the refusal a later receipt of a parcel meets when it gives a split', () => {
+        expect(ParcelRefusal.SPLIT_FIXED).toBe('split-fixed');
     });
 
     it('keeps every reseller enum kebab-case', () => {
