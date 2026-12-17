@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — a stock receipt names a parcel's line by its order item
+## 0.205.0 — a stock receipt names a parcel's line by its order item
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelStockReceiptLineRequest.parcelItemId` is now `orderItemId`, and
 `ParcelLandedCostLine` drops `parcelItemId` (it keeps `orderItemId`). A parcel's items carry no id of their own on the
