@@ -7,6 +7,7 @@ import type { ParcelLinkMethod } from './parcel-link-method.enum.js';
 import type { ParcelAmount, ParcelMoney } from './parcel-money.type.js';
 import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
 import type { ParcelStatus } from './parcel-status.enum.js';
+import type { ParcelForwarderSync } from './parcel-tracking.type.js';
 
 /** Which order items are in a parcel, with how many: many-to-many, since shops split orders and sellers combine them. */
 export interface ParcelItem {
@@ -97,6 +98,8 @@ export interface Parcel {
     /** The value customs counts for it: the declared value, or the items' price paid when none is declared yet. */
     customsValue: Nullable<ParcelAmount>;
     customsValueIsEstimate: boolean;
+    /** What the forwarder's tracking says; absent or null while the parcel is not tracked. */
+    forwarderSync?: Nullable<ParcelForwarderSync>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }

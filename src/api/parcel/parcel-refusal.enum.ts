@@ -19,4 +19,20 @@ export enum ParcelRefusal {
     ATTACHMENT_TYPE = 'attachment-type',
     CURRENCY_UNKNOWN = 'currency-unknown',
     STORAGE_UNAVAILABLE = 'storage-unavailable',
+    /** No connection by that id in Conduit, or one parcel-api may not use. */
+    CONNECTION_NOT_FOUND = 'connection-not-found',
+    /** The connection answers, but not as a forwarder's tracking. */
+    NOT_A_TRACKING_CONNECTION = 'not-a-tracking-connection',
+    /** Another forwarder account already reads through that connection. */
+    CONNECTION_TAKEN = 'connection-taken',
+    /** Kvali cannot read this forwarder's tracking. */
+    FORWARDER_NOT_TRACKED = 'forwarder-not-tracked',
+    /** Conduit could not be asked just now. */
+    TRACKING_UNAVAILABLE = 'tracking-unavailable',
+    /** A sync of this account is running; its result shows when it ends. */
+    SYNC_RUNNING = 'sync-running',
+    /** The forwarder account is not linked to tracking. */
+    NOT_LINKED = 'not-linked',
+    /** Nothing to choose: tracking and the parcel agree on that value. */
+    NO_CONFLICT = 'no-conflict',
 }
