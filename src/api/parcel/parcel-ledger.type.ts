@@ -39,6 +39,8 @@ export interface ParcelMoneyAccount {
     openingBalanceMinor: number;
     balanceMinor: number;
     isActive: boolean;
+    /** The business whose money this is; null for the household's own (see `ParcelBusiness`). */
+    businessId: Nullable<UUID>;
 }
 
 export interface SaveParcelMoneyAccountRequest {
@@ -47,6 +49,8 @@ export interface SaveParcelMoneyAccountRequest {
     currency: string;
     lastFour?: Nullable<string>;
     openingBalanceMinor?: number;
+    /** Set when the account is created; a business route sets its own. Fixed afterwards. */
+    businessId?: Nullable<UUID>;
 }
 
 /**
@@ -86,6 +90,15 @@ export interface ParcelLedgerEntry extends ParcelAmount {
     isManual: boolean;
     /** A rate a person entered (what their bank charged) instead of NBG's; shown as such. */
     rateOverride: Nullable<string>;
+    /**
+     * The business whose books hold the entry: written by a sale, a sale return or an expense, or paid from or into one of
+     * the business's money accounts (transfers never). Null for the household's own. A household figure leaves out
+     * every entry with one.
+     */
+    businessId: Nullable<UUID>;
+    saleId: Nullable<UUID>;
+    saleReturnId: Nullable<UUID>;
+    expenseId: Nullable<UUID>;
     /**
      * Present only when the list was filtered by category (`categoryIds` or `categoryId`): how much of this entry is in
      * those categories, for a client to show "60 ₾ of 100 ₾ in Clothes" and to sum.
