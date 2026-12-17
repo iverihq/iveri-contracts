@@ -97,6 +97,11 @@ export interface ParcelTariff {
     currency: string;
     minimumWeightGrams: number;
     roundingStepGrams: number;
+    /**
+     * Cubic centimetres per kilogram when the forwarder bills a box by its volume (5000 or 6000 are usual): the fee is
+     * then charged on the larger of the weight and length × width × height ÷ this. Null when the tariff states none.
+     */
+    volumetricDivisor: Nullable<number>;
     validFrom: string;
 }
 
@@ -105,6 +110,7 @@ export interface SaveParcelTariffRequest {
     currency: string;
     minimumWeightGrams: number;
     roundingStepGrams: number;
+    volumetricDivisor?: Nullable<number>;
     /** `YYYY-MM-DD`. */
     validFrom: string;
 }

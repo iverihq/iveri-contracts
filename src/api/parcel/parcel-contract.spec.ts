@@ -9,11 +9,15 @@ import {
     PARCEL_LIMITS,
     PARCEL_IMPORT_ARCHIVE_ENTRY,
     ParcelFeeBasis,
+    ParcelTariffSource,
     ParcelImportEntity,
     ParcelLinkMethod,
     ParcelOrderStatus,
     ParcelRefusal,
     ParcelStatus,
+    ParcelTrackedField,
+    ParcelTrackingFailure,
+    ParcelTrackingLinkStatus,
     type ParcelFileLinkMethod,
     type ParcelFileOrderStatus,
     type ParcelFileParcelStatus,
@@ -58,6 +62,7 @@ describe('parcel contract', () => {
     it('names the zip entry, the fee bases and the file count', () => {
         expect(PARCEL_IMPORT_ARCHIVE_ENTRY).toBe('kvali-import-v1.json');
         expect(Object.values(ParcelFeeBasis)).toEqual(['actual', 'volumetric']);
+        expect(Object.values(ParcelTariffSource)).toEqual(['account', 'catalogue']);
         expect(ParcelImportEntity.FILE).toBe('file');
         expect(PARCEL_LIMITS.importArchiveBytes).toBeGreaterThan(PARCEL_LIMITS.importFileBytes);
     });
@@ -72,5 +77,24 @@ describe('parcel contract', () => {
 
         expect(new Set(values).size).toBe(values.length);
         for (const value of values) expect(value).toMatch(/^[a-z]+(-[a-z0-9]+)*$/);
+    });
+    it('keeps the tracking wire values', () => {
+        expect(Object.values(ParcelTrackedField)).toEqual([
+            'status',
+            'weight',
+            'volumetric-weight',
+            'fee-billed-by',
+            'flight',
+            'arrived-on',
+            'fee',
+        ]);
+        expect(Object.values(ParcelTrackingLinkStatus)).toEqual(['active', 'retrying', 'stopped']);
+        expect(Object.values(ParcelTrackingFailure)).toEqual([
+            'conduit-unavailable',
+            'connection-gone',
+            'forwarder-refused',
+            'forwarder-unavailable',
+            'unreadable-answer',
+        ]);
     });
 });

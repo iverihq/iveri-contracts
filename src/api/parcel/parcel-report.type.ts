@@ -5,6 +5,7 @@ import type { ParcelMoneyFilterQuery } from './parcel-filter.type.js';
 import type { ParcelLedgerKind } from './parcel-ledger-kind.enum.js';
 import type { ParcelLedgerEntry } from './parcel-ledger.type.js';
 import type { ParcelReportGroup } from './parcel-report-group.enum.js';
+import type { ParcelStatus } from './parcel-status.enum.js';
 
 /**
  * The query a spending report takes. `from` and `to` are `YYYY-MM-DD`, both included. The singular filters still work
@@ -79,8 +80,26 @@ export interface ParcelMonthlyStatement {
 }
 
 /**
+ * One parcel's part of a customs room. A box holding goods from several shops counts in one room per shop's platform
+ * (`isShare`): undeclared, each item at what was paid for it; declared, the declared value split by what each shop's
+ * items cost, so the parts add up to the declared value.
+ */
+export interface ParcelCustomsRoomParcel {
+    parcelId: UUID;
+    /** At the warehouse, in transit or arrived: a parcel counts until it is delivered. */
+    status: ParcelStatus;
+    /** This parcel's part in lari, minor units; null while a rate is pending. */
+    lariMinor: Nullable<number>;
+    /** The part is what was paid for the items, because nothing was declared yet. */
+    isEstimate: boolean;
+    /** Only part of the parcel counts here: it holds goods from several shops. */
+    isShare: boolean;
+}
+
+/**
  * How much of the duty-free limit one person has used on one open flight, grouped as the rule counts (per platform
- * for Georgia). A parcel at the warehouse with no flight yet counts in the `flight: null` room.
+ * for Georgia). A flight is open while any of its parcels is at the warehouse, in transit or arrived and not yet
+ * delivered. A parcel with no flight yet counts in the `flight: null` room.
  */
 export interface ParcelCustomsRoom {
     personId: UUID;
@@ -97,4 +116,6 @@ export interface ParcelCustomsRoom {
     /** Some amount had no rate yet, so `usedMinor` is short of it. */
     hasPendingRate: boolean;
     parcelIds: UUID[];
+    /** Each parcel's part, in `parcelIds` order. */
+    parcels: ParcelCustomsRoomParcel[];
 }
