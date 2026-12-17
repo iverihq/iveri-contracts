@@ -15,6 +15,9 @@ import {
     ParcelOrderStatus,
     ParcelRefusal,
     ParcelStatus,
+    ParcelTrackedField,
+    ParcelTrackingFailure,
+    ParcelTrackingLinkStatus,
     type ParcelFileLinkMethod,
     type ParcelFileOrderStatus,
     type ParcelFileParcelStatus,
@@ -74,5 +77,24 @@ describe('parcel contract', () => {
 
         expect(new Set(values).size).toBe(values.length);
         for (const value of values) expect(value).toMatch(/^[a-z]+(-[a-z0-9]+)*$/);
+    });
+    it('keeps the tracking wire values', () => {
+        expect(Object.values(ParcelTrackedField)).toEqual([
+            'status',
+            'weight',
+            'volumetric-weight',
+            'fee-billed-by',
+            'flight',
+            'arrived-on',
+            'fee',
+        ]);
+        expect(Object.values(ParcelTrackingLinkStatus)).toEqual(['active', 'retrying', 'stopped']);
+        expect(Object.values(ParcelTrackingFailure)).toEqual([
+            'conduit-unavailable',
+            'connection-gone',
+            'forwarder-refused',
+            'forwarder-unavailable',
+            'unreadable-answer',
+        ]);
     });
 });
