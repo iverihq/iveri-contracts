@@ -96,6 +96,11 @@ export interface ParcelFileOrder {
     shipping: Nullable<number>;
     total_paid: number;
     status: ParcelFileOrderStatus;
+    /**
+     * The storefront's country, ISO 3166-1 alpha-2 (`GR` for zara.com/gr). Optional: a file without it still imports, and
+     * the country is then read from the shop domain or the shop account's login where they name one.
+     */
+    storefront_country?: Nullable<string>;
     ship_to: Nullable<{ forwarder_account: string; warehouse: Nullable<string> }>;
     shipments: ParcelFileShipment[];
     /** Paths relative to `attachments_base`. */

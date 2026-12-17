@@ -68,6 +68,11 @@ export interface ParcelOrder {
     totalPaidMinor: number;
     totalPaidLari: ParcelLariValue;
     status: ParcelOrderStatus;
+    /**
+     * The country of the shop's storefront the order was bought from, ISO 3166-1 alpha-2 (`GR` for zara.com/gr), or
+     * null when nothing says. A shop stays one row; its storefronts differ per order.
+     */
+    storefrontCountryCode: Nullable<string>;
     shipToForwarderAccountId: Nullable<UUID>;
     shipToWarehouseId: Nullable<UUID>;
     /** The order's country and way of shipping, from its ship-to warehouse. */
@@ -101,6 +106,8 @@ export interface SaveParcelOrderRequest {
     shippingMinor?: Nullable<number>;
     totalPaidMinor: number;
     status: ParcelOrderStatus;
+    /** ISO 3166-1 alpha-2. Left out, it is kept on an update and derived from the shop account or links on a create. */
+    storefrontCountryCode?: Nullable<string>;
     shipToForwarderAccountId?: Nullable<UUID>;
     shipToWarehouseId?: Nullable<UUID>;
     categoryId?: Nullable<UUID>;
