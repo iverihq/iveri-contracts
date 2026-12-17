@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — a parcel's items go into stock whole or item by item
+## 0.206.0 — a parcel's items go into stock whole or item by item
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelLandedCostLine` gains the required `receivedQuantity`,
 `ParcelLandedCost` the required `isSplitFixed`, and `ParcelBusiness` the required `arrivalsSince`. A parcel may now have
