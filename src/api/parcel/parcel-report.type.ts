@@ -1,12 +1,16 @@
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ParcelMoneyFilterQuery } from './parcel-filter.type.js';
 import type { ParcelLedgerKind } from './parcel-ledger-kind.enum.js';
 import type { ParcelLedgerEntry } from './parcel-ledger.type.js';
 import type { ParcelReportGroup } from './parcel-report-group.enum.js';
 
-/** The query a spending report takes. `from` and `to` are `YYYY-MM-DD`, both included. */
-export interface ParcelSpendingReportQuery {
+/**
+ * The query a spending report takes. `from` and `to` are `YYYY-MM-DD`, both included. The singular filters still work
+ * and join their plural one (`ParcelMoneyFilterQuery`).
+ */
+export interface ParcelSpendingReportQuery extends ParcelMoneyFilterQuery {
     from: string;
     to: string;
     groupBy: ParcelReportGroup;
@@ -45,6 +49,11 @@ export interface ParcelSpendingReport {
     query: ParcelSpendingReportQuery;
     rows: ParcelReportRow[];
     total: ParcelReportRow;
+    /**
+     * Ledger amounts of the period, under the filters, still waiting for a rate (unweighed fee estimates are not
+     * counted), the same figure as the overview's, for "N amounts waiting for a rate".
+     */
+    pendingRateCount: number;
 }
 
 /** One total of a monthly statement, in lari and in the original currency. */
