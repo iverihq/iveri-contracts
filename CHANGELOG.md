@@ -2,6 +2,22 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — a parcel's items go into stock whole or item by item
+
+**What changed.** In `@iveri/contracts/parcel`, `ParcelLandedCostLine` gains the required `receivedQuantity`,
+`ParcelLandedCost` the required `isSplitFixed`, and `ParcelBusiness` the required `arrivalsSince`. A parcel may now have
+several stock receipts: a request names only the items it puts into stock, a preview may name none, and a later receipt
+takes the units earlier ones left, sharing the costs as the first did (`ParcelRefusal.SPLIT_FIXED`, `split-fixed`, when
+it gives its own split). `ParcelStockArrival`, `ParcelStockArrivalLine`, `ParcelStockArrivalQuery` and
+`ParcelStockArrivalSummary` (arrived, not in stock yet) and `SaveParcelBusinessRequest.arrivalsSince` are additions.
+
+**Who is affected.** `parcel-api`, which builds the three shapes, and any fixture that builds a `ParcelLandedCost` or a
+`ParcelBusiness` by hand (`parcel-web-bff`, `parcel-web`). A client mapping every refusal to a message needs
+`split-fixed`.
+
+**Moving across.** A fixture sends `receivedQuantity: 0`, `isSplitFixed: false` and the business's creation day as
+`arrivalsSince`.
+
 ## 0.205.0 — a stock receipt names a parcel's line by its order item
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelStockReceiptLineRequest.parcelItemId` is now `orderItemId`, and

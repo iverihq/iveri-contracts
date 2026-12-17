@@ -6,8 +6,10 @@ import type { ParcelCostSplitBasis } from './parcel-cost-split-basis.enum.js';
 import type { ParcelStockMovementKind } from './parcel-stock-movement-kind.enum.js';
 
 /**
- * One item of a parcel in a stock receipt. Every item the parcel holds is named once, also those that stay personal
- * (`quantity` 0): they take their share of the parcel's costs all the same, so the business carries only its part.
+ * One item of a parcel in a stock receipt. A request names the items it puts into stock, each at most once; an item it
+ * leaves out stays the household's (`quantity` 0) and still takes its share of the parcel's costs, so the business
+ * carries only its part. A split by weight needs every item's weight, and a manual split every item's share, so those
+ * name every item.
  */
 export interface ParcelStockReceiptLineRequest {
     /** The order item the parcel holds: with the parcel, it names the parcel's line (a parcel holds an item once). */
@@ -18,7 +20,10 @@ export interface ParcelStockReceiptLineRequest {
     shareBasisPoints?: Nullable<number>;
     /** The variant the units go into; required when `quantity` is above 0. */
     variantId?: Nullable<UUID>;
-    /** Units put into stock, at most what the parcel holds of the item; 0 or absent keeps them personal. */
+    /**
+     * Units put into stock, at most what the parcel holds of the item less what earlier receipts of the parcel already
+     * put into stock (`ParcelLandedCostLine.receivedQuantity`); 0 or absent keeps them personal.
+     */
     quantity?: number;
     /** Where the units are kept ("shelf 2", "home"). */
     location?: Nullable<string>;
@@ -28,8 +33,16 @@ export interface ParcelStockReceiptRequest {
     parcelId: UUID;
     /** `YYYY-MM-DD`, when the units went into stock; the parcel's arrival, else today, when absent. */
     date?: Nullable<string>;
-    /** Absent: by weight when every line has one, else by value. */
+    /**
+     * Absent: by weight when every line has one, else by value. Only the parcel's first receipt chooses the split: a
+     * later receipt of the same parcel shares its costs as the first did, and a split it gives is refused
+     * (`split-fixed`).
+     */
     basis?: Nullable<ParcelCostSplitBasis>;
+    /**
+     * The items going into stock. A whole parcel goes in one request (every item with its `quantity`), or item by
+     * item over several receipts. A preview may send none: it answers every item of the parcel with `quantity` 0.
+     */
     lines: ParcelStockReceiptLineRequest[];
 }
 
@@ -67,7 +80,9 @@ export interface ParcelLandedCostLine {
     landedMinor: number;
     /** `landedMinor / parcelQuantity`, rounded. */
     unitLandedMinor: number;
-    /** Units put into stock and their cost (`landedMinor` scaled to them). */
+    /** Units of the item earlier receipts of this parcel already put into stock (by any business of the household). */
+    receivedQuantity: number;
+    /** Units put into stock by this receipt and their cost (`landedMinor` scaled to them). */
     stockQuantity: number;
     stockCostMinor: number;
     variantId: Nullable<UUID>;
@@ -87,9 +102,14 @@ export interface ParcelLandedCost {
     landedMinor: number;
     /** What goes into stock. */
     stockCostMinor: number;
+    /** An earlier receipt of this parcel chose the split, and this one shares the costs as it did. */
+    isSplitFixed: boolean;
 }
 
-/** A parcel's items put into stock, with the landed cost they carry. One per parcel. */
+/**
+ * Items of a parcel put into stock, with the landed cost they carry. A parcel may have several, while units of it are
+ * still outside stock; until a receipt names them, a parcel's items are the household's.
+ */
 export interface ParcelStockReceipt {
     id: UUID;
     businessId: UUID;
@@ -181,4 +201,50 @@ export interface ParcelPricingQuery {
     productId?: UUID;
     /** Absent: the business's default. */
     markupBasisPoints?: number;
+}
+
+/** One item of an arrived parcel and how much of it is in stock. */
+export interface ParcelStockArrivalLine {
+    orderItemId: UUID;
+    orderId: UUID;
+    name: string;
+    variantName: Nullable<string>;
+    article: Nullable<string>;
+    /** Units of the item in the parcel. */
+    parcelQuantity: number;
+    /** Units already put into stock by receipts of the parcel. */
+    receivedQuantity: number;
+}
+
+/**
+ * A parcel that has arrived with units not yet in stock, for the Stock tab's "arrived, not in stock yet". Parcels arrived
+ * (`arrived` or `delivered`) on or after the business's `arrivalsSince`, newest first, without those the business kept
+ * for the household.
+ */
+export interface ParcelStockArrival {
+    parcelId: UUID;
+    tracking: string;
+    /** `YYYY-MM-DD`. */
+    arrivedOn: Nullable<string>;
+    lines: ParcelStockArrivalLine[];
+    unitCount: number;
+    receivedUnitCount: number;
+    /** `unitCount - receivedUnitCount`, above 0. */
+    waitingUnitCount: number;
+    receiptIds: UUID[];
+    /** The business set the parcel aside for the household; it is listed only when asked for (`includeKept`). */
+    isKept: boolean;
+}
+
+export interface ParcelStockArrivalQuery {
+    /** Also the parcels kept for the household. */
+    includeKept?: boolean;
+    cursor?: string;
+    limit?: number;
+}
+
+/** How much is waiting to go into stock, for a badge. */
+export interface ParcelStockArrivalSummary {
+    parcelCount: number;
+    waitingUnitCount: number;
 }

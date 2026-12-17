@@ -37,12 +37,14 @@ export enum ParcelRefusal {
     NO_CONFLICT = 'no-conflict',
     /** Not enough units on hand for a sale or a movement out. */
     STOCK_SHORT = 'stock-short',
-    /** The parcel's items are already in stock (one receipt per parcel). */
+    /** Those units of the parcel are already in stock: a receipt takes at most what earlier receipts left. */
     ALREADY_RECEIVED = 'already-received',
-    /** A receipt must name every item of the parcel once, and no more units than it holds. */
+    /** A receipt names each item of the parcel at most once, puts at least one unit into stock, and no more than it holds. */
     RECEIPT_LINES_INVALID = 'receipt-lines-invalid',
     /** A manual split must give every line a share, adding up to 10000 basis points. */
     SPLIT_INVALID = 'split-invalid',
+    /** An earlier receipt of the parcel chose its split; a later receipt shares the costs as it did. */
+    SPLIT_FIXED = 'split-fixed',
     /** An amount the figure needs has no exchange rate yet; nothing is guessed. */
     RATE_PENDING = 'rate-pending',
     /** More units returned than were sold and not yet returned. */
