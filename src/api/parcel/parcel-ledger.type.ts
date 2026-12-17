@@ -50,6 +50,19 @@ export interface SaveParcelMoneyAccountRequest {
 }
 
 /**
+ * The part of a ledger entry in the categories a list was filtered by, split as Spending splits it: the whole entry
+ * when its own category (or its order's) is one of them, else, for an order's goods, shipping or refund naming none, the
+ * share of its items in those categories by what each cost. Summed over a filtered list, the lari shares equal the
+ * overview's total under the same filters (transfers aside, which are never spending).
+ */
+export interface ParcelLedgerCategoryShare {
+    /** In the entry's own currency, minor units; negative for a refund. */
+    amountMinor: number;
+    /** In lari, minor units; null while the entry's rate is pending, as `lari.amountMinor` is. */
+    lariMinor: Nullable<number>;
+}
+
+/**
  * One payment, refund or transfer. An order, a fee, a charge and a refund create their entries by themselves; only
  * amounts with no source row are entered by hand. An entry in a closed month is never edited: a correction is new.
  */
@@ -73,6 +86,11 @@ export interface ParcelLedgerEntry extends ParcelAmount {
     isManual: boolean;
     /** A rate a person entered (what their bank charged) instead of NBG's; shown as such. */
     rateOverride: Nullable<string>;
+    /**
+     * Present only when the list was filtered by category (`categoryIds` or `categoryId`): how much of this entry is in
+     * those categories, for a client to show "60 ₾ of 100 ₾ in Clothes" and to sum.
+     */
+    categoryShare?: ParcelLedgerCategoryShare;
     createdAt: IsoDateTime;
 }
 
