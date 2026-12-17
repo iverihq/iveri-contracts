@@ -2,6 +2,22 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — Kvali's reseller books
+
+**What changed.** In `@iveri/contracts/parcel`, `ParcelMoneyAccount` gains the required `businessId`, and
+`ParcelLedgerEntry` the required `businessId`, `saleId`, `saleReturnId` and `expenseId` (all `Nullable<UUID>`).
+`ParcelLedgerKind` gains `sale`, `sale-refund` and `business-expense`; `ParcelAttachmentKind` gains `receipt`;
+`ParcelRefusal` gains `stock-short`, `already-received`, `receipt-lines-invalid`, `split-invalid`, `rate-pending`,
+`return-exceeded` and `not-a-business-account`. The business, product, stock, sale, expense and report shapes are
+additions.
+
+**Who is affected.** `parcel-api`, which builds both shapes, and any fixture that builds a `ParcelMoneyAccount` or a
+`ParcelLedgerEntry` by hand (`parcel-web-bff`, `parcel-app-bff`, `parcel-web`, `parcel-app`). A client that maps every
+ledger kind or refusal to a message key needs the new members.
+
+**Moving across.** A household's own account and entry send `businessId: null`, and an entry no sale, return or expense
+wrote sends `saleId`, `saleReturnId` and `expenseId` as `null`.
+
 ## 0.169.0 — Who may comment on one Ezo post
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required
