@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ParcelFeeBasis } from './parcel-fee-basis.enum.js';
 import type { ParcelLinkMethod } from './parcel-link-method.enum.js';
 import type { ParcelAmount, ParcelMoney } from './parcel-money.type.js';
 import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
@@ -80,6 +81,10 @@ export interface Parcel {
     forwarderRef: Nullable<string>;
     status: ParcelStatus;
     weightGrams: Nullable<number>;
+    /** The box's volumetric weight, as the forwarder measured it. */
+    volumetricWeightGrams: Nullable<number>;
+    /** Which weight the forwarder billed the fee by, when it says. */
+    feeBilledBy: Nullable<ParcelFeeBasis>;
     flight: Nullable<string>;
     receivedOn: Nullable<string>;
     eta: Nullable<string>;
@@ -104,6 +109,10 @@ export interface SaveParcelRequest {
     forwarderRef?: Nullable<string>;
     status: ParcelStatus;
     weightGrams?: Nullable<number>;
+    /** Left out, an update keeps it. */
+    volumetricWeightGrams?: Nullable<number>;
+    /** Left out, an update keeps it. */
+    feeBilledBy?: Nullable<ParcelFeeBasis>;
     flight?: Nullable<string>;
     receivedOn?: Nullable<string>;
     eta?: Nullable<string>;

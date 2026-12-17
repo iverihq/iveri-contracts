@@ -7,6 +7,7 @@ export * from './parcel-category-source.enum.js';
 export * from './parcel-charge-kind.enum.js';
 export * from './parcel-export-format.enum.js';
 export * from './parcel-facet.type.js';
+export * from './parcel-fee-basis.enum.js';
 export * from './parcel-filter.type.js';
 export * from './parcel-household-role.enum.js';
 export * from './parcel-household.type.js';

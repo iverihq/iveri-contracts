@@ -5,6 +5,8 @@ export const PARCEL_HOME_CURRENCY = 'GEL';
 export const PARCEL_LIMITS = Object.freeze({
     /** The largest version-1 import file accepted, in bytes. */
     importFileBytes: 20 * 1024 * 1024,
+    /** The largest zip upload (the file with its photos, invoices and attachments) by default, in bytes. */
+    importArchiveBytes: 200 * 1024 * 1024,
     /** The largest invoice, screenshot or photo accepted, in bytes. */
     attachmentBytes: 10 * 1024 * 1024,
     /** Days after a shop says "delivered to the warehouse" before an order with no parcel is "not yet arrived". */
