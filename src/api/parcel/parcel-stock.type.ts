@@ -10,7 +10,8 @@ import type { ParcelStockMovementKind } from './parcel-stock-movement-kind.enum.
  * (`quantity` 0): they take their share of the parcel's costs all the same, so the business carries only its part.
  */
 export interface ParcelStockReceiptLineRequest {
-    parcelItemId: UUID;
+    /** The order item the parcel holds: with the parcel, it names the parcel's line (a parcel holds an item once). */
+    orderItemId: UUID;
     /** The whole line's weight in grams (all its units). The split is by weight only when every line gives one. */
     weightGrams?: Nullable<number>;
     /** With `basis: manual`: this line's share of the shared costs, basis points; the lines add up to 10000. */
@@ -50,7 +51,6 @@ export interface ParcelSharedCosts {
 
 /** One item's landed cost: what it cost plus its share of the parcel's costs, lari minor units. */
 export interface ParcelLandedCostLine {
-    parcelItemId: UUID;
     orderItemId: UUID;
     orderId: UUID;
     name: string;

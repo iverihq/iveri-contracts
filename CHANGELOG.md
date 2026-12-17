@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## Unreleased — a stock receipt names a parcel's line by its order item
+
+**What changed.** In `@iveri/contracts/parcel`, `ParcelStockReceiptLineRequest.parcelItemId` is now `orderItemId`, and
+`ParcelLandedCostLine` drops `parcelItemId` (it keeps `orderItemId`). A parcel's items carry no id of their own on the
+wire (`ParcelItem` names its `orderItemId`), and a parcel holds an order item once, so the order item names the line.
+
+**Who is affected.** `parcel-api` and the clients building stock receipts (nothing released consumed 0.204.0's shape).
+
+**Moving across.** Send each line's `orderItemId`, as `Parcel.items[].orderItemId` gives it.
+
 ## 0.204.0 — Kvali's reseller books and forwarder tracking
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelMoneyAccount` gains the required `businessId`, and
