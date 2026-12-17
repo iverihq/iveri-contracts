@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## Unreleased — Kvali's reseller books
+## 0.204.0 — Kvali's reseller books and forwarder tracking
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelMoneyAccount` gains the required `businessId`, and
 `ParcelLedgerEntry` the required `businessId`, `saleId`, `saleReturnId` and `expenseId` (all `Nullable<UUID>`).
