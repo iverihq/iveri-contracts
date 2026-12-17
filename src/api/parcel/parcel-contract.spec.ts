@@ -9,6 +9,7 @@ import {
     PARCEL_LIMITS,
     PARCEL_IMPORT_ARCHIVE_ENTRY,
     ParcelFeeBasis,
+    ParcelTariffSource,
     ParcelImportEntity,
     ParcelLinkMethod,
     ParcelOrderStatus,
@@ -58,6 +59,7 @@ describe('parcel contract', () => {
     it('names the zip entry, the fee bases and the file count', () => {
         expect(PARCEL_IMPORT_ARCHIVE_ENTRY).toBe('kvali-import-v1.json');
         expect(Object.values(ParcelFeeBasis)).toEqual(['actual', 'volumetric']);
+        expect(Object.values(ParcelTariffSource)).toEqual(['account', 'catalogue']);
         expect(ParcelImportEntity.FILE).toBe('file');
         expect(PARCEL_LIMITS.importArchiveBytes).toBeGreaterThan(PARCEL_LIMITS.importFileBytes);
     });
