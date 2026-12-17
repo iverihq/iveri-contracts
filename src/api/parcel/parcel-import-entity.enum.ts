@@ -11,4 +11,6 @@ export enum ParcelImportEntity {
     CHARGE = 'charge',
     REFUND = 'refund',
     LEDGER_ENTRY = 'ledger-entry',
+    /** A photo, invoice or declaration attachment a zip upload carried, stored once by its content. */
+    FILE = 'file',
 }

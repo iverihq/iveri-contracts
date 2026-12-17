@@ -69,6 +69,11 @@ export interface ParcelOrder {
     totalPaidLari: ParcelLariValue;
     status: ParcelOrderStatus;
     /**
+     * The shop's own word for the order's state (`ready_for_delivery_home`), kept as it was read; `status` is Kvali's
+     * reading of it. Null when the shop's word was one of Kvali's.
+     */
+    shopStatus: Nullable<string>;
+    /**
      * The country of the shop's storefront the order was bought from, ISO 3166-1 alpha-2 (`GR` for zara.com/gr), or
      * null when nothing says. A shop stays one row; its storefronts differ per order.
      */
@@ -106,6 +111,8 @@ export interface SaveParcelOrderRequest {
     shippingMinor?: Nullable<number>;
     totalPaidMinor: number;
     status: ParcelOrderStatus;
+    /** Left out, an update keeps it. */
+    shopStatus?: Nullable<string>;
     /** ISO 3166-1 alpha-2. Left out, it is kept on an update and derived from the shop account or links on a create. */
     storefrontCountryCode?: Nullable<string>;
     shipToForwarderAccountId?: Nullable<UUID>;

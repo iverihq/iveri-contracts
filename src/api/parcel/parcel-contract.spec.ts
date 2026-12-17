@@ -7,6 +7,9 @@ import {
     PARCEL_IMPORT_FORMAT,
     PARCEL_IMPORT_VERSION,
     PARCEL_LIMITS,
+    PARCEL_IMPORT_ARCHIVE_ENTRY,
+    ParcelFeeBasis,
+    ParcelImportEntity,
     ParcelLinkMethod,
     ParcelOrderStatus,
     ParcelRefusal,
@@ -50,6 +53,13 @@ describe('parcel contract', () => {
         expect(PARCEL_IMPORT_VERSION).toBe(1);
         expect(PARCEL_HOME_CURRENCY).toBe('GEL');
         expect(Object.isFrozen(PARCEL_LIMITS)).toBe(true);
+    });
+
+    it('names the zip entry, the fee bases and the file count', () => {
+        expect(PARCEL_IMPORT_ARCHIVE_ENTRY).toBe('kvali-import-v1.json');
+        expect(Object.values(ParcelFeeBasis)).toEqual(['actual', 'volumetric']);
+        expect(ParcelImportEntity.FILE).toBe('file');
+        expect(PARCEL_LIMITS.importArchiveBytes).toBeGreaterThan(PARCEL_LIMITS.importFileBytes);
     });
 
     it('keeps the catalogue a platform permission no household can hold', () => {

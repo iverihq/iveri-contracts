@@ -11,6 +11,8 @@ import type { Nullable } from '../../type/nil.type.js';
  */
 export const PARCEL_IMPORT_FORMAT = 'parcel-import';
 export const PARCEL_IMPORT_VERSION = 1;
+/** The file's name inside a zip upload that carries its files with it. */
+export const PARCEL_IMPORT_ARCHIVE_ENTRY = 'kvali-import-v1.json';
 
 export type ParcelFileParcelStatus = 'expected' | 'at_warehouse' | 'in_transit' | 'arrived' | 'delivered' | 'lost';
 
@@ -95,7 +97,13 @@ export interface ParcelFileOrder {
     discount: Nullable<number>;
     shipping: Nullable<number>;
     total_paid: number;
-    status: ParcelFileOrderStatus;
+    /**
+     * One of Kvali's words. A shop's own word (`ready_for_delivery_home`) is accepted too: it is kept as `shop_status`
+     * and read as the nearest Kvali status, `placed` when nothing fits, so a new shop word never refuses a file.
+     */
+    status: ParcelFileOrderStatus | (string & {});
+    /** The shop's own word for the order's state, when the file keeps it apart from `status`. */
+    shop_status?: Nullable<string>;
     /**
      * The storefront's country, ISO 3166-1 alpha-2 (`GR` for zara.com/gr). Optional: a file without it still imports, and
      * the country is then read from the shop domain or the shop account's login where they name one.
@@ -144,6 +152,15 @@ export interface ParcelFileParcel {
     warehouse: Nullable<string>;
     status: ParcelFileParcelStatus;
     weight_kg: Nullable<number>;
+    /** The box's volumetric weight. KiwiPost's `dimension_weight` is read as this when it is absent. */
+    volumetric_weight_kg?: Nullable<number>;
+    /**
+     * Which weight the fee was billed by. KiwiPost's `checked_weight` is read when it is absent: a number equal to the
+     * volumetric weight (and not the actual one) means `volumetric`, else `actual`.
+     */
+    billed_by?: Nullable<'actual' | 'volumetric'>;
+    dimension_weight?: Nullable<number>;
+    checked_weight?: Nullable<number | string>;
     flight: Nullable<string>;
     received: Nullable<string>;
     eta: Nullable<string>;
@@ -200,6 +217,9 @@ export interface ParcelImportFileV1 {
     charges: ParcelFileCharge[];
     refunds: ParcelFileRefund[];
     ledger_entries: ParcelFileLedgerEntry[];
-    /** Relative to the file's own location. */
+    /**
+     * Where `photo`, `invoices` and declaration `attachments` paths start, relative to the file's own location. In a
+     * zip upload the paths are read inside the archive, `kvali-import-v1.json` at its root and this relative to it.
+     */
     attachments_base: Nullable<string>;
 }

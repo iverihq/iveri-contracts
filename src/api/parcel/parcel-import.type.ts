@@ -10,7 +10,11 @@ import type { ParcelImportStatus } from './parcel-import-status.enum.js';
 /** A problem in an import file, at a JSON pointer into it (`/orders/12/items/0/qty`). */
 export interface ParcelImportIssue {
     path: string;
-    /** A stable reason a client words: `required`, `unknown-ref`, `unknown-forwarder`, `unknown-warehouse`, … */
+    /**
+     * A stable reason a client words: `required`, `unknown-ref`, `unknown-forwarder`, `unknown-warehouse`, and for a zip
+     * upload `file-missing` (a path the file names is not in the archive), `file-invalid` (not a JPEG, PNG, WebP, GIF
+     * or PDF) and `file-too-large`; …
+     */
     reason: string;
     /** The server's English sentence, for a log or a reason the client does not know. */
     message: string;
@@ -44,7 +48,7 @@ export interface ParcelImportRun {
     fileName: Nullable<string>;
     counts: ParcelImportCount[];
     issues: ParcelImportIssue[];
-    /** Dry runs only: every row the import would create or update. */
+    /** Every row the import created or updated, or on a dry run would. */
     changes: ParcelImportChange[];
     /** Items whose category was guessed, for the person to confirm. */
     guessedCategoryRefs: string[];
