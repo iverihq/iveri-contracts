@@ -41,7 +41,9 @@ import {
     type ChatCall,
     type ChatLastMessagePreview,
     type ChatReactor,
+    type ChatStarredConversation,
     type ChatStarredMessage,
+    type ChatStarredMessagesQuery,
     type ChatPersonCard,
     type OpenServerChatRequest,
     type EmbeddedChatParticipant,
@@ -283,6 +285,15 @@ describe('chat contract', () => {
         const starred: Required<ChatStarredMessage> = {
             conversationId: '5f0c3c1e-2d6f-4c55-9a3e-2b7f0f1a9c11',
             conversationTitle: 'Saturday hike',
+            conversation: {
+                kind: ChatConversationKind.GROUP,
+                title: 'Saturday hike',
+                subtitle: null,
+                avatar: null,
+                other: null,
+                isGroup: true,
+                context: null,
+            },
             messageId: '6a1d4d2f-3e70-4d66-8b4f-3c8f1f2b0d22',
             seq: 12,
             senderName: 'Giorgi',
@@ -296,6 +307,35 @@ describe('chat contract', () => {
 
         expect(Object.keys(starred)).not.toContain('attachments');
         expect(Object.keys(starred)).not.toContain('reactions');
+    });
+
+    it('names a starred entry with the fields an inbox row names it by, and nothing about its messages', () => {
+        // The list leads with the person of a one-to-one, as the inbox does, so it needs what the inbox heading reads.
+        const conversation: Required<ChatStarredConversation> = {
+            kind: ChatConversationKind.CONTEXT,
+            title: 'chat.title.hr-direct',
+            subtitle: null,
+            avatar: null,
+            other: null,
+            isGroup: false,
+            context: { product: 'hr', type: 'direct', id: 'a:b', link: null },
+        };
+
+        expect(Object.keys(conversation).sort()).toEqual([
+            'avatar',
+            'context',
+            'isGroup',
+            'kind',
+            'other',
+            'subtitle',
+            'title',
+        ]);
+    });
+
+    it('narrows the starred list to one product, as the inbox does', () => {
+        const query: Required<ChatStarredMessagesQuery> = { product: 'hr', cursor: 'c', limit: 30 };
+
+        expect(query.product).toBe('hr');
     });
 
     it('gives an embedded participant no way to carry a phone number or an email address', () => {
