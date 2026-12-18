@@ -63,4 +63,8 @@ export enum ParcelRefusal {
     COST_SPLIT_INVALID = 'cost-split-invalid',
     /** A settle-up names one person twice, a non-positive amount, or an account not in lari. */
     SETTLEMENT_INVALID = 'settlement-invalid',
+    /** Every unit of the order's items is already in a parcel: there is nothing left to link by hand. */
+    NOTHING_TO_LINK = 'nothing-to-link',
+    /** The order and the parcel are not tied by hand (a tracking or import link is undone item by item). */
+    NOT_HAND_LINKED = 'not-hand-linked',
 }

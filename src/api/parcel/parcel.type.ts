@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { ParcelFeeBasis } from './parcel-fee-basis.enum.js';
 import type { ParcelLinkMethod } from './parcel-link-method.enum.js';
 import type { ParcelAmount, ParcelMoney } from './parcel-money.type.js';
+import type { ParcelPaidDeclared } from './parcel-paid-declared.type.js';
 import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
 import type { ParcelStatus } from './parcel-status.enum.js';
 import type { ParcelForwarderSync } from './parcel-tracking.type.js';
@@ -51,6 +52,8 @@ export interface ParcelDeclaration {
     lines: Nullable<ParcelDeclarationLine[]>;
     note: Nullable<string>;
     attachmentIds: UUID[];
+    /** What the forwarder's declaration names the parcel by: its tracking, or an order number typed by mistake. */
+    reference: Nullable<string>;
 }
 
 export interface SaveParcelDeclarationRequest {
@@ -64,6 +67,8 @@ export interface SaveParcelDeclarationRequest {
     lines?: Nullable<ParcelDeclarationLine[]>;
     note?: Nullable<string>;
     attachmentIds?: UUID[];
+    /** Left out, kept. */
+    reference?: Nullable<string>;
 }
 
 /** One box with its own tracking number at one forwarder account. */
@@ -98,6 +103,8 @@ export interface Parcel {
     /** The value customs counts for it: the declared value, or the items' price paid when none is declared yet. */
     customsValue: Nullable<ParcelAmount>;
     customsValueIsEstimate: boolean;
+    /** Its declaration beside what its orders say was paid. */
+    paidDeclared: ParcelPaidDeclared;
     /** What the forwarder's tracking says; absent or null while the parcel is not tracked. */
     forwarderSync?: Nullable<ParcelForwarderSync>;
     createdAt: IsoDateTime;
@@ -161,6 +168,8 @@ export interface ParcelListQuery {
     flight?: string;
     declared?: boolean;
     feeUnpaid?: boolean;
+    /** True keeps parcels whose declaration does not agree with what was paid (any finding but matches). */
+    declaredDiffers?: boolean;
     from?: string;
     to?: string;
     q?: string;

@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ParcelAccountAddressSource } from './parcel-account-address-source.enum.js';
 import type { ParcelMoney } from './parcel-money.type.js';
 
 /** Somebody whose name goes on parcels. The customs limit is counted per person. They need not sign in. */
@@ -18,9 +19,34 @@ export interface SaveParcelPersonRequest {
     userId?: Nullable<UUID>;
 }
 
-/** One warehouse address an account was given, line by line as the forwarder shows it, ready for copy buttons. */
+/** One warehouse an account uses, with address lines. */
 export interface ParcelAccountAddress {
     warehouseId: UUID;
+    lines: string[];
+}
+
+/**
+ * The address shown for one of an account's warehouses, line by line with `{room}` and `{name}` filled in: the
+ * household's own for this room when it entered one, else the catalogue's. Kvali prefers household, then verified;
+ * a demo or not-published address is shown as such and `isCopyable` is false until the household enters its own.
+ */
+export interface ParcelAccountAddressView extends ParcelAccountAddress {
+    source: ParcelAccountAddressSource;
+    isCopyable: boolean;
+    /** The household's own lines as entered, placeholders kept, for its edit form; null unless `source` is household. */
+    householdLines: Nullable<string[]>;
+    /** The catalogue's lines for this room, filled in, beside the household's own; null when it has none. */
+    catalogueLines: Nullable<string[]>;
+    /** Where the catalogue's address was read (verified and not-published), and the day. */
+    sourceUrl: Nullable<string>;
+    readOn: Nullable<string>;
+}
+
+/**
+ * The household's own address for one room and warehouse. Lines may carry `{room}` (the account's room code) and
+ * `{name}` (its person's name); at most 20 lines of 300 characters, at least one not blank.
+ */
+export interface SaveParcelAccountAddressRequest {
     lines: string[];
 }
 
@@ -37,7 +63,8 @@ export interface ParcelForwarderAccount {
     loginLabel: Nullable<string>;
     isActive: boolean;
     closedAt: Nullable<IsoDateTime>;
-    addresses: ParcelAccountAddress[];
+    /** One per warehouse the account uses, resolved (see `ParcelAccountAddressView`). */
+    addresses: ParcelAccountAddressView[];
     /**
      * The forwarder's balance for this account, as last entered by hand: the balance of its money account
      * (`moneyAccountId`), where fees paid from it and top-ups are entries.
@@ -54,7 +81,11 @@ export interface SaveParcelForwarderAccountRequest {
     forwarderId: UUID;
     roomCode: string;
     loginLabel?: Nullable<string>;
-    /** Left out to fill every warehouse of the forwarder from its address template. */
+    /**
+     * Which of the forwarder's warehouses the account uses; left out, every one (an update keeps them). Only
+     * `warehouseId` counts: lines are not read here. The household's own address for a warehouse is set with
+     * `PUT forwarder-accounts/:id/addresses/:warehouseId`.
+     */
     addresses?: ParcelAccountAddress[];
     /** Sets the money account's balance to this figure (a correction entry is not written: it is a count). */
     balance?: Nullable<ParcelMoney>;

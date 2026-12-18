@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { ParcelCategorySource } from './parcel-category-source.enum.js';
 import type { ParcelLariValue } from './parcel-money.type.js';
 import type { ParcelOrderStatus } from './parcel-order-status.enum.js';
+import type { ParcelPaidDeclared } from './parcel-paid-declared.type.js';
 import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
 import type { ParcelStatus } from './parcel-status.enum.js';
 
@@ -94,6 +95,8 @@ export interface ParcelOrder {
     isNotYetArrived: boolean;
     /** Where its items are now, from their parcels; empty while none is in a parcel. */
     parcelStatuses: ParcelStatus[];
+    /** What it paid beside its part of its parcels' declarations. */
+    paidDeclared: ParcelPaidDeclared;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -139,6 +142,8 @@ export interface ParcelOrderListQuery {
     minTotalMinor?: number;
     maxTotalMinor?: number;
     notYetArrived?: boolean;
+    /** True keeps orders whose part of their parcels' declarations does not agree with what was paid. */
+    declaredDiffers?: boolean;
     q?: string;
     cursor?: string;
     limit?: number;

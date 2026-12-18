@@ -17,4 +17,12 @@ export const PARCEL_LIMITS = Object.freeze({
     customsNoticePercent: 80,
     /** The shortest tracking that may match another by containment, as the import rules say. */
     trackingContainmentMinLength: 10,
+    /**
+     * Paid and declared values differ when they are further apart than the larger of these: a fixed amount in tetri and
+     * a share of the paid value in basis points (Roma, 2026-12-18: 2 ₾ or 3%).
+     */
+    declaredToleranceLariMinor: 200,
+    declaredToleranceBasisPoints: 300,
+    /** The most candidates a hand-link search answers. */
+    linkCandidatesMax: 50,
 });
