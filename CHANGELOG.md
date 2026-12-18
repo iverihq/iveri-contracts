@@ -2,6 +2,22 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.208.0 — Kvali says where a warehouse address comes from, checks declared against paid, and links by hand
+
+**What changed.** In `@iveri/contracts/parcel`, a catalogue warehouse carries `addressSource`
+(`ParcelWarehouseAddressSource`: `verified`, `not-published`, `demo`), `addressSourceUrl` and `addressReadOn`, also
+optional on `SaveParcelWarehouseRequest`. `ParcelForwarderAccount.addresses` is now `ParcelAccountAddressView[]`
+(filled lines, their `ParcelAccountAddressSource`, `isCopyable`, the household's own lines and the catalogue's), with
+`SaveParcelAccountAddressRequest` for a household's own address. `Parcel` and `ParcelOrder` gain `paidDeclared`
+(`ParcelPaidDeclared`, verdict `ParcelDeclaredCheck`), `ParcelDeclaration` gains `reference`, and
+`PARCEL_LIMITS` the declared tolerance (200 minor lari or 3%). `ParcelLinkMethod` gains `hand`, with
+`ParcelOrderCandidate` and `ParcelParcelCandidate` for the link searches. `ParcelRefusal` gains `nothing-to-link` and
+`not-hand-linked`.
+
+**Who is affected.** A client reading `ParcelForwarderAccount.addresses` as lines must read the view: copy
+`lines` only when `isCopyable`. A client sending addresses in the save-account body now only chooses warehouses; the
+lines are ignored and set through the new address route. Everything else is an addition.
+
 ## 0.207.0 — Kvali reads bank statements and shares costs between people
 
 **What changed.** In `@iveri/contracts/parcel`, bank statement imports (`ParcelBankStatement` and its lines, columns,
