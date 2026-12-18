@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChatAttachment, ChatImage } from './chat-attachment.type.js';
+import type { ChatConversationSummary } from './chat-conversation.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
 import type { ChatRefusal } from './chat-refusal.enum.js';
 
@@ -233,11 +234,25 @@ export interface ChatMessageReactors {
     reactions: ChatReactionPeople[];
 }
 
+/**
+ * What a starred entry needs to name its conversation exactly as the inbox row names it: the other person of a
+ * one-to-one, or of a product's two-person conversation, with the product's title beneath; a group's own title.
+ */
+export type ChatStarredConversation = Pick<
+    ChatConversationSummary,
+    'kind' | 'title' | 'subtitle' | 'avatar' | 'other' | 'isGroup' | 'context'
+>;
+
 /** A message I starred, enough to list it and open its conversation at it. */
 export interface ChatStarredMessage {
     conversationId: UUID;
     /** The conversation's name as a message search hit carries it. */
     conversationTitle: string;
+    /**
+     * The conversation as its inbox row names it, so a list can lead with the person rather than a product's title.
+     * Absent from an older chat-api, where a client falls back to `conversationTitle`.
+     */
+    conversation?: ChatStarredConversation;
     messageId: UUID;
     seq: number;
     /** Null for a system notice, which cannot be starred, so never in practice. */
@@ -262,6 +277,11 @@ export interface ChatStarredMessagePage {
 
 /** `GET /me/starred`. */
 export interface ChatStarredMessagesQuery {
+    /**
+     * Only messages in this product's conversations (`'hr'`, `'social'`), as the inbox narrows with `product`, so a
+     * person who is staff in two products sees each product's stars in its own app. Absent means every conversation.
+     */
+    product?: string;
     cursor?: string;
     /** At most 100. */
     limit?: number;
