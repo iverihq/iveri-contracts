@@ -104,6 +104,10 @@ export interface ParcelLedgerEntry extends ParcelAmount {
      * those categories, for a client to show "60 ₾ of 100 ₾ in Clothes" and to sum.
      */
     categoryShare?: ParcelLedgerCategoryShare;
+    /** The bank statement line attached to this entry, when one is. */
+    bankLineId?: Nullable<UUID>;
+    /** The shared cost this entry belongs to (its own, or its order's), when shared between people. */
+    costSplitId?: Nullable<UUID>;
     createdAt: IsoDateTime;
 }
 
