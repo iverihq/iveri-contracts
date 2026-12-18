@@ -51,4 +51,16 @@ export enum ParcelRefusal {
     RETURN_EXCEEDED = 'return-exceeded',
     /** The money account is not one of this business's. */
     NOT_A_BUSINESS_ACCOUNT = 'not-a-business-account',
+    /** The statement could not be read as CSV or XLSX, or holds no rows. */
+    BANK_FILE_UNREADABLE = 'bank-file-unreadable',
+    /** The columns chosen do not name a date and an amount (or debit and credit) the file holds. */
+    BANK_MAPPING_INVALID = 'bank-mapping-invalid',
+    /** That line is already settled (linked, created or ignored), or was settled on this account before. */
+    BANK_LINE_SETTLED = 'bank-line-settled',
+    /** A ledger entry named is already attached to another statement line. */
+    BANK_ENTRY_TAKEN = 'bank-entry-taken',
+    /** A shared cost's parts do not add up, name a person twice, or the entry cannot be shared (a transfer). */
+    COST_SPLIT_INVALID = 'cost-split-invalid',
+    /** A settle-up names one person twice, a non-positive amount, or an account not in lari. */
+    SETTLEMENT_INVALID = 'settlement-invalid',
 }
