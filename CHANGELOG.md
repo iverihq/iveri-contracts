@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## 0.207.0 — Kvali reads bank statements and shares costs between people
+
+**What changed.** In `@iveri/contracts/parcel`, bank statement imports (`ParcelBankStatement` and its lines, columns,
+presets and states) and shared costs (`ParcelCostSplit`, settlements) are additions. `ParcelLedgerEntry` gains the
+optional `bankLineId` and `costSplitId`. `ParcelRefusal` gains `bank-file-unreadable`, `bank-mapping-invalid`,
+`bank-line-settled`, `bank-entry-taken`, `cost-split-invalid` and `settlement-invalid`.
+
+**Who is affected.** Nobody has to change: the new fields are optional. A client mapping every refusal to a message
+needs the six new reasons.
+
+**Moving across.** Nothing to do.
+
 ## 0.206.0 — a parcel's items go into stock whole or item by item
 
 **What changed.** In `@iveri/contracts/parcel`, `ParcelLandedCostLine` gains the required `receivedQuantity`,
