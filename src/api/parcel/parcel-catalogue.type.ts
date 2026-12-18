@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ParcelShippingMode } from './parcel-shipping-mode.enum.js';
 import type { ParcelShopReadMode } from './parcel-shop-read-mode.enum.js';
+import type { ParcelWarehouseAddressSource } from './parcel-warehouse-address-source.enum.js';
 
 /** Text in every language Kvali speaks, keyed by locale code (`ka`, `en`, `ru`). */
 export type ParcelLocalizedText = Record<string, string>;
@@ -76,7 +77,14 @@ export interface ParcelWarehouse {
     key: string;
     countryCode: string;
     mode: ParcelShippingMode;
+    /** Lines with `{room}` (the account's room code) and `{name}` (its person's name) where the forwarder puts them. */
     addressTemplate: string[];
+    /** Where the address comes from; a demo address is never one to give a shop. */
+    addressSource: ParcelWarehouseAddressSource;
+    /** Where the forwarder publishes it (verified), or says where to find it (not-published); null for a demo. */
+    addressSourceUrl: Nullable<string>;
+    /** The day it was read there, `YYYY-MM-DD`. */
+    addressReadOn: Nullable<string>;
     /** Usual days from the warehouse to Tbilisi, from past parcels; null until there are some. */
     usualDays: Nullable<number>;
 }
@@ -85,6 +93,12 @@ export interface SaveParcelWarehouseRequest {
     countryCode: string;
     mode: ParcelShippingMode;
     addressTemplate: string[];
+    /** Left out: demo on a new warehouse, kept on an update. Verified and not-published need `addressSourceUrl`. */
+    addressSource?: ParcelWarehouseAddressSource;
+    /** Left out, kept on an update; a demo holds none. */
+    addressSourceUrl?: Nullable<string>;
+    /** Left out, kept on an update; a demo holds none. */
+    addressReadOn?: Nullable<string>;
 }
 
 /** Price per kilogram for one warehouse from a date. An account's own tariff overrides the catalogue's. */

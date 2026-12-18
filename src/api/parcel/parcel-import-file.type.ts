@@ -19,7 +19,7 @@ export type ParcelFileParcelStatus = 'expected' | 'at_warehouse' | 'in_transit' 
 export type ParcelFileOrderStatus =
     'placed' | 'shipped' | 'at_warehouse' | 'arrived' | 'delivered' | 'refunded' | 'cancelled' | 'lost';
 
-export type ParcelFileLinkMethod = 'tracking' | 'declaration' | 'suggested' | 'manual';
+export type ParcelFileLinkMethod = 'tracking' | 'declaration' | 'suggested' | 'manual' | 'hand';
 
 export type ParcelFileCategorySource = 'name' | 'declaration' | 'guess' | 'manual';
 
@@ -141,6 +141,8 @@ export interface ParcelFileDeclaration {
     >;
     attachments: string[];
     note?: Nullable<string>;
+    /** What the forwarder's declaration names the parcel by (its tracking, or an order number typed by mistake). */
+    reference?: Nullable<string>;
 }
 
 export interface ParcelFileParcel {

@@ -11,7 +11,10 @@ import {
     ParcelFeeBasis,
     ParcelTariffSource,
     ParcelImportEntity,
+    ParcelAccountAddressSource,
+    ParcelDeclaredCheck,
     ParcelLinkMethod,
+    ParcelWarehouseAddressSource,
     ParcelOrderStatus,
     ParcelRefusal,
     ParcelStatus,
@@ -49,7 +52,7 @@ describe('parcel contract', () => {
 
         expect(parcelValues).toContain('at_warehouse');
         expect(orderValues).toContain('at_warehouse');
-        expect(methods).toEqual(['tracking', 'declaration', 'suggested', 'manual']);
+        expect(methods).toEqual(['tracking', 'declaration', 'suggested', 'manual', 'hand']);
     });
 
     it('names the version-1 file', () => {
@@ -78,6 +81,23 @@ describe('parcel contract', () => {
         expect(new Set(values).size).toBe(values.length);
         for (const value of values) expect(value).toMatch(/^[a-z]+(-[a-z0-9]+)*$/);
     });
+    it('keeps the address, declaration and hand-link wire values', () => {
+        expect(Object.values(ParcelWarehouseAddressSource)).toEqual(['verified', 'not-published', 'demo']);
+        expect(Object.values(ParcelAccountAddressSource)).toEqual(['household', 'verified', 'not-published', 'demo']);
+        expect(Object.values(ParcelDeclaredCheck)).toEqual([
+            'matches',
+            'differs',
+            'wrong-currency',
+            'reference-is-order-number',
+            'rate-pending',
+            'nothing-to-compare',
+        ]);
+        expect(ParcelRefusal.NOTHING_TO_LINK).toBe('nothing-to-link');
+        expect(ParcelRefusal.NOT_HAND_LINKED).toBe('not-hand-linked');
+        expect(PARCEL_LIMITS.declaredToleranceLariMinor).toBe(200);
+        expect(PARCEL_LIMITS.declaredToleranceBasisPoints).toBe(300);
+    });
+
     it('keeps the tracking wire values', () => {
         expect(Object.values(ParcelTrackedField)).toEqual([
             'status',
