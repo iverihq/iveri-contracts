@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { IveriProduct } from '../platform/iveri-product.enum.js';
 
 import type { BillingInvoiceStatus } from './billing-invoice-status.enum.js';
+import type { UsageInvoiceLineKind } from './usage-invoice-line-kind.enum.js';
 
 /**
  * A plan's limits for one calendar month in UTC: a metric's name to the most the plan allows, or null for no limit. A
@@ -76,12 +77,39 @@ export interface UsageHistory {
     months: UsageMonth[];
 }
 
+/** The plan line of an invoice built from usage: the plan's name as it was when the invoice was issued. */
+export interface UsageInvoicePlanItem {
+    kind: UsageInvoiceLineKind.PLAN;
+    planName: string;
+}
+
+/**
+ * A metric line of an invoice built from usage: the metric's name, what was used in the invoice's period and what the
+ * plan allowed then, null for no limit.
+ */
+export interface UsageInvoiceMetricItem {
+    kind: UsageInvoiceLineKind.METRIC;
+    metric: string;
+    used: number;
+    limit: Nullable<number>;
+}
+
+/** What a line stands for, for a client to write in its reader's language. */
+export type UsageInvoiceLineItem = UsageInvoicePlanItem | UsageInvoiceMetricItem;
+
 /** One line of an invoice, as it was when the invoice was issued. */
 export interface UsageInvoiceLine {
+    /** Billing's own English wording of the line. A client shows it only for a line whose `item` it cannot word. */
     description: string;
     quantity: number;
     unitAmountMinor: number;
     amountMinor: number;
+    /**
+     * What the line stands for, so a client words it in its own catalogue; null on a line made by hand. Optional
+     * because a billing older than this field, and a product relaying invoices it read from one, send none: a client
+     * treats absent as null and shows `description`.
+     */
+    item?: Nullable<UsageInvoiceLineItem>;
 }
 
 /**
