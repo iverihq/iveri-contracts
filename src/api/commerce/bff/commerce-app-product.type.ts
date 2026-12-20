@@ -15,6 +15,8 @@ export interface CommerceAppProduct {
     description: Nullable<string>;
     currency: string;
     fromPriceMinor: number;
+    /** The "was" price of the form `fromPriceMinor` comes from; null unless above it. */
+    fromCompareAtPriceMinor: Nullable<number>;
     inStock: boolean;
     images: CommerceAppImage[];
     variants: CommerceAppVariant[];

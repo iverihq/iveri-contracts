@@ -1,5 +1,6 @@
 export * from './bff/index.js';
 export * from './commerce-refusal.enum.js';
+export * from './discount-code-limits.constant.js';
 export * from './merchant-product-review.type.js';
 export * from './merchant-product-reviews-page.type.js';
 export * from './product-review-limits.constant.js';

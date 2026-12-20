@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
     COMMERCE_APP_SHELF_MAX_SLUGS,
     CommerceAppViewGap,
+    DISCOUNT_CODE_MAX_LENGTH,
+    DISCOUNT_CODE_PATTERN,
     CommerceRefusal,
     PRODUCT_REVIEW_BODY_MAX_LENGTH,
     PRODUCT_REVIEW_MAX_RATING,
@@ -34,6 +36,12 @@ describe('commerce contract', () => {
             'refund-failed',
             'refund-pending',
             'review-not-purchased',
+            'discount-code-invalid',
+            'discount-code-expired',
+            'discount-code-used-up',
+            'discount-code-already-used',
+            'discount-code-below-minimum',
+            'discount-code-taken',
         ]);
     });
 
@@ -41,6 +49,13 @@ describe('commerce contract', () => {
         expect([PRODUCT_REVIEW_MIN_RATING, PRODUCT_REVIEW_MAX_RATING]).toEqual([1, 5]);
         expect(PRODUCT_REVIEW_BODY_MAX_LENGTH).toBe(2000);
         expect(PRODUCT_REVIEW_REPLY_MAX_LENGTH).toBe(2000);
+    });
+
+    it('bounds a discount code as commerce-api stores it', () => {
+        expect(DISCOUNT_CODE_MAX_LENGTH).toBe(40);
+        expect(DISCOUNT_CODE_PATTERN.test('SUMMER-10')).toBe(true);
+        expect(DISCOUNT_CODE_PATTERN.test('summer10')).toBe(false);
+        expect(DISCOUNT_CODE_PATTERN.test('A B')).toBe(false);
     });
 
     it("keeps the gaps a commerce-app view part can carry, and the shelf's cap at the saved list's", () => {
