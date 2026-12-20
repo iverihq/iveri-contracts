@@ -38,6 +38,7 @@ import {
     ChatReportTarget,
     ChatRefusal,
     ChatUsageMetric,
+    ChatGroupAddPolicy,
     type ChatCall,
     type ChatLastMessagePreview,
     type ChatReactor,
@@ -65,6 +66,11 @@ describe('chat contract', () => {
         expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
         expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
         expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
+    });
+
+    it('keeps the group-add choices a person stores in their settings', () => {
+        // Stored on every person's row and sent back in their settings; renaming one reads every saved choice as unknown.
+        expect(Object.values(ChatGroupAddPolicy)).toEqual(['everyone', 'contacts']);
     });
 
     it('names a call in the history from my side of it', () => {
