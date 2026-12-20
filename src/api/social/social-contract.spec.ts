@@ -17,6 +17,7 @@ import {
     SocialVideoState,
     SocialWebViewGap,
     type CreateSocialPostRequest,
+    type SaveSocialPostRequest,
     type UpdateSocialPostRequest,
 } from './index.js';
 
@@ -94,6 +95,17 @@ describe('social contract', () => {
     it('keeps the limits on hidden words', () => {
         expect(SOCIAL_LIMITS.HIDDEN_WORDS_MAX).toBe(50);
         expect(SOCIAL_LIMITS.HIDDEN_WORD_MAX).toBe(40);
+    });
+
+    it('keeps saved collections, their refusals and limits, and the words search', () => {
+        const move: SaveSocialPostRequest = { collectionId: null };
+
+        expect(move.collectionId).toBeNull();
+        expect(Object.values(SocialRefusal)).toEqual(
+            expect.arrayContaining(['collection-limit', 'collection-name-taken']),
+        );
+        expect([SOCIAL_LIMITS.SAVED_COLLECTIONS_MAX, SOCIAL_LIMITS.SAVED_COLLECTION_NAME_MAX]).toEqual([50, 40]);
+        expect([SOCIAL_LIMITS.POST_SEARCH_MIN, SOCIAL_LIMITS.POST_SEARCH_MAX]).toEqual([3, 60]);
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {
