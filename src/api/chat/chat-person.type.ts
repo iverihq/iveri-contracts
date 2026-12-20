@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChatImage } from './chat-attachment.type.js';
+import type { ChatGroupAddPolicy } from './chat-group-add-policy.enum.js';
 import type { ChatPersonStatus } from './chat-person-status.enum.js';
 
 /** Somebody as another person sees them. Nothing here is an email address or a phone number. */
@@ -28,6 +29,8 @@ export interface ChatSettings {
     showLastActive: boolean;
     /** Whether my read state is shown in one-to-one conversations. */
     sendReadReceipts: boolean;
+    /** Who may put me straight into a group; anybody else's group reaches me as a request. */
+    groupAdds: ChatGroupAddPolicy;
 }
 
 /** The signed-in person's own profile. */
