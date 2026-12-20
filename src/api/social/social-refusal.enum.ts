@@ -41,6 +41,10 @@ export enum SocialRefusal {
     COMMENTS_LIMITED = 'comments-limited',
     /** A profile already has as many pinned posts as it may; one has to be unpinned first. */
     PIN_LIMIT = 'pin-limit',
+    /** A member already has as many saved collections as they may; one has to go first. */
+    COLLECTION_LIMIT = 'collection-limit',
+    /** This member already has a collection by that name, ignoring case. */
+    COLLECTION_NAME_TAKEN = 'collection-name-taken',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',
     CANNOT_MESSAGE = 'cannot-message',
     /** Messages are held by Baasi, which this deployment cannot reach or is not configured for. */

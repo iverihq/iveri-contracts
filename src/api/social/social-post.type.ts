@@ -42,6 +42,8 @@ export interface SocialPost {
     commentCount: number;
     viewerLiked: boolean;
     viewerSaved: boolean;
+    /** The reader's own collection this post is saved in; null when it is not saved or in none. */
+    viewerSavedCollectionId: Nullable<UUID>;
     isOwn: boolean;
     createdAt: IsoDateTime;
     editedAt: Nullable<IsoDateTime>;

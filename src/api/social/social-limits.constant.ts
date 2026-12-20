@@ -30,6 +30,12 @@ export const SOCIAL_LIMITS = {
     /** Words or phrases one member may hide from comments on their posts. */
     HIDDEN_WORDS_MAX: 50,
     HIDDEN_WORD_MAX: 40,
+    /** Collections one member may sort their saved posts into. */
+    SAVED_COLLECTIONS_MAX: 50,
+    SAVED_COLLECTION_NAME_MAX: 40,
+    /** The fewest characters a search of the words in posts looks for. */
+    POST_SEARCH_MIN: 3,
+    POST_SEARCH_MAX: 60,
     MINIMUM_AGE: 16,
 } as const;
 
