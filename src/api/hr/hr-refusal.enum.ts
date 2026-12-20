@@ -113,6 +113,20 @@ export enum HrRefusal {
     /** The role is not taking applications. */
     OPENING_CLOSED = 'opening-closed',
 
+    // Bank account changes
+
+    /** A change of bank account is already waiting for HR; it is decided or withdrawn first. */
+    BANK_CHANGE_PENDING = 'bank-change-pending',
+    /** That is not a valid IBAN. */
+    IBAN_INVALID = 'iban-invalid',
+    /** Pay already goes to that account. */
+    IBAN_UNCHANGED = 'iban-unchanged',
+
+    // Rota
+
+    /** The person no longer works here, or will not yet, on that day. */
+    NOT_ON_ROTA = 'not-on-rota',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */

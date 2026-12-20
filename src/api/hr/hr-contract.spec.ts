@@ -4,6 +4,7 @@ import { UserPermission } from '../../enum/index.js';
 
 import {
     HrApplicationSource,
+    HrBankChangeStatus,
     HrEmploymentStatus,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
@@ -39,6 +40,12 @@ describe('hr contract', () => {
         expect(HrRefusal.TIME_OFF_OVERLAP).toBe('time-off-overlap');
         expect(HrRefusal.ALREADY_DECIDED).toBe('already-decided');
         expect(HrRefusal.WITHDRAWN).toBe('withdrawn');
+    });
+
+    it('keeps the bank change statuses and their refusals', () => {
+        expect(Object.values(HrBankChangeStatus)).toEqual(['pending', 'approved', 'declined', 'withdrawn']);
+        expect(HrRefusal.BANK_CHANGE_PENDING).toBe('bank-change-pending');
+        expect(HrRefusal.IBAN_INVALID).toBe('iban-invalid');
     });
 
     it('keeps the work place wire values', () => {
