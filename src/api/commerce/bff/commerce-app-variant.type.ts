@@ -1,3 +1,4 @@
+import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 
 /**
@@ -9,5 +10,7 @@ export interface CommerceAppVariant {
     name: string;
     options: Record<string, string>;
     priceMinor: number;
+    /** The price the shop says it was before a sale, shown struck through; null unless above `priceMinor`. */
+    compareAtPriceMinor: Nullable<number>;
     inStock: boolean;
 }

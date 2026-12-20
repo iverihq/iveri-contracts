@@ -2,9 +2,11 @@
  * A Commerce refusal a person can act on, sent as `details.reason` so a client says it in the reader's language rather
  * than showing the API's English.
  *
- * Two audiences read these. The first six, and `review-not-purchased`, reach a shopper through `commerce-storefront-api`, which passes on the reason
- * and nothing else; the rest are the merchant's, in the panel. **A detail named here is the merchant's**: the shopfront
- * never forwards one, because `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish.
+ * Two audiences read these. The first six, `review-not-purchased` and the five `discount-code-*` refusals a checkout
+ * meets reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
+ * merchant's, in the panel. **A detail named here is the merchant's**: the shopfront never forwards one, because
+ * `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish. The one exception is
+ * `discount-code-below-minimum`'s minimum, which the shop states on the code itself.
  */
 export enum CommerceRefusal {
     /** Not enough stock for a line; `details.quantityAvailable` says how many could be sold (merchant only). */
@@ -52,4 +54,19 @@ export enum CommerceRefusal {
     REFUND_PENDING = 'refund-pending',
     /** Only a shopper with a delivered order holding the product may review it. */
     REVIEW_NOT_PURCHASED = 'review-not-purchased',
+    /** No discount code of this shop matches, or it is switched off, or it is for another currency than the order. */
+    DISCOUNT_CODE_INVALID = 'discount-code-invalid',
+    /** The code exists but is not valid today: it has not started or it has ended. */
+    DISCOUNT_CODE_EXPIRED = 'discount-code-expired',
+    /** The code has been used as many times as the shop allows. */
+    DISCOUNT_CODE_USED_UP = 'discount-code-used-up',
+    /** The code may be used once per shopper, and this shopper already used it. */
+    DISCOUNT_CODE_ALREADY_USED = 'discount-code-already-used',
+    /**
+     * The goods do not reach the code's minimum; `details.minGoodsMinor` and `details.currency` say what it is. The
+     * shopfront forwards those two, because the shop publishes them with the code.
+     */
+    DISCOUNT_CODE_BELOW_MINIMUM = 'discount-code-below-minimum',
+    /** The shop already has a discount code with that text (merchant only). */
+    DISCOUNT_CODE_TAKEN = 'discount-code-taken',
 }
