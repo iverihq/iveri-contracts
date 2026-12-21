@@ -12,4 +12,6 @@ export enum SocialActivityKind {
     MODERATION_NOTICE = 'moderation-notice',
     /** The member's own poll has closed. Only its author is told, once. */
     POLL_CLOSED = 'poll-closed',
+    /** Somebody whose posts the member asked to be told about has posted. One line per post. */
+    MEMBER_POSTED = 'member-posted',
 }

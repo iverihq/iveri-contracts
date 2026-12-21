@@ -7,6 +7,8 @@ export const SOCIAL_LIMITS = {
     WEBSITE_MAX: 300,
     CAPTION_MAX: 2200,
     COMMENT_MAX: 1000,
+    /** How long its writer may correct a comment after sending it. */
+    COMMENT_EDIT_MINUTES: 15,
     STORY_CAPTION_MAX: 200,
     ALT_TEXT_MAX: 500,
     POST_IMAGES_MAX: 10,

@@ -63,6 +63,16 @@ describe('social contract', () => {
         expect(Object.values(SocialPollOutcome)).toEqual(['leader', 'tie', 'no-votes']);
     });
 
+    it('keeps the line for somebody who posted, and what being told needs', () => {
+        expect(Object.values(SocialActivityKind)).toContain('member-posted');
+        expect(Object.values(SocialRefusal)).toContain('not-following');
+    });
+
+    it('keeps how long a comment may be corrected, and the refusal after it', () => {
+        expect(SOCIAL_LIMITS.COMMENT_EDIT_MINUTES).toBe(15);
+        expect(Object.values(SocialRefusal)).toContain('comment-edit-closed');
+    });
+
     it('keeps the video states', () => {
         expect(Object.values(SocialVideoState)).toEqual(['processing', 'ready', 'failed']);
     });
