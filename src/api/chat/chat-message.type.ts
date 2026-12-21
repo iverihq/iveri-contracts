@@ -240,7 +240,7 @@ export interface ChatMessageReactors {
  */
 export type ChatStarredConversation = Pick<
     ChatConversationSummary,
-    'kind' | 'title' | 'subtitle' | 'avatar' | 'other' | 'isGroup' | 'context'
+    'kind' | 'title' | 'subtitle' | 'avatar' | 'other' | 'isGroup' | 'isSelf' | 'context'
 >;
 
 /** A message I starred, enough to list it and open its conversation at it. */

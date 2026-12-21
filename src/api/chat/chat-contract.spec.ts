@@ -43,7 +43,9 @@ import {
     ChatScheduleRefusal,
     CHAT_SCHEDULED_MESSAGES_PER_CONVERSATION,
     CHAT_SCHEDULED_MESSAGE_MAX_DAYS,
+    type AcceptChatInvitationResponse,
     type ChatCall,
+    type ChatJoinRequest,
     type ChatLastMessagePreview,
     type ChatReactor,
     type ChatStarredConversation,
@@ -341,6 +343,7 @@ describe('chat contract', () => {
             avatar: null,
             other: null,
             isGroup: false,
+            isSelf: false,
             context: { product: 'hr', type: 'direct', id: 'a:b', link: null },
         };
 
@@ -348,11 +351,27 @@ describe('chat contract', () => {
             'avatar',
             'context',
             'isGroup',
+            'isSelf',
             'kind',
             'other',
             'subtitle',
             'title',
         ]);
+    });
+
+    it('answers an accepted invitation with no conversation while the group has yet to let me in', () => {
+        // A client that opens the conversation it was given has to see there is none yet, so null is part of the type.
+        const waiting: AcceptChatInvitationResponse = { conversationId: null };
+
+        expect(waiting.conversationId).toBeNull();
+    });
+
+    it('names somebody waiting to join a group by their card and when they asked, and nothing else', () => {
+        const asked: Omit<ChatJoinRequest, 'person'> = { askedAt: '2026-12-22T09:00:00.000Z' };
+        const keys: readonly (keyof ChatJoinRequest)[] = ['askedAt', 'person'];
+
+        expect(Object.keys(asked)).toEqual(['askedAt']);
+        expect(keys).toHaveLength(2);
     });
 
     it('narrows the starred list to one product, as the inbox does', () => {
