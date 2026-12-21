@@ -68,6 +68,16 @@ export interface ChatConversationSummary {
      * its own title and never under one member's name, however many people are in it.
      */
     isGroup: boolean;
+    /**
+     * My notes to myself: a one-to-one conversation with nobody else in it, so `other` is null and a client draws it
+     * under its own words for it. Absent from a chat-api older than notes, which has none.
+     */
+    isSelf?: boolean;
+    /**
+     * How many people are waiting for a group's owner or admin to let them in, told only to its owners and admins.
+     * Zero for everybody else; absent from a chat-api older than join requests.
+     */
+    joinRequestCount?: number;
     context: Nullable<ChatContext>;
     memberCount: number;
     lastMessage: Nullable<ChatLastMessagePreview>;
@@ -139,6 +149,11 @@ export interface ChatConversation extends ChatConversationSummary {
     inviteCode: Nullable<string>;
     /** What a group is for, written by its owners and admins. Null when nobody wrote one, and outside groups. */
     description: Nullable<string>;
+    /**
+     * Whether somebody who opens a group's invitation link waits for its owner or an admin to let them in. Absent from
+     * a chat-api older than join requests, where a link always joins.
+     */
+    joinApproval?: boolean;
     /** The pinned messages I can see, the latest pinned first, at most `CHAT_PINNED_MESSAGE_LIMIT`. */
     pinnedMessages: ChatPinnedMessage[];
     /** Whether I may pin and unpin messages here: a group's owners and admins, anybody who may send elsewhere. */
@@ -177,6 +192,14 @@ export interface UpdateGroupChatRequest {
     /** `null` or an empty text removes it. At most `CHAT_GROUP_DESCRIPTION_MAX_LENGTH` characters. */
     description?: Nullable<string>;
     onlyAdminsCanSend?: boolean;
+    /** Turning it off leaves the people already waiting where they are, to be let in or turned down. */
+    joinApproval?: boolean;
+}
+
+/** Somebody who opened a group's invitation link and waits to be let in, as its owners and admins see them. */
+export interface ChatJoinRequest {
+    person: ChatPersonCard;
+    askedAt: IsoDateTime;
 }
 
 /** Exactly one of the two lists, as with {@link StartDirectChatRequest}. */

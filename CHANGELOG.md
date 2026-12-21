@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.220.0 — accepting a group's invitation may mean waiting
+
+**What changed.** In `@iveri/contracts/chat`, `AcceptChatInvitationResponse.conversationId` is null when the group's
+owners and admins let people in one by one and have not answered yet. `ChatDataExport` gains `joinRequests`. The other
+additions (`isSelf`, `joinApproval`, `joinRequestCount`, `needsApproval`, `isWaiting`) are optional.
+
+**Who is affected.** A client that opens the conversation an accepted invitation names must handle null: say that the
+person has asked and is waiting. A fixture that builds a whole `ChatDataExport` needs the new list.
+
 ## 0.208.0 — Kvali says where a warehouse address comes from, checks declared against paid, and links by hand
 
 **What changed.** In `@iveri/contracts/parcel`, a catalogue warehouse carries `addressSource`

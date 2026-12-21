@@ -34,6 +34,12 @@ export interface ChatDataExportStar {
     starredAt: IsoDateTime;
 }
 
+/** A group I asked to join and am still waiting for. */
+export interface ChatDataExportJoinRequest {
+    groupTitle: Nullable<string>;
+    askedAt: IsoDateTime;
+}
+
 /**
  * `GET /me/export`: everything Baasi holds about me, as I download it from my settings. What other people wrote is
  * theirs and is left out, as it is from an outside app's export of one of its users; the conversations I am or was in
@@ -48,6 +54,7 @@ export interface ChatDataExport {
     reactions: ChatAppUserExportReaction[];
     starred: ChatDataExportStar[];
     scheduledMessages: ChatAppUserExportScheduledMessage[];
+    joinRequests: ChatDataExportJoinRequest[];
     devices: ChatAppUserExportDevice[];
     exportedAt: IsoDateTime;
 }

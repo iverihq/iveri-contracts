@@ -28,10 +28,15 @@ export interface ChatInvitationPreview {
     /** A group's invitation names it. */
     groupTitle: Nullable<string>;
     memberCount: Nullable<number>;
+    /** A group's owners and admins let people in one by one: accepting asks them. Absent reads as false. */
+    needsApproval?: boolean;
+    /** I asked to join this group and nobody has answered yet. Absent reads as false. */
+    isWaiting?: boolean;
 }
 
 export interface AcceptChatInvitationResponse {
-    conversationId: UUID;
+    /** Null when the group's owners and admins have to let me in first: I have asked, and I am waiting. */
+    conversationId: Nullable<UUID>;
 }
 
 export interface ChatMessageSearchHit {
