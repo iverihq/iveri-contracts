@@ -15,6 +15,7 @@ export * from './social-member-status.enum.js';
 export * from './social-member.type.js';
 export * from './social-moderation-reason.enum.js';
 export * from './social-moderation.type.js';
+export * from './social-muted-word.type.js';
 export * from './social-poll-outcome.enum.js';
 export * from './social-poll.type.js';
 export * from './social-post.type.js';

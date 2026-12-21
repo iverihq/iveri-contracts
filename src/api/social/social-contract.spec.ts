@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     SOCIAL_HANDLE_PATTERN,
     SOCIAL_LIMITS,
+    SOCIAL_MUTED_WORD_DAYS,
     SocialActivityKind,
     SocialAppViewGap,
     SocialCaseDecision,
@@ -17,6 +18,7 @@ import {
     SocialVideoState,
     SocialWebViewGap,
     type CreateSocialPostRequest,
+    type MuteSocialWordRequest,
     type SaveSocialPostRequest,
     type UpdateSocialPostRequest,
 } from './index.js';
@@ -106,6 +108,16 @@ describe('social contract', () => {
         );
         expect([SOCIAL_LIMITS.SAVED_COLLECTIONS_MAX, SOCIAL_LIMITS.SAVED_COLLECTION_NAME_MAX]).toEqual([50, 40]);
         expect([SOCIAL_LIMITS.POST_SEARCH_MIN, SOCIAL_LIMITS.POST_SEARCH_MAX]).toEqual([3, 60]);
+    });
+
+    it('keeps muted words, their refusal and limits, and how many suggestions a writer is offered', () => {
+        const forAWeek: MuteSocialWordRequest = { word: 'football', days: 7 };
+
+        expect(forAWeek.days).toBe(7);
+        expect(Object.values(SocialRefusal)).toContain('muted-word-limit');
+        expect([SOCIAL_LIMITS.MUTED_WORDS_MAX, SOCIAL_LIMITS.MUTED_WORD_MAX]).toEqual([50, 40]);
+        expect(Math.max(...SOCIAL_MUTED_WORD_DAYS)).toBeLessThanOrEqual(SOCIAL_LIMITS.MUTED_WORD_DAYS_MAX);
+        expect(SOCIAL_LIMITS.COMPOSE_SUGGESTIONS_MAX).toBe(6);
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {

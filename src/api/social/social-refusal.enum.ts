@@ -45,6 +45,8 @@ export enum SocialRefusal {
     COLLECTION_LIMIT = 'collection-limit',
     /** This member already has a collection by that name, ignoring case. */
     COLLECTION_NAME_TAKEN = 'collection-name-taken',
+    /** A member already has as many muted words as they may; one has to go first. */
+    MUTED_WORD_LIMIT = 'muted-word-limit',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',
     CANNOT_MESSAGE = 'cannot-message',
     /** Messages are held by Baasi, which this deployment cannot reach or is not configured for. */

@@ -30,14 +30,23 @@ export const SOCIAL_LIMITS = {
     /** Words or phrases one member may hide from comments on their posts. */
     HIDDEN_WORDS_MAX: 50,
     HIDDEN_WORD_MAX: 40,
+    /** Words or phrases one member may keep out of their Yard and Around. */
+    MUTED_WORDS_MAX: 50,
+    MUTED_WORD_MAX: 40,
+    MUTED_WORD_DAYS_MAX: 365,
     /** Collections one member may sort their saved posts into. */
     SAVED_COLLECTIONS_MAX: 50,
     SAVED_COLLECTION_NAME_MAX: 40,
     /** The fewest characters a search of the words in posts looks for. */
     POST_SEARCH_MIN: 3,
     POST_SEARCH_MAX: 60,
+    /** People, or tags, suggested at once while somebody writes `@` or `#`. */
+    COMPOSE_SUGGESTIONS_MAX: 6,
     MINIMUM_AGE: 16,
 } as const;
+
+/** For how many days a word can be muted, as the clients offer it beside "until I remove it". */
+export const SOCIAL_MUTED_WORD_DAYS = [1, 7, 30] as const;
 
 /** The characters a handle may use, in the form they are stored. */
 export const SOCIAL_HANDLE_PATTERN = /^[a-z0-9](?:[a-z0-9._]*[a-z0-9])?$/;
