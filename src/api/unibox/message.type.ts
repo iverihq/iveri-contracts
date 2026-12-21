@@ -63,6 +63,9 @@ export interface Message {
      */
     systemNote: Nullable<UniboxSystemNote>;
 
+    /** The colleagues a note mentions, as identity user ids a client names. Empty on everything but an agent's note. */
+    mentionedUserIds: UUID[];
+
     attachments: MessageAttachment[];
 
     status: MessageStatus;
@@ -174,4 +177,10 @@ export type ResendMessageResponse = Message;
  */
 export interface AddNoteBody {
     text: string;
+
+    /**
+     * Colleagues the note is for: people `GET /agents` names (`mention-not-agent` otherwise). They find the conversation
+     * under `mentionsMe`. The writer's own id is ignored.
+     */
+    mentionedUserIds?: Nullable<UUID[]>;
 }

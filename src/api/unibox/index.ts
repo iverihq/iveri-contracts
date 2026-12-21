@@ -6,6 +6,7 @@ export * from './canned-reply.type.js';
 export * from './channel-platform.enum.js';
 export * from './channel.type.js';
 export * from './contact.type.js';
+export * from './conversation-label.type.js';
 export * from './conversation-status.enum.js';
 export * from './conversation.type.js';
 export * from './message-author-type.enum.js';

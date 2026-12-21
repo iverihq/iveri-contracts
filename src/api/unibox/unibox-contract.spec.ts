@@ -27,6 +27,10 @@ describe('unibox contract', () => {
             'handed-over',
             'original-still-sending',
             'ai-unavailable',
+            'label-name-taken',
+            'label-limit-reached',
+            'conversation-label-limit-reached',
+            'mention-not-agent',
         ]);
     });
 
