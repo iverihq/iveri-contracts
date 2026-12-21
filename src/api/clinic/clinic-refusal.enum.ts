@@ -80,4 +80,15 @@ export enum ClinicRefusal {
      * Reception can still book them.
      */
     BOOKING_PAUSED = 'booking-paused',
+    /** The client already has as many requests for an earlier time waiting as allowed; `details.limit` says how many. */
+    WAITLIST_FULL = 'waitlist-full',
+    /** The client is already waiting for this treatment at this branch. */
+    ALREADY_WAITING = 'already-waiting',
+    /** The request for an earlier time is no longer waiting (booked, closed, withdrawn or past its days). */
+    WAITLIST_NOT_WAITING = 'waitlist-not-waiting',
+    /**
+     * The visit is not one a client can say they are late for now: it is not booked, or it starts more than
+     * `CLINIC_LATE_NOTICE_HOURS_BEFORE` hours away or began more than `CLINIC_LATE_NOTICE_MINUTES_AFTER` minutes ago.
+     */
+    LATE_NOTICE_CLOSED = 'late-notice-closed',
 }

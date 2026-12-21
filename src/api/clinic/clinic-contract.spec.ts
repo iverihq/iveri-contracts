@@ -15,6 +15,14 @@ import {
     ClinicOnlineRefundStatus,
     ClinicRefusal,
     ClinicResourceStatus,
+    ClinicWaitlistStatus,
+    ClinicWaitlistTimeOfDay,
+    CLINIC_LATE_MINUTES_CHOICES,
+    CLINIC_LATE_NOTICE_HOURS_BEFORE,
+    CLINIC_LATE_NOTICE_MINUTES_AFTER,
+    CLINIC_WAITLIST_MAX_OPEN_PER_CLIENT,
+    CLINIC_WAITLIST_MAX_SPAN_DAYS,
+    CLINIC_WAITLIST_NOTE_MAX_LENGTH,
 } from './index.js';
 
 describe('clinic contract', () => {
@@ -88,6 +96,10 @@ describe('clinic contract', () => {
             'picture-unreadable',
             'branch-closed',
             'booking-paused',
+            'waitlist-full',
+            'already-waiting',
+            'waitlist-not-waiting',
+            'late-notice-closed',
         ]);
     });
 
@@ -98,5 +110,19 @@ describe('clinic contract', () => {
     it('keeps the clinical record wire values', () => {
         expect(Object.values(ClinicRecordMethod)).toEqual(['online', 'in-clinic']);
         expect(Object.values(ClinicRecordAccessAction)).toEqual(['visit', 'client']);
+    });
+
+    it('keeps the waiting list wire values and limits', () => {
+        expect(Object.values(ClinicWaitlistStatus)).toEqual(['waiting', 'booked', 'expired', 'closed', 'withdrawn']);
+        expect(Object.values(ClinicWaitlistTimeOfDay)).toEqual(['any', 'morning', 'afternoon', 'evening']);
+        expect(CLINIC_WAITLIST_MAX_OPEN_PER_CLIENT).toBe(3);
+        expect(CLINIC_WAITLIST_MAX_SPAN_DAYS).toBe(14);
+        expect(CLINIC_WAITLIST_NOTE_MAX_LENGTH).toBe(300);
+    });
+
+    it('keeps the late notice choices and window', () => {
+        expect(CLINIC_LATE_MINUTES_CHOICES).toEqual([5, 10, 15, 20, 30]);
+        expect(CLINIC_LATE_NOTICE_HOURS_BEFORE).toBe(3);
+        expect(CLINIC_LATE_NOTICE_MINUTES_AFTER).toBe(30);
     });
 });
