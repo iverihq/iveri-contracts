@@ -7,6 +7,7 @@ import type {
     ChatAppUserExportDevice,
     ChatAppUserExportMessage,
     ChatAppUserExportReaction,
+    ChatAppUserExportScheduledMessage,
 } from './chat-app.type.js';
 import type { ChatProfile } from './chat-person.type.js';
 
@@ -46,6 +47,7 @@ export interface ChatDataExport {
     messages: ChatAppUserExportMessage[];
     reactions: ChatAppUserExportReaction[];
     starred: ChatDataExportStar[];
+    scheduledMessages: ChatAppUserExportScheduledMessage[];
     devices: ChatAppUserExportDevice[];
     exportedAt: IsoDateTime;
 }

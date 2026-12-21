@@ -31,6 +31,12 @@ export const CHAT_POLL_MIN_OPTIONS = 2;
 /** The most answers a poll offers. */
 export const CHAT_POLL_MAX_OPTIONS = 10;
 
+/** How many messages one person can have waiting to go out in one conversation. */
+export const CHAT_SCHEDULED_MESSAGES_PER_CONVERSATION = 20;
+
+/** How far ahead a message can be scheduled, in days. */
+export const CHAT_SCHEDULED_MESSAGE_MAX_DAYS = 365;
+
 /** How long after sending a message its author may still change it. */
 export const CHAT_EDIT_WINDOW_HOURS = 48;
 

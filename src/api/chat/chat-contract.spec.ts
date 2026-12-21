@@ -39,6 +39,10 @@ import {
     ChatRefusal,
     ChatUsageMetric,
     ChatGroupAddPolicy,
+    ChatScheduledMessageStatus,
+    ChatScheduleRefusal,
+    CHAT_SCHEDULED_MESSAGES_PER_CONVERSATION,
+    CHAT_SCHEDULED_MESSAGE_MAX_DAYS,
     type ChatCall,
     type ChatLastMessagePreview,
     type ChatReactor,
@@ -71,6 +75,19 @@ describe('chat contract', () => {
     it('keeps the group-add choices a person stores in their settings', () => {
         // Stored on every person's row and sent back in their settings; renaming one reads every saved choice as unknown.
         expect(Object.values(ChatGroupAddPolicy)).toEqual(['everyone', 'contacts']);
+    });
+
+    it('keeps what a scheduled message can be, and its limits', () => {
+        // Stored on every waiting message and drawn by clients; renaming one reads a failed message as an unknown one.
+        expect(Object.values(ChatScheduledMessageStatus)).toEqual(['scheduled', 'failed']);
+        expect(Object.values(ChatScheduleRefusal)).toEqual(['schedule-time', 'schedule-limit']);
+        expect([CHAT_SCHEDULED_MESSAGES_PER_CONVERSATION, CHAT_SCHEDULED_MESSAGE_MAX_DAYS]).toEqual([20, 365]);
+    });
+
+    it('keeps the scheduling refusals out of the ones every app with a conversation has to word', () => {
+        const everyApp = new Set<string>(Object.values(ChatRefusal));
+
+        expect(Object.values(ChatScheduleRefusal).filter((reason) => everyApp.has(reason))).toEqual([]);
     });
 
     it('names a call in the history from my side of it', () => {

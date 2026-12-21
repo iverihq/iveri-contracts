@@ -10,6 +10,7 @@ import type { ChatParticipantRole } from './chat-participant-role.enum.js';
 import type { ChatParticipantStatus } from './chat-participant-status.enum.js';
 import type { ChatPersonCard } from './chat-person.type.js';
 import type { ChatRefusal } from './chat-refusal.enum.js';
+import type { ChatScheduledSummary } from './chat-scheduled-message.type.js';
 
 /** What an embedded conversation is about, in the product that opened it. */
 export interface ChatContext {
@@ -89,6 +90,11 @@ export interface ChatConversationSummary {
      * chat-api older than drafts, which reads as none.
      */
     draft?: Nullable<ChatDraft>;
+    /**
+     * What I have scheduled here, seen only by me. Null with nothing scheduled; absent from a chat-api older than
+     * scheduled messages, which reads as none.
+     */
+    scheduled?: Nullable<ChatScheduledSummary>;
     /** A group where only its owners and admins write. Everybody else reads, reacts and joins its calls. */
     onlyAdminsCanSend: boolean;
     /** Whether I can send here now. When false, `refusal` says why. */

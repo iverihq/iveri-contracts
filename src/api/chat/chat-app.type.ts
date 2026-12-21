@@ -7,6 +7,7 @@ import type { CHAT_SOCKET_TICKET_TYPE } from './chat-app.constant.js';
 import type { EmbeddedChatParticipant, OpenEmbeddedChatRequest } from './chat-embed.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
 import type { ChatPersonStatus } from './chat-person-status.enum.js';
+import type { ChatScheduledMessageStatus } from './chat-scheduled-message-status.enum.js';
 
 /**
  * Baasi inside another company's product. An app is its own Baasi tenant, so its users, conversations and
@@ -106,6 +107,8 @@ export interface ChatAppUserExport {
     messages: ChatAppUserExportMessage[];
     reactions: ChatAppUserExportReaction[];
     devices: ChatAppUserExportDevice[];
+    /** What they wrote to go out later and has not. Absent from a chat-api older than scheduled messages. */
+    scheduledMessages?: ChatAppUserExportScheduledMessage[];
     exportedAt: IsoDateTime;
 }
 
@@ -134,6 +137,15 @@ export interface ChatAppUserExportReaction {
     messageId: UUID;
     emoji: string;
     reactedAt: IsoDateTime;
+}
+
+/** A message they wrote that waits for its time, or could not go out at it. */
+export interface ChatAppUserExportScheduledMessage {
+    conversationId: UUID;
+    text: string;
+    sendAt: IsoDateTime;
+    status: ChatScheduledMessageStatus;
+    createdAt: IsoDateTime;
 }
 
 export interface ChatAppUserExportDevice {
