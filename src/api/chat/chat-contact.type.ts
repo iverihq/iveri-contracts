@@ -42,6 +42,8 @@ export interface AcceptChatInvitationResponse {
 export interface ChatMessageSearchHit {
     conversationId: UUID;
     conversationTitle: string;
+    /** Found in my notes to myself, whose title is empty: a client uses its own words. Absent reads as false. */
+    isSelf?: boolean;
     messageId: UUID;
     seq: number;
     senderName: Nullable<string>;
