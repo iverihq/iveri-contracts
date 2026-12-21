@@ -184,6 +184,9 @@ one person, and only that person or a service on their behalf can send through i
 `ConversationStatus`, `MessageDirection`, `MessageAuthorType`, `MessageStatus`,
 `MessageContentType`.
 
+- **`ConversationLabel`** is a company's own word for sorting conversations (`GET /labels`, and `labels` on every
+  `Conversation`). **`Message.mentionedUserIds`** and `Conversation.hasUnseenMention` are the colleagues a note is for;
+  the second is the one field of a conversation that differs between readers.
 - **`UniboxRefusal` is the refusals an agent can act on**, sent as `details.reason` (`channel-inactive`,
   `status-not-allowed` with `currentStatus` and `requestedStatus`, `snooze-in-past`, `shortcut-taken`,
   `team-name-taken`, `channel-key-taken`, `send-rate-limited` and `rate-limited` with `retryAfterSeconds`,

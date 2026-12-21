@@ -4,6 +4,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChannelPlatform } from './channel-platform.enum.js';
+import type { ConversationLabelRef } from './conversation-label.type.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
 import type { Message } from './message.type.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
@@ -52,6 +53,16 @@ export interface Conversation {
      * newer than the one an agent was shown. Snoozing, closing and replying leave it alone.
      */
     unreadCount: number;
+
+    /** The company's labels on it, by name. */
+    labels: ConversationLabelRef[];
+
+    /**
+     * A colleague mentioned **the reader** in a note here that the reader has not been shown yet. The one field that
+     * differs between two agents: being mentioned is addressed to a person, unlike the shared `unreadCount`.
+     * {@link MarkConversationReadBody} clears it. Always false for a caller that is not a person.
+     */
+    hasUnseenMention: boolean;
 
     /** First ~200 characters of the last message, for the list. Null on an empty conversation. */
     lastMessagePreview: Nullable<string>;
@@ -134,6 +145,12 @@ export interface GetConversationsQuery {
     /** Only conversations with at least one unread inbound message. */
     hasUnread?: Nullable<boolean>;
 
+    /** Only conversations with a note that mentions the reader, seen or not. */
+    mentionsMe?: Nullable<boolean>;
+
+    /** Only conversations carrying this label. */
+    labelId?: Nullable<UUID>;
+
     /** Case-insensitive substring of the contact's display name. */
     search?: Nullable<string>;
 }
@@ -185,8 +202,8 @@ export interface HandoverConversationBody {
  *
  * Names the newest message the agent was shown rather than meaning "everything", so a customer
  * message that lands between the thread loading and this call stays unread: the count becomes the
- * inbound messages after that one (in the thread's own order), and never goes up. Answers the
- * conversation.
+ * inbound messages after that one (in the thread's own order), and never goes up. The reader's own
+ * mentions up to that message count as seen. Answers the conversation.
  */
 export interface MarkConversationReadBody {
     /** The newest message of this conversation the agent was shown. */

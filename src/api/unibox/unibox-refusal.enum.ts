@@ -43,4 +43,12 @@ export enum UniboxRefusal {
     ORIGINAL_STILL_SENDING = 'original-still-sending',
     /** The AI agent could not be reached or would not run, so a preview has no answer. Trying again may work. */
     AI_UNAVAILABLE = 'ai-unavailable',
+    /** Another label already has that name, whatever its case. */
+    LABEL_NAME_TAKEN = 'label-name-taken',
+    /** The company has as many labels as it may keep. Carries `limit`. */
+    LABEL_LIMIT_REACHED = 'label-limit-reached',
+    /** The conversation carries as many labels as it may. Carries `limit`. */
+    CONVERSATION_LABEL_LIMIT_REACHED = 'conversation-label-limit-reached',
+    /** A note mentions somebody who cannot open this company's inbox: they left, or lost the permission. */
+    MENTION_NOT_AGENT = 'mention-not-agent',
 }
