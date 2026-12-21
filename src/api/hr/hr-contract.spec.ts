@@ -6,6 +6,8 @@ import {
     HrApplicationSource,
     HrBankChangeStatus,
     HrEmploymentStatus,
+    HrEquipmentRequestKind,
+    HrEquipmentRequestStatus,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
     HrReferralOutcome,
@@ -67,6 +69,23 @@ describe('hr contract', () => {
         expect(HrRefusal.SWAP_LAPSED).toBe('swap-lapsed');
         expect(HrRefusal.SWAP_COLLEAGUE).toBe('swap-colleague');
         expect(HrRefusal.SWAP_AWAY).toBe('swap-away');
+    });
+
+    it('keeps the equipment request kinds, statuses and refusals', () => {
+        expect(Object.values(HrEquipmentRequestKind)).toEqual(['new', 'problem']);
+        expect(Object.values(HrEquipmentRequestStatus)).toEqual([
+            'waiting',
+            'accepted',
+            'done',
+            'declined',
+            'withdrawn',
+        ]);
+        expect(HrRefusal.EQUIPMENT_REPORTED).toBe('equipment-reported');
+        expect(HrRefusal.EQUIPMENT_NOT_ON_SHELF).toBe('equipment-not-on-shelf');
+    });
+
+    it('keeps the refusal of an open shift that has gone', () => {
+        expect(HrRefusal.OPEN_SHIFT_GONE).toBe('open-shift-gone');
     });
 
     it('keeps the work place wire values', () => {
