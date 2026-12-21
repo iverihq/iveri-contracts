@@ -127,6 +127,19 @@ export enum HrRefusal {
     /** The person no longer works here, or will not yet, on that day. */
     NOT_ON_ROTA = 'not-on-rota',
 
+    // Shift swaps
+
+    /** The shift is already in a swap; that one is taken back or decided first. */
+    SHIFT_ON_OFFER = 'shift-on-offer',
+    /** Somebody else answered the offer first. */
+    SWAP_TAKEN = 'swap-taken',
+    /** The swap was called off: a shift in it was changed, taken off the rota or has begun. */
+    SWAP_LAPSED = 'swap-lapsed',
+    /** Nobody plans both people, so the shift cannot go to that colleague. */
+    SWAP_COLLEAGUE = 'swap-colleague',
+    /** Somebody would work on a day of their time off; the planner approves it knowingly or declines. */
+    SWAP_AWAY = 'swap-away',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */
