@@ -36,8 +36,12 @@ export interface DeliveryBoardJob {
     quotedDistanceMeters: number;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
+    /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
+    courierAtPickupAt: Nullable<IsoDateTime>;
     pickedUpAt: Nullable<IsoDateTime>;
     inTransitAt: Nullable<IsoDateTime>;
+    /** When the courier said they were at the drop-off; null when they never said so. */
+    courierAtDropoffAt: Nullable<IsoDateTime>;
     deliveredAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
     /** Whether the courier left proof. The photograph itself is private evidence and is never on the board. */
@@ -166,6 +170,8 @@ export interface DeliveryCourierPeriodTotals {
     deliveredDistanceMeters: number;
     deliveryMinutes: number;
     deliveredQuotedFees: DeliveryQuotedFeeTotal[];
+    /** Problems senders reported about this courier's jobs of the period. */
+    issues: number;
 }
 
 /**

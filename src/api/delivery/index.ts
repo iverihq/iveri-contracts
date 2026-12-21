@@ -1,4 +1,7 @@
 export * from './delivery-admin.type.js';
+export * from './delivery-job-issue.type.js';
+export * from './delivery-job-issue-kind.enum.js';
+export * from './delivery-job-issue-status.enum.js';
 export * from './delivery-job-status.enum.js';
 export * from './delivery-refusal.enum.js';
 export * from './delivery-saved-place.type.js';

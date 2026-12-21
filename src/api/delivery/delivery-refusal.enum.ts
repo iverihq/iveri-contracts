@@ -26,4 +26,11 @@ export enum DeliveryRefusal {
     PLACES_FULL = 'places-full',
     /** The sender already has a saved address by that name (compared without case). */
     PLACE_NAME_TAKEN = 'place-name-taken',
+    /** A problem was already reported for this delivery; there is one report per delivery. */
+    ISSUE_ALREADY_REPORTED = 'issue-already-reported',
+    /**
+     * Only a delivery that was delivered or brought back can have a problem reported, and only for a while after it
+     * ended; `details.days` says how long.
+     */
+    ISSUE_WINDOW = 'issue-window',
 }

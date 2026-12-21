@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { DeliveryJobStatus, DeliveryRefusal, DeliveryUndeliveredReason } from './index.js';
+import {
+    DeliveryJobIssueKind,
+    DeliveryJobIssueStatus,
+    DeliveryJobStatus,
+    DeliveryRefusal,
+    DeliveryUndeliveredReason,
+} from './index.js';
 
 describe('delivery contract', () => {
     it('keeps the job status wire values', () => {
@@ -29,8 +35,22 @@ describe('delivery contract', () => {
         ]);
     });
 
+    it('keeps what a sender reports about a delivery, and where a report stands', () => {
+        expect(Object.values(DeliveryJobIssueKind)).toEqual([
+            'damaged',
+            'missing-items',
+            'not-received',
+            'late',
+            'courier-conduct',
+            'other',
+        ]);
+        expect(Object.values(DeliveryJobIssueStatus)).toEqual(['open', 'resolved']);
+    });
+
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(DeliveryRefusal).sort()).toEqual([
+            'issue-already-reported',
+            'issue-window',
             'job-moved-on',
             'not-assigned-courier',
             'not-cancellable',
