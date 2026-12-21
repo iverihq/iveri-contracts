@@ -6,13 +6,23 @@ import {
     DISCOUNT_CODE_MAX_LENGTH,
     DISCOUNT_CODE_PATTERN,
     CommerceRefusal,
+    FEATURED_PRODUCTS_MAX,
     PRODUCT_REVIEW_BODY_MAX_LENGTH,
     PRODUCT_REVIEW_MAX_RATING,
     PRODUCT_REVIEW_MIN_RATING,
     PRODUCT_REVIEW_REPLY_MAX_LENGTH,
+    SALES_REPORT_MAX_DAILY_DAYS,
+    SALES_REPORT_MAX_DAYS,
+    SalesReportGranularity,
 } from './index.js';
 
 describe('commerce contract', () => {
+    it('keeps the sales report splits and the limits a client offers', () => {
+        expect(Object.values(SalesReportGranularity)).toEqual(['day', 'month']);
+        expect(SALES_REPORT_MAX_DAILY_DAYS).toBeLessThan(SALES_REPORT_MAX_DAYS);
+        expect(FEATURED_PRODUCTS_MAX).toBe(12);
+    });
+
     it('keeps the refusal reasons a client translates', () => {
         expect(Object.values(CommerceRefusal)).toEqual([
             'out-of-stock',
