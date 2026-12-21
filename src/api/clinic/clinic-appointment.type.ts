@@ -55,6 +55,10 @@ export interface ClinicAppointment {
      * give back by hand. `null` when nothing was decided, which includes every visit the clinic cancelled.
      */
     depositOnCancel: Nullable<ClinicDepositOnCancel>;
+    /** How late the client said they would be, in minutes, or `null` when they said nothing (or took it back). */
+    lateByMinutes: Nullable<number>;
+    /** When the client said it. */
+    lateReportedAt: Nullable<IsoDateTime>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;

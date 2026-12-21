@@ -38,12 +38,18 @@ export interface MyClinicAppointment {
     cancelledAt: Nullable<IsoDateTime>;
     /** What became of a paid deposit when the client cancelled, or `null` when nothing was decided. */
     depositOnCancel: Nullable<ClinicDepositOnCancel>;
+    /** How late the client said they would be, in minutes, or `null` when they said nothing (or took it back). */
+    lateByMinutes: Nullable<number>;
+    /** When the client said it. */
+    lateReportedAt: Nullable<IsoDateTime>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     /** Whether the clinic's rules still let this client cancel it themselves. */
     canCancel: boolean;
     /** Whether this visit is over and has not been reviewed yet. */
     canReview: boolean;
+    /** Whether the client may say now that they are running late (see `CLINIC_LATE_NOTICE_HOURS_BEFORE`). */
+    canReportLate: boolean;
 }
 
 /**
