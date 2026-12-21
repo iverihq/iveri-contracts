@@ -140,6 +140,11 @@ export enum HrRefusal {
     /** Somebody would work on a day of their time off; the planner approves it knowingly or declines. */
     SWAP_AWAY = 'swap-away',
 
+    // Open shifts
+
+    /** The open shift was given to somebody, taken off the rota or has begun. */
+    OPEN_SHIFT_GONE = 'open-shift-gone',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */
@@ -156,6 +161,10 @@ export enum HrRefusal {
     REPORTS_REMAIN = 'reports-remain',
     /** Somebody has the item, so it is taken back first. */
     EQUIPMENT_HELD = 'equipment-held',
+    /** A problem with that item is already reported and not settled yet. */
+    EQUIPMENT_REPORTED = 'equipment-reported',
+    /** Only an item on the shelf can be handed over: this one is with somebody, in repair or retired. */
+    EQUIPMENT_NOT_ON_SHELF = 'equipment-not-on-shelf',
     /** There is already a pay run for that month. */
     PAY_RUN_EXISTS = 'pay-run-exists',
     /** The pay run has been approved, so it no longer changes. */
