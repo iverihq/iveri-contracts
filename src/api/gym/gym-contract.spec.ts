@@ -9,6 +9,7 @@ import {
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
+    GymFollowUpOutcome,
     GymMembershipStatus,
     GymPaymentMethod,
     GymRefusal,
@@ -25,6 +26,10 @@ describe('gym contract', () => {
     it('keeps one plan shape of entry, classes and sessions', () => {
         expect(Object.values(GymEntryKind).sort()).toEqual(['none', 'unlimited', 'visits']);
         expect(Object.values(GymClassAccess).sort()).toEqual(['credits', 'none', 'unlimited']);
+    });
+
+    it('keeps how a follow-up with an away member went', () => {
+        expect(Object.values(GymFollowUpOutcome).sort()).toEqual(['left-message', 'no-answer', 'reached']);
     });
 
     it('keeps the membership statuses', () => {
