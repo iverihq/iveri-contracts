@@ -4,6 +4,8 @@ import {
     CLINIC_REVIEW_REPLY_MAX_LENGTH,
     ClinicAppointmentStatus,
     ClinicCancellationDeposit,
+    ClinicConfirmationOutcome,
+    ClinicConfirmationSource,
     ClinicDepositOnCancel,
     ClinicDepositStatus,
     ClinicLeadKind,
@@ -17,9 +19,11 @@ import {
     ClinicResourceStatus,
     ClinicWaitlistStatus,
     ClinicWaitlistTimeOfDay,
+    CLINIC_CONFIRM_HOURS_BEFORE,
     CLINIC_LATE_MINUTES_CHOICES,
     CLINIC_LATE_NOTICE_HOURS_BEFORE,
     CLINIC_LATE_NOTICE_MINUTES_AFTER,
+    CLINIC_VISIT_REPORT_MAX_DAYS,
     CLINIC_WAITLIST_MAX_OPEN_PER_CLIENT,
     CLINIC_WAITLIST_MAX_SPAN_DAYS,
     CLINIC_WAITLIST_NOTE_MAX_LENGTH,
@@ -100,6 +104,7 @@ describe('clinic contract', () => {
             'already-waiting',
             'waitlist-not-waiting',
             'late-notice-closed',
+            'confirm-closed',
         ]);
     });
 
@@ -124,5 +129,15 @@ describe('clinic contract', () => {
         expect(CLINIC_LATE_MINUTES_CHOICES).toEqual([5, 10, 15, 20, 30]);
         expect(CLINIC_LATE_NOTICE_HOURS_BEFORE).toBe(3);
         expect(CLINIC_LATE_NOTICE_MINUTES_AFTER).toBe(30);
+    });
+
+    it('keeps the confirmation wire values and window', () => {
+        expect(Object.values(ClinicConfirmationSource)).toEqual(['client', 'desk']);
+        expect(Object.values(ClinicConfirmationOutcome)).toEqual(['confirmed', 'no-answer', 'cleared']);
+        expect(CLINIC_CONFIRM_HOURS_BEFORE).toBe(48);
+    });
+
+    it('keeps the longest period a visit report covers', () => {
+        expect(CLINIC_VISIT_REPORT_MAX_DAYS).toBe(92);
     });
 });

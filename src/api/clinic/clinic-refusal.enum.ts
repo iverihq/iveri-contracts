@@ -91,4 +91,9 @@ export enum ClinicRefusal {
      * `CLINIC_LATE_NOTICE_HOURS_BEFORE` hours away or began more than `CLINIC_LATE_NOTICE_MINUTES_AFTER` minutes ago.
      */
     LATE_NOTICE_CLOSED = 'late-notice-closed',
+    /**
+     * The visit is not one a client can confirm now: it is not booked, it has begun, or it starts more than
+     * `CLINIC_CONFIRM_HOURS_BEFORE` hours away. `details.currentStatus` is what it is.
+     */
+    CONFIRM_CLOSED = 'confirm-closed',
 }
