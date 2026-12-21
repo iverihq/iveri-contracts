@@ -8,7 +8,7 @@ import type { DeliveryTenantAdminViewPart } from './delivery-tenant-admin-view-p
  * where it used to be the board, every page of Mobility's workers and the last days' report: two services' worth of
  * reads at three cadences.
  *
- * The board is the screen and fails it whole. The couriers (Mobility) and the recent days are parts, so a Mobility
+ * The board is the screen and fails it whole. The couriers (Mobility), the recent days and the count of problems waiting are parts, so a Mobility
  * outage or somebody without the couriers grant still sees the parcels.
  */
 export interface DeliveryTenantAdminOverviewView {
@@ -18,4 +18,6 @@ export interface DeliveryTenantAdminOverviewView {
     workers: DeliveryTenantAdminViewPart<MobilityWorker[]>;
     /** The daily report over the days the page asked for, cut in the browser's zone. */
     recentDays: DeliveryTenantAdminViewPart<DeliveryDailyReport>;
+    /** How many problems senders reported that nobody has dealt with yet. */
+    openIssueCount: DeliveryTenantAdminViewPart<number>;
 }

@@ -33,8 +33,12 @@ export interface DeliveryTrackingView {
     status: DeliveryJobStatus;
     requestedAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
+    /** When the courier said they were at the pickup, waiting for the parcel. */
+    courierAtPickupAt: Nullable<IsoDateTime>;
     pickedUpAt: Nullable<IsoDateTime>;
     inTransitAt: Nullable<IsoDateTime>;
+    /** When the courier said they were at the door; whoever holds the link should go and open it. */
+    courierAtDropoffAt: Nullable<IsoDateTime>;
     deliveredAt: Nullable<IsoDateTime>;
     undeliveredAt: Nullable<IsoDateTime>;
     undeliveredReason: Nullable<DeliveryUndeliveredReason>;

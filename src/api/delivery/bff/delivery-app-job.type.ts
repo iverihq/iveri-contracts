@@ -33,8 +33,12 @@ export interface DeliveryAppJob {
     quoteExpiresAt: IsoDateTime;
     dispatchId: Nullable<UUID>;
     assignedAt: Nullable<IsoDateTime>;
+    /** When this courier said they were at the pickup, waiting for the parcel. */
+    courierAtPickupAt: Nullable<IsoDateTime>;
     pickedUpAt: Nullable<IsoDateTime>;
     inTransitAt: Nullable<IsoDateTime>;
+    /** When this courier said they were at the drop-off. */
+    courierAtDropoffAt: Nullable<IsoDateTime>;
     deliveredAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
     undeliveredAt: Nullable<IsoDateTime>;
