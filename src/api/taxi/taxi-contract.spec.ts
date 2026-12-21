@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
     TaxiCancellationReason,
     TaxiExpiryKind,
+    TaxiFoundItemAnswer,
+    TaxiFoundItemStatus,
     TaxiRefusal,
     TaxiRideIssueKind,
     TaxiRideIssueStatus,
@@ -25,10 +27,14 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'found-item-already-reported',
+            'found-item-closed',
+            'found-item-window',
             'issue-already-reported',
             'issue-window',
             'not-assigned-driver',
             'not-cancellable',
+            'notices-full',
             'place-name-taken',
             'places-full',
             'quote-expired',
@@ -59,5 +65,10 @@ describe('taxi contract', () => {
             'other',
         ]);
         expect(Object.values(TaxiRideIssueStatus)).toEqual(['open', 'resolved']);
+    });
+
+    it('keeps the found item statuses and answers', () => {
+        expect(Object.values(TaxiFoundItemStatus)).toEqual(['open', 'handed-back', 'unclaimed']);
+        expect(Object.values(TaxiFoundItemAnswer)).toEqual(['mine', 'not-mine']);
     });
 });
