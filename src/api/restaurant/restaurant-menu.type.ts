@@ -146,6 +146,19 @@ export interface RestaurantBranchItem {
     priceMinorOverride: number | null;
     /** Null is not sold out. A date in the far future is sold out until somebody says otherwise. */
     soldOutUntil: IsoDateTime | null;
+    /**
+     * How many portions are left to sell while the kitchen is counting; null when nobody is. Every order takes from it
+     * and a portion that never reached the kitchen goes back. At 0 the dish is sold out.
+     */
+    portionsLeft: number | null;
+    /** When the count stops, which is the end of the branch's business day. Null when nobody is counting. */
+    portionsUntil: IsoDateTime | null;
+}
+
+/** Starts counting a dish's portions for the rest of the branch's business day, or sets the count again. */
+export interface SetRestaurantItemPortionsRequest {
+    /** 0 to 999. */
+    count: number;
 }
 
 export interface UpdateRestaurantBranchItemRequest {

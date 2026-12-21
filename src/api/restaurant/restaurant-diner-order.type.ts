@@ -152,6 +152,11 @@ export interface PublicRestaurantOrderTimes {
     /** The soonest it could be ready if ordered now. */
     earliestAt: IsoDateTime | null;
     times: IsoDateTime[];
+    /**
+     * The branch is busy and takes no order for a time before this, so `canOrderNow` is false and `times` start after
+     * it. Null when it is not paused.
+     */
+    pausedUntil: IsoDateTime | null;
 }
 
 export interface PublicRestaurantDeliveryQuote {

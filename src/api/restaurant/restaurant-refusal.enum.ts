@@ -56,6 +56,13 @@ export enum RestaurantRefusal {
      * can still book them.
      */
     BOOKING_PAUSED = 'booking-paused',
+    /**
+     * The branch has paused takeaway and delivery orders for a while because it is busy; `pausedUntil` says until when.
+     * An order for a time after that is still taken.
+     */
+    ONLINE_ORDERS_PAUSED = 'online-orders-paused',
+    /** Fewer portions of a dish are left today than were asked for; `itemId` and `portionsLeft` say which and how many. */
+    NOT_ENOUGH_LEFT = 'not-enough-left',
     /** The order is completed or cancelled. */
     ORDER_FINISHED = 'order-finished',
     /** The order cannot make that move from where it is now, usually because somebody else moved it first. */

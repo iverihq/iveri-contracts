@@ -44,6 +44,33 @@ export interface RestaurantBranchSettings {
     businessDayEndsAt: string;
 }
 
+/**
+ * How busy a branch says it is right now. Both parts end on their own, so nobody has to remember to undo them; a part
+ * that has ended reads as null and 0.
+ */
+export interface RestaurantBranchBusy {
+    /** Takeaway and delivery cannot be ordered for a time before this. Null when online orders are not paused. */
+    onlineOrdersPausedUntil: IsoDateTime | null;
+    /** Minutes added to the takeaway and delivery preparation time while it lasts. 0 when none. */
+    extraPrepMinutes: number;
+    /** When the extra minutes stop. Null when there are none. */
+    extraPrepUntil: IsoDateTime | null;
+}
+
+/** For how long a busy setting lasts: some minutes, or until the branch's business day ends. */
+export type RestaurantBusyDuration = number | 'end-of-day';
+
+/**
+ * Changes how busy a branch says it is. A part left out stays as it is, and `null` ends it now. Only takeaway and
+ * delivery ordered by diners are affected: a waiter's order and a table's code are not.
+ */
+export interface SetRestaurantBranchBusyRequest {
+    /** Pause online orders for 5 to 240 minutes, or until the day ends. */
+    pauseFor?: RestaurantBusyDuration | null;
+    /** Add 5 to 120 minutes to the preparation time for 15 to 480 minutes, or until the day ends. */
+    extraPrep?: { minutes: number; for: RestaurantBusyDuration } | null;
+}
+
 export interface RestaurantBranch extends RestaurantBranchSettings {
     id: UUID;
     name: LocalizedText;
@@ -55,6 +82,7 @@ export interface RestaurantBranch extends RestaurantBranchSettings {
     timeZone: string;
     status: RestaurantResourceStatus;
     openingHours: RestaurantOpeningPeriod[];
+    busy: RestaurantBranchBusy;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
