@@ -50,6 +50,10 @@ export interface MyClinicAppointment {
     canReview: boolean;
     /** Whether the client may say now that they are running late (see `CLINIC_LATE_NOTICE_HOURS_BEFORE`). */
     canReportLate: boolean;
+    /** When this client, or the clinic for them, said they are coming, or `null`. Moving the visit clears it. */
+    confirmedAt: Nullable<IsoDateTime>;
+    /** Whether the client may say now that they are coming (see `CLINIC_CONFIRM_HOURS_BEFORE`). */
+    canConfirm: boolean;
 }
 
 /**

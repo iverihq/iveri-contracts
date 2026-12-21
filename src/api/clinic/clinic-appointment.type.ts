@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
+import type { ClinicConfirmationSource } from './clinic-confirmation-source.enum.js';
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -59,6 +60,12 @@ export interface ClinicAppointment {
     lateByMinutes: Nullable<number>;
     /** When the client said it. */
     lateReportedAt: Nullable<IsoDateTime>;
+    /** When the client, or reception for them, said they are coming, or `null`. Moving the visit clears it. */
+    confirmedAt: Nullable<IsoDateTime>;
+    /** Who said so; `null` exactly when `confirmedAt` is. */
+    confirmedBy: Nullable<ClinicConfirmationSource>;
+    /** When reception last called and nobody answered, while the visit is still unconfirmed. */
+    unansweredCallAt: Nullable<IsoDateTime>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;
