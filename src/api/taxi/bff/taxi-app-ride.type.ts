@@ -31,6 +31,8 @@ export interface TaxiAppRide {
     assignmentId: Nullable<UUID>;
     driverWorkerId: Nullable<UUID>;
     driverArrivingAt: Nullable<string>;
+    /** When the driver said they were at the pickup and waiting; null until then, and on a ride they never waited for. */
+    driverAtPickupAt: Nullable<string>;
     startedAt: Nullable<string>;
     completedAt: Nullable<string>;
     assignmentReleasedAt: Nullable<string>;
@@ -38,6 +40,13 @@ export interface TaxiAppRide {
     /** The Baasi conversation between the passenger and the driver, once Taxi has opened it. */
     chatConversationId: Nullable<UUID>;
     pickupNote: Nullable<string>;
+    /**
+     * Who is riding, when the passenger booked for somebody else: a name the driver asks for at the door, and a number
+     * the driver may ring. Null on a ride the passenger takes themselves, and once past the location retention window.
+     */
+    riderName: Nullable<string>;
+    /** Null when the passenger gave no number, or past the retention window; never without `riderName`. */
+    riderPhone: Nullable<string>;
     cancellationReason: Nullable<TaxiCancellationReason>;
     version: number;
     createdAt: string;
