@@ -22,4 +22,8 @@ export enum DeliveryRefusal {
     PHOTO_LIMIT = 'photo-limit',
     /** The same photo is still being stored, or its upload ran out of time; sending it again finishes it. */
     PHOTO_RETRY = 'photo-retry',
+    /** The sender already keeps as many saved addresses as one person may; `details.limit` says how many. */
+    PLACES_FULL = 'places-full',
+    /** The sender already has a saved address by that name (compared without case). */
+    PLACE_NAME_TAKEN = 'place-name-taken',
 }

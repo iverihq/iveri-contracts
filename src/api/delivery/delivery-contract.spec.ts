@@ -39,6 +39,8 @@ describe('delivery contract', () => {
             'photo-retry',
             'photo-too-large',
             'photo-unreadable',
+            'place-name-taken',
+            'places-full',
             'quote-expired',
         ]);
     });
