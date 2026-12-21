@@ -10,6 +10,8 @@ import {
     HrLeaveRequestStatus,
     HrReferralOutcome,
     HrRefusal,
+    HrShiftSwapStatus,
+    HrSwapWarningKind,
     HrViewGap,
     HrWorkPlace,
 } from './index.js';
@@ -46,6 +48,25 @@ describe('hr contract', () => {
         expect(Object.values(HrBankChangeStatus)).toEqual(['pending', 'approved', 'declined', 'withdrawn']);
         expect(HrRefusal.BANK_CHANGE_PENDING).toBe('bank-change-pending');
         expect(HrRefusal.IBAN_INVALID).toBe('iban-invalid');
+    });
+
+    it('names the states of a shift swap, its warnings and its refusals', () => {
+        expect(Object.values(HrShiftSwapStatus)).toEqual([
+            'open',
+            'answered',
+            'agreed',
+            'approved',
+            'declined',
+            'refused',
+            'withdrawn',
+            'lapsed',
+        ]);
+        expect(Object.values(HrSwapWarningKind)).toEqual(['away', 'overlap']);
+        expect(HrRefusal.SHIFT_ON_OFFER).toBe('shift-on-offer');
+        expect(HrRefusal.SWAP_TAKEN).toBe('swap-taken');
+        expect(HrRefusal.SWAP_LAPSED).toBe('swap-lapsed');
+        expect(HrRefusal.SWAP_COLLEAGUE).toBe('swap-colleague');
+        expect(HrRefusal.SWAP_AWAY).toBe('swap-away');
     });
 
     it('keeps the work place wire values', () => {

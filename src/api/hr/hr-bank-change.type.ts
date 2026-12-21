@@ -59,3 +59,8 @@ export interface HrDecideBankChangeRequest {
     /** A reason, shown to the person; required to decline. */
     note?: Nullable<string>;
 }
+
+/** How many requests wait for HR. A number only, so reading it opens nobody's details and is not logged. */
+export interface HrBankChangesWaiting {
+    waiting: number;
+}
