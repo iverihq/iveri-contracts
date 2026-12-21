@@ -329,6 +329,9 @@ Conduit's outbox.
 - Version `0.138.0` adds `profile:directory:read` and `profile:directory:read-any` with `ProfileDirectoryPage` under
   `@iveri/contracts/identity` (the names of a company's members who hold a permission), and `UniboxAgent` /
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
+- The next minor after `0.222.0` adds a gym's notices (`GymNotice`, `PublicGymNotice`, `GymNoticePhase`) and reports of
+  broken equipment (`GymFault`, `GymFaultsPage`, `GymMyFaultReport`, `PublicGymOutOfOrder`, `GymFaultStatus` and the
+  `GymRefusal` member `too-many-fault-reports`) under `@iveri/contracts/gym`. Additions only.
 - Version `0.139.0` adds a trainer's notes on a member: `GymTrainerNote`, `GymTrainerNotes`, `SaveGymTrainerNoteRequest`,
   `GymMyTrainerNote` and the `GymRefusal` member `not-their-trainer` under `@iveri/contracts/gym`.
 - Version `0.199.0` adds Kvali under `@iveri/contracts/parcel`: the catalogue, household, person, order, parcel, ledger, report, customs, attachment and import shapes, the version-1 import file (`ParcelImportFileV1`, `PARCEL_IMPORT_FORMAT`, `PARCEL_IMPORT_VERSION`), `ParcelRefusal`, `PARCEL_LIMITS` and the website, phone app and backoffice BFF view shapes; `parcel:catalog:manage-any` (a platform permission); and Conduit's `conduit:connection:fetch` with `FetchConnectionRequest` and `FetchConnectionResponse`.

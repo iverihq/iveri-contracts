@@ -85,4 +85,9 @@ export enum GymRefusal {
      * then, by a member or by the desk. Whoever needs the day takes the closure back.
      */
     CLOSED_DAY = 'closed-day',
+    /**
+     * The member already has as many unsettled fault reports as one member may (`details.limit`); the gym settles one
+     * first.
+     */
+    TOO_MANY_FAULT_REPORTS = 'too-many-fault-reports',
 }

@@ -9,8 +9,10 @@ import {
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
+    GymFaultStatus,
     GymFollowUpOutcome,
     GymMembershipStatus,
+    GymNoticePhase,
     GymPaymentMethod,
     GymRefusal,
     GymResourceStatus,
@@ -105,6 +107,7 @@ describe('gym contract', () => {
             'rating-not-open',
             'rating-closed',
             'closed-day',
+            'too-many-fault-reports',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -127,5 +130,10 @@ describe('gym contract', () => {
     it('keeps what a challenge counts and where it stands, which clients translate', () => {
         expect(Object.values(GymChallengeMetric).sort()).toEqual(['active-days', 'classes']);
         expect(Object.values(GymChallengePhase).sort()).toEqual(['ended', 'running', 'upcoming']);
+    });
+
+    it('keeps where a notice stands and how far a fault is, which clients translate', () => {
+        expect(Object.values(GymNoticePhase).sort()).toEqual(['ended', 'scheduled', 'showing']);
+        expect(Object.values(GymFaultStatus).sort()).toEqual(['dismissed', 'fixed', 'in-progress', 'new']);
     });
 });
