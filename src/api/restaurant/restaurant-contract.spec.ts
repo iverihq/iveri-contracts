@@ -90,6 +90,8 @@ describe('restaurant contract', () => {
             'booking-finished',
             'booking-moved-on',
             'booking-paused',
+            'online-orders-paused',
+            'not-enough-left',
             'order-finished',
             'order-moved-on',
             'not-in-kitchen',

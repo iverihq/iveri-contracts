@@ -1,3 +1,4 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
@@ -52,6 +53,13 @@ export interface PublicRestaurantBranch {
     reservationMaxPartySize: number;
     /** Days the branch is closed that have not ended yet, starting within the next year, soonest first. */
     closures: PublicRestaurantBranchClosure[];
+    /**
+     * The branch is busy and takes no takeaway or delivery for a time before this; later times can still be ordered.
+     * Null when it is not paused.
+     */
+    onlineOrdersPausedUntil: IsoDateTime | null;
+    /** Minutes the kitchen has added to the preparation times above for now, because it is busy. 0 when none. */
+    extraPrepMinutes: number;
 }
 
 export interface PublicRestaurantModifierOption {
@@ -84,6 +92,11 @@ export interface PublicRestaurantMenuItem {
     isFeatured: boolean;
     /** On the stop-list, or outside its category's hours. Shown and not orderable. */
     isAvailable: boolean;
+    /**
+     * How many are left today when the kitchen is counting and only a few are (10 or fewer). Null otherwise, so a
+     * diner is never shown that there are forty lamb shanks.
+     */
+    portionsLeft: number | null;
     modifierGroups: PublicRestaurantModifierGroup[];
 }
 
