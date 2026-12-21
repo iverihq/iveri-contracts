@@ -15,8 +15,13 @@ export interface GymFollowUp {
     memberId: UUID;
     outcome: GymFollowUpOutcome;
     note: Nullable<string>;
-    /** The staff member who recorded it, as they are named now. */
-    staffName: string;
+    /**
+     * The staff member who recorded it, as the gym's staff list names them now, or null when the person has no row
+     * there (an owner who never added themselves, say).
+     */
+    staffName: Nullable<string>;
+    /** True when the caller recorded it, so a client can say "you". */
+    recordedByMe: boolean;
     createdAt: IsoDateTime;
 }
 
