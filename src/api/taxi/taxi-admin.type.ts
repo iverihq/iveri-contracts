@@ -40,9 +40,17 @@ export interface TaxiBoardRide {
     scheduledFor: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     driverArrivingAt: Nullable<IsoDateTime>;
+    /** When the driver said they were at the pickup and waiting; with `startedAt` it is how long they waited. */
+    driverAtPickupAt: Nullable<IsoDateTime>;
     startedAt: Nullable<IsoDateTime>;
     completedAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
+    /**
+     * Who is riding, when the passenger booked for somebody else; null otherwise and past the retention window. The
+     * company sees the number so a dispatcher can ring the rider when the driver cannot find them.
+     */
+    riderName: Nullable<string>;
+    riderPhone: Nullable<string>;
     /** Where exactly the passenger said they would wait; null when they said nothing or past the retention window. */
     pickupNote: Nullable<string>;
     /** Why the passenger cancelled, when they said; null on any other ride. */
