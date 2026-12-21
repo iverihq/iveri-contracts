@@ -96,6 +96,11 @@ export interface SocialComment {
     isOwn: boolean;
     /** The commenter and the post's author may both delete it. */
     canDelete: boolean;
+    /**
+     * Its writer may still correct it: `SOCIAL_LIMITS.COMMENT_EDIT_MINUTES` have not passed since it was sent.
+     * True for nobody else, the post's author included.
+     */
+    canEdit: boolean;
     /** The one comment its post's author pinned to the top of the thread. */
     isPinned: boolean;
     /**
@@ -104,11 +109,17 @@ export interface SocialComment {
      */
     isHidden: boolean;
     createdAt: IsoDateTime;
+    /** When its writer last changed its words, if they did. */
+    editedAt: Nullable<IsoDateTime>;
 }
 
 export interface CreateSocialCommentRequest {
     body: string;
     parentId?: Nullable<UUID>;
+}
+
+export interface UpdateSocialCommentRequest {
+    body: string;
 }
 
 export interface SocialTag {

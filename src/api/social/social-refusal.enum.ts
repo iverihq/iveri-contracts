@@ -39,6 +39,10 @@ export enum SocialRefusal {
     COMMENTS_DISABLED = 'comments-disabled',
     /** The author lets only their followers, or only people they follow, comment, and this member is neither. */
     COMMENTS_LIMITED = 'comments-limited',
+    /** The time its writer has to correct a comment is over. */
+    COMMENT_EDIT_CLOSED = 'comment-edit-closed',
+    /** Being told about somebody's posts needs following them first, accepted if they approve followers. */
+    NOT_FOLLOWING = 'not-following',
     /** A profile already has as many pinned posts as it may; one has to be unpinned first. */
     PIN_LIMIT = 'pin-limit',
     /** A member already has as many saved collections as they may; one has to go first. */
