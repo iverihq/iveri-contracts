@@ -28,4 +28,15 @@ export enum TaxiRefusal {
      * long.
      */
     ISSUE_WINDOW = 'issue-window',
+    /** The driver already reported something found after this ride; there is one report per ride. */
+    FOUND_ITEM_ALREADY_REPORTED = 'found-item-already-reported',
+    /**
+     * Only a completed ride can have something found after it, and only for a while after it ended; `details.days` says
+     * how long.
+     */
+    FOUND_ITEM_WINDOW = 'found-item-window',
+    /** The company already handed the item back or stopped keeping it. */
+    FOUND_ITEM_CLOSED = 'found-item-closed',
+    /** Drivers are already shown as many notices as there is room for; `details.limit` says how many. */
+    NOTICES_FULL = 'notices-full',
 }

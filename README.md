@@ -256,6 +256,10 @@ What a company running a taxi service reads in its own panel: `TaxiRideStatus`, 
   report sums quoted fares of completed rides, never earnings: nothing settles a fare yet.
 - **A day's totals are the rides requested on it**, so `completed` can never exceed `requested`, and the panel names the
   time zone the days were cut in.
+- **A driver reports something found in the car** (`TaxiFoundItem`), its passenger answers whether it is theirs
+  (`TaxiFoundItemAnswer`), and the company says where to collect it and closes it (`TaxiFoundItemStatus`).
+- **A company's notices to its drivers** are `TaxiDriverNotice`, read by a driver as `TaxiOwnDriverNotice` and by the
+  company, with who read each, as `TaxiCompanyDriverNotice`.
 - **`TaxiRefusal` is the refusals a passenger or driver can act on**, sent as `details.reason` (`quote-expired`,
   `not-cancellable`, `ride-moved-on`, `not-assigned-driver`, `schedule-window` with `minLeadMinutes` and `maxDays`,
   `places-full` with `limit`, `place-name-taken`). A client says each in its reader's language and shows the API's
