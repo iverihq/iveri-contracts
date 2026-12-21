@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.222.0 — a restaurant booking says its occasion and a late arrival; a bill can be joined
+
+**What changed.** In `@iveri/contracts/restaurant`, `RestaurantReservation` and `MyRestaurantReservation` gain the
+required `occasion`, `lateByMinutes` and `lateReportedAt`, `MyRestaurantReservation` also `canReportLate`, and
+`RestaurantBill` gains `joinedInto`. The request fields and the new refusals are additions.
+
+**Who is affected.** A fixture that builds a whole booking or bill needs the new fields (null, and `false`).
+
 ## The next minor after 0.220.0 — accepting a group's invitation may mean waiting
 
 **What changed.** In `@iveri/contracts/chat`, `AcceptChatInvitationResponse.conversationId` is null when the group's

@@ -56,6 +56,8 @@ export enum RestaurantRefusal {
      * can still book them.
      */
     BOOKING_PAUSED = 'booking-paused',
+    /** Too early or too late to say online that they are running late, or the booking has been seated or has ended. */
+    LATE_NOTICE_CLOSED = 'late-notice-closed',
     /**
      * The branch has paused takeaway and delivery orders for a while because it is busy; `pausedUntil` says until when.
      * An order for a time after that is still taken.
@@ -79,6 +81,13 @@ export enum RestaurantRefusal {
     BILL_ORDERS_OPEN = 'bill-orders-open',
     /** The bill still has money owing. */
     BILL_MONEY_OWING = 'bill-money-owing',
+    /**
+     * The table a party is being moved to is not as it was shown: somebody sat down there, or the bill it was to be
+     * joined with has gone.
+     */
+    FLOOR_CHANGED = 'floor-changed',
+    /** Money has been taken on both bills, so they cannot be joined; settle one of them first. */
+    BOTH_BILLS_PAID = 'both-bills-paid',
     /** The restaurant's public address changes only while it is unpublished. */
     UNPUBLISH_FIRST = 'unpublish-first',
     /** The restaurant's profile has not been set up, so nothing can be ordered yet. */
