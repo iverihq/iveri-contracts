@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
+import type { RestaurantOccasion } from './restaurant-occasion.enum.js';
 import type { RestaurantReservationSource } from './restaurant-reservation-source.enum.js';
 import type { RestaurantReservationStatus } from './restaurant-reservation-status.enum.js';
 
@@ -32,6 +33,11 @@ export interface RestaurantReservation {
     customerName: string;
     customerPhone: string | null;
     note: string | null;
+    occasion: RestaurantOccasion | null;
+    /** How late the diner said they would be, in minutes, or null when they said nothing (or took it back). */
+    lateByMinutes: number | null;
+    /** When they said it. Null whenever `lateByMinutes` is. */
+    lateReportedAt: IsoDateTime | null;
     tables: RestaurantReservationTable[];
     seatedAt: IsoDateTime | null;
     completedAt: IsoDateTime | null;
@@ -51,6 +57,7 @@ export interface CreateRestaurantReservationRequest {
     customerName: string;
     customerPhone?: string | null;
     note?: string | null;
+    occasion?: RestaurantOccasion | null;
     /** Left out, the smallest free table that fits is taken. Several are pushed together. */
     tableIds?: UUID[];
     isWalkIn?: boolean;
@@ -62,6 +69,7 @@ export interface UpdateRestaurantReservationRequest {
     customerName?: string;
     customerPhone?: string | null;
     note?: string | null;
+    occasion?: RestaurantOccasion | null;
     tableIds?: UUID[];
 }
 
@@ -82,6 +90,7 @@ export interface BookMyRestaurantReservationRequest {
     startsAt: IsoDateTime;
     partySize: number;
     note?: string | null;
+    occasion?: RestaurantOccasion | null;
     /**
      * Who to expect, for a diner who has never ordered or saved their details. Read only then; a diner the
      * restaurant already knows keeps the details they saved.
@@ -100,6 +109,13 @@ export interface MyRestaurantReservation {
     endsAt: IsoDateTime;
     partySize: number;
     note: string | null;
+    occasion: RestaurantOccasion | null;
+    /** How late the diner said they would be, in minutes, or null when they said nothing (or took it back). */
+    lateByMinutes: number | null;
+    /** When they said it. Null whenever `lateByMinutes` is. */
+    lateReportedAt: IsoDateTime | null;
+    /** Whether the diner can say now that they are running late, or change or take back what they said. */
+    canReportLate: boolean;
     canCancel: boolean;
     /** Whether the diner can still move it to another time or party size online. */
     canMove: boolean;
@@ -107,10 +123,12 @@ export interface MyRestaurantReservation {
 
 /**
  * A diner moving their own booking. It stays the same booking, so the restaurant keeps its note and history, and the
- * new time must be one the booking's own slots offered. Left out, the party size and the note stay as they were.
+ * new time must be one the booking's own slots offered. Left out, the party size, the note and the occasion stay as they
+ * were.
  */
 export interface MoveMyRestaurantReservationRequest {
     startsAt: IsoDateTime;
     partySize?: number;
     note?: string | null;
+    occasion?: RestaurantOccasion | null;
 }

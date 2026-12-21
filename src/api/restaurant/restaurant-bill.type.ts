@@ -27,6 +27,22 @@ export interface RestaurantPayment {
     createdAt: IsoDateTime;
 }
 
+/**
+ * Moving a party to another table (`POST /bills/:id/move`): the bill, its orders and what the table asked for go with
+ * them. At a table where somebody is already sitting the two bills are joined, and only when `joinBillId` names the bill
+ * staff saw there, so a table taken or cleared meanwhile is refused (`floor-changed`) rather than joined by surprise.
+ */
+export interface MoveRestaurantBillRequest {
+    tableId: UUID;
+    joinBillId?: UUID | null;
+}
+
+/** Where a bill went when it was joined with another table's. */
+export interface RestaurantBillJoinedInto {
+    billId: UUID;
+    tableLabel: string | null;
+}
+
 /** What a table has run up, or what one takeaway adds up to. */
 export interface RestaurantBill {
     id: UUID;
@@ -51,6 +67,8 @@ export interface RestaurantBill {
     payments: RestaurantPayment[];
     openedAt: IsoDateTime;
     closedAt: IsoDateTime | null;
+    /** Set on a bill whose orders were joined onto another; it is cancelled and holds nothing. */
+    joinedInto: RestaurantBillJoinedInto | null;
 }
 
 /** A bill as a line in a list. */

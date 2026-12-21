@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    RESTAURANT_LATE_MINUTES_CHOICES,
+    RESTAURANT_LATE_NOTICE_HOURS_BEFORE,
+    RESTAURANT_LATE_NOTICE_MINUTES_AFTER,
     RestaurantAllergen,
     RestaurantBillStatus,
     RestaurantChannel,
     RestaurantDietaryTag,
     RestaurantLineStatus,
+    RestaurantOccasion,
     RestaurantOrderSource,
     RestaurantOrderStatus,
     RestaurantPaymentMethod,
@@ -90,6 +94,7 @@ describe('restaurant contract', () => {
             'booking-finished',
             'booking-moved-on',
             'booking-paused',
+            'late-notice-closed',
             'online-orders-paused',
             'not-enough-left',
             'order-finished',
@@ -100,9 +105,18 @@ describe('restaurant contract', () => {
             'refund-exceeds-payment',
             'bill-orders-open',
             'bill-money-owing',
+            'floor-changed',
+            'both-bills-paid',
             'unpublish-first',
             'setup-incomplete',
         ]);
+    });
+
+    it('keeps the occasions, and the late notice choices and window', () => {
+        expect(Object.values(RestaurantOccasion)).toEqual(['birthday', 'anniversary', 'date', 'family', 'business']);
+        expect(RESTAURANT_LATE_MINUTES_CHOICES).toEqual([10, 15, 20, 30, 45]);
+        expect(RESTAURANT_LATE_NOTICE_HOURS_BEFORE).toBe(3);
+        expect(RESTAURANT_LATE_NOTICE_MINUTES_AFTER).toBe(30);
     });
 
     it('tells a diner only the days and the reason a branch is closed', () => {
