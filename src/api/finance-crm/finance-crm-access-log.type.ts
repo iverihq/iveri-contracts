@@ -6,7 +6,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { FinanceCrmAccessAction } from './finance-crm-access-action.enum.js';
 import type { FinanceCrmAccessActor } from './finance-crm-access-actor.enum.js';
 
-/** One line of who opened or changed what. It can only be added to. */
+/** One line of who opened or changed what. A line is never changed; it goes only when its client, or the firm, is deleted. */
 export interface FinanceCrmAccessLogEntry {
     id: UUID;
     action: FinanceCrmAccessAction;

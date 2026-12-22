@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — an accounting firm's keeping times, exports and two-step sign-in
+
+**What changed.** In `@iveri/contracts/finance-crm`, `FinanceCrmMe` gains the required `isTwoFactorMissing`; `FinanceCrmFirm`
+gains the required `keepYears` and `closure`. `FinanceCrmRefusal` gains `two-factor-required`, `name-mismatch`,
+`client-not-left`, `client-held`, `deletion-planned`, `deletion-started`, `too-many-exports`, `export-expired` and
+`confirmed-in-future`; `FinanceCrmAccessAction` gains nine actions. Kept clients, deletions, exports, the firm's closure and
+the backoffice's shapes are additions.
+
+**Who is affected.** A client that maps every `FinanceCrmRefusal` or `FinanceCrmAccessAction` needs a sentence for the new
+ones. `two-factor-required` comes with a 403 from every staff route except `GET /me`. A fixture of a firm or of `GET /me`
+needs the new fields.
+
 ## The next minor after 0.241.0 — posts for a circle and a cover over photographs, in Ezo
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `audience` and `cover`, `SocialSharedPost`

@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest';
 
 import { ALL_USER_PERMISSIONS, isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
+import { IdentityRefusal } from '../identity/index.js';
 
 import {
+    FINANCE_CRM_LIMITS,
     FINANCE_CRM_MONTH_PATTERN,
     FINANCE_CRM_TAX_NUMBER_PATTERN,
     FinanceCrmAccessAction,
     FinanceCrmClientStatus,
+    FinanceCrmDeletionCause,
     FinanceCrmDutyAudience,
     FinanceCrmDutyState,
     FinanceCrmJobState,
     FinanceCrmPaperSource,
     FinanceCrmPaperState,
     FinanceCrmRefusal,
+    FinanceCrmStuckNoticeKind,
 } from './index.js';
 
 describe('finance-crm contract', () => {
@@ -60,6 +64,19 @@ describe('finance-crm contract', () => {
         for (const reason of Object.values(FinanceCrmRefusal)) {
             expect(reason).toMatch(/^[a-z]+(-[a-z]+)*$/);
         }
+    });
+
+    it('keeps the stored words of deletions and stuck notices', () => {
+        expect(Object.values(FinanceCrmDeletionCause)).toEqual(['keeping-time', 'by-hand']);
+        expect(Object.values(FinanceCrmStuckNoticeKind)).toEqual(['staff-reminder', 'client-message']);
+    });
+
+    it('asks for a second step with the word identity uses', () => {
+        expect(String(FinanceCrmRefusal.TWO_FACTOR_REQUIRED)).toBe(String(IdentityRefusal.TWO_FACTOR_REQUIRED));
+    });
+
+    it('starts from the shortest keeping time a firm may choose', () => {
+        expect(FINANCE_CRM_LIMITS.keepYearsDefault).toBe(FINANCE_CRM_LIMITS.keepYearsMin);
     });
 
     it('takes a company or a personal code and nothing else', () => {
