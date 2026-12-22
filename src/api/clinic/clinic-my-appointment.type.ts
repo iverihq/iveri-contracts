@@ -7,6 +7,7 @@ import type { ClinicAppointmentLine } from './clinic-appointment.type.js';
 import type { ClinicCancellationDeposit } from './clinic-cancellation-deposit.enum.js';
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
+import type { ClinicEarlierWish } from './clinic-earlier-wish.type.js';
 import type { ClinicScreeningAnswerRequest, SignClinicConsentRequest } from './clinic-record.type.js';
 import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -66,6 +67,10 @@ export interface MyClinicAppointment {
     runningBehindMinutes: Nullable<number>;
     /** When the clinic said so; `null` exactly when `runningBehindMinutes` is. */
     runningBehindSince: Nullable<IsoDateTime>;
+    /** That the client would come sooner, or `null`. Moving the visit ends it. */
+    earlierWish: Nullable<ClinicEarlierWish>;
+    /** Whether the client may ask for an earlier time now (see `CLINIC_EARLIER_WISH_MIN_HOURS_BEFORE`). */
+    canWishEarlier: boolean;
     /**
      * How to prepare, as the clinic's treatment says now, or `null` when it says nothing or the visit is no longer
      * ahead.
