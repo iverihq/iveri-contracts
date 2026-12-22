@@ -15,11 +15,14 @@ import {
     SocialReportReason,
     SocialRefusal,
     SocialReportTarget,
+    SocialScheduledPostProblem,
+    SocialScheduledPostStatus,
     SocialVideoState,
     SocialWebViewGap,
     type CreateSocialPostRequest,
     type MuteSocialWordRequest,
     type SaveSocialPostRequest,
+    type ScheduleSocialPostRequest,
     type UpdateSocialPostRequest,
 } from './index.js';
 
@@ -145,6 +148,20 @@ describe('social contract', () => {
 
     it('keeps when a visit to the Yard ends, and how many new posts are counted', () => {
         expect([SOCIAL_LIMITS.YARD_VISIT_GAP_MINUTES, SOCIAL_LIMITS.YARD_NEW_POSTS_MAX]).toEqual([30, 20]);
+    });
+
+    it('keeps a post published later: its states, why one was not, its refusals and its limits', () => {
+        const later: ScheduleSocialPostRequest = { publishAt: '2026-12-24T18:00:00.000Z', caption: 'Tomorrow' };
+
+        expect(later.publishAt).toBeDefined();
+        expect(Object.values(SocialScheduledPostStatus)).toEqual(['waiting', 'not-published']);
+        expect(Object.values(SocialScheduledPostProblem)).toEqual(['account-restricted', 'media-gone', 'failed']);
+        expect(Object.values(SocialActivityKind)).toContain('post-not-published');
+        expect(Object.values(SocialRefusal)).toEqual(
+            expect.arrayContaining(['scheduled-post-limit', 'schedule-time-invalid']),
+        );
+        expect([SOCIAL_LIMITS.SCHEDULED_POSTS_MAX, SOCIAL_LIMITS.SCHEDULED_POST_KEPT_DAYS]).toEqual([20, 7]);
+        expect([SOCIAL_LIMITS.SCHEDULE_MINUTES_MIN, SOCIAL_LIMITS.SCHEDULE_DAYS_MAX]).toEqual([5, 30]);
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {
