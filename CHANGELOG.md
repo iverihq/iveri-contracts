@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — ratings from customers and one customer on several channels, in Unibox
+
+**What changed.** In `@iveri/contracts/unibox`, `Conversation` gains the required `rating` and `Contact` the required
+`sameCustomer`. `UniboxRefusal` gains `rating-already-asked` and `same-customer-limit-reached`, `UniboxNoteKind` gains
+`rated`. The rating, report and same-customer shapes and `GetConversationsQuery.ratedAtMost` are additions.
+
+**Who is affected.** A client that words every `UniboxRefusal` or `UniboxNoteKind` needs a sentence for the new ones. A
+fixture that builds a whole `Conversation` needs `rating: null`, and a whole `Contact` needs `sameCustomer: []`.
+
 ## The next minor after 0.241.0 — what a parcel is like, and notices to couriers
 
 **What changed.** In `@iveri/contracts/delivery`, `DeliveryBoardJob` gains the required `parcelSize`, `parcelCare` and
