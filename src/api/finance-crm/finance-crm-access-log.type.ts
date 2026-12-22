@@ -4,16 +4,25 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { FinanceCrmAccessAction } from './finance-crm-access-action.enum.js';
+import type { FinanceCrmAccessActor } from './finance-crm-access-actor.enum.js';
 
 /** One line of who opened or changed what. It can only be added to. */
 export interface FinanceCrmAccessLogEntry {
     id: UUID;
     action: FinanceCrmAccessAction;
-    userId: UUID;
+    actor: FinanceCrmAccessActor;
+
+    /** Null for somebody who came by a request's link. */
+    userId: Nullable<UUID>;
+
+    /** The client's person, for the two actors who are not staff. */
+    contactName: Nullable<string>;
 
     clientId: Nullable<UUID>;
     clientName: Nullable<string>;
     jobId: Nullable<UUID>;
+    paperId: Nullable<UUID>;
+    requestId: Nullable<UUID>;
 
     /** Names of what changed (`note`, `status`), never the values. */
     fields: string[];

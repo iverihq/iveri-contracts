@@ -14,6 +14,14 @@ export interface AddChatContactRequest {
     userId: UUID;
 }
 
+/**
+ * My own name for a contact (`PUT /contacts/:userId/name`), seen by nobody else. Null gives them back their own.
+ * It goes with the contact when I remove them.
+ */
+export interface SetChatContactNameRequest {
+    name: Nullable<string>;
+}
+
 export interface ChatBlock {
     person: ChatPersonCard;
     blockedAt: IsoDateTime;

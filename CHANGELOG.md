@@ -2,6 +2,47 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.226.0 — HR knows who is travelling for work, and people can ask HR a question
+
+**What changed.** In `@iveri/contracts/hr`, `HrAttendanceState` gains `travelling`, `HrAttendanceToday` the required
+`travellingCount`, `HrTimesheetDay`, `HrShift` and `HrMyWorkDay` the required `isOnTrip`, `HrWhoIsIn` and
+`HrOccupancyDay` the required `travelling`, `HrTeamCalendar` the required `trips`, `HrExpenseClaim` the required `tripId`
+and `tripDestination`, and `HrWaitingView` the required `teamTrips`. The trip and question shapes and the new refusals
+are additions.
+
+**Who is affected.** A client that maps every `HrAttendanceState` needs a label for `travelling`. A fixture that builds
+one of these shapes whole needs the new fields (`false`, `0`, an empty list or null).
+
+## The next minor after 0.226.0 — a post may share another post, and the Yard says where the reader left off
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `isShare`, `sharedPost` and
+`viewerCanShare`, `SocialPreferences` gains `allowShares`, and `SocialCaseEvidence` gains `sharedPost`. The Yard answers a
+`SocialYardPage`, a cursor page with `seenUntil`, also inside `SocialWebYardView.posts` and `SocialAppYardView.feed`.
+`SocialActivityKind.POST_SHARED`, the three share refusals and `SocialYardNewPosts` are additions.
+
+**Who is affected.** A fixture that builds a whole post, preferences, case evidence or Yard page needs the new fields
+(`false`, null and `true`). A client that switches over every activity kind needs the new one.
+
+## The next minor after 0.226.0 — a Conduit destination can be paused, and tested before anything is sent to it
+
+**What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `pause`, `Delivery` the required
+`isHeld` and `DeliveryBacklog` the required `held`. The pause, resume, held-deliveries and test-request shapes are
+additions. `DeliveryStatus` is unchanged: a held delivery is still `pending`.
+
+**Who is affected.** A fixture that builds a whole destination, delivery or backlog needs the new fields (null, `false`
+and `0`).
+
+## The next minor after 0.226.0 — an accounting firm's clients send papers
+
+**What changed.** In `@iveri/contracts/finance-crm`, `FinanceCrmJob` gains the required `missingPaperCount`,
+`FinanceCrmToday` gains `newPaperCount` and `overdueRequestCount`, and `FinanceCrmFirm` gains `paperReminderDays`.
+`FinanceCrmAccessLogEntry` gains `actor`, `contactName`, `paperId` and `requestId`, and its `userId` can now be null: the
+client's own people and somebody holding a request's link are in the log too. Papers, requests, the client's people, their
+page and the link are additions.
+
+**Who is affected.** A fixture that builds one of these whole needs the new fields. A log that looks up `userId` has to
+name the actor when it is null.
+
 ## The next minor after 0.224.0 — Conduit signs deliveries and queues a destination's dead letters again
 
 **What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `isSigned` and

@@ -3,11 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { ALL_USER_PERMISSIONS, isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
 
 import {
+    FINANCE_CRM_MONTH_PATTERN,
     FINANCE_CRM_TAX_NUMBER_PATTERN,
+    FinanceCrmAccessAction,
     FinanceCrmClientStatus,
     FinanceCrmDutyAudience,
     FinanceCrmDutyState,
     FinanceCrmJobState,
+    FinanceCrmPaperSource,
+    FinanceCrmPaperState,
     FinanceCrmRefusal,
 } from './index.js';
 
@@ -33,6 +37,18 @@ describe('finance-crm contract', () => {
             'small-businesses',
             'by-hand',
         ]);
+    });
+
+    it('keeps the stored values of papers, and an action fits its column', () => {
+        expect(Object.values(FinanceCrmPaperState)).toEqual(['new', 'checked', 'returned']);
+        expect(Object.values(FinanceCrmPaperSource)).toEqual(['staff', 'client', 'link']);
+        for (const action of Object.values(FinanceCrmAccessAction)) expect(action.length).toBeLessThanOrEqual(32);
+    });
+
+    it('reads a calendar month and nothing else', () => {
+        expect(FINANCE_CRM_MONTH_PATTERN.test('2026-11')).toBe(true);
+        expect(FINANCE_CRM_MONTH_PATTERN.test('2026-13')).toBe(false);
+        expect(FINANCE_CRM_MONTH_PATTERN.test('2026-11-01')).toBe(false);
     });
 
     it('has no state for late or waiting, which are worked out when read', () => {

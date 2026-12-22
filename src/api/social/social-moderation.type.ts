@@ -45,12 +45,21 @@ export interface SocialCaseEvidence {
     videos: SocialCaseVideo[];
     /** A reported post's poll, its question and answers. How anybody voted is not part of a case. */
     poll: Nullable<SocialCaseEvidencePoll>;
+    /** What a reported share carried, as its reporter saw it. It is somebody else's, and not what was reported. */
+    sharedPost: Nullable<SocialCaseEvidenceSharedPost>;
     createdAt: Nullable<IsoDateTime>;
 }
 
 export interface SocialCaseEvidencePoll {
     question: string;
     options: string[];
+}
+
+export interface SocialCaseEvidenceSharedPost {
+    postId: UUID;
+    authorHandle: string;
+    /** Its words, or its poll's question; null when it was photographs or a video alone. */
+    text: Nullable<string>;
 }
 
 export interface SocialCaseVideo {

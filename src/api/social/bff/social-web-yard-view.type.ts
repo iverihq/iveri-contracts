@@ -1,8 +1,7 @@
-import type { CursorPage } from '../../../type/cursor-page.type.js';
 import type { SocialUnreadCounts } from '../social-activity.type.js';
 import type { SocialMemberListItem } from '../social-member.type.js';
-import type { SocialPost } from '../social-post.type.js';
 import type { SocialStoryReel } from '../social-story.type.js';
+import type { SocialYardPage } from '../social-yard.type.js';
 
 import type { SocialWebViewPart } from './social-web-view-part.type.js';
 
@@ -14,7 +13,7 @@ import type { SocialWebViewPart } from './social-web-view-part.type.js';
  * leaves the Yard as it is.
  */
 export interface SocialWebYardView {
-    posts: CursorPage<SocialPost>;
+    posts: SocialYardPage;
     unread: SocialWebViewPart<SocialUnreadCounts>;
     stories: SocialWebViewPart<SocialStoryReel[]>;
     suggestions: SocialWebViewPart<SocialMemberListItem[]>;

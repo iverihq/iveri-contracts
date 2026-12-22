@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_USER_PERMISSIONS, UserPermission } from '../../enum/user-permission.enum.js';
 
 import {
+    DEALER_CAR_FILE_COLUMNS,
     DEALER_CAR_STAGES,
     DEALER_IMPORT_COST_KINDS,
     DEALER_LOCAL_CAR_STAGES,
@@ -70,5 +71,23 @@ describe('dealer CRM contract', () => {
             expect(permissions).not.toContain(UserPermission.DEALER_CRM_DEAL_RELEASE_UNPAID);
             expect(permissions).not.toContain(UserPermission.DEALER_CRM_LISTING_MANAGE);
         }
+    });
+
+    it('lets only sales, beside the owner, publish a car and answer enquiries', () => {
+        const holders = (permission: UserPermission): string[] =>
+            Object.values(DealerRole).filter((role) => DEALER_ROLE_PERMISSIONS[role].includes(permission));
+
+        for (const permission of [
+            UserPermission.DEALER_CRM_LISTING_PUBLISH,
+            UserPermission.DEALER_CRM_LEAD_READ,
+            UserPermission.DEALER_CRM_LEAD_MANAGE,
+        ]) {
+            expect(holders(permission)).toEqual([DealerRole.SALES]);
+        }
+    });
+
+    it('puts nothing in the file of cars that visitors are not shown', () => {
+        expect(new Set(DEALER_CAR_FILE_COLUMNS).size).toBe(DEALER_CAR_FILE_COLUMNS.length);
+        expect(DEALER_CAR_FILE_COLUMNS.join(' ')).not.toMatch(/cost|lowest|client|deal|plate|place|note|\bid\b/);
     });
 });

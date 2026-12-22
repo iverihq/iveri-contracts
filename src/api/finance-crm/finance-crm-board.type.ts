@@ -25,6 +25,10 @@ export interface FinanceCrmToday {
     monthTotalCount: number;
     monthFinishedCount: number;
 
+    /** Over the clients the caller looks after: papers nobody has looked at, and requests past their day. */
+    newPaperCount: number;
+    overdueRequestCount: number;
+
     /** Whether a list was cut short; the full one is `GET /jobs`. */
     isCutShort: boolean;
 }

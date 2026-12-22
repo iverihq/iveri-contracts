@@ -15,6 +15,12 @@ export interface FinanceCrmFirm {
     /** How many days before a legal date people are reminded of what is not filed, largest first, e.g. `[5, 1]`. */
     reminderDaysBefore: number[];
 
+    /**
+     * When a client is reminded of papers that have not come, in days from the request's `dueOn`: `[-2, 1, 4]` is two
+     * days before and one and four after. Empty never reminds.
+     */
+    paperReminderDays: number[];
+
     /** Null until settings are saved. */
     updatedAt: Nullable<IsoDateTime>;
 }
@@ -24,4 +30,7 @@ export interface UpdateFinanceCrmFirmBody {
     timeZone: string;
     internalDaysBefore: number;
     reminderDaysBefore: number[];
+
+    /** Left out leaves them alone. */
+    paperReminderDays?: number[];
 }

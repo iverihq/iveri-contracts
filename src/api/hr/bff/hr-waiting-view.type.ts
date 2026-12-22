@@ -8,6 +8,7 @@ import type { HrChecklistTask } from '../hr-onboarding.type.js';
 import type { HrReview } from '../hr-performance.type.js';
 import type { HrProbationDue } from '../hr-probation.type.js';
 import type { HrMySurvey } from '../hr-survey.type.js';
+import type { HrTripsPage } from '../hr-trip.type.js';
 
 /** How many of the team's submitted expense claims a waiting card reads: enough to count, never a full page. */
 export const HR_WAITING_TEAM_CLAIMS = 50;
@@ -16,7 +17,7 @@ export const HR_WAITING_TEAM_CLAIMS = 50;
  * The lists a person's "waiting for you" card counts, each exactly as `hr-api` answers it at `/me/...`.
  *
  * Shared by the website's and the app's home: the client counts (what is open, unanswered or undecided), so the count
- * can never disagree with the screen it opens. The three team lists are null for somebody who manages nobody, because
+ * can never disagree with the screen it opens. The four team lists are null for somebody who manages nobody, because
  * `hr-api` is not asked for them.
  */
 export interface HrWaitingView {
@@ -31,6 +32,8 @@ export interface HrWaitingView {
     teamCorrections: Nullable<HrAttendanceCorrectionsPage>;
     /** Submitted claims of the people whose time off the reader decides (`/me/team/expenses?status=submitted`). */
     teamClaims: Nullable<HrExpenseClaimsPage>;
+    /** Trips of the same people nobody has decided (`/me/team/trips?status=pending`). */
+    teamTrips: Nullable<HrTripsPage>;
     /** Probation endings among the reader's reports (`/me/team/probation`). */
     teamProbation: Nullable<HrProbationDue[]>;
 }

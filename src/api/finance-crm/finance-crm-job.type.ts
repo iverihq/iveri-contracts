@@ -35,8 +35,11 @@ export interface FinanceCrmJob {
     /** Open, and its legal date has passed. */
     isLate: boolean;
 
-    /** Open, and something is still to come from the client. */
+    /** Open, and something is still to come from the client: `waitingFor`, or a request for it lacks a paper. */
     isWaiting: boolean;
+
+    /** Papers asked for this job that have not come, over its open requests. */
+    missingPaperCount: number;
 
     /** What is awaited, as staff wrote it, and since when. */
     waitingFor: Nullable<string>;

@@ -74,6 +74,8 @@ export interface DealerCarRow {
     client: Nullable<DealerCarClient>;
     /** Null without `dealer-crm:listing:read`. */
     price: Nullable<DealerCarPrice>;
+    /** Whether visitors see it on the company's site. */
+    isPublished: boolean;
 }
 
 export interface DealerCarStageEvent {
@@ -90,6 +92,8 @@ export interface DealerCarPhoto {
     moment: DealerPhotoMoment;
     /** Whether the client sees it through their link. Off until somebody turns it on. */
     isForClient: boolean;
+    /** Its place on the public site and in an advert, from 0, or null when it is on neither. */
+    publicPosition: Nullable<number>;
     url: string;
     thumbnailUrl: string;
     createdAt: IsoDateTime;
@@ -129,6 +133,7 @@ export interface DealerCar extends DealerCarFacts {
      */
     isPaidUpToToday: Nullable<boolean>;
     price: Nullable<DealerCarPrice>;
+    isPublished: boolean;
     requestId: Nullable<UUID>;
     createdAt: IsoDateTime;
 }

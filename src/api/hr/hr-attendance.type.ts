@@ -62,6 +62,7 @@ export interface HrAttendanceToday {
     inCount: number;
     outCount: number;
     awayCount: number;
+    travellingCount: number;
     notInCount: number;
 }
 
@@ -93,6 +94,8 @@ export interface HrTimesheetDay {
     isWorkingDay: boolean;
     holidayName: Nullable<LocalizedText>;
     isOnLeave: boolean;
+    /** An agreed trip covers the day: hours clocked count, and none are missing. */
+    isOnTrip: boolean;
     entries: HrAttendanceEntry[];
 }
 

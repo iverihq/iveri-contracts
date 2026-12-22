@@ -130,6 +130,23 @@ describe('social contract', () => {
         expect(SOCIAL_LIMITS.COMPOSE_SUGGESTIONS_MAX).toBe(6);
     });
 
+    it('keeps sharing a post: what it asks for, its refusals and the line its author reads', () => {
+        const share: CreateSocialPostRequest = {
+            caption: 'Look at this',
+            sharedPostId: '3f0c1a52-7a3e-4a52-9d0f-0a4c2f5b7d11',
+        };
+
+        expect(share.sharedPostId).toBeDefined();
+        expect(Object.values(SocialActivityKind)).toContain('post-shared');
+        expect(Object.values(SocialRefusal)).toEqual(
+            expect.arrayContaining(['share-with-media', 'share-needs-words', 'share-not-allowed']),
+        );
+    });
+
+    it('keeps when a visit to the Yard ends, and how many new posts are counted', () => {
+        expect([SOCIAL_LIMITS.YARD_VISIT_GAP_MINUTES, SOCIAL_LIMITS.YARD_NEW_POSTS_MAX]).toEqual([30, 20]);
+    });
+
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {
         expect(SOCIAL_HANDLE_PATTERN.test(handle)).toBe(true);
     });
