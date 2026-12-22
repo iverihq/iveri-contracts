@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.235.0 — questions about a product, and "tell me when it is back", in the shop
+
+**What changed.** In `@iveri/contracts/commerce`, `CommerceRefusal` gains `questions-waiting-full`, `stock-alerts-full`,
+`stock-alert-in-stock` and `email-not-confirmed`. The question and stock alert shapes, `ProductQuestionState` and their
+limits are additions.
+
+**Who is affected.** A client that maps every `CommerceRefusal` needs a sentence for the new ones.
+
 ## The next minor after 0.234.0 — when somebody can work, on the HR rota
 
 **What changed.** In `@iveri/contracts/hr`, `HrShift`, `HrOpenShift` and `HrOpenShiftVolunteer` gain the required

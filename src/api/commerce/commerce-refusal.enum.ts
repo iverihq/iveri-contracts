@@ -2,8 +2,8 @@
  * A Commerce refusal a person can act on, sent as `details.reason` so a client says it in the reader's language rather
  * than showing the API's English.
  *
- * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break` and the five `discount-code-*`
- * refusals a checkout meets reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
+ * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break`, the five
+ * `discount-code-*` refusals a checkout meets and the last four reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
  * merchant's, in the panel. **A detail named here is the merchant's**: the shopfront never forwards one, because
  * `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish. The one exception is
  * `discount-code-below-minimum`'s minimum, which the shop states on the code itself.
@@ -71,4 +71,12 @@ export enum CommerceRefusal {
     DISCOUNT_CODE_TAKEN = 'discount-code-taken',
     /** The shop is on a break and takes no new orders; the shop's own read says until when. */
     SHOP_ON_BREAK = 'shop-on-break',
+    /** As many of the shopper's questions wait for the shop's answer as may at once. */
+    QUESTIONS_WAITING_FULL = 'questions-waiting-full',
+    /** The shopper already waits for as many products as they may. */
+    STOCK_ALERTS_FULL = 'stock-alerts-full',
+    /** The variant can be bought now, so there is nothing to wait for. */
+    STOCK_ALERT_IN_STOCK = 'stock-alert-in-stock',
+    /** The shopper has not confirmed their email address, and the shop writes only to a confirmed one. */
+    EMAIL_NOT_CONFIRMED = 'email-not-confirmed',
 }
