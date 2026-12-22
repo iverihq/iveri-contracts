@@ -62,6 +62,14 @@ export interface RestaurantOrder {
     note: string | null;
     /** When it should be ready. Null means as soon as it can be. */
     requestedFor: IsoDateTime | null;
+    /** When a diner's online order is expected to be ready, as they are told. Null for a table's or a waiter's order. */
+    expectedAt: IsoDateTime | null;
+    /** The time first given, once staff have changed it. Null while `expectedAt` is still that one. */
+    firstExpectedAt: IsoDateTime | null;
+    /** When the person collecting it said they are here, or null. */
+    arrivedAt: IsoDateTime | null;
+    /** How to find them, in their own words. */
+    arrivalNote: string | null;
     subtotalMinor: number;
     discountMinor: number;
     deliveryFeeMinor: number;

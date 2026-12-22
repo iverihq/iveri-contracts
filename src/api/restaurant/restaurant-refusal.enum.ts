@@ -46,10 +46,23 @@ export enum RestaurantRefusal {
     PROBLEM_REPORT_CLOSED = 'problem-report-closed',
     /** Somebody has already said what was wrong with the order. */
     PROBLEM_ALREADY_REPORTED = 'problem-already-reported',
+    /**
+     * Saying "I'm here" is only for an online order somebody collects, close to its time and before it is handed over;
+     * `details.arrivalFrom` is when it opens, if it still will.
+     */
+    ARRIVAL_CLOSED = 'arrival-closed',
+    /** The order was not placed online, is not paid yet, or is already ready or finished, so its time cannot be changed. */
+    EXPECTED_TIME_CLOSED = 'expected-time-closed',
     /** The branch does not take bookings. */
     BOOKINGS_OFF = 'bookings-off',
     /** A party that size is arranged by phone. */
     PARTY_TOO_LARGE = 'party-too-large',
+    /** The branch does not take questions about a table for a large party, so they have to call. */
+    LARGE_PARTY_REQUESTS_OFF = 'large-party-requests-off',
+    /** A party that size can book online; `details.maxPartySize` is the largest that can. */
+    LARGE_PARTY_NOT_NEEDED = 'large-party-not-needed',
+    /** The question has been answered or taken back, or its time has passed. */
+    LARGE_PARTY_REQUEST_ENDED = 'large-party-request-ended',
     /** That time cannot be booked. */
     BOOKING_TIME_UNAVAILABLE = 'booking-time-unavailable',
     /** Somebody else has the table, or one of the tables, at that time. */
