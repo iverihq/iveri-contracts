@@ -348,6 +348,9 @@ Conduit's outbox.
   (`DealerMy…`), with the permissions `dealer-crm:listing:publish`, `dealer-crm:lead:read` and `dealer-crm:lead:manage`.
   `DealerCarRow` and `DealerCar` gain `isPublished`, `DealerCarPhoto` gains `publicPosition`, and `DealerTodayItem` gains
   `leadId`, `leadName` and `startsAt`, so a fixture that builds one needs them.
+- The next minor after `0.226.0` adds to `@iveri/contracts/social` sharing a post (`CreateSocialPostRequest.sharedPostId`,
+  `SocialPost.isShare`, `sharedPost`, `viewerCanShare`, `SocialPreferences.allowShares`, `SocialActivityKind.POST_SHARED`)
+  and where the reader left off in the Yard (`SocialYardPage`, `SocialYardNewPosts`).
 - The next minor after `0.225.0` adds the dealer CRM: the product `dealer-crm` (`IveriProduct.DEALER_CRM`), the
   `dealer-crm:*` permissions, and cars, costs, clients, import requests, deals, payments, profit, the Today list, the
   spreadsheet import and the client's follow link under `@iveri/contracts/dealer-crm`, with a ready role per job
