@@ -12,6 +12,9 @@ import {
     FinanceCrmDeletionCause,
     FinanceCrmDutyAudience,
     FinanceCrmDutyState,
+    FinanceCrmFeeChargeKind,
+    FinanceCrmFeeList,
+    FinanceCrmFeePaymentMethod,
     FinanceCrmJobState,
     FinanceCrmPaperSource,
     FinanceCrmPaperState,
@@ -69,6 +72,12 @@ describe('finance-crm contract', () => {
     it('keeps the stored words of deletions and stuck notices', () => {
         expect(Object.values(FinanceCrmDeletionCause)).toEqual(['keeping-time', 'by-hand']);
         expect(Object.values(FinanceCrmStuckNoticeKind)).toEqual(['staff-reminder', 'client-message']);
+    });
+
+    it('keeps the words of fees and payments', () => {
+        expect(Object.values(FinanceCrmFeeChargeKind)).toEqual(['monthly', 'extra']);
+        expect(Object.values(FinanceCrmFeePaymentMethod)).toEqual(['bank-transfer', 'cash', 'card', 'other']);
+        expect(Object.values(FinanceCrmFeeList)).toEqual(['behind', 'owing', 'all', 'without-fee']);
     });
 
     it('asks for a second step with the word identity uses', () => {
