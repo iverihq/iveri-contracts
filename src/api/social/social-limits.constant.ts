@@ -48,6 +48,13 @@ export const SOCIAL_LIMITS = {
     YARD_NEW_POSTS_MAX: 20,
     /** The Yard left alone this long means the next reading of it is a new visit. */
     YARD_VISIT_GAP_MINUTES: 30,
+    /** Posts one member may have waiting to be published, those that could not be included. */
+    SCHEDULED_POSTS_MAX: 20,
+    /** The soonest and the latest a post may be set to be published, from now. */
+    SCHEDULE_MINUTES_MIN: 5,
+    SCHEDULE_DAYS_MAX: 30,
+    /** How long a post that could not be published is kept for its author to correct. */
+    SCHEDULED_POST_KEPT_DAYS: 7,
     MINIMUM_AGE: 16,
 } as const;
 

@@ -60,6 +60,10 @@ export enum SocialRefusal {
     COLLECTION_NAME_TAKEN = 'collection-name-taken',
     /** A member already has as many muted words as they may; one has to go first. */
     MUTED_WORD_LIMIT = 'muted-word-limit',
+    /** A member already has as many posts waiting to be published as they may. */
+    SCHEDULED_POST_LIMIT = 'scheduled-post-limit',
+    /** The time to publish at is too soon, already past, or too far away. */
+    SCHEDULE_TIME_INVALID = 'schedule-time-invalid',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',
     CANNOT_MESSAGE = 'cannot-message',
     /** Messages are held by Baasi, which this deployment cannot reach or is not configured for. */
