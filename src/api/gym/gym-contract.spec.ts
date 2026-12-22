@@ -27,6 +27,7 @@ import {
     GymSessionKind,
     GymWeeklyBookingEnd,
     GymWeeklyBookingWeekStatus,
+    GymWorkoutGoal,
 } from './index.js';
 
 describe('gym contract', () => {
@@ -141,6 +142,10 @@ describe('gym contract', () => {
             'question-answered',
             'question-closed',
             'question-changed',
+            'routine-empty',
+            'first-steps-full',
+            'not-a-newcomer',
+            'first-step-done',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -212,5 +217,9 @@ describe('gym contract', () => {
     it('keeps where an event and a question stand, which clients translate', () => {
         expect(Object.values(GymEventStatus).sort()).toEqual(['called-off', 'over', 'under-way', 'upcoming']);
         expect(Object.values(GymQuestionPhase).sort()).toEqual(['closed', 'open', 'scheduled']);
+    });
+
+    it('keeps what a published workout is for, which clients translate', () => {
+        expect(Object.values(GymWorkoutGoal).sort()).toEqual(['endurance', 'general', 'mobility', 'strength']);
     });
 });
