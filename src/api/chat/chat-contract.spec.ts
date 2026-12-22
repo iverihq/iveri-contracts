@@ -61,6 +61,10 @@ import {
     CHAT_EVENT_TITLE_MAX_LENGTH,
     CHAT_EVENTS_PER_GROUP,
     CHAT_STATUS_LINE_MAX_LENGTH,
+    ChatChecklistRefusal,
+    ChatReminderRefusal,
+    CHAT_CHECKLIST_MAX_ITEMS,
+    CHAT_REMINDER_LIMIT,
     ChatEventAnswer,
     ChatEventRefusal,
     ChatStatusLineRefusal,
@@ -85,6 +89,12 @@ describe('chat contract', () => {
         expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
         expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
         expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
+    });
+
+    it('keeps the shared list and reminder refusals clients translate, and their limits', () => {
+        expect(Object.values(ChatChecklistRefusal)).toEqual(['checklist-full']);
+        expect(Object.values(ChatReminderRefusal)).toEqual(['reminder-time', 'reminder-limit']);
+        expect([CHAT_CHECKLIST_MAX_ITEMS, CHAT_REMINDER_LIMIT]).toEqual([50, 50]);
     });
 
     it('keeps the event and status line names and limits clients draw against', () => {
@@ -232,7 +242,16 @@ describe('chat contract', () => {
     });
 
     it('keeps the message kinds', () => {
-        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'poll', 'event', 'system']);
+        expect(Object.values(ChatMessageKind)).toEqual([
+            'text',
+            'photo',
+            'file',
+            'voice',
+            'poll',
+            'event',
+            'checklist',
+            'system',
+        ]);
     });
 
     it('keeps the decisions a moderator has', () => {

@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChatAttachment, ChatImage } from './chat-attachment.type.js';
+import type { ChatChecklist, CreateChatChecklistRequest } from './chat-checklist.type.js';
 import type { ChatConversationSummary } from './chat-conversation.type.js';
 import type { ChatEvent, CreateChatEventRequest } from './chat-event.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
@@ -99,6 +100,11 @@ export interface ChatMessage {
      */
     event?: Nullable<ChatEvent>;
     /**
+     * A shared list's things when `kind` is `checklist` and it is not deleted, otherwise null. Absent from a chat-api
+     * older than shared lists, which has none.
+     */
+    checklist?: Nullable<ChatChecklist>;
+    /**
      * Somebody forwarded it here from another conversation. Who first wrote it is never carried: the people here may
      * not know them, and they did not choose to speak here.
      */
@@ -110,6 +116,11 @@ export interface ChatMessage {
      * starred.
      */
     isStarred?: boolean;
+    /**
+     * When I asked to be reminded about it, which nobody else sees; still set once that time has passed, until I say it
+     * is done. Null for no reminder, and absent from a chat-api older than reminders.
+     */
+    remindAt?: Nullable<IsoDateTime>;
     isOwn: boolean;
     editedAt: Nullable<IsoDateTime>;
     isDeleted: boolean;
@@ -140,6 +151,8 @@ export interface SendChatMessageRequest {
     poll?: CreateChatPollRequest;
     /** An event in a group people made themselves, with no body, no attachments and no poll. */
     event?: CreateChatEventRequest;
+    /** A shared list in a conversation people made themselves, with none of the above but a reply. */
+    checklist?: CreateChatChecklistRequest;
 }
 
 /** A poll to send, in place of a body and attachments. */

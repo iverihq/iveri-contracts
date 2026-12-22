@@ -58,6 +58,21 @@ export const CHAT_EVENTS_PER_GROUP = 20;
 /** How long after it starts an event stays in the lists of what is coming, in hours. */
 export const CHAT_EVENT_LISTED_HOURS = 3;
 
+/** The longest title of a shared list. */
+export const CHAT_CHECKLIST_TITLE_MAX_LENGTH = 100;
+
+/** The longest thing on a shared list. */
+export const CHAT_CHECKLIST_ITEM_MAX_LENGTH = 200;
+
+/** How many things one shared list can hold, ticked ones included. */
+export const CHAT_CHECKLIST_MAX_ITEMS = 50;
+
+/** How many messages one person can be reminded about at once, those whose time has come included. */
+export const CHAT_REMINDER_LIMIT = 50;
+
+/** How far ahead somebody can ask to be reminded, in days. */
+export const CHAT_REMINDER_MAX_DAYS = 365;
+
 /** The longest status line, its emoji apart. */
 export const CHAT_STATUS_LINE_MAX_LENGTH = 80;
 
