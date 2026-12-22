@@ -199,6 +199,26 @@ export enum HrRefusal {
     /** It is still a draft, so it is deleted rather than called off. */
     EVENT_DRAFT = 'event-draft',
 
+    // Papers HR asks for
+
+    /** Nothing has been added to send. */
+    DOCUMENT_REQUEST_EMPTY = 'document-request-empty',
+    /** It already has as many files as one paper can; `details.maxFiles` says how many. */
+    DOCUMENT_REQUEST_FULL = 'document-request-full',
+    /** Only a PDF, a Word document, a JPEG or a PNG can be sent. */
+    DOCUMENT_TYPE = 'document-type',
+    /** It has been sent, taken back, answered or called off since the reader looked. */
+    DOCUMENT_REQUEST_MOVED = 'document-request-moved',
+
+    // Something wrong at the workplace
+
+    /** The person has as many unsettled reports as one person can; `details.maxOpen` says how many. */
+    WORKPLACE_PROBLEM_LIMIT = 'workplace-problem-limit',
+    /** It has been answered, settled or taken back since the reader looked. */
+    WORKPLACE_PROBLEM_MOVED = 'workplace-problem-moved',
+    /** Somebody else has it too, so its reporter cannot take it back for them. */
+    WORKPLACE_PROBLEM_SHARED = 'workplace-problem-shared',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */

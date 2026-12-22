@@ -8,6 +8,7 @@ import {
     HrBankChangeStatus,
     HrBookableKind,
     HrBookingStatus,
+    HrDocumentRequestStatus,
     HrEmploymentStatus,
     HrEquipmentRequestKind,
     HrEquipmentRequestStatus,
@@ -28,6 +29,8 @@ import {
     HrTripStatus,
     HrViewGap,
     HrWorkPlace,
+    HrWorkplaceProblemKind,
+    HrWorkplaceProblemStatus,
 } from './index.js';
 
 describe('hr contract', () => {
@@ -94,6 +97,37 @@ describe('hr contract', () => {
         ]);
         expect(HrRefusal.EQUIPMENT_REPORTED).toBe('equipment-reported');
         expect(HrRefusal.EQUIPMENT_NOT_ON_SHELF).toBe('equipment-not-on-shelf');
+    });
+
+    it('keeps the states of a paper HR asks for, and its refusals', () => {
+        expect(Object.values(HrDocumentRequestStatus)).toEqual(['waiting', 'sent', 'accepted', 'called-off']);
+        expect(HrRefusal.DOCUMENT_REQUEST_EMPTY).toBe('document-request-empty');
+        expect(HrRefusal.DOCUMENT_REQUEST_FULL).toBe('document-request-full');
+        expect(HrRefusal.DOCUMENT_TYPE).toBe('document-type');
+        expect(HrRefusal.DOCUMENT_REQUEST_MOVED).toBe('document-request-moved');
+    });
+
+    it('keeps the kinds and states of a problem at the workplace, and its refusals', () => {
+        expect(Object.values(HrWorkplaceProblemKind)).toEqual([
+            'climate',
+            'light',
+            'water',
+            'internet',
+            'furniture',
+            'cleaning',
+            'access',
+            'other',
+        ]);
+        expect(Object.values(HrWorkplaceProblemStatus)).toEqual([
+            'reported',
+            'in-progress',
+            'done',
+            'declined',
+            'withdrawn',
+        ]);
+        expect(HrRefusal.WORKPLACE_PROBLEM_LIMIT).toBe('workplace-problem-limit');
+        expect(HrRefusal.WORKPLACE_PROBLEM_MOVED).toBe('workplace-problem-moved');
+        expect(HrRefusal.WORKPLACE_PROBLEM_SHARED).toBe('workplace-problem-shared');
     });
 
     it('keeps the refusal of an open shift that has gone', () => {
