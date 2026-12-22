@@ -21,9 +21,30 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     importFileBytes: 2_097_152,
     movedClients: 500,
     acceptedDates: 500,
+    contactNameLength: 120,
+    contactJobTitleLength: 120,
+    contactPhoneLength: 32,
+    contactsPerClient: 20,
+    /** One file. A phone's photo is 3 to 12 MB. */
+    paperBytes: 20_971_520,
+    paperFileNameLength: 200,
+    requestItems: 30,
+    requestItemTitleLength: 160,
+    requestMessageLength: 1_000,
+    papersPerRequest: 200,
+    requestPlansPerClient: 10,
+    /** The latest day of the month a repeating request may be sent or due. */
+    requestDayMax: 28,
+    paperReminders: 6,
+    paperReminderDaysMin: -14,
+    paperReminderDaysMax: 30,
+    requestLinkDays: 14,
     /** How far back a new client's deadlines can be followed from, in days. */
     trackedBackDays: 92,
 });
 
 /** A Georgian identification code: nine digits for a company, eleven for a person. */
 export const FINANCE_CRM_TAX_NUMBER_PATTERN = /^(\d{9}|\d{11})$/;
+
+/** A calendar month, `2026-11`. */
+export const FINANCE_CRM_MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;

@@ -21,6 +21,17 @@ additions. `DeliveryStatus` is unchanged: a held delivery is still `pending`.
 **Who is affected.** A fixture that builds a whole destination, delivery or backlog needs the new fields (null, `false`
 and `0`).
 
+## The next minor after 0.226.0 — an accounting firm's clients send papers
+
+**What changed.** In `@iveri/contracts/finance-crm`, `FinanceCrmJob` gains the required `missingPaperCount`,
+`FinanceCrmToday` gains `newPaperCount` and `overdueRequestCount`, and `FinanceCrmFirm` gains `paperReminderDays`.
+`FinanceCrmAccessLogEntry` gains `actor`, `contactName`, `paperId` and `requestId`, and its `userId` can now be null: the
+client's own people and somebody holding a request's link are in the log too. Papers, requests, the client's people, their
+page and the link are additions.
+
+**Who is affected.** A fixture that builds one of these whole needs the new fields. A log that looks up `userId` has to
+name the actor when it is null.
+
 ## The next minor after 0.224.0 — Conduit signs deliveries and queues a destination's dead letters again
 
 **What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `isSigned` and
