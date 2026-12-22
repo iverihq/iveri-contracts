@@ -114,4 +114,11 @@ export enum ClinicRefusal {
     CALLBACK_WAITING = 'callback-waiting',
     /** The clinic has already answered this request, so it can no longer be changed. */
     CALLBACK_ANSWERED = 'callback-answered',
+    /** The clinic already has as many notices that have not ended as allowed; `details.limit` says how many. */
+    NOTICES_FULL = 'notices-full',
+    /**
+     * The visit is not one a client can ask an earlier time for now: it is not booked, waits for its deposit, or starts in
+     * less than `CLINIC_EARLIER_WISH_MIN_HOURS_BEFORE` hours. `details.currentStatus` is what it is.
+     */
+    EARLIER_WISH_CLOSED = 'earlier-wish-closed',
 }
