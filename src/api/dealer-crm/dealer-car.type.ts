@@ -8,9 +8,11 @@ import type { DealerCarOwner } from './dealer-car-owner.enum.js';
 import type { DealerCarSource } from './dealer-car-source.enum.js';
 import type { DealerCarStage } from './dealer-car-stage.enum.js';
 import type { DealerDeadlineKind } from './dealer-deadline-kind.enum.js';
+import type { DealerDeadline } from './dealer-deadline.type.js';
 import type { DealerDealKind, DealerDealStatus } from './dealer-deal.enum.js';
 import type { DealerMoney } from './dealer-money.type.js';
 import type { DealerPhotoMoment } from './dealer-photo-moment.enum.js';
+import type { DealerShipmentBrief } from './dealer-shipment.type.js';
 
 /** The facts about a car, as somebody types them. A calendar date is `YYYY-MM-DD`. */
 export interface DealerCarFacts {
@@ -76,6 +78,8 @@ export interface DealerCarRow {
     price: Nullable<DealerCarPrice>;
     /** Whether visitors see it on the company's site. */
     isPublished: boolean;
+    /** Jobs somebody still has to finish. */
+    openWorkCount: number;
 }
 
 export interface DealerCarStageEvent {
@@ -99,13 +103,8 @@ export interface DealerCarPhoto {
     createdAt: IsoDateTime;
 }
 
-export interface DealerCarDeadline {
-    id: UUID;
+export interface DealerCarDeadline extends DealerDeadline {
     carId: UUID;
-    kind: DealerDeadlineKind;
-    dueOn: string;
-    note: Nullable<string>;
-    doneAt: Nullable<IsoDateTime>;
 }
 
 /** `GET /cars/:carId`. */
@@ -134,6 +133,10 @@ export interface DealerCar extends DealerCarFacts {
     isPaidUpToToday: Nullable<boolean>;
     price: Nullable<DealerCarPrice>;
     isPublished: boolean;
+    /** The unfinished shipment it is in, or else the last one that brought it. */
+    shipment: Nullable<DealerShipmentBrief>;
+    /** Jobs somebody still has to finish. Handing the car over with some open is allowed, so a screen says so first. */
+    openWorkCount: number;
     requestId: Nullable<UUID>;
     createdAt: IsoDateTime;
 }
@@ -179,15 +182,18 @@ export interface UpdateDealerCarPhotoRequest {
     isForClient?: boolean;
 }
 
+/** `POST /cars/:carId/deadlines` and `POST /shipments/:shipmentId/deadlines`. */
 export interface CreateDealerCarDeadlineRequest {
     kind: DealerDeadlineKind;
     dueOn: string;
     note?: Nullable<string>;
+    assigneeUserId?: Nullable<UUID>;
 }
 
 export interface UpdateDealerCarDeadlineRequest {
     dueOn?: string;
     note?: Nullable<string>;
+    assigneeUserId?: Nullable<UUID>;
     isDone?: boolean;
 }
 
