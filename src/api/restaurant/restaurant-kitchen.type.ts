@@ -34,6 +34,12 @@ export interface RestaurantKitchenTicket {
     /** When the kitchen was given it. */
     acceptedAt: IsoDateTime;
     requestedFor: IsoDateTime | null;
+    /** The new time staff gave the diner, or null while the first one stands. */
+    expectedAt: IsoDateTime | null;
+    /** When the person collecting it said they are here, or null. */
+    arrivedAt: IsoDateTime | null;
+    /** How to find them, in their own words. */
+    arrivalNote: string | null;
     lines: RestaurantKitchenLine[];
 }
 

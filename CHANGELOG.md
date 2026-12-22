@@ -13,6 +13,24 @@ Breaking changes and how to move across them. Additions are described in the REA
 fixture that builds one of these shapes whole needs the new fields (`everyone`, `null` and `false`). A client that does not
 know `cover` shows a covered photograph as any other.
 
+## The next minor after 0.241.0 — a gym's events, and a question to its members
+
+**What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `member-closed`, `event-full`, `event-started`,
+`event-called-off`, `event-places-taken`, `question-answered`, `question-closed` and `question-changed`. The event and question
+shapes, their enums and limits are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones. `member-closed` comes with a
+403, not a 409.
+
+## The next minor after 0.241.0 — what a parcel is like, and notices to couriers
+
+**What changed.** In `@iveri/contracts/delivery`, `DeliveryBoardJob` gains the required `parcelSize`, `parcelCare` and
+`parcelAsDescribed`; `DeliveryAppCourierOffer` and `DeliveryWebCourierOffer` gain the required `parcel`. `DeliveryRefusal`
+gains `parcel-too-large`, `parcel-care-refused` and `notices-full`. Everything else is an addition.
+
+**Who is affected.** The delivery BFFs build the offers and must fill `parcel`. A client that maps every `DeliveryRefusal`
+needs a sentence for the new ones, and a fixture of a board job or an offer needs the new fields.
+
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 
 **What changed.** In `@iveri/contracts/chat`, `ChatMessageKind` gains `event`. Every new field is optional.

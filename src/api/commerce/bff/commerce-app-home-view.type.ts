@@ -10,12 +10,14 @@ import type { CommerceAppViewPart } from './commerce-app-view-part.type.js';
  *
  * **The newest products are the screen**: the shopfront's 503 (a shop it cannot reach, or one whose licence lapsed,
  * never saying which) is the whole answer, and the app shows its calm "shop isn't available" state. The featured
- * products, the profile and the aisles are parts, so one being unreadable costs only its row.
+ * and announced products, the profile and the aisles are parts, so one being unreadable costs only its row.
  */
 export interface CommerceAppHomeView {
     newest: CommerceAppProductsPage;
     /** The merchant's own picks that can be bought now, in their order; empty when they picked none. */
     featured: CommerceAppViewPart<CommerceAppProduct[]>;
+    /** What the shop has announced and does not sell yet, soonest first; empty when nothing is. */
+    comingSoon: CommerceAppViewPart<CommerceAppProduct[]>;
     shop: CommerceAppViewPart<CommerceAppShopProfile>;
     categories: CommerceAppViewPart<CommerceAppCategory[]>;
 }

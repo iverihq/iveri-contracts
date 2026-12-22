@@ -22,6 +22,8 @@ export interface RestaurantBranchSettings {
     reservationsEnabled: boolean;
     /** Whether a diner can choose dishes ahead for their booking. */
     reservationDishesEnabled: boolean;
+    /** Whether a diner can ask for a table for a party too large to book online. Staff answer each one. */
+    largePartyRequestsEnabled: boolean;
     /** Whether an order from a table waits for a waiter. On by default, because a table code is printed. */
     tableOrdersNeedConfirmation: boolean;
     /** Basis points on a dine-in bill: 1000 is 10%. */

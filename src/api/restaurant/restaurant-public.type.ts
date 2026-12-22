@@ -45,6 +45,8 @@ export interface PublicRestaurantBranch {
     reservationsEnabled: boolean;
     /** Whether a diner can choose dishes ahead for a booking here. */
     reservationDishesEnabled: boolean;
+    /** Whether a diner can ask here for a table for a party too large to book online. */
+    largePartyRequestsEnabled: boolean;
     takeawayPrepMinutes: number;
     deliveryPrepMinutes: number;
     deliveryRadiusMeters: number;

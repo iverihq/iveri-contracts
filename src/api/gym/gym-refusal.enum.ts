@@ -122,4 +122,20 @@ export enum GymRefusal {
     TOO_MANY_LOST_REPORTS = 'too-many-lost-reports',
     /** The report is over: handed over, or taken back by the member. */
     LOST_REPORT_CLOSED = 'lost-report-closed',
+    /** The member's record is closed, so nothing can be done for them until it is opened again. Answered with a 403. */
+    MEMBER_CLOSED = 'member-closed',
+    /** Every place of the event is taken, perhaps a moment ago (`details.limit`). */
+    EVENT_FULL = 'event-full',
+    /** The event has begun, so names, its time and its places stay as they are. */
+    EVENT_STARTED = 'event-started',
+    /** The gym called the event off. */
+    EVENT_CALLED_OFF = 'event-called-off',
+    /** More people have signed up (`details.count`) than the places it would leave. */
+    EVENT_PLACES_TAKEN = 'event-places-taken',
+    /** Members have answered (`details.count`), so what they were asked can no longer change. */
+    QUESTION_ANSWERED = 'question-answered',
+    /** The question is closed: it takes no answers, and its last day has passed. */
+    QUESTION_CLOSED = 'question-closed',
+    /** A choice sent is not one of the question's any more. The screen reads the question again. */
+    QUESTION_CHANGED = 'question-changed',
 }

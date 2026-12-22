@@ -9,6 +9,7 @@ import {
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
+    GymEventStatus,
     GymFacilityBookingStatus,
     GymFacilityDayState,
     GymFaultStatus,
@@ -19,6 +20,7 @@ import {
     GymMembershipStatus,
     GymNoticePhase,
     GymPaymentMethod,
+    GymQuestionPhase,
     GymRefusal,
     GymResourceStatus,
     GymSessionCancelledBy,
@@ -131,6 +133,14 @@ describe('gym contract', () => {
             'found-item-promised',
             'too-many-lost-reports',
             'lost-report-closed',
+            'member-closed',
+            'event-full',
+            'event-started',
+            'event-called-off',
+            'event-places-taken',
+            'question-answered',
+            'question-closed',
+            'question-changed',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -197,5 +207,10 @@ describe('gym contract', () => {
             'returned',
             'withdrawn',
         ]);
+    });
+
+    it('keeps where an event and a question stand, which clients translate', () => {
+        expect(Object.values(GymEventStatus).sort()).toEqual(['called-off', 'over', 'under-way', 'upcoming']);
+        expect(Object.values(GymQuestionPhase).sort()).toEqual(['closed', 'open', 'scheduled']);
     });
 });

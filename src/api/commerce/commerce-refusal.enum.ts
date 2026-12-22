@@ -2,8 +2,9 @@
  * A Commerce refusal a person can act on, sent as `details.reason` so a client says it in the reader's language rather
  * than showing the API's English.
  *
- * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break`, the five
- * `discount-code-*` refusals a checkout meets and the last four reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
+ * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break`, the five `discount-code-*` refusals
+ * a checkout meets, the four from `questions-waiting-full` to `email-not-confirmed` and `not-available-yet` reach a shopper
+ * through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
  * merchant's, in the panel. **A detail named here is the merchant's**: the shopfront never forwards one, because
  * `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish. The one exception is
  * `discount-code-below-minimum`'s minimum, which the shop states on the code itself.
@@ -79,4 +80,8 @@ export enum CommerceRefusal {
     STOCK_ALERT_IN_STOCK = 'stock-alert-in-stock',
     /** The shopper has not confirmed their email address, and the shop writes only to a confirmed one. */
     EMAIL_NOT_CONFIRMED = 'email-not-confirmed',
+    /** The product is announced and cannot be bought yet; the product's own read says from when. Reaches a shopper. */
+    NOT_AVAILABLE_YET = 'not-available-yet',
+    /** A product is announced at most `details.maxDays` days ahead (merchant only). */
+    AVAILABLE_FROM_TOO_FAR = 'available-from-too-far',
 }
