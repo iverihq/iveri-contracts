@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.234.0 — when somebody can work, on the HR rota
+
+**What changed.** In `@iveri/contracts/hr`, `HrShift`, `HrOpenShift` and `HrOpenShiftVolunteer` gain the required
+`isOutsideAvailability`, `HrRota` the required `availability`, and `HrRotaOpenShift` the required `firstAskUntil`.
+`HrSwapWarningKind` gains `outside-availability`. The availability shapes and `HrAvailabilityKind` are additions.
+
+**Who is affected.** A client that words every `HrSwapWarningKind` needs a sentence for the new one. A fixture that builds
+one of these shapes whole needs the new fields (`false`, an empty list and `null`).
+
 ## The next minor after 0.233.0 — what a colleague can help with, in the HR directory
 
 **What changed.** In `@iveri/contracts/hr`, `HrDirectoryEntry` gains the required `skills` and `languages`. The languages,

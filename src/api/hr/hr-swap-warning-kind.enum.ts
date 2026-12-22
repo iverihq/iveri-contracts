@@ -4,4 +4,6 @@ export enum HrSwapWarningKind {
     AWAY = 'away',
     /** They already have a shift then, published or not. Approving is refused until the planner moves one of them. */
     OVERLAP = 'overlap',
+    /** They said they cannot work then. The planner may approve it all the same, with nothing more to say. */
+    OUTSIDE_AVAILABILITY = 'outside-availability',
 }

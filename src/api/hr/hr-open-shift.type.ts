@@ -17,6 +17,8 @@ export interface HrOpenShift extends HrMyShift {
     isAway: boolean;
     /** One of my published shifts covers some of the same hours, so I cannot say I can work it. */
     isBusy: boolean;
+    /** I said I cannot work then: a reminder, never a refusal. */
+    isOutsideAvailability: boolean;
 }
 
 /** The shifts somebody is needed for that I could work, soonest first. */
@@ -34,6 +36,8 @@ export interface HrOpenShiftVolunteer {
     isAway: boolean;
     /** They already have a shift, a draft included, in some of the same hours, so it cannot be given to them. */
     isBusy: boolean;
+    /** They said earlier that they cannot work then. */
+    isOutsideAvailability: boolean;
     /** Minutes they are already planned for in that Monday-to-Sunday week, drafts included. */
     weekMinutes: number;
 }
@@ -41,6 +45,11 @@ export interface HrOpenShiftVolunteer {
 /** An open shift as its planner sees it. */
 export interface HrRotaOpenShift extends HrMyShift {
     locationId: Nullable<UUID>;
+    /**
+     * Until then only the people who said they can work at that time see it. Null when all of the planner's people do:
+     * the time has come, nobody had said they can, the shift was too close to wait, or the planner asked everybody.
+     */
+    firstAskUntil: Nullable<IsoDateTime>;
     /** Who said they can work it, first to answer first. */
     volunteers: HrOpenShiftVolunteer[];
 }

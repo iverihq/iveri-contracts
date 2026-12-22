@@ -4,6 +4,7 @@ import { UserPermission } from '../../enum/index.js';
 
 import {
     HrApplicationSource,
+    HrAvailabilityKind,
     HrBankChangeStatus,
     HrEmploymentStatus,
     HrEquipmentRequestKind,
@@ -68,7 +69,7 @@ describe('hr contract', () => {
             'withdrawn',
             'lapsed',
         ]);
-        expect(Object.values(HrSwapWarningKind)).toEqual(['away', 'overlap']);
+        expect(Object.values(HrSwapWarningKind)).toEqual(['away', 'overlap', 'outside-availability']);
         expect(HrRefusal.SHIFT_ON_OFFER).toBe('shift-on-offer');
         expect(HrRefusal.SWAP_TAKEN).toBe('swap-taken');
         expect(HrRefusal.SWAP_LAPSED).toBe('swap-lapsed');
@@ -116,6 +117,10 @@ describe('hr contract', () => {
         expect(new Set(languages).size).toBe(languages.length);
         expect(languages.every((code) => /^[a-z]{2}$/.test(code))).toBe(true);
         expect(Object.values(HrLanguageLevel)).toEqual(['basic', 'conversational', 'fluent', 'native']);
+    });
+
+    it('keeps the kinds of answer about a day somebody can work', () => {
+        expect(Object.values(HrAvailabilityKind)).toEqual(['any', 'hours', 'none']);
     });
 
     it('keeps the work place wire values', () => {
