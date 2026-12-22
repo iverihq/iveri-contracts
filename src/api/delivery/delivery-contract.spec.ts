@@ -7,6 +7,8 @@ import {
     DeliveryJobIssueKind,
     DeliveryJobIssueStatus,
     DeliveryJobStatus,
+    DeliveryParcelCare,
+    DeliveryParcelSize,
     DeliveryRefusal,
     DeliveryUndeliveredReason,
 } from './index.js';
@@ -64,6 +66,9 @@ describe('delivery contract', () => {
             'job-moved-on',
             'not-assigned-courier',
             'not-cancellable',
+            'notices-full',
+            'parcel-care-refused',
+            'parcel-too-large',
             'photo-format',
             'photo-limit',
             'photo-retry',
@@ -84,6 +89,11 @@ describe('delivery contract', () => {
             'leave-with-neighbour',
             'named-person-only',
         ]);
+    });
+
+    it('keeps the parcel sizes, smallest first, and the kinds of care', () => {
+        expect(Object.values(DeliveryParcelSize)).toEqual(['small', 'medium', 'large', 'bulky']);
+        expect(Object.values(DeliveryParcelCare)).toEqual(['fragile', 'keep-upright', 'keep-dry', 'heavy']);
     });
 
     it('keeps where a hand-over code stands, and why a company is closed', () => {

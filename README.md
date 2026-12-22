@@ -389,6 +389,10 @@ Conduit's outbox.
 - The next minor after `0.235.0` adds the optional `OpenEmbeddedChatRequest.removedLoseHistory` to
   `@iveri/contracts/chat`, for a product whose people must not read a conversation once they are taken out of it, and
   `EmbeddedChatAttachment` with its query, for a product's server reading what was sent in a conversation it opened.
+- The next minor after `0.241.0` adds, to `@iveri/contracts/restaurant`, questions about a table for a large party
+  (`RestaurantLargePartyRequest`, `largePartyRequestsEnabled`, `largePartyTimes`), collecting an order (`arrivedAt`,
+  `arrivalNote`, `expectedAt`, `firstExpectedAt`) and `isLeftOut` on a dish chosen ahead. The new fields are required, so a
+  fixture that builds one of those types needs them.
 - The next minor after `0.240.0` adds events in a Baasi group and a status line to `@iveri/contracts/chat`:
   `ChatMessageKind.EVENT`, `ChatEvent` with its requests, answers and lists, `ChatEventAnswer`, `ChatEventRefusal`, the
   optional `ChatMessage.event`, `SendChatMessageRequest.event`, `ChatDataExport.events` and `eventAnswers`;

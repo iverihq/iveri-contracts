@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    RESTAURANT_ARRIVAL_MINUTES_BEFORE,
     RESTAURANT_DISHES_AHEAD_MINUTES_BEFORE,
+    RESTAURANT_EXPECTED_TIME_MAX_DELAY_HOURS,
+    RESTAURANT_LARGE_PARTY_MAX_SIZE,
     RESTAURANT_LATE_MINUTES_CHOICES,
     RESTAURANT_LATE_NOTICE_HOURS_BEFORE,
     RESTAURANT_LATE_NOTICE_MINUTES_AFTER,
@@ -12,6 +15,7 @@ import {
     RestaurantDietaryTag,
     RestaurantLineStatus,
     RestaurantOccasion,
+    RestaurantLargePartyRequestStatus,
     RestaurantOrderProblemKind,
     RestaurantOrderProblemStatus,
     RestaurantOrderSource,
@@ -94,8 +98,13 @@ describe('restaurant contract', () => {
             'already-reviewed',
             'problem-report-closed',
             'problem-already-reported',
+            'arrival-closed',
+            'expected-time-closed',
             'bookings-off',
             'party-too-large',
+            'large-party-requests-off',
+            'large-party-not-needed',
+            'large-party-request-ended',
             'booking-time-unavailable',
             'table-taken',
             'no-table-fits',
@@ -133,6 +142,19 @@ describe('restaurant contract', () => {
         expect(RESTAURANT_LATE_MINUTES_CHOICES).toEqual([10, 15, 20, 30, 45]);
         expect(RESTAURANT_LATE_NOTICE_HOURS_BEFORE).toBe(3);
         expect(RESTAURANT_LATE_NOTICE_MINUTES_AFTER).toBe(30);
+    });
+
+    it('keeps the large party and collection wire values', () => {
+        expect(Object.values(RestaurantLargePartyRequestStatus)).toEqual([
+            'waiting',
+            'booked',
+            'declined',
+            'withdrawn',
+            'expired',
+        ]);
+        expect(RESTAURANT_LARGE_PARTY_MAX_SIZE).toBe(100);
+        expect(RESTAURANT_ARRIVAL_MINUTES_BEFORE).toBe(30);
+        expect(RESTAURANT_EXPECTED_TIME_MAX_DELAY_HOURS).toBe(3);
     });
 
     it('keeps the dishes ahead and order problem wire values', () => {

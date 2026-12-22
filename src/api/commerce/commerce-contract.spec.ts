@@ -67,6 +67,8 @@ describe('commerce contract', () => {
             'stock-alerts-full',
             'stock-alert-in-stock',
             'email-not-confirmed',
+            'not-available-yet',
+            'available-from-too-far',
         ]);
     });
 

@@ -6,6 +6,8 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { DeliveryCodeState } from './delivery-code-state.enum.js';
 import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
+import type { DeliveryParcelCare } from './delivery-parcel-care.enum.js';
+import type { DeliveryParcelSize } from './delivery-parcel-size.enum.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
 /** A stop as the sender gave it. There is no address search, so it is coordinates only. */
@@ -38,6 +40,12 @@ export interface DeliveryBoardJob {
     quotedDistanceMeters: number;
     /** When the sender wants it collected; null when they wanted a courier at once. */
     pickupAt: Nullable<IsoDateTime>;
+    /** How big the sender said it is; null when nobody said. */
+    parcelSize: Nullable<DeliveryParcelSize>;
+    /** What care it needs; empty when nobody asked for any. */
+    parcelCare: DeliveryParcelCare[];
+    /** What the courier answered when collecting it; null when they did not, or there was nothing to compare. */
+    parcelAsDescribed: Nullable<boolean>;
     /** How the sender asked for it to be handed over; null when they asked for nothing. */
     handoverWish: Nullable<DeliveryHandoverWish>;
     /** What the courier answered about the wish; null without one, before delivery, or when they never answered. */

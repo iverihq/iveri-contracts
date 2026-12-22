@@ -1,3 +1,4 @@
+import type { IsoDateTime } from '../../../type/iso-date-time.type.js';
 import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 
@@ -17,7 +18,10 @@ export interface CommerceAppProduct {
     fromPriceMinor: number;
     /** The "was" price of the form `fromPriceMinor` comes from; null unless above it. */
     fromCompareAtPriceMinor: Nullable<number>;
+    /** Whether a shopper can buy it now: false while sold out, and while only announced. */
     inStock: boolean;
+    /** When it goes on sale, while that is still ahead; null once it can be bought. */
+    availableFrom: Nullable<IsoDateTime>;
     images: CommerceAppImage[];
     variants: CommerceAppVariant[];
 }
