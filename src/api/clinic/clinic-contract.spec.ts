@@ -17,12 +17,17 @@ import {
     ClinicOnlineRefundStatus,
     ClinicRefusal,
     ClinicResourceStatus,
+    ClinicReturnList,
+    ClinicReturnStatus,
     ClinicWaitlistStatus,
     ClinicWaitlistTimeOfDay,
     CLINIC_CONFIRM_HOURS_BEFORE,
     CLINIC_LATE_MINUTES_CHOICES,
     CLINIC_LATE_NOTICE_HOURS_BEFORE,
     CLINIC_LATE_NOTICE_MINUTES_AFTER,
+    CLINIC_RETURN_MAX_DAYS,
+    CLINIC_RETURN_SHOWN_DAYS,
+    CLINIC_RETURN_UPCOMING_DAYS,
     CLINIC_VISIT_REPORT_MAX_DAYS,
     CLINIC_WAITLIST_MAX_OPEN_PER_CLIENT,
     CLINIC_WAITLIST_MAX_SPAN_DAYS,
@@ -105,6 +110,7 @@ describe('clinic contract', () => {
             'waitlist-not-waiting',
             'late-notice-closed',
             'confirm-closed',
+            'visit-not-completed',
         ]);
     });
 
@@ -139,5 +145,13 @@ describe('clinic contract', () => {
 
     it('keeps the longest period a visit report covers', () => {
         expect(CLINIC_VISIT_REPORT_MAX_DAYS).toBe(92);
+    });
+
+    it('keeps the return wire values and limits', () => {
+        expect(Object.values(ClinicReturnStatus)).toEqual(['planned', 'due', 'booked', 'closed']);
+        expect(Object.values(ClinicReturnList)).toEqual(['due', 'upcoming']);
+        expect(CLINIC_RETURN_MAX_DAYS).toBe(730);
+        expect(CLINIC_RETURN_UPCOMING_DAYS).toBe(30);
+        expect(CLINIC_RETURN_SHOWN_DAYS).toBe(180);
     });
 });

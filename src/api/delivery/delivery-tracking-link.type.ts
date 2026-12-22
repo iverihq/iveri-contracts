@@ -32,6 +32,8 @@ export interface DeliveryTrackingCourier {
 export interface DeliveryTrackingView {
     status: DeliveryJobStatus;
     requestedAt: IsoDateTime;
+    /** When the sender wants it collected; null when they wanted a courier at once. */
+    pickupAt: Nullable<IsoDateTime>;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup, waiting for the parcel. */
     courierAtPickupAt: Nullable<IsoDateTime>;

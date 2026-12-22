@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     TaxiCancellationReason,
+    TaxiDriverMarkKind,
     TaxiExpiryKind,
     TaxiFoundItemAnswer,
     TaxiFoundItemStatus,
@@ -9,6 +10,7 @@ import {
     TaxiRideIssueKind,
     TaxiRideIssueStatus,
     TaxiRideStatus,
+    TaxiRideWish,
 } from './index.js';
 
 describe('taxi contract', () => {
@@ -27,6 +29,7 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'driver-marks-full',
             'found-item-already-reported',
             'found-item-closed',
             'found-item-window',
@@ -70,5 +73,19 @@ describe('taxi contract', () => {
     it('keeps the found item statuses and answers', () => {
         expect(Object.values(TaxiFoundItemStatus)).toEqual(['open', 'handed-back', 'unclaimed']);
         expect(Object.values(TaxiFoundItemAnswer)).toEqual(['mine', 'not-mine']);
+    });
+
+    it('keeps the wishes clients translate, none of them a safety promise', () => {
+        expect(Object.values(TaxiRideWish)).toEqual([
+            'quiet-ride',
+            'luggage-help',
+            'large-luggage',
+            'pet',
+            'air-conditioning',
+        ]);
+    });
+
+    it('keeps the two things a passenger can say about a driver', () => {
+        expect(Object.values(TaxiDriverMarkKind)).toEqual(['preferred', 'avoided']);
     });
 });

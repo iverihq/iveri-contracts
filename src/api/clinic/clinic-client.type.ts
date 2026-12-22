@@ -20,6 +20,8 @@ export interface ClinicClient {
      * can (and always null while the rule is off). Reception is not held to it.
      */
     bookingPausedUntil: Nullable<IsoDateTime>;
+    /** Whether this client may be emailed when it is time to come back. The client turns it off, or reception for them. */
+    returnRemindersEnabled: boolean;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -36,4 +38,5 @@ export interface UpdateClinicClientRequest {
     lastName?: string;
     phone?: string;
     email?: Nullable<string>;
+    returnRemindersEnabled?: boolean;
 }

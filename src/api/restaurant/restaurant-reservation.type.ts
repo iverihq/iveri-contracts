@@ -83,6 +83,11 @@ export interface PublicRestaurantReservationSlots {
     /** The largest party that can book online. A bigger one is told to call. */
     maxPartySize: number;
     slots: IsoDateTime[];
+    /**
+     * Every time a party that size could book that day if tables were free, `slots` among them. A diner who finds none
+     * that suits chooses the first and last they would take from these to wait for one.
+     */
+    dayTimes: IsoDateTime[];
 }
 
 export interface BookMyRestaurantReservationRequest {

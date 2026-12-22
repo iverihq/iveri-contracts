@@ -54,6 +54,11 @@ export interface MyClinicAppointment {
     confirmedAt: Nullable<IsoDateTime>;
     /** Whether the client may say now that they are coming (see `CLINIC_CONFIRM_HOURS_BEFORE`). */
     canConfirm: boolean;
+    /**
+     * How to prepare, as the clinic's treatment says now, or `null` when it says nothing or the visit is no longer
+     * ahead.
+     */
+    preparation: Nullable<LocalizedText>;
 }
 
 /**

@@ -39,4 +39,6 @@ export enum TaxiRefusal {
     FOUND_ITEM_CLOSED = 'found-item-closed',
     /** Drivers are already shown as many notices as there is room for; `details.limit` says how many. */
     NOTICES_FULL = 'notices-full',
+    /** The passenger already keeps as many drivers of that kind as there is room for; `details.limit` says how many. */
+    DRIVER_MARKS_FULL = 'driver-marks-full',
 }

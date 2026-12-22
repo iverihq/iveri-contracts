@@ -44,6 +44,11 @@ export interface ClinicTreatment {
     requiredDeviceType: Nullable<string>;
     /** The shortest gap a client may leave between sessions, or `null` when any gap is safe. */
     minDaysBetweenSessions: Nullable<number>;
+    /**
+     * After how many days clients usually come back, or `null` when the clinic does not ask them. A completed visit then
+     * invites the client back on that day; staff may change it for one client. Never shorter than the gap above.
+     */
+    returnAfterDays: Nullable<number>;
     isBookableOnline: boolean;
     /**
      * What a client pays online to hold a time, in minor units of `currency`, or `null` for none.
@@ -79,6 +84,7 @@ export interface CreateClinicTreatmentRequest {
     bufferMinutes?: number;
     requiredDeviceType?: Nullable<string>;
     minDaysBetweenSessions?: Nullable<number>;
+    returnAfterDays?: Nullable<number>;
     isBookableOnline?: boolean;
     depositMinor?: Nullable<number>;
     options: CreateClinicTreatmentOptionRequest[];
@@ -92,6 +98,7 @@ export interface UpdateClinicTreatmentRequest {
     bufferMinutes?: number;
     requiredDeviceType?: Nullable<string>;
     minDaysBetweenSessions?: Nullable<number>;
+    returnAfterDays?: Nullable<number>;
     isBookableOnline?: boolean;
     depositMinor?: Nullable<number>;
     status?: ClinicResourceStatus;

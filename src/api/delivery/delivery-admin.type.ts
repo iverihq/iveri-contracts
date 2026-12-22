@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
@@ -34,6 +35,12 @@ export interface DeliveryBoardJob {
     quotedFeeMinor: number;
     quotedFeeCurrency: string;
     quotedDistanceMeters: number;
+    /** When the sender wants it collected; null when they wanted a courier at once. */
+    pickupAt: Nullable<IsoDateTime>;
+    /** How the sender asked for it to be handed over; null when they asked for nothing. */
+    handoverWish: Nullable<DeliveryHandoverWish>;
+    /** What the courier answered about the wish; null without one, before delivery, or when they never answered. */
+    handoverWishFollowed: Nullable<boolean>;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
@@ -59,7 +66,7 @@ export interface DeliveryBoardJob {
 
 /**
  * `GET /company/board?since=`: what is happening now, and what finished since `since` (the start of the company's
- * day, which only the panel knows). Each list is capped and newest first.
+ * day, which only the panel knows). Each list is capped; the first two are newest first.
  */
 export interface DeliveryBoard {
     since: IsoDateTime;
@@ -67,6 +74,8 @@ export interface DeliveryBoard {
     active: DeliveryBoardJob[];
     /** Delivered, returned, cancelled, expired, quote-expired or failed since `since`. */
     finished: DeliveryBoardJob[];
+    /** Booked for a later collection and not being searched for yet, the soonest first, whenever they were asked for. */
+    scheduled: DeliveryBoardJob[];
 }
 
 /** One courier's work since a moment, keyed by their Mobility worker. Couriers with no jobs are absent. */
