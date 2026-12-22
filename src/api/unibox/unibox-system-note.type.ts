@@ -1,3 +1,4 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ConversationStatus } from './conversation-status.enum.js';
@@ -52,6 +53,9 @@ export interface UniboxStatusChangedNote {
 
     /** The status the conversation moved to. */
     status: ConversationStatus;
+
+    /** Until when, for a move to `snoozed`. Absent on notes written before this was kept. */
+    snoozedUntil?: IsoDateTime;
 }
 
 export interface UniboxHandedOverNote {

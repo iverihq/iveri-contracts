@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChannelPlatform } from './channel-platform.enum.js';
 import type { ConversationLabelRef } from './conversation-label.type.js';
+import type { ConversationSnoozeChoiceKind } from './conversation-snooze-choice-kind.enum.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
 import type { Message } from './message.type.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
@@ -151,7 +152,11 @@ export interface GetConversationsQuery {
     /** Opaque cursor from the previous page's `nextCursor`. Never parse it. */
     after?: Nullable<string>;
 
+    /** `snoozed` is ordered by the soonest return instead of the newest message. */
     status?: Nullable<ConversationStatus>;
+
+    /** Leaves out snoozed conversations, as an inbox does until their time comes. Ignored with `status`. */
+    hideSnoozed?: Nullable<boolean>;
 
     /** A user id, or `'unassigned'`. */
     assigneeUserId?: Nullable<string>;
@@ -186,8 +191,25 @@ export interface GetConversationsQuery {
 export interface UpdateConversationStatusBody {
     status: ConversationStatus;
 
-    /** Required when `status` is `snoozed`, refused otherwise. Must be in the future. */
+    /**
+     * Required when `status` is `snoozed`, refused otherwise. Must be in the future. Sent again for a conversation
+     * already snoozed, it moves the time.
+     */
     snoozedUntil?: Nullable<IsoDateTime>;
+}
+
+export interface ConversationSnoozeChoice {
+    kind: ConversationSnoozeChoiceKind;
+    snoozedUntil: IsoDateTime;
+}
+
+/** `GET /api/v1/conversations/snooze-choices`. Counted in the company's time zone, never the reader's. */
+export interface ConversationSnoozeChoices {
+    /** IANA name, for showing the moments and reading a time an agent types. */
+    timeZone: string;
+
+    /** Soonest first. */
+    items: ConversationSnoozeChoice[];
 }
 
 /**

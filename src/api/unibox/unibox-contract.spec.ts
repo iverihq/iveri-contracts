@@ -4,6 +4,7 @@ import { isPlatformPermission, UserPermission } from '../../enum/user-permission
 
 import {
     ANSWER_TIMES_DAYS,
+    ConversationSnoozeChoiceKind,
     MESSAGE_SEARCH_MIN_LENGTH,
     type UniboxAgent,
     UniboxAiHandOverReason,
@@ -46,6 +47,10 @@ describe('unibox contract', () => {
         ]);
         expect(Object.values(UniboxAiNotAnsweredReason)).toEqual(['allowance-used', 'no-answer', 'unavailable']);
         expect(Object.values(UniboxAiHandOverReason)).toEqual(['customer-asked', 'needs-person']);
+    });
+
+    it('keeps the moments an agent snoozes to', () => {
+        expect(Object.values(ConversationSnoozeChoiceKind)).toEqual(['in-three-hours', 'tomorrow', 'next-monday']);
     });
 
     it('keeps the periods of an answer times report and the shortest message search', () => {
