@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChannelPlatform } from './channel-platform.enum.js';
 import type { ConversationLabelRef } from './conversation-label.type.js';
+import type { ConversationRating, RatingScore } from './conversation-rating.type.js';
 import type { ConversationSnoozeChoiceKind } from './conversation-snooze-choice-kind.enum.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
 import type { Message } from './message.type.js';
@@ -99,6 +100,9 @@ export interface Conversation {
      */
     handedOverToUserId: Nullable<UUID>;
 
+    /** The newest time the customer was asked for a rating, answered or not. Null when nobody has asked. */
+    rating: Nullable<ConversationRating>;
+
     closedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -175,6 +179,9 @@ export interface GetConversationsQuery {
 
     /** Only conversations carrying this label. */
     labelId?: Nullable<UUID>;
+
+    /** Only conversations whose newest rating given is this score or a lower one. */
+    ratedAtMost?: Nullable<RatingScore>;
 
     /** Case-insensitive substring of the contact's display name. */
     search?: Nullable<string>;

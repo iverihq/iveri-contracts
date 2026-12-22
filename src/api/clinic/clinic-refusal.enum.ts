@@ -108,4 +108,10 @@ export enum ClinicRefusal {
      * `details.currentStatus` is what it is.
      */
     ARRIVAL_CLOSED = 'arrival-closed',
+    /** The branch cannot call back then any more (the time has passed, or the day closed); read `callback-times` again. */
+    CALLBACK_TIME_GONE = 'callback-time-gone',
+    /** The client already has a call back waiting; it is changed rather than added to. */
+    CALLBACK_WAITING = 'callback-waiting',
+    /** The clinic has already answered this request, so it can no longer be changed. */
+    CALLBACK_ANSWERED = 'callback-answered',
 }

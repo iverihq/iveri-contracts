@@ -2,6 +2,8 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
+
 /** Somebody the clinic treats. They need no account to be booked by reception. */
 export interface ClinicClient {
     id: UUID;
@@ -22,6 +24,8 @@ export interface ClinicClient {
     bookingPausedUntil: Nullable<IsoDateTime>;
     /** Whether this client may be emailed when it is time to come back. The client turns it off, or reception for them. */
     returnRemindersEnabled: boolean;
+    /** The language they want to be spoken to in at the clinic, or `null` when they asked for none. */
+    preferredLanguage: Nullable<ClinicSpokenLanguage>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -31,6 +35,7 @@ export interface CreateClinicClientRequest {
     lastName: string;
     phone: string;
     email?: Nullable<string>;
+    preferredLanguage?: Nullable<ClinicSpokenLanguage>;
 }
 
 export interface UpdateClinicClientRequest {
@@ -38,5 +43,6 @@ export interface UpdateClinicClientRequest {
     lastName?: string;
     phone?: string;
     email?: Nullable<string>;
+    preferredLanguage?: Nullable<ClinicSpokenLanguage>;
     returnRemindersEnabled?: boolean;
 }

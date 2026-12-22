@@ -8,6 +8,7 @@ import type { SocialCaseStatus } from './social-case-status.enum.js';
 import type { SocialMemberStatus } from './social-member-status.enum.js';
 import type { SocialMemberCard } from './social-member.type.js';
 import type { SocialModerationReason } from './social-moderation-reason.enum.js';
+import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { SocialReportReason } from './social-report-reason.enum.js';
 import type { SocialReportTarget } from './social-report-target.enum.js';
 import type { SocialVideoState } from './social-video-state.enum.js';
@@ -47,6 +48,10 @@ export interface SocialCaseEvidence {
     poll: Nullable<SocialCaseEvidencePoll>;
     /** What a reported share carried, as its reporter saw it. It is somebody else's, and not what was reported. */
     sharedPost: Nullable<SocialCaseEvidenceSharedPost>;
+    /** Who a reported post was for; null when something else was reported. Who is in a circle is not part of a case. */
+    audience: Nullable<SocialPostAudience>;
+    /** Its photographs or video were already covered when it was reported. */
+    isCovered: boolean;
     createdAt: Nullable<IsoDateTime>;
 }
 

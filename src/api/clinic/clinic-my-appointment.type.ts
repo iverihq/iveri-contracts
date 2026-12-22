@@ -8,6 +8,7 @@ import type { ClinicCancellationDeposit } from './clinic-cancellation-deposit.en
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
 import type { ClinicScreeningAnswerRequest, SignClinicConsentRequest } from './clinic-record.type.js';
+import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
 /** A client's own view of a booking, without the room and machine the clinic assigned. */
@@ -124,6 +125,8 @@ export interface SaveMyClinicClientRequest {
     email?: Nullable<string>;
     /** The language the client reads, which their emails are written in. */
     localeCode?: string;
+    /** The language they want to be spoken to in. Left out, it stays as it was; `null` clears it. */
+    preferredLanguage?: Nullable<ClinicSpokenLanguage>;
 }
 
 /** The token from a confirmation link. It is the only thing the public route accepts. */

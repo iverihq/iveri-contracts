@@ -38,6 +38,12 @@ export interface CaptureSummary {
     /** A provider's URL-verification challenge rather than a real event. */
     isHandshake: boolean;
 
+    /**
+     * The earlier request this one repeats, by its endpoint's repeat filter. It was stored and **not passed on**. Null
+     * for every other request. The earlier one may since have been deleted.
+     */
+    repeatOfCaptureId: Nullable<UUID>;
+
     receivedAt: IsoDateTime;
 }
 
@@ -86,12 +92,15 @@ export interface GetCapturesQuery {
     endpointId?: Nullable<UUID>;
     method?: Nullable<string>;
     signatureVerdict?: Nullable<SignatureVerdict>;
+
+    /** True: only repeats an endpoint's filter held back. False: everything else. */
+    isRepeat?: Nullable<boolean>;
 }
 
 /**
  * `GET /api/v1/capture/stats`.
  *
- * Three numbers for a landing page, not a reporting surface. Each is deliberately cheap: see the
+ * A few numbers for a landing page, not a reporting surface. Each is deliberately cheap: see the
  * note on {@link CaptureStats.signatureRejected} for the one that needed an index to stay that
  * way.
  */
@@ -117,4 +126,7 @@ export interface CaptureStats {
      * so this is data a customer's receiver never got, for a reason nobody has been told about.
      */
     signatureRejected: number;
+
+    /** Repeats an endpoint's filter held back: stored, and passed on to nobody. */
+    repeated: number;
 }

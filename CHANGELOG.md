@@ -12,6 +12,26 @@ Breaking changes and how to move across them. Additions are described in the REA
 **Who is affected.** `dealer-crm-api` must answer the new fields. A client that maps every Today kind, date kind or refusal
 needs a sentence for each new one, and fixtures of the types above need the new fields.
 
+## The next minor after 0.241.0 — ratings from customers and one customer on several channels, in Unibox
+
+**What changed.** In `@iveri/contracts/unibox`, `Conversation` gains the required `rating` and `Contact` the required
+`sameCustomer`. `UniboxRefusal` gains `rating-already-asked` and `same-customer-limit-reached`, `UniboxNoteKind` gains
+`rated`. The rating, report and same-customer shapes and `GetConversationsQuery.ratedAtMost` are additions.
+
+**Who is affected.** A client that words every `UniboxRefusal` or `UniboxNoteKind` needs a sentence for the new ones. A
+fixture that builds a whole `Conversation` needs `rating: null`, and a whole `Contact` needs `sameCustomer: []`.
+
+## The next minor after 0.241.0 — posts for a circle and a cover over photographs, in Ezo
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `audience` and `cover`, `SocialSharedPost`
+`cover`, `SocialScheduledPost` `audience` and `isCovered`, `SocialRelationship` `isInCircle`, and `SocialCaseEvidence`
+`audience` and `isCovered`. `SocialCaseDecision` gains `cover`, and `SocialRefusal` gains `not-a-follower`, `circle-limit`,
+`cover-needs-media`, `cover-by-staff` and `cover-not-possible`. Everything else is an addition.
+
+**Who is affected.** A client that maps every `SocialCaseDecision` or `SocialRefusal` needs an entry for the new ones. A
+fixture that builds one of these shapes whole needs the new fields (`everyone`, `null` and `false`). A client that does not
+know `cover` shows a covered photograph as any other.
+
 ## The next minor after 0.241.0 — a gym's events, and a question to its members
 
 **What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `member-closed`, `event-full`, `event-started`,
@@ -29,6 +49,17 @@ gains `parcel-too-large`, `parcel-care-refused` and `notices-full`. Everything e
 
 **Who is affected.** The delivery BFFs build the offers and must fill `parcel`. A client that maps every `DeliveryRefusal`
 needs a sentence for the new ones, and a fixture of a board job or an offer needs the new fields.
+
+## The next minor after 0.241.0 — languages, and a call back at a chosen time, in the clinic
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicStaffMember` and `PublicSpecialist` gain the required
+`spokenLanguages`, `ClinicClient` gains `preferredLanguage`, and `ClinicAppointment` gains `clientPreferredLanguage` and
+`specialistSpeaksIt`. `ClinicLead` gains `clientId`, `topic`, `callOn`, `callTimeOfDay`, `callFrom`, `callUntil`,
+`callLanguage` and `unansweredCallsAt`. `ClinicRefusal` gains `callback-time-gone`, `callback-waiting` and
+`callback-answered`. `ClinicSpokenLanguage`, `ClinicCallbackTopic`, the call back shapes and their limits are additions.
+
+**Who is affected.** A client that maps every `ClinicRefusal` needs a sentence for the new ones. A fixture that builds one
+of these shapes whole needs the new fields (`[]` for the lists and `null` for the rest).
 
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 

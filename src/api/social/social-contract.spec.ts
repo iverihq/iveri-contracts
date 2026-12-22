@@ -8,9 +8,11 @@ import {
     SocialAppViewGap,
     SocialCaseDecision,
     SocialCommentAudience,
+    SocialCoverSource,
     SocialFollowState,
     SocialMemberStatus,
     SocialPollOutcome,
+    SocialPostAudience,
     SocialModerationReason,
     SocialReportReason,
     SocialRefusal,
@@ -49,7 +51,7 @@ describe('social contract', () => {
     });
 
     it('keeps the decisions a moderator has', () => {
-        expect(Object.values(SocialCaseDecision)).toEqual(['dismiss', 'remove', 'warn', 'suspend', 'ban']);
+        expect(Object.values(SocialCaseDecision)).toEqual(['dismiss', 'cover', 'remove', 'warn', 'suspend', 'ban']);
     });
 
     it('offers a moderator every rule a member can report', () => {
@@ -162,6 +164,25 @@ describe('social contract', () => {
         );
         expect([SOCIAL_LIMITS.SCHEDULED_POSTS_MAX, SOCIAL_LIMITS.SCHEDULED_POST_KEPT_DAYS]).toEqual([20, 7]);
         expect([SOCIAL_LIMITS.SCHEDULE_MINUTES_MIN, SOCIAL_LIMITS.SCHEDULE_DAYS_MAX]).toEqual([5, 30]);
+    });
+
+    it('keeps who a post is for, and the refusals and limit of a circle', () => {
+        const forAFew: CreateSocialPostRequest = { caption: 'At ours at eight', audience: SocialPostAudience.CIRCLE };
+
+        expect(forAFew.audience).toBe('circle');
+        expect(Object.values(SocialPostAudience)).toEqual(['everyone', 'circle']);
+        expect(Object.values(SocialRefusal)).toEqual(expect.arrayContaining(['not-a-follower', 'circle-limit']));
+        expect(SOCIAL_LIMITS.CIRCLE_MAX).toBe(150);
+    });
+
+    it('keeps who can cover a photograph, and when one cannot be', () => {
+        const uncover: UpdateSocialPostRequest = { isCovered: false };
+
+        expect(uncover.isCovered).toBe(false);
+        expect(Object.values(SocialCoverSource)).toEqual(['author', 'staff']);
+        expect(Object.values(SocialRefusal)).toEqual(
+            expect.arrayContaining(['cover-needs-media', 'cover-by-staff', 'cover-not-possible']),
+        );
     });
 
     it.each(['ana', 'ana.k', 'a_b', 'nino2024', 'a1b'])('accepts the handle %s', (handle) => {

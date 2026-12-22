@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicMediaImage } from './clinic-media.type.js';
 import type { ClinicResourceStatus } from './clinic-resource-status.enum.js';
+import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
 /** One stretch of a weekly schedule, read in the location's own time zone. */
@@ -29,6 +30,8 @@ export interface ClinicStaffMember {
     title: Nullable<LocalizedText>;
     bio: Nullable<LocalizedText>;
     experienceYears: Nullable<number>;
+    /** The languages they speak with clients; empty when nobody has filled it in. */
+    spokenLanguages: ClinicSpokenLanguage[];
     photo: Nullable<ClinicMediaImage>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -47,6 +50,8 @@ export interface UpdateClinicStaffMemberRequest {
     title?: Nullable<LocalizedText>;
     bio?: Nullable<LocalizedText>;
     experienceYears?: Nullable<number>;
+    /** Replaces the whole list; `[]` clears it. */
+    spokenLanguages?: ClinicSpokenLanguage[];
 }
 
 export interface ReplaceClinicStaffTreatmentsRequest {

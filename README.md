@@ -192,6 +192,10 @@ one person, and only that person or a service on their behalf can send through i
   `newerCursor` with `after` reads towards the newest message.
 - **`AnswerTimes`** is how long customers waited for a reply, by day and by who answered (`GET /answer-times`), its days
   cut in the company's time zone (`PUT /answer-times/time-zone`). What a wait is stands on `AnswerTimesFigures`.
+- **`ConversationRating`** is a question for a score from 1 to 5 an agent sent and what the customer answered
+  (`POST /conversations/:id/rating-requests`, `rating` on every `Conversation`); `Ratings` is the report (`GET /ratings`).
+- **`ConversationCustomer`** is everywhere else the person in a thread writes from. Contacts are joined, never merged
+  (`Contact.sameCustomer`, `SameCustomerSuggestions`).
 - **`UniboxRefusal` is the refusals an agent can act on**, sent as `details.reason` (`channel-inactive`,
   `status-not-allowed` with `currentStatus` and `requestedStatus`, `snooze-in-past`, `shortcut-taken`,
   `team-name-taken`, `channel-key-taken`, `send-rate-limited` and `rate-limited` with `retryAfterSeconds`,
@@ -551,3 +555,9 @@ and required (`scripts/verify-entry-points.mjs`), and unless nothing emitted —
 declarations — refers to a module outside the package (`scripts/verify-zero-runtime-deps.mjs`).
 Scanning the declarations matters: `import type` disappears from JavaScript and survives into a
 `.d.ts`, where a type from a package the consumer does not have fails their build just as surely.
+
+- The next minor after `0.241.0` adds, to `@iveri/contracts/conduit`, passing a repeated webhook on once (`RepeatFilter`,
+  `RepeatKeySource`, `RepeatFilterCheck`, `Endpoint.repeatFilter`, `CaptureSummary.repeatOfCaptureId`,
+  `CaptureStats.repeated`, `RouteForwardLeftOut.repeated`) and health per destination (`DestinationsHealth`,
+  `DestinationHealthDetail`, `DestinationHealthState`). The four fields on existing shapes are required, so a fixture that
+  builds one needs them.

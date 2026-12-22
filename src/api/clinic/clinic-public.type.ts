@@ -6,6 +6,7 @@ import type { PublicBranchClosure } from './clinic-location-closure.type.js';
 import type { ClinicMediaImage } from './clinic-media.type.js';
 import type { ClinicSocialLinks } from './clinic-profile.type.js';
 import type { ClinicReviewReply } from './clinic-review-reply.type.js';
+import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { ClinicWorkingPeriod } from './clinic-staff.type.js';
 import type { ClinicTreatmentContent } from './clinic-treatment.type.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -96,6 +97,8 @@ export interface PublicSpecialist {
     title: Nullable<LocalizedText>;
     bio: Nullable<LocalizedText>;
     experienceYears: Nullable<number>;
+    /** The languages they speak with clients; empty when the clinic has not said. */
+    spokenLanguages: ClinicSpokenLanguage[];
     photo: Nullable<ClinicMediaImage>;
 }
 
