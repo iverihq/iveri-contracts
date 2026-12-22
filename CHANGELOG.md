@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.233.0 — what a colleague can help with, in the HR directory
+
+**What changed.** In `@iveri/contracts/hr`, `HrDirectoryEntry` gains the required `skills` and `languages`. The languages,
+their levels, a person's own lists and HR's view of them are additions.
+
+**Who is affected.** A fixture that builds a whole directory entry needs both, empty lists if nothing else.
+
 ## The next minor after 0.232.0 — a gym class booked every week, and lockers
 
 **What changed.** In `@iveri/contracts/gym`, `PublicGymSession` gains the required `repeatsWeekly` and `GymMyBooking` the
