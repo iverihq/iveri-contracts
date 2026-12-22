@@ -3,6 +3,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { MessagingFailure } from './messaging-failure.enum.js';
 import type { MessagingMessageKind, MessagingMessageStatus, MessagingTextEncoding } from './messaging-message.enum.js';
 import type { MessagingOperator } from './messaging-operator.enum.js';
 import type { MessagingRefusal } from './messaging-refusal.enum.js';
@@ -47,7 +48,7 @@ export interface MessagingMessage {
     operator: Nullable<MessagingOperator>;
     isTest: boolean;
     /** Why it did not go or did not arrive, in a stable word. */
-    failureCode: Nullable<string>;
+    failureCode: Nullable<MessagingFailure>;
     createdAt: IsoDateTime;
     sentAt: Nullable<IsoDateTime>;
     /** When its last status was reached, once nothing changes it any more. */
@@ -61,12 +62,18 @@ export interface MessagingMessagesQuery extends MessagingTenantScope {
     reference?: string;
     status?: MessagingMessageStatus;
     kind?: MessagingMessageKind;
-    /** A whole number. Part of one finds nothing, so numbers cannot be fished for. */
-    recipient?: string;
     from?: IsoDateTime;
     until?: IsoDateTime;
     after?: string;
     limit?: number;
+}
+
+/**
+ * `POST /messages/search`, answered with the same page: the messages to one number. In the body, because servers log
+ * addresses. A whole number only, so numbers cannot be fished for.
+ */
+export interface SearchMessagingMessagesRequest extends MessagingMessagesQuery {
+    recipient: string;
 }
 
 /** One message of a batch, with a key of its own: repeating a batch sends nothing twice. */

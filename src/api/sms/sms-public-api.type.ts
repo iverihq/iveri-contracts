@@ -1,6 +1,7 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
+import type { MessagingFailure } from '../messaging/messaging-failure.enum.js';
 import type { MessagingMessageKind, MessagingMessageStatus } from '../messaging/messaging-message.enum.js';
 import type { MessagingTextEncoding } from '../messaging/messaging-message.enum.js';
 import type { MessagingOtpStatus } from '../messaging/messaging-otp-status.enum.js';
@@ -81,7 +82,7 @@ export interface SmsApiMessage {
     reference: Nullable<string>;
     parts: number;
     isTest: boolean;
-    failureCode: Nullable<string>;
+    failureCode: Nullable<MessagingFailure>;
     createdAt: IsoDateTime;
     sentAt: Nullable<IsoDateTime>;
     finishedAt: Nullable<IsoDateTime>;

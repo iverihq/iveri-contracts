@@ -2,6 +2,7 @@ export * from './messaging-credit-entry-kind.enum.js';
 export * from './messaging-credit.type.js';
 export * from './messaging-event-type.enum.js';
 export * from './messaging-event.type.js';
+export * from './messaging-failure.enum.js';
 export * from './messaging-limits.constant.js';
 export * from './messaging-message.enum.js';
 export * from './messaging-message.type.js';
