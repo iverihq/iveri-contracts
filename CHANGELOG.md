@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.224.0 — Conduit signs deliveries and queues a destination's dead letters again
+
+**What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `isSigned` and
+`previousSigningSecretExpiresAt`. The signing-secret, dead-letter group and bulk redrive shapes are additions.
+
+**Who is affected.** A fixture that builds a whole `Destination` needs the new fields (`false` and null).
+
 ## The next minor after 0.222.0 — a restaurant booking says its occasion and a late arrival; a bill can be joined
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantReservation` and `MyRestaurantReservation` gain the

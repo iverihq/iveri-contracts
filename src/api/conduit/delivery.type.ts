@@ -154,3 +154,57 @@ export interface DeliveryThroughput {
     /** The denominator's other half: `delivered / (delivered + deadLettered)` is the success rate. */
     deadLettered: number;
 }
+
+/** One destination's dead letters, counted. */
+export interface DeadLetterGroup {
+    destinationId: UUID;
+
+    /** The destination's name, a deleted one's included. Null only when its row is gone. */
+    destinationName: Nullable<string>;
+
+    isDestinationDeleted: boolean;
+
+    /** Every dead-lettered delivery to this destination. */
+    count: number;
+
+    /** How many of {@link count} can still be sent: the request they forward has not been removed by retention. */
+    redrivableCount: number;
+
+    oldestCreatedAt: IsoDateTime;
+    newestCreatedAt: IsoDateTime;
+}
+
+/** `GET /api/v1/deliveries/dead-letters`. One row per destination holding any, the largest first. */
+export interface DeadLetterGroupsList {
+    items: DeadLetterGroup[];
+}
+
+/** The most deliveries one `POST /api/v1/deliveries/redrive` queues. What is left over is reported, not dropped. */
+export const MAX_REDRIVE_BATCH = 1_000;
+
+/** The fastest pace a bulk redrive may ask for. */
+export const MAX_REDRIVE_PER_MINUTE = 600;
+
+/**
+ * `POST /api/v1/deliveries/redrive`.
+ *
+ * Queues one destination's dead letters again, oldest first, **spread out at the pace given** rather than all at once:
+ * the receiver has usually just come back up, and its whole backlog arriving together would take it down again.
+ */
+export interface RedriveDeliveriesBody {
+    destinationId: UUID;
+
+    /** Deliveries due per minute, from 1 to {@link MAX_REDRIVE_PER_MINUTE}. */
+    perMinute: number;
+}
+
+export interface RedriveDeliveriesResult {
+    /** Deliveries queued again by this call. */
+    redriven: number;
+
+    /** Dead letters to this destination that could still be sent and were over {@link MAX_REDRIVE_BATCH}. */
+    remaining: number;
+
+    /** When the last of them is due. Null when nothing was queued. */
+    lastDueAt: Nullable<IsoDateTime>;
+}
