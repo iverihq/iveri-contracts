@@ -96,4 +96,6 @@ export enum ClinicRefusal {
      * `CLINIC_CONFIRM_HOURS_BEFORE` hours away. `details.currentStatus` is what it is.
      */
     CONFIRM_CLOSED = 'confirm-closed',
+    /** A client is asked back only after a completed visit; `details.currentStatus` is what this one is. */
+    VISIT_NOT_COMPLETED = 'visit-not-completed',
 }
