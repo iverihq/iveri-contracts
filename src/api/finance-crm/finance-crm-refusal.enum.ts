@@ -35,4 +35,38 @@ export enum FinanceCrmRefusal {
     TEMPLATE_TAKEN = 'template-taken',
     /** Carries `limit`. */
     TOO_MANY_STEPS = 'too-many-steps',
+    /** Carries `limit`, in bytes. */
+    FILE_TOO_LARGE = 'file-too-large',
+    /** Not a PDF, a picture, or a Word, Excel or CSV file. Read from the bytes, so a renamed file is refused too. */
+    FILE_TYPE = 'file-type',
+    /** The file could not be stored or read just now. Trying again may work. */
+    STORAGE_UNAVAILABLE = 'storage-unavailable',
+    /** This request holds as many papers as it may. Carries `limit`. */
+    TOO_MANY_PAPERS = 'too-many-papers',
+    /** The job or the asked-for paper belongs to another client. */
+    OTHER_CLIENT = 'other-client',
+    /** The request is closed; it has to be opened again first. */
+    REQUEST_CLOSED = 'request-closed',
+    /** None of the client's people can be emailed: nobody is asked for papers, or they have no address. */
+    NOBODY_TO_ASK = 'nobody-to-ask',
+    /** It was emailed within the hour. Carries `lastSentAt`. */
+    SENT_JUST_NOW = 'sent-just-now',
+    /** Everything has come, so there is nothing to remind of. */
+    NOTHING_MISSING = 'nothing-missing',
+    /** Papers have come for this item, so it cannot be taken off the list. */
+    ITEM_HAS_PAPERS = 'item-has-papers',
+    /** Another of the client's people has this address. */
+    CONTACT_EMAIL_TAKEN = 'contact-email-taken',
+    /** This person has no address to write to. */
+    CONTACT_WITHOUT_EMAIL = 'contact-without-email',
+    /** Carries `limit`. */
+    TOO_MANY_CONTACTS = 'too-many-contacts',
+    /** Carries `limit`. */
+    TOO_MANY_REQUEST_PLANS = 'too-many-request-plans',
+    /** A repeating request is due before it is sent. */
+    REQUEST_PLAN_DAYS = 'request-plan-days',
+    /** Only a monthly deadline can wait for a monthly request. */
+    DEADLINE_NOT_MONTHLY = 'deadline-not-monthly',
+    /** The page address clients open is not set, so no link can be made. */
+    CLIENT_PAGE_MISSING = 'client-page-missing',
 }
