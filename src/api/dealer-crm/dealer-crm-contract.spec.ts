@@ -7,10 +7,12 @@ import {
     DEALER_CAR_STAGES,
     DEALER_IMPORT_COST_KINDS,
     DEALER_LOCAL_CAR_STAGES,
+    DEALER_LOT_GROUP_DAYS,
     DEALER_ROLE_PERMISSIONS,
     DEALER_SHARED_COST_KINDS,
     DEALER_SHIPMENT_STATUSES,
     DealerCostKind,
+    DealerPaymentMethod,
     DealerRole,
 } from './index.js';
 
@@ -101,5 +103,23 @@ describe('dealer CRM contract', () => {
         for (const kind of DEALER_SHARED_COST_KINDS) expect(DEALER_IMPORT_COST_KINDS).toContain(kind);
         expect(DEALER_SHARED_COST_KINDS).not.toContain(DealerCostKind.HAMMER_PRICE);
         expect(DEALER_SHARED_COST_KINDS).not.toContain(DealerCostKind.CUSTOMS);
+    });
+
+    it('keeps the ways a client pays, a car among them', () => {
+        expect(Object.values(DealerPaymentMethod)).toEqual(['cash', 'transfer', 'card', 'to-supplier', 'trade-in']);
+    });
+
+    it('shows the reports to the accountant and the owner alone', () => {
+        const readers = Object.values(DealerRole).filter((role) =>
+            [UserPermission.DEALER_CRM_COST_READ, UserPermission.DEALER_CRM_PROFIT_READ].every((permission) =>
+                DEALER_ROLE_PERMISSIONS[role].includes(permission),
+            ),
+        );
+        expect(readers).toEqual([DealerRole.ACCOUNTANT]);
+    });
+
+    it('groups the lot from the first day on, without a gap', () => {
+        expect(DEALER_LOT_GROUP_DAYS[0]).toBe(0);
+        expect([...DEALER_LOT_GROUP_DAYS]).toEqual([...DEALER_LOT_GROUP_DAYS].sort((a, b) => a - b));
     });
 });

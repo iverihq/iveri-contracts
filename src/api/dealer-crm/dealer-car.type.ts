@@ -138,6 +138,8 @@ export interface DealerCar extends DealerCarFacts {
     /** Jobs somebody still has to finish. Handing the car over with some open is allowed, so a screen says so first. */
     openWorkCount: number;
     requestId: Nullable<UUID>;
+    /** The deal it was given in part payment for. Null for any other car, and without `dealer-crm:deal:read`. */
+    tradeInDealId: Nullable<UUID>;
     createdAt: IsoDateTime;
 }
 

@@ -43,6 +43,8 @@ export interface DealerPayment {
     rateSource: DealerRateSource;
     paidOn: string;
     note: Nullable<string>;
+    /** The car given in part payment, for `trade-in`. Null on any other payment, and once it was taken back. */
+    tradeInCar: Nullable<DealerDealCar>;
     correctsPaymentId: Nullable<UUID>;
     isCorrected: boolean;
     recordedByUserId: UUID;
@@ -109,7 +111,7 @@ export interface CreateDealerChargeRequest {
 }
 
 export interface CreateDealerPaymentRequest {
-    method: DealerPaymentMethod;
+    method: Exclude<DealerPaymentMethod, DealerPaymentMethod.TRADE_IN>;
     amountMinor: number;
     currency: string;
     paidOn?: string;
@@ -121,7 +123,7 @@ export interface CreateDealerPaymentRequest {
 }
 
 export interface RefundDealerPaymentRequest {
-    method: Exclude<DealerPaymentMethod, DealerPaymentMethod.TO_SUPPLIER>;
+    method: Exclude<DealerPaymentMethod, DealerPaymentMethod.TO_SUPPLIER | DealerPaymentMethod.TRADE_IN>;
     amountMinor: number;
     currency: string;
     paidOn?: string;

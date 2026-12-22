@@ -35,6 +35,8 @@ export interface DealerCost {
     shipmentId: Nullable<UUID>;
     /** The job on the car this was spent on. */
     workItemId: Nullable<UUID>;
+    /** The value of a car taken in part payment. Changed only through that payment. */
+    isTradeIn: boolean;
     recordedByUserId: UUID;
     recordedAt: IsoDateTime;
 }

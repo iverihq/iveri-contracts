@@ -9,6 +9,7 @@ import type { DealerFollowPhoto, DealerFollowStage } from './dealer-follow.type.
 import type { DealerMoney } from './dealer-money.type.js';
 import type { DealerPaymentKind, DealerPaymentMethod } from './dealer-payment.enum.js';
 import type { DealerShipmentKind } from './dealer-shipment.enum.js';
+import type { DealerTradeInCar } from './dealer-trade-in.type.js';
 
 /** `GET /clients/:clientId/account`: whether the client has their own sign-in to their cars and money. */
 export interface DealerClientAccount {
@@ -91,6 +92,8 @@ export interface DealerMyPayment {
     rateBase: Nullable<string>;
     rateQuote: Nullable<string>;
     paidOn: string;
+    /** The car they gave in part payment, for `trade-in`. */
+    tradeInCar: Nullable<DealerTradeInCar>;
 }
 
 export interface DealerMyDocument {

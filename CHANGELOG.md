@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.249.0 — a dealer's trade-ins and reports
+
+**What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerPayment.tradeInCar`,
+`DealerMyPayment.tradeInCar`, `DealerCost.isTradeIn`, `DealerCar.tradeInDealId`, `DealerLeadRow.hasOfferedCar` and
+`DealerLead.offeredCar`. `DealerPaymentMethod` gains `trade-in`, which `CreateDealerPaymentRequest` and `RefundDealerPaymentRequest` do
+not take. `DealerRefusal` gains `cost-is-trade-in` and `trade-in-in-use`. Everything else is an addition.
+
+**Who is affected.** `dealer-crm-api` must answer the new fields. A client that builds one of these answers in a test adds them; one
+that words every payment method or refusal in a table adds the words, and one that lists the methods to choose from leaves `trade-in` out.
+
 ## The next minor after 0.249.0 — preferred couriers and corrected details, in delivery
 
 **What changed.** In `@iveri/contracts/delivery`, required fields join answers: `DeliveryBoardJob.detailsCorrectedAt`;

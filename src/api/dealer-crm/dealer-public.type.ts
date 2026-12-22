@@ -10,6 +10,7 @@ import type { DealerLocale, DealerLocalizedText } from './dealer-locale.type.js'
 import type { DealerMoney } from './dealer-money.type.js';
 import type { DealerPublicCarSort } from './dealer-public-car-sort.enum.js';
 import type { DealerSiteLinks } from './dealer-site.type.js';
+import type { DealerOfferedCarRequest } from './dealer-trade-in.type.js';
 
 /**
  * What anybody may read about a dealer and the cars it published, under `/public/:slug`.
@@ -130,6 +131,8 @@ export interface CreateDealerEnquiryRequest {
     carNumber?: Nullable<string>;
     /** The day somebody would like to come for a test drive. */
     preferredOn?: Nullable<string>;
+    /** A car of their own they would give in exchange. Nothing is promised for it. */
+    offeredCar?: Nullable<DealerOfferedCarRequest>;
     localeCode?: DealerLocale;
     /** Must be true: the visitor agreed that the company keeps this to answer them. */
     isConsentGiven: boolean;
