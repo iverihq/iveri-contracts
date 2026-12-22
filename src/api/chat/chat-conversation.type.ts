@@ -120,8 +120,10 @@ export interface ChatConversationSummary {
 
 export interface ChatParticipant {
     userId: UUID;
-    /** The name this conversation shows, which a product may set. */
+    /** The name this conversation shows, which a product may set, or the reader's own name for a contact. */
     displayName: string;
+    /** See {@link ChatPersonCard.profileName}: a mention is written with this name when it is present. */
+    profileName?: string;
     /** A product's label: "Driver", "Shop". */
     label: Nullable<string>;
     handle: Nullable<string>;

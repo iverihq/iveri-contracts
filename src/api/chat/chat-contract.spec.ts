@@ -23,6 +23,8 @@ import {
     CHAT_POLL_MIN_OPTIONS,
     CHAT_POLL_MAX_OPTIONS,
     CHAT_FORWARD_TARGETS,
+    CHAT_SELECTED_MESSAGES,
+    CHAT_CONTACT_NAME_MAX_LENGTH,
     CHAT_GROUP_DESCRIPTION_MAX_LENGTH,
     ChatCallDirection,
     ChatCallEndReason,
@@ -72,6 +74,25 @@ describe('chat contract', () => {
         expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
         expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
         expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
+    });
+
+    it('keeps the limits of selecting messages and naming a contact, which clients stop at', () => {
+        expect([CHAT_SELECTED_MESSAGES, CHAT_CONTACT_NAME_MAX_LENGTH]).toEqual([30, 80]);
+    });
+
+    it('leaves the reader’s own name for somebody out of a card an older chat-api answers', () => {
+        // Absent means `displayName` is their own name, so a client that needs that one falls back to it.
+        const card: ChatPersonCard = {
+            userId: '00000000-0000-4000-8000-000000000001',
+            externalId: null,
+            displayName: 'Nino',
+            handle: 'nino',
+            avatar: null,
+            lastActiveAt: null,
+            isErased: false,
+        };
+        expect(card.profileName ?? card.displayName).toBe('Nino');
+        expect({ ...card, displayName: 'Nino from work', profileName: 'Nino' }.profileName).toBe('Nino');
     });
 
     it('keeps the group-add choices a person stores in their settings', () => {
