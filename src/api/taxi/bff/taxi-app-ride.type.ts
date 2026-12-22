@@ -15,7 +15,13 @@ import type { TaxiRideWish } from '../taxi-ride-wish.enum.js';
  */
 export interface TaxiAppRide {
     id: UUID;
-    passengerUserId: UUID;
+    /** Null when the company booked it for somebody who phoned, which only its driver ever reads. */
+    passengerUserId: Nullable<UUID>;
+    /**
+     * Whether the company booked it for somebody who phoned. There is no passenger to message then: the driver has the
+     * caller's name and number in `riderName` and `riderPhone`.
+     */
+    isBookedByCompany: boolean;
     status: TaxiRideStatus;
     pickupLatitude: Nullable<number>;
     pickupLongitude: Nullable<number>;

@@ -26,7 +26,10 @@ export interface TaxiPoint {
 export interface TaxiBoardRide {
     id: UUID;
     status: TaxiRideStatus;
-    passengerUserId: UUID;
+    /** Null when the company booked it for somebody who phoned: they have no account, and `riderName` is who they are. */
+    passengerUserId: Nullable<UUID>;
+    /** The dispatcher who booked it for a caller; null when the passenger asked for the ride themselves. */
+    bookedByUserId: Nullable<UUID>;
     /** The Mobility worker driving it, once a driver accepted. */
     driverWorkerId: Nullable<UUID>;
     /** The driver as a person; briefly null after acceptance while Taxi resolves the worker. */
@@ -47,8 +50,8 @@ export interface TaxiBoardRide {
     completedAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
     /**
-     * Who is riding, when the passenger booked for somebody else; null otherwise and past the retention window. The
-     * company sees the number so a dispatcher can ring the rider when the driver cannot find them.
+     * Who is riding, when the passenger booked for somebody else or the company booked for a caller; null otherwise and
+     * past the retention window. The company sees the number so a dispatcher can ring them when the driver cannot.
      */
     riderName: Nullable<string>;
     riderPhone: Nullable<string>;

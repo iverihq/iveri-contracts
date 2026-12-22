@@ -36,6 +36,7 @@ describe('taxi contract', () => {
             'issue-already-reported',
             'issue-window',
             'not-assigned-driver',
+            'not-booked-by-company',
             'not-cancellable',
             'notices-full',
             'place-name-taken',
