@@ -66,6 +66,8 @@ export interface ClinicAppointment {
     confirmedBy: Nullable<ClinicConfirmationSource>;
     /** When reception last called and nobody answered, while the visit is still unconfirmed. */
     unansweredCallAt: Nullable<IsoDateTime>;
+    /** When the client said they are at the branch, or `null`. Checking them in is still reception's to do. */
+    arrivedAt: Nullable<IsoDateTime>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;
