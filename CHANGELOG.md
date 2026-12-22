@@ -2,13 +2,21 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.236.0 — stored webhooks through a route, and snoozing told in full
+## The next minor after 0.237.0 — stored webhooks through a route, and snoozing told in full
 
 **What changed.** In `@iveri/contracts/conduit`, `Delivery` gains the required `forwardId`. The forward of stored webhooks
 (`RouteForward`, its preview, body, counts and refusals) is an addition. In `@iveri/contracts/unibox`,
 `GetConversationsQuery.hideSnoozed`, `UniboxStatusChangedNote.snoozedUntil` and the snooze choices are additions.
 
 **Who is affected.** A fixture that builds a whole `Delivery` needs `forwardId: null`.
+
+## The next minor after 0.235.0 — questions about a product, and "tell me when it is back", in the shop
+
+**What changed.** In `@iveri/contracts/commerce`, `CommerceRefusal` gains `questions-waiting-full`, `stock-alerts-full`,
+`stock-alert-in-stock` and `email-not-confirmed`. The question and stock alert shapes, `ProductQuestionState` and their
+limits are additions.
+
+**Who is affected.** A client that maps every `CommerceRefusal` needs a sentence for the new ones.
 
 ## The next minor after 0.234.0 — when somebody can work, on the HR rota
 
