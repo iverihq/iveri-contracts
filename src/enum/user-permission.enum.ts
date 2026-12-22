@@ -1022,6 +1022,15 @@ export enum UserPermission {
     /** Set a car's asking price and lowest allowed price, and sell below the lowest. */
     DEALER_CRM_LISTING_MANAGE = 'dealer-crm:listing:manage',
 
+    /** Write what the public site says about a car, choose its photos, and put it on the site or take it off. */
+    DEALER_CRM_LISTING_PUBLISH = 'dealer-crm:listing:publish',
+
+    /** See enquiries, who answers them and test drives. */
+    DEALER_CRM_LEAD_READ = 'dealer-crm:lead:read',
+
+    /** Record and answer enquiries, plan test drives, and delete a lead. */
+    DEALER_CRM_LEAD_MANAGE = 'dealer-crm:lead:manage',
+
     /**
      * See clients: names, phones and the last three digits of a personal number. Without `dealer-crm:deal:read` it
      * reaches only clients the company imports a car for.
@@ -1073,7 +1082,7 @@ export enum UserPermission {
     /** Give money back to a client, and correct a payment recorded by mistake. */
     DEALER_CRM_PAYMENT_REFUND = 'dealer-crm:payment:refund',
 
-    /** Change the company's name for clients, its phone and the currency its totals are in. */
+    /** Change the company's name for clients, its phone, the currency its totals are in, and its public site. */
     DEALER_CRM_SETTING_MANAGE = 'dealer-crm:setting:manage',
 
     // Chat

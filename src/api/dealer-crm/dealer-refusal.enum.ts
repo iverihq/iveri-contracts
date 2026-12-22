@@ -44,4 +44,28 @@ export enum DealerRefusal {
     IMPORT_NO_HEADINGS = 'import-no-headings',
     /** Rows changed since the preview, or some still have problems. */
     IMPORT_HAS_PROBLEMS = 'import-has-problems',
+    /** Nobody has said what is known about the car's damage, or described it. */
+    DAMAGE_NOT_STATED = 'damage-not-stated',
+    /** The car is imported for a client, so it is never on the public site. */
+    CAR_FOR_CLIENT = 'car-for-client',
+    /** An auction's photo stays inside the company and on the client's page. */
+    PHOTO_FROM_AUCTION = 'photo-from-auction',
+    CONSENT_MISSING = 'consent-missing',
+    /** The car is out with somebody else at that time. */
+    TEST_DRIVE_OVERLAPS = 'test-drive-overlaps',
+    /** A drive is done only once somebody has seen the driving licence. */
+    LICENCE_NOT_SEEN = 'licence-not-seen',
+    /** This lead is a client already. */
+    LEAD_IS_CLIENT = 'lead-is-client',
+    /** The client already has an account; it is closed before another is connected. */
+    CLIENT_CONNECTED = 'client-connected',
+    /** The link was used, replaced or ran out. */
+    INVITE_ENDED = 'invite-ended',
+    /** This account already belongs to another client of the company. */
+    ACCOUNT_TAKEN = 'account-taken',
+    /** This account is not connected to a client. */
+    NOT_CONNECTED = 'not-connected',
+    DOCUMENT_TYPE = 'document-type',
+    DOCUMENT_TOO_LARGE = 'document-too-large',
+    TOO_MANY_DOCUMENTS = 'too-many-documents',
 }

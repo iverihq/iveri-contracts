@@ -13,6 +13,13 @@ export const DEALER_HOME_CURRENCY = 'GEL';
 /** Currencies with no smaller unit. Everything else has two decimals. */
 export const DEALER_WHOLE_UNIT_CURRENCIES: readonly string[] = Object.freeze(['JPY', 'KRW']);
 
+/** What a deal's paper may be. The file's own first bytes decide, never its name. */
+export const DEALER_DOCUMENT_CONTENT_TYPES: readonly string[] = Object.freeze([
+    'application/pdf',
+    'image/jpeg',
+    'image/png',
+]);
+
 export const DEALER_LIMITS = Object.freeze({
     photoBytes: 15 * 1024 * 1024,
     photosPerCar: 60,
@@ -23,6 +30,18 @@ export const DEALER_LIMITS = Object.freeze({
     /** How long a client's link goes on answering after the car is handed over. */
     followLinkDaysAfterHandover: 30,
     noteCharacters: 1000,
+    photosOnSite: 30,
+    listingCharacters: 4000,
+    siteTextCharacters: 6000,
+    publicPageSize: 60,
+    enquiryCharacters: 2000,
+    /** An enquiry with no deal behind it is deleted this long after it came. */
+    leadRetentionDays: 180,
+    testDriveMinutesDefault: 30,
+    testDriveMinutesMax: 480,
+    documentBytes: 15 * 1024 * 1024,
+    documentsPerDeal: 40,
+    clientInviteDays: 7,
     /** The largest amount, in minor units: ten million of any currency with cents. */
     amountMinor: 1_000_000_000,
 });
