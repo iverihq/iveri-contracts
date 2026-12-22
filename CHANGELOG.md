@@ -14,6 +14,15 @@ the backoffice's shapes are additions.
 ones. `two-factor-required` comes with a 403 from every staff route except `GET /me`. A fixture of a firm or of `GET /me`
 needs the new fields.
 
+## The next minor after 0.241.0 — ratings from customers and one customer on several channels, in Unibox
+
+**What changed.** In `@iveri/contracts/unibox`, `Conversation` gains the required `rating` and `Contact` the required
+`sameCustomer`. `UniboxRefusal` gains `rating-already-asked` and `same-customer-limit-reached`, `UniboxNoteKind` gains
+`rated`. The rating, report and same-customer shapes and `GetConversationsQuery.ratedAtMost` are additions.
+
+**Who is affected.** A client that words every `UniboxRefusal` or `UniboxNoteKind` needs a sentence for the new ones. A
+fixture that builds a whole `Conversation` needs `rating: null`, and a whole `Contact` needs `sameCustomer: []`.
+
 ## The next minor after 0.241.0 — posts for a circle and a cover over photographs, in Ezo
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `audience` and `cover`, `SocialSharedPost`

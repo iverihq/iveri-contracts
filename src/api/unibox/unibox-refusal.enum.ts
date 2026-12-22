@@ -51,4 +51,8 @@ export enum UniboxRefusal {
     CONVERSATION_LABEL_LIMIT_REACHED = 'conversation-label-limit-reached',
     /** A note mentions somebody who cannot open this company's inbox: they left, or lost the permission. */
     MENTION_NOT_AGENT = 'mention-not-agent',
+    /** The customer was asked for a rating and may still answer; a second question would confuse the first. */
+    RATING_ALREADY_ASKED = 'rating-already-asked',
+    /** Joining these contacts would make one customer of too many. Carries `limit`. */
+    SAME_CUSTOMER_LIMIT_REACHED = 'same-customer-limit-reached',
 }

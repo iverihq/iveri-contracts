@@ -5,7 +5,12 @@ import { isPlatformPermission, UserPermission } from '../../enum/user-permission
 import {
     ANSWER_TIMES_DAYS,
     ConversationSnoozeChoiceKind,
+    LOW_RATING_MAX_SCORE,
     MESSAGE_SEARCH_MIN_LENGTH,
+    RATING_ANSWER_HOURS,
+    RATING_SCORES,
+    SAME_CUSTOMER_MAX_CONTACTS,
+    SameCustomerMatch,
     type UniboxAgent,
     UniboxAiHandOverReason,
     UniboxAiNotAnsweredReason,
@@ -34,6 +39,8 @@ describe('unibox contract', () => {
             'label-limit-reached',
             'conversation-label-limit-reached',
             'mention-not-agent',
+            'rating-already-asked',
+            'same-customer-limit-reached',
         ]);
     });
 
@@ -44,6 +51,7 @@ describe('unibox contract', () => {
             'snooze-ended',
             'ai-not-answered',
             'ai-handed-over',
+            'rated',
         ]);
         expect(Object.values(UniboxAiNotAnsweredReason)).toEqual(['allowance-used', 'no-answer', 'unavailable']);
         expect(Object.values(UniboxAiHandOverReason)).toEqual(['customer-asked', 'needs-person']);
@@ -56,6 +64,17 @@ describe('unibox contract', () => {
     it('keeps the periods of an answer times report and the shortest message search', () => {
         expect(ANSWER_TIMES_DAYS).toEqual([7, 30, 90]);
         expect(MESSAGE_SEARCH_MIN_LENGTH).toBe(3);
+    });
+
+    it('keeps what a customer may answer to a question for a rating, and until when', () => {
+        expect(RATING_SCORES).toEqual([1, 2, 3, 4, 5]);
+        expect(LOW_RATING_MAX_SCORE).toBe(2);
+        expect(RATING_ANSWER_HOURS).toBe(72);
+    });
+
+    it('keeps why a contact is suggested as the same customer, and how many may be joined', () => {
+        expect(Object.values(SameCustomerMatch)).toEqual(['phone', 'email']);
+        expect(SAME_CUSTOMER_MAX_CONTACTS).toBe(10);
     });
 
     it('names an agent with the public half of a profile only', () => {

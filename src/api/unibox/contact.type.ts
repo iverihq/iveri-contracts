@@ -4,6 +4,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChannelPlatform } from './channel-platform.enum.js';
+import type { CustomerContact } from './same-customer.type.js';
 
 /**
  * One way of reaching a contact on one platform.
@@ -12,8 +13,7 @@ import type { ChannelPlatform } from './channel-platform.enum.js';
  * from Instagram on Thursday, and an inbox that treats those as two strangers is an inbox that
  * loses the thread — so identities are a child collection rather than columns on the contact.
  *
- * That shape is what makes merging possible later without a migration. Merging is **not built**;
- * the modelling for it is, which is the part that is expensive to retrofit.
+ * Two contacts that turn out to be one person are joined, not merged: see {@link Contact.sameCustomer}.
  */
 export interface ContactIdentity {
     id: UUID;
@@ -68,6 +68,9 @@ export interface Contact {
     tags: string[];
 
     identities: ContactIdentity[];
+
+    /** The other contacts somebody said are the same person, by name. Each keeps its own record and conversations. */
+    sameCustomer: CustomerContact[];
 
     /** When this contact last sent or received a message. Null until the first one. */
     lastActivityAt: Nullable<IsoDateTime>;
