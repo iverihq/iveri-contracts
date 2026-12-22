@@ -192,6 +192,10 @@ one person, and only that person or a service on their behalf can send through i
   `newerCursor` with `after` reads towards the newest message.
 - **`AnswerTimes`** is how long customers waited for a reply, by day and by who answered (`GET /answer-times`), its days
   cut in the company's time zone (`PUT /answer-times/time-zone`). What a wait is stands on `AnswerTimesFigures`.
+- **`ConversationRating`** is a question for a score from 1 to 5 an agent sent and what the customer answered
+  (`POST /conversations/:id/rating-requests`, `rating` on every `Conversation`); `Ratings` is the report (`GET /ratings`).
+- **`ConversationCustomer`** is everywhere else the person in a thread writes from. Contacts are joined, never merged
+  (`Contact.sameCustomer`, `SameCustomerSuggestions`).
 - **`UniboxRefusal` is the refusals an agent can act on**, sent as `details.reason` (`channel-inactive`,
   `status-not-allowed` with `currentStatus` and `requestedStatus`, `snooze-in-past`, `shortcut-taken`,
   `team-name-taken`, `channel-key-taken`, `send-rate-limited` and `rate-limited` with `retryAfterSeconds`,

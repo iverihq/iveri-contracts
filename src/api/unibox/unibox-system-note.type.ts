@@ -1,6 +1,7 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { RatingScore } from './conversation-rating.type.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
 
 /**
@@ -28,6 +29,8 @@ export enum UniboxNoteKind {
      * person's hand-over, but nobody in particular has it yet.
      */
     AI_HANDED_OVER = 'ai-handed-over',
+    /** The customer answered a question for a rating. Carries `score`. Sits right after the message that gave it. */
+    RATED = 'rated',
 }
 
 /** Why the AI agent left a customer message for a person. */
@@ -81,6 +84,12 @@ export interface UniboxAiHandedOverNote {
     reason: UniboxAiHandOverReason;
 }
 
+export interface UniboxRatedNote {
+    kind: UniboxNoteKind.RATED;
+
+    score: RatingScore;
+}
+
 /**
  * What a system line in a thread says, as data.
  *
@@ -92,4 +101,5 @@ export type UniboxSystemNote =
     | UniboxHandedOverNote
     | UniboxSnoozeEndedNote
     | UniboxAiNotAnsweredNote
-    | UniboxAiHandedOverNote;
+    | UniboxAiHandedOverNote
+    | UniboxRatedNote;
