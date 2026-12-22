@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
 
 import {
+    ANSWER_TIMES_DAYS,
+    MESSAGE_SEARCH_MIN_LENGTH,
     type UniboxAgent,
     UniboxAiHandOverReason,
     UniboxAiNotAnsweredReason,
@@ -44,6 +46,11 @@ describe('unibox contract', () => {
         ]);
         expect(Object.values(UniboxAiNotAnsweredReason)).toEqual(['allowance-used', 'no-answer', 'unavailable']);
         expect(Object.values(UniboxAiHandOverReason)).toEqual(['customer-asked', 'needs-person']);
+    });
+
+    it('keeps the periods of an answer times report and the shortest message search', () => {
+        expect(ANSWER_TIMES_DAYS).toEqual([7, 30, 90]);
+        expect(MESSAGE_SEARCH_MIN_LENGTH).toBe(3);
     });
 
     it('names an agent with the public half of a profile only', () => {

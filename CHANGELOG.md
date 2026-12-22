@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.228.0 — a Unibox thread opens at a message
+
+**What changed.** In `@iveri/contracts/unibox`, `ConversationWithMessages` gains the required `newerCursor`. The message
+search and answer times shapes are additions.
+
+**Who is affected.** A fixture that builds a whole `ConversationWithMessages` needs `newerCursor: null`.
+
 ## The next minor after 0.226.0 — HR knows who is travelling for work, and people can ask HR a question
 
 **What changed.** In `@iveri/contracts/hr`, `HrAttendanceState` gains `travelling`, `HrAttendanceToday` the required

@@ -1,0 +1,75 @@
+import type { Nullable } from '../../type/nil.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+
+import type { MessageAuthorType } from './message-author-type.enum.js';
+
+/** How many days back an answer times report may look, today included. */
+export const ANSWER_TIMES_DAYS = [7, 30, 90] as const;
+
+export type AnswerTimesDays = (typeof ANSWER_TIMES_DAYS)[number];
+
+/**
+ * How long customers waited for a reply.
+ *
+ * A **wait** starts at the first message a customer writes after the company's last reply (or after the conversation was
+ * closed) and ends at the next reply that went out, an agent's or the AI agent's. Messages the customer adds meanwhile
+ * belong to the same wait, a failed reply ends nothing, and a note is not a reply. The clock never stops: nights and
+ * days off count, because the customer waited through them.
+ */
+export interface AnswerTimesFigures {
+    /** Waits that started, which is `answered + closedUnanswered + waiting`. */
+    waits: number;
+    answered: number;
+    /** Ended by somebody closing the conversation with no reply, such as after "thank you". No time is counted. */
+    closedUnanswered: number;
+    /** Not answered yet. */
+    waiting: number;
+    /** Half the answered waits were no longer than this. Null when none was answered. */
+    medianSeconds: Nullable<number>;
+    /** Nine answered waits in ten were no longer than this. Null when none was answered. */
+    ninetiethSeconds: Nullable<number>;
+}
+
+/** The waits that started on one day. */
+export interface AnswerTimesDay extends AnswerTimesFigures {
+    /** `YYYY-MM-DD` in the report's time zone. */
+    day: string;
+}
+
+/** The waits one person, or the AI agent, ended with a reply. */
+export interface AnswerTimesAnswerer {
+    /** `agent` or `ai`. */
+    authorType: MessageAuthorType;
+    /** The person, whom a client names from `GET /agents`; null for the AI agent. */
+    userId: Nullable<UUID>;
+    answered: number;
+    medianSeconds: number;
+    ninetiethSeconds: number;
+}
+
+/** `GET /api/v1/answer-times`. Names no customer and quotes no message. */
+export interface AnswerTimes {
+    /** First and last day, `YYYY-MM-DD`, both included, in `timeZone`. The last is today. */
+    from: string;
+    to: string;
+    /** The company's IANA time zone, which decides where a day begins. */
+    timeZone: string;
+    totals: AnswerTimesFigures;
+    /** Every day of the report, the quiet ones included, oldest first. */
+    days: AnswerTimesDay[];
+    /** Whoever answered the most waits first. */
+    answerers: AnswerTimesAnswerer[];
+}
+
+export interface GetAnswerTimesQuery {
+    days: AnswerTimesDays;
+}
+
+/** `PUT /api/v1/answer-times/time-zone`. An IANA name; one the service does not know is a 400. */
+export interface SetAnswerTimesTimeZoneBody {
+    timeZone: string;
+}
+
+export interface AnswerTimesTimeZone {
+    timeZone: string;
+}

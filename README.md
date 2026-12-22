@@ -187,6 +187,11 @@ one person, and only that person or a service on their behalf can send through i
 - **`ConversationLabel`** is a company's own word for sorting conversations (`GET /labels`, and `labels` on every
   `Conversation`). **`Message.mentionedUserIds`** and `Conversation.hasUnseenMention` are the colleagues a note is for;
   the second is the one field of a conversation that differs between readers.
+- **`MessageSearchPage`** answers `GET /messages/search` (3 to 100 characters): each hit is the `Message` and the
+  `MessageSearchConversation` it was said in. `GET /conversations/:id` then opens at it with `aroundMessageId`, and
+  `newerCursor` with `after` reads towards the newest message.
+- **`AnswerTimes`** is how long customers waited for a reply, by day and by who answered (`GET /answer-times`), its days
+  cut in the company's time zone (`PUT /answer-times/time-zone`). What a wait is stands on `AnswerTimesFigures`.
 - **`UniboxRefusal` is the refusals an agent can act on**, sent as `details.reason` (`channel-inactive`,
   `status-not-allowed` with `currentStatus` and `requestedStatus`, `snooze-in-past`, `shortcut-taken`,
   `team-name-taken`, `channel-key-taken`, `send-rate-limited` and `rate-limited` with `retryAfterSeconds`,
