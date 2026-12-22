@@ -57,6 +57,13 @@ import {
     type ChatStarredConversation,
     type ChatStarredMessage,
     type ChatStarredMessagesQuery,
+    CHAT_EVENT_REMINDER_MINUTES,
+    CHAT_EVENT_TITLE_MAX_LENGTH,
+    CHAT_EVENTS_PER_GROUP,
+    CHAT_STATUS_LINE_MAX_LENGTH,
+    ChatEventAnswer,
+    ChatEventRefusal,
+    ChatStatusLineRefusal,
     type ChatPersonCard,
     type OpenServerChatRequest,
     type EmbeddedChatParticipant,
@@ -78,6 +85,22 @@ describe('chat contract', () => {
         expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
         expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
         expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
+    });
+
+    it('keeps the event and status line names and limits clients draw against', () => {
+        // Stored values and refusals clients translate: renaming one breaks every saved event and every message.
+        expect(Object.values(ChatEventAnswer)).toEqual(['going', 'maybe', 'not-going']);
+        expect(Object.values(ChatEventRefusal)).toEqual([
+            'event-time',
+            'event-limit',
+            'event-started',
+            'event-cancelled',
+        ]);
+        expect(ChatStatusLineRefusal.TIME).toBe('status-line-time');
+        expect(CHAT_EVENT_REMINDER_MINUTES).toEqual([15, 60, 180, 1440]);
+        expect([CHAT_EVENT_TITLE_MAX_LENGTH, CHAT_EVENTS_PER_GROUP, CHAT_STATUS_LINE_MAX_LENGTH]).toEqual([
+            100, 20, 80,
+        ]);
     });
 
     it('keeps the limits of selecting messages and naming a contact, which clients stop at', () => {
@@ -209,7 +232,7 @@ describe('chat contract', () => {
     });
 
     it('keeps the message kinds', () => {
-        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'poll', 'system']);
+        expect(Object.values(ChatMessageKind)).toEqual(['text', 'photo', 'file', 'voice', 'poll', 'event', 'system']);
     });
 
     it('keeps the decisions a moderator has', () => {

@@ -11,6 +11,7 @@ import type { ChatParticipantStatus } from './chat-participant-status.enum.js';
 import type { ChatPersonCard } from './chat-person.type.js';
 import type { ChatRefusal } from './chat-refusal.enum.js';
 import type { ChatScheduledSummary } from './chat-scheduled-message.type.js';
+import type { ChatStatusLine } from './chat-status-line.type.js';
 
 /** What an embedded conversation is about, in the product that opened it. */
 export interface ChatContext {
@@ -138,6 +139,8 @@ export interface ChatParticipant {
     /** Up to where they have read. Null while a request is unanswered or when they hide read state. */
     lastReadSeq: Nullable<number>;
     lastActiveAt: Nullable<IsoDateTime>;
+    /** See {@link ChatPersonCard.statusLine}. */
+    statusLine?: Nullable<ChatStatusLine>;
     isMe: boolean;
     /**
      * They deleted their Baasi account: their name and photograph are gone, so `displayName` is empty and a client says

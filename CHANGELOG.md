@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.240.0 — an event as a kind of Baasi message
+
+**What changed.** In `@iveri/contracts/chat`, `ChatMessageKind` gains `event`. Every new field is optional.
+
+**Who is affected.** A client that maps every `ChatMessageKind` needs an entry for it. Only Baasi's own groups hold events,
+so a product's conversation never carries one; a client that does not know the kind can draw the message's `body`, which is
+the event's title.
+
 ## The next minor after 0.240.0 — booking shared things and company events, in HR
 
 Additions only: the `HrBookable…` and `HrBooking…` shapes with `HrBookableKind` and `HrBookingStatus`, the `HrEvent…`

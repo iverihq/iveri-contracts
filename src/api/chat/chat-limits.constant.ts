@@ -37,6 +37,33 @@ export const CHAT_POLL_MIN_OPTIONS = 2;
 /** The most answers a poll offers. */
 export const CHAT_POLL_MAX_OPTIONS = 10;
 
+/** The longest title of an event. */
+export const CHAT_EVENT_TITLE_MAX_LENGTH = 100;
+
+/** The longest place of an event. */
+export const CHAT_EVENT_PLACE_MAX_LENGTH = 200;
+
+/** The longest note on an event. */
+export const CHAT_EVENT_NOTE_MAX_LENGTH = 500;
+
+/** How long before an event its group can be reminded, in minutes. */
+export const CHAT_EVENT_REMINDER_MINUTES: readonly number[] = [15, 60, 180, 1440];
+
+/** How far ahead an event can start, in days. */
+export const CHAT_EVENT_MAX_DAYS = 365;
+
+/** How many events still to come one group can hold. */
+export const CHAT_EVENTS_PER_GROUP = 20;
+
+/** How long after it starts an event stays in the lists of what is coming, in hours. */
+export const CHAT_EVENT_LISTED_HOURS = 3;
+
+/** The longest status line, its emoji apart. */
+export const CHAT_STATUS_LINE_MAX_LENGTH = 80;
+
+/** How far ahead a status line can end, in days. */
+export const CHAT_STATUS_LINE_MAX_DAYS = 365;
+
 /** How many messages one person can have waiting to go out in one conversation. */
 export const CHAT_SCHEDULED_MESSAGES_PER_CONVERSATION = 20;
 

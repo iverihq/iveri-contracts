@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { ChatAttachment, ChatImage } from './chat-attachment.type.js';
 import type { ChatConversationSummary } from './chat-conversation.type.js';
+import type { ChatEvent, CreateChatEventRequest } from './chat-event.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
 import type { ChatRefusal } from './chat-refusal.enum.js';
 
@@ -93,6 +94,11 @@ export interface ChatMessage {
     /** A poll's answers and votes when `kind` is `poll` and it is not deleted, otherwise null. */
     poll: Nullable<ChatPoll>;
     /**
+     * An event's time, place and answers when `kind` is `event` and it is not deleted, otherwise null. Absent from a
+     * chat-api older than events, which has none.
+     */
+    event?: Nullable<ChatEvent>;
+    /**
      * Somebody forwarded it here from another conversation. Who first wrote it is never carried: the people here may
      * not know them, and they did not choose to speak here.
      */
@@ -132,6 +138,8 @@ export interface SendChatMessageRequest {
     mentionUserIds?: UUID[];
     /** A poll in a group people made themselves, with no body and no attachments. */
     poll?: CreateChatPollRequest;
+    /** An event in a group people made themselves, with no body, no attachments and no poll. */
+    event?: CreateChatEventRequest;
 }
 
 /** A poll to send, in place of a body and attachments. */
