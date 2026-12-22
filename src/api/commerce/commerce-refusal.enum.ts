@@ -2,8 +2,8 @@
  * A Commerce refusal a person can act on, sent as `details.reason` so a client says it in the reader's language rather
  * than showing the API's English.
  *
- * Two audiences read these. The first six, `review-not-purchased` and the five `discount-code-*` refusals a checkout
- * meets reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
+ * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break` and the five `discount-code-*`
+ * refusals a checkout meets reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
  * merchant's, in the panel. **A detail named here is the merchant's**: the shopfront never forwards one, because
  * `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish. The one exception is
  * `discount-code-below-minimum`'s minimum, which the shop states on the code itself.
@@ -69,4 +69,6 @@ export enum CommerceRefusal {
     DISCOUNT_CODE_BELOW_MINIMUM = 'discount-code-below-minimum',
     /** The shop already has a discount code with that text (merchant only). */
     DISCOUNT_CODE_TAKEN = 'discount-code-taken',
+    /** The shop is on a break and takes no new orders; the shop's own read says until when. */
+    SHOP_ON_BREAK = 'shop-on-break',
 }

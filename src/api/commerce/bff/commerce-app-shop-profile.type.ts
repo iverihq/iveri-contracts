@@ -1,4 +1,5 @@
 import type { Nullable } from '../../../type/nil.type.js';
+import type { ShopBreak } from '../shop-break.type.js';
 
 import type { CommerceAppDeliveryPrice } from './commerce-app-delivery-price.type.js';
 
@@ -16,4 +17,6 @@ export interface CommerceAppShopProfile {
     logoHeight: Nullable<number>;
     /** What delivery costs; null when it is free. */
     deliveryPrice: Nullable<CommerceAppDeliveryPrice>;
+    /** Set while the shop takes no new orders. Absent from a shopfront older than breaks, which reads as null. */
+    currentBreak?: Nullable<ShopBreak>;
 }

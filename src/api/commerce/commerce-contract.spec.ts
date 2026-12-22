@@ -7,12 +7,17 @@ import {
     DISCOUNT_CODE_PATTERN,
     CommerceRefusal,
     FEATURED_PRODUCTS_MAX,
+    ORDER_GIFT_MESSAGE_MAX_LENGTH,
+    ORDER_GIFT_RECIPIENT_NAME_MAX_LENGTH,
+    ORDER_GIFT_RECIPIENT_PHONE_MAX_LENGTH,
+    ORDER_GIFT_RECIPIENT_PHONE_PATTERN,
     PRODUCT_REVIEW_BODY_MAX_LENGTH,
     PRODUCT_REVIEW_MAX_RATING,
     PRODUCT_REVIEW_MIN_RATING,
     PRODUCT_REVIEW_REPLY_MAX_LENGTH,
     SALES_REPORT_MAX_DAILY_DAYS,
     SALES_REPORT_MAX_DAYS,
+    SHOP_BREAK_MESSAGE_MAX_LENGTH,
     SalesReportGranularity,
 } from './index.js';
 
@@ -52,6 +57,7 @@ describe('commerce contract', () => {
             'discount-code-already-used',
             'discount-code-below-minimum',
             'discount-code-taken',
+            'shop-on-break',
         ]);
     });
 
@@ -66,6 +72,13 @@ describe('commerce contract', () => {
         expect(DISCOUNT_CODE_PATTERN.test('SUMMER-10')).toBe(true);
         expect(DISCOUNT_CODE_PATTERN.test('summer10')).toBe(false);
         expect(DISCOUNT_CODE_PATTERN.test('A B')).toBe(false);
+    });
+
+    it("bounds a gift by what a courier's job holds, and a break's message", () => {
+        expect([ORDER_GIFT_RECIPIENT_NAME_MAX_LENGTH, ORDER_GIFT_RECIPIENT_PHONE_MAX_LENGTH]).toEqual([100, 32]);
+        expect(ORDER_GIFT_RECIPIENT_PHONE_PATTERN.test('+995 (555) 12-34-56')).toBe(true);
+        expect(ORDER_GIFT_RECIPIENT_PHONE_PATTERN.test('ask Nino')).toBe(false);
+        expect([ORDER_GIFT_MESSAGE_MAX_LENGTH, SHOP_BREAK_MESSAGE_MAX_LENGTH]).toEqual([300, 300]);
     });
 
     it("keeps the gaps a commerce-app view part can carry, and the shelf's cap at the saved list's", () => {
