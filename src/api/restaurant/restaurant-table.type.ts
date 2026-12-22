@@ -11,6 +11,8 @@ export interface RestaurantFloorArea {
     name: LocalizedText;
     position: number;
     status: RestaurantResourceStatus;
+    /** Whether a diner booking online may choose to sit here. */
+    isChosenOnline: boolean;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -19,12 +21,15 @@ export interface CreateRestaurantFloorAreaRequest {
     branchId: UUID;
     name: LocalizedText;
     position?: number;
+    /** Left out: not chosen online. */
+    isChosenOnline?: boolean;
 }
 
 export interface UpdateRestaurantFloorAreaRequest {
     name?: LocalizedText;
     position?: number;
     status?: RestaurantResourceStatus;
+    isChosenOnline?: boolean;
 }
 
 export interface RestaurantTable {

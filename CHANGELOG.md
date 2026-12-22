@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.246.0 — choosing where to sit, and a review after a visit, in the restaurant
+
+**What changed.** In `@iveri/contracts/restaurant`, `RestaurantReview.orderId` may be null, and required fields join answers:
+`RestaurantFloorArea.isChosenOnline`; `RestaurantReservation.area`; `MyRestaurantReservation.area` and `.canReview`;
+`PublicRestaurantReservationSlots.areas`; `RestaurantReview.kind`, `.reservationId` and `.visitedAt`; `PublicRestaurantReview.kind`.
+`RestaurantRefusal` gains `review-closed`, `area-not-offered` and `area-full`. Everything else is an addition.
+
+**Who is affected.** `restaurant-api` must answer the new fields. A client that reads a review's `orderId` handles null, one that
+words every `RestaurantRefusal` needs a sentence for the new ones, and fixtures of the types above need the new fields.
+
 ## The next minor after 0.246.0 — scheduled replies and presence in Unibox, self-pausing destinations and silent endpoints in Conduit
 
 **What changed.** In `@iveri/contracts/unibox`, `Conversation` gains the required `scheduledReplies`, and `UniboxRefusal` gains

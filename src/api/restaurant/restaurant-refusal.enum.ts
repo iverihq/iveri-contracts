@@ -38,10 +38,12 @@ export enum RestaurantRefusal {
     ORDER_NOT_PAYABLE = 'order-not-payable',
     /** The payment page could not be opened; trying again may work. */
     PAYMENT_PAGE_FAILED = 'payment-page-failed',
-    /** An order is reviewed once it has reached the diner. */
+    /** An order is reviewed once it has reached the diner, and a visit once its booking is completed. */
     REVIEW_TOO_EARLY = 'review-too-early',
-    /** The order has already been reviewed. */
+    /** The order, or the visit, has already been reviewed. */
     ALREADY_REVIEWED = 'already-reviewed',
+    /** The visit was too long ago to review. */
+    REVIEW_CLOSED = 'review-closed',
     /** The order has not reached the diner yet, did so too long ago, or was not placed online. */
     PROBLEM_REPORT_CLOSED = 'problem-report-closed',
     /** Somebody has already said what was wrong with the order. */
@@ -65,6 +67,10 @@ export enum RestaurantRefusal {
     LARGE_PARTY_REQUEST_ENDED = 'large-party-request-ended',
     /** That time cannot be booked. */
     BOOKING_TIME_UNAVAILABLE = 'booking-time-unavailable',
+    /** The part of the room chosen is not offered for a choice there, or not any more. */
+    AREA_NOT_OFFERED = 'area-not-offered',
+    /** No table is free at that time in the part of the room chosen; elsewhere there may be. */
+    AREA_FULL = 'area-full',
     /** Somebody else has the table, or one of the tables, at that time. */
     TABLE_TAKEN = 'table-taken',
     /** No single table seats the party, so staff choose tables to push together. */
