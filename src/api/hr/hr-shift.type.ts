@@ -1,6 +1,8 @@
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { HrRotaAvailability } from './hr-availability.type.js';
+
 /**
  * One shift on a rota: a stretch of somebody's working day, in the company's own wall-clock time. `endTime` at or
  * before `startTime` means the shift ends the next morning (`endsNextDay`), so a night shift belongs to the day it
@@ -30,6 +32,8 @@ export interface HrShift {
     isOnTrip: boolean;
     /** The shift is in a live swap, which changing or removing it calls off. */
     isInSwap: boolean;
+    /** The person said they cannot work then: a warning too. False when they said nothing about the day. */
+    isOutsideAvailability: boolean;
 }
 
 /** A shift as the person working it sees it: always published. */
@@ -76,6 +80,8 @@ export interface HrRota {
     people: HrRotaPerson[];
     locations: HrRotaLocation[];
     shifts: HrShift[];
+    /** What the people say about the days of the stretch. A day nobody answered for is not in it. */
+    availability: HrRotaAvailability[];
     /** Shifts in the stretch the people do not see yet. */
     unpublishedCount: number;
 }

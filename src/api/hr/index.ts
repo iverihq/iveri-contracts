@@ -6,6 +6,8 @@ export * from './hr-attendance-correction-status.enum.js';
 export * from './hr-attendance-source.enum.js';
 export * from './hr-attendance-state.enum.js';
 export * from './hr-attendance.type.js';
+export * from './hr-availability-kind.enum.js';
+export * from './hr-availability.type.js';
 export * from './hr-bank-change-status.enum.js';
 export * from './hr-bank-change.type.js';
 export * from './hr-calendar-feed-kind.enum.js';
