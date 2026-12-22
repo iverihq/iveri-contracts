@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — a gym's events, and a question to its members
+
+**What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `member-closed`, `event-full`, `event-started`,
+`event-called-off`, `event-places-taken`, `question-answered`, `question-closed` and `question-changed`. The event and question
+shapes, their enums and limits are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones. `member-closed` comes with a
+403, not a 409.
+
 ## The next minor after 0.241.0 — what a parcel is like, and notices to couriers
 
 **What changed.** In `@iveri/contracts/delivery`, `DeliveryBoardJob` gains the required `parcelSize`, `parcelCare` and
