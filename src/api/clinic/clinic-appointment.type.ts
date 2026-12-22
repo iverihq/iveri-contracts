@@ -6,6 +6,7 @@ import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.j
 import type { ClinicConfirmationSource } from './clinic-confirmation-source.enum.js';
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
+import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
 /** One option as it was when the appointment was booked. A later price change does not touch it. */
@@ -25,6 +26,13 @@ export interface ClinicAppointment {
     clientId: UUID;
     clientName: string;
     clientPhone: string;
+    /** The language the client wants to be spoken to in now, or `null` when they asked for none. */
+    clientPreferredLanguage: Nullable<ClinicSpokenLanguage>;
+    /**
+     * Whether the specialist speaks `clientPreferredLanguage`. `null` when the client asked for none, or the
+     * specialist's languages are not filled in: unknown is not "no".
+     */
+    specialistSpeaksIt: Nullable<boolean>;
     treatmentId: UUID;
     treatmentName: LocalizedText;
     status: ClinicAppointmentStatus;

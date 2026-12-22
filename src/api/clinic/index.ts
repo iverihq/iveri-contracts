@@ -1,5 +1,8 @@
 export * from './clinic-appointment-status.enum.js';
 export * from './clinic-appointment.type.js';
+export * from './clinic-callback-topic.enum.js';
+export * from './clinic-callback.constant.js';
+export * from './clinic-callback.type.js';
 export * from './clinic-cancellation-deposit.enum.js';
 export * from './clinic-client.type.js';
 export * from './clinic-confirmation-outcome.enum.js';
@@ -55,6 +58,7 @@ export * from './clinic-screening-question.type.js';
 export * from './clinic-slot.type.js';
 export * from './clinic-specialist-delay.type.js';
 export * from './clinic-specialty.type.js';
+export * from './clinic-spoken-language.enum.js';
 export * from './clinic-staff.type.js';
 export * from './clinic-treatment.type.js';
 export * from './clinic-visit-day.constant.js';
