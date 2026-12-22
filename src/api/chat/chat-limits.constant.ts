@@ -52,6 +52,15 @@ export const CHAT_DELETE_WINDOW_HOURS = 48;
 /** How many conversations one person can pin. */
 export const CHAT_PIN_LIMIT = 5;
 
+/** How many folders one person can sort their conversations into. */
+export const CHAT_FOLDER_LIMIT = 10;
+
+/** The longest folder name. */
+export const CHAT_FOLDER_NAME_MAX_LENGTH = 30;
+
+/** How many conversations one folder can hold, archived ones included. */
+export const CHAT_FOLDER_CONVERSATION_LIMIT = 200;
+
 /** How many attachments one message can carry. */
 export const CHAT_ATTACHMENTS_PER_MESSAGE = 10;
 

@@ -105,6 +105,11 @@ export interface ChatConversationSummary {
      * scheduled messages, which reads as none.
      */
     scheduled?: Nullable<ChatScheduledSummary>;
+    /**
+     * The folders I put this conversation in, seen only by me. Absent from a chat-api older than folders, and
+     * wherever there are none: a product's own conversations.
+     */
+    folderIds?: UUID[];
     /** A group where only its owners and admins write. Everybody else reads, reacts and joins its calls. */
     onlyAdminsCanSend: boolean;
     /** Whether I can send here now. When false, `refusal` says why. */
