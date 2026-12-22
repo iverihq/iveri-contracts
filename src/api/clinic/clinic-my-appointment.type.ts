@@ -54,6 +54,17 @@ export interface MyClinicAppointment {
     confirmedAt: Nullable<IsoDateTime>;
     /** Whether the client may say now that they are coming (see `CLINIC_CONFIRM_HOURS_BEFORE`). */
     canConfirm: boolean;
+    /** When this client said they are at the branch, or `null`. */
+    arrivedAt: Nullable<IsoDateTime>;
+    /** Whether the client may say now that they have arrived (see `CLINIC_ARRIVAL_MINUTES_BEFORE`). */
+    canReportArrival: boolean;
+    /**
+     * About how many minutes behind the specialist is running today, or `null` when nothing was said, the visit is over
+     * or not close yet (see `CLINIC_DELAY_SHOWN_HOURS_AHEAD`), or that later start has passed. The visit keeps its time.
+     */
+    runningBehindMinutes: Nullable<number>;
+    /** When the clinic said so; `null` exactly when `runningBehindMinutes` is. */
+    runningBehindSince: Nullable<IsoDateTime>;
     /**
      * How to prepare, as the clinic's treatment says now, or `null` when it says nothing or the visit is no longer
      * ahead.

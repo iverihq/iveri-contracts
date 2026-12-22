@@ -9,8 +9,13 @@ import {
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
+    GymFacilityBookingStatus,
+    GymFacilityDayState,
     GymFaultStatus,
+    GymFoundItemStatus,
     GymFollowUpOutcome,
+    GymLostItemKind,
+    GymLostReportStatus,
     GymMembershipStatus,
     GymNoticePhase,
     GymPaymentMethod,
@@ -115,6 +120,17 @@ describe('gym contract', () => {
             'locker-out-of-use',
             'locker-label-taken',
             'locker-returned',
+            'facility-full',
+            'facility-day-limit',
+            'facility-overlap',
+            'facility-paused',
+            'facility-slot-gone',
+            'facility-started',
+            'facility-has-bookings',
+            'found-item-gone',
+            'found-item-promised',
+            'too-many-lost-reports',
+            'lost-report-closed',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -161,5 +177,25 @@ describe('gym contract', () => {
     it('keeps where a notice stands and how far a fault is, which clients translate', () => {
         expect(Object.values(GymNoticePhase).sort()).toEqual(['ended', 'scheduled', 'showing']);
         expect(Object.values(GymFaultStatus).sort()).toEqual(['dismissed', 'fixed', 'in-progress', 'new']);
+    });
+
+    it('keeps the days and bookings of a facility, and what is lost and found, which clients translate', () => {
+        expect(Object.values(GymFacilityDayState).sort()).toEqual([
+            'branch-closed',
+            'no-hours',
+            'open',
+            'out-of-use',
+            'paused',
+        ]);
+        expect(Object.values(GymFacilityBookingStatus).sort()).toEqual(['booked', 'called-off', 'given-up']);
+        expect(Object.values(GymLostItemKind)).toHaveLength(11);
+        expect(Object.values(GymFoundItemStatus).sort()).toEqual(['gone', 'here', 'returned']);
+        expect(Object.values(GymLostReportStatus).sort()).toEqual([
+            'found',
+            'not-found',
+            'open',
+            'returned',
+            'withdrawn',
+        ]);
     });
 });

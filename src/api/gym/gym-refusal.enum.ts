@@ -100,4 +100,26 @@ export enum GymRefusal {
     LOCKER_LABEL_TAKEN = 'locker-label-taken',
     /** The locker was already taken back, so there is nothing to extend. */
     LOCKER_RETURNED = 'locker-returned',
+    /** Every place in that slot is taken, perhaps a moment ago. */
+    FACILITY_FULL = 'facility-full',
+    /** The member already holds as many slots of it that day as the gym allows (`details.limit`). */
+    FACILITY_DAY_LIMIT = 'facility-day-limit',
+    /** The member already has this or another facility booked at that time. */
+    FACILITY_OVERLAP = 'facility-overlap',
+    /** The gym has paused it; `details.until` is the last day, `YYYY-MM-DD`. */
+    FACILITY_PAUSED = 'facility-paused',
+    /** That time is not a slot any more: it has started, or the gym changed the hours. The screen reads the day again. */
+    FACILITY_SLOT_GONE = 'facility-slot-gone',
+    /** The slot has started, so it can no longer be given up or called off. */
+    FACILITY_STARTED = 'facility-started',
+    /** People still have it booked (`details.count`), so it cannot be taken out of use. Pausing it calls those off. */
+    FACILITY_HAS_BOOKINGS = 'facility-has-bookings',
+    /** The gym no longer has the found thing: it was handed over, or it is gone. */
+    FOUND_ITEM_GONE = 'found-item-gone',
+    /** Another member was told the found thing is theirs. Their answer has to change first. */
+    FOUND_ITEM_PROMISED = 'found-item-promised',
+    /** The member already has as many open lost reports as one member may (`details.limit`). */
+    TOO_MANY_LOST_REPORTS = 'too-many-lost-reports',
+    /** The report is over: handed over, or taken back by the member. */
+    LOST_REPORT_CLOSED = 'lost-report-closed',
 }

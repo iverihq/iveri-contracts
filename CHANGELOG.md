@@ -14,6 +14,25 @@ Breaking changes and how to move across them. Additions are described in the REA
 **Who is affected.** A client that maps every `RestaurantRefusal` needs a sentence for the new ones. A fixture that builds
 one of these shapes whole needs the new fields (`false`, `0` and `null`, and an `id` on each order line).
 
+## The next minor after 0.239.0 — a gym's sauna or court booked by the slot, and lost property
+
+**What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `facility-full`, `facility-day-limit`,
+`facility-overlap`, `facility-paused`, `facility-slot-gone`, `facility-started`, `facility-has-bookings`,
+`found-item-gone`, `found-item-promised`, `too-many-lost-reports` and `lost-report-closed`. The facility and lost property
+shapes, their enums and limits are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones.
+
+## The next minor after 0.239.0 — asking a client to move a visit, and the day of the visit, in the clinic
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicAppointment` gains the required `arrivedAt`, and `MyClinicAppointment`
+the required `arrivedAt`, `canReportArrival`, `runningBehindMinutes` and `runningBehindSince`. `ClinicRefusal` gains
+`move-request-closed`, `move-offer-changed` and `arrival-closed`. The move request and specialist delay shapes, their enums
+and their limits are additions.
+
+**Who is affected.** A client that maps every `ClinicRefusal` needs a sentence for the new ones. A fixture that builds a
+whole visit needs `null` for the new times and minutes, and `false` for `canReportArrival`.
+
 ## The next minor after 0.237.0 — stored webhooks through a route, and snoozing told in full
 
 **What changed.** In `@iveri/contracts/conduit`, `Delivery` gains the required `forwardId`. The forward of stored webhooks
