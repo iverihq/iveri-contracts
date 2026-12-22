@@ -39,6 +39,18 @@ export interface Endpoint {
     /** Inactive endpoints answer 410 Gone. */
     isActive: boolean;
 
+    /** When the last webhook was accepted, to the minute. Handshakes and refused signatures are not counted. */
+    lastReceivedAt: Nullable<IsoDateTime>;
+
+    /** After how many hours without a webhook it counts as silent. Null when nobody asked to be told. */
+    quietAfterHours: Nullable<number>;
+
+    /**
+     * Since when nothing has arrived, set only once that is longer than {@link quietAfterHours}. The last webhook, or
+     * when the alarm was set or the endpoint turned on again if that is later. Always null while inactive.
+     */
+    quietSince: Nullable<IsoDateTime>;
+
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -57,6 +69,9 @@ export interface CreateEndpointBody {
     signingSecret?: Nullable<string>;
     verifyToken?: Nullable<string>;
     repeatFilter?: Nullable<RepeatFilter>;
+
+    /** From 1 to `MAX_QUIET_AFTER_HOURS`. */
+    quietAfterHours?: Nullable<number>;
 }
 
 /**
@@ -76,6 +91,9 @@ export interface UpdateEndpointBody {
 
     /** Omitted, it stays as it is; `null` turns it off; an object replaces it whole. */
     repeatFilter?: Nullable<RepeatFilter>;
+
+    /** Omitted, it stays as it is; `null` turns the alarm off. */
+    quietAfterHours?: Nullable<number>;
     isActive?: boolean;
 }
 
@@ -92,4 +110,7 @@ export interface GetEndpointsQuery {
      * wildcards, so a search matches what the operator typed.
      */
     search?: string;
+
+    /** Only endpoints that have gone silent. */
+    isQuiet?: boolean;
 }

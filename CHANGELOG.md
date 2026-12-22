@@ -12,6 +12,16 @@ Breaking changes and how to move across them. Additions are described in the REA
 **Who is affected.** `restaurant-api` must answer the new fields. A client that reads a review's `orderId` handles null, one that
 words every `RestaurantRefusal` needs a sentence for the new ones, and fixtures of the types above need the new fields.
 
+## The next minor after 0.246.0 — scheduled replies and presence in Unibox, self-pausing destinations and silent endpoints in Conduit
+
+**What changed.** In `@iveri/contracts/unibox`, `Conversation` gains the required `scheduledReplies`, and `UniboxRefusal` gains
+`send-time-in-past`, `send-time-too-far`, `scheduled-reply-limit-reached`, `scheduled-reply-sending` and
+`scheduled-reply-held`. In `@iveri/contracts/conduit`, `Destination` gains the required `autoPause`, `DestinationPause` the
+required `automatic`, and `Endpoint` the required `lastReceivedAt`, `quietAfterHours` and `quietSince`. The rest are additions.
+
+**Who is affected.** `unibox-api` and `conduit-api` must answer the new fields. A client that words every `UniboxRefusal` needs
+a sentence for the new ones, and a fixture that builds one of these shapes whole needs `null` for each new field.
+
 ## The next minor after 0.246.0 — when an order is sent, and a product's details, in the shop
 
 **What changed.** In `@iveri/contracts/commerce`, `CommerceAppProduct` gains the required `dispatchDays`, and

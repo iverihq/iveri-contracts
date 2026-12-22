@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { AutomaticPause, DestinationAutoPause } from './destination-auto-pause.type.js';
 import type { DestinationTestOutcome } from './destination-test-outcome.enum.js';
 
 /**
@@ -38,6 +39,9 @@ export interface Destination {
      */
     pause: Nullable<DestinationPause>;
 
+    /** How it holds its deliveries by itself while its receiver is down. Null when only a person pauses it. */
+    autoPause: Nullable<DestinationAutoPause>;
+
     /**
      * Whether every delivery carries {@link CONDUIT_SIGNATURE_HEADER}. The secret itself is returned once, by
      * `POST /destinations/:id/signing-secret`, and by nothing else.
@@ -58,10 +62,13 @@ export interface Destination {
 export interface DestinationPause {
     pausedAt: IsoDateTime;
 
-    /** Null when a service paused it. */
+    /** Null when a service paused it, or it paused itself. */
     pausedByUserId: Nullable<UUID>;
 
     reason: Nullable<string>;
+
+    /** Set when it paused itself, and then it ends by itself too. Null for a person's pause, which only a person ends. */
+    automatic: Nullable<AutomaticPause>;
 }
 
 /** `GET /api/v1/destinations`. Offset-paginated — a small, slow-moving collection. */
@@ -94,6 +101,7 @@ export interface CreateDestinationBody {
 
     timeoutMs?: Nullable<number>;
     maxAttempts?: Nullable<number>;
+    autoPause?: Nullable<DestinationAutoPause>;
 }
 
 /**
@@ -112,6 +120,9 @@ export interface UpdateDestinationBody {
     headers?: Nullable<Record<string, string>>;
     timeoutMs?: Nullable<number>;
     maxAttempts?: Nullable<number>;
+
+    /** Omitted, it stays as it is; `null` turns it off, and a hold already begun still ends by itself. */
+    autoPause?: Nullable<DestinationAutoPause>;
     isActive?: boolean;
 }
 
@@ -149,8 +160,8 @@ export const MAX_PAUSE_REASON_LENGTH = 300;
 /**
  * `POST /api/v1/destinations/:id/pause`. Answers the {@link Destination}.
  *
- * Holds its deliveries: none is sent, none uses up an attempt and none is lost. Pausing a paused destination changes
- * nothing, its reason included.
+ * Holds its deliveries: none is sent, none uses up an attempt and none is lost. Pausing a destination somebody paused
+ * changes nothing, its reason included; one that paused itself becomes the caller's pause and no longer ends by itself.
  */
 export interface PauseDestinationBody {
     reason?: Nullable<string>;

@@ -138,4 +138,12 @@ export enum GymRefusal {
     QUESTION_CLOSED = 'question-closed',
     /** A choice sent is not one of the question's any more. The screen reads the question again. */
     QUESTION_CHANGED = 'question-changed',
+    /** A workout with no exercises is not published, and a published one is not emptied. */
+    ROUTINE_EMPTY = 'routine-empty',
+    /** The list for newcomers already holds as many steps as a gym may keep (`details.limit`). */
+    FIRST_STEPS_FULL = 'first-steps-full',
+    /** The member's first weeks are over, or never began, so there is nothing to ask for here. */
+    NOT_A_NEWCOMER = 'not-a-newcomer',
+    /** The gym has marked that step done, so it is neither asked for nor taken back. */
+    FIRST_STEP_DONE = 'first-step-done',
 }
