@@ -130,6 +130,8 @@ export interface GymMyBooking {
      * marked at that is over and whose rating window is still open; null otherwise.
      */
     ratingOpenUntil: Nullable<IsoDateTime>;
+    /** The class booked every week this place came from, while it still goes on; null for a place booked by hand. */
+    weeklyBookingId: Nullable<UUID>;
 }
 
 /**

@@ -90,4 +90,14 @@ export enum GymRefusal {
      * first.
      */
     TOO_MANY_FAULT_REPORTS = 'too-many-fault-reports',
+    /** The class is not on the weekly timetable (one date only, or taken off it), so it cannot be booked every week. */
+    CLASS_NOT_WEEKLY = 'class-not-weekly',
+    /** Somebody has that locker (given a moment ago, perhaps at another desk). The desk picks another. */
+    LOCKER_TAKEN = 'locker-taken',
+    /** The locker is out of use, so it is given to nobody. */
+    LOCKER_OUT_OF_USE = 'locker-out-of-use',
+    /** The branch already has lockers with those labels; `details.labels` names them. */
+    LOCKER_LABEL_TAKEN = 'locker-label-taken',
+    /** The locker was already taken back, so there is nothing to extend. */
+    LOCKER_RETURNED = 'locker-returned',
 }
