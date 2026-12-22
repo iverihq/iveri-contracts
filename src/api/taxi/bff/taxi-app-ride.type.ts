@@ -3,6 +3,7 @@ import type { Paginated } from '../../../type/paginated.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 import type { TaxiCancellationReason } from '../taxi-cancellation-reason.enum.js';
 import type { TaxiRideStatus } from '../taxi-ride-status.enum.js';
+import type { TaxiRideWish } from '../taxi-ride-wish.enum.js';
 
 /**
  * A ride as `taxi-api` answers it to its passenger or its driver (`/rides`, `/rides/driver`), carried by `taxi-app-bff`
@@ -40,6 +41,8 @@ export interface TaxiAppRide {
     /** The Baasi conversation between the passenger and the driver, once Taxi has opened it. */
     chatConversationId: Nullable<UUID>;
     pickupNote: Nullable<string>;
+    /** What the passenger asked of the ride; a request, never a promise. Empty when nothing, or past the window. */
+    wishes: TaxiRideWish[];
     /**
      * Who is riding, when the passenger booked for somebody else: a name the driver asks for at the door, and a number
      * the driver may ring. Null on a ride the passenger takes themselves, and once past the location retention window.

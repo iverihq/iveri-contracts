@@ -40,6 +40,9 @@ export interface MobilityDispatch {
     updatedAt: IsoDateTime;
 }
 
+/** How many workers either list of a dispatch may name. */
+export const MOBILITY_DISPATCH_MAX_WORKER_PREFERENCES = 50;
+
 /**
  * `POST /api/v1/dispatches`; retry safety is supplied by the `Idempotency-Key` header.
  *
@@ -52,6 +55,16 @@ export interface CreateMobilityDispatchBody {
     subjectId: UUID;
     pickupLatitude: number;
     pickupLongitude: number;
+    /**
+     * Workers this dispatch is never offered to, whoever else is near. At most
+     * {@link MOBILITY_DISPATCH_MAX_WORKER_PREFERENCES}. Mobility never says it back in any response.
+     */
+    excludedWorkerIds?: UUID[];
+    /**
+     * Workers asked first: when any of them is a candidate by the ordinary rules, the first round of offers goes to them
+     * alone. A worker in both lists is excluded. The same limit, and the same silence.
+     */
+    preferredWorkerIds?: UUID[];
 }
 
 export interface CreateMobilityDispatchResponse {

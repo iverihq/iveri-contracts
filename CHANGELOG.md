@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.231.0 — a taxi ride carries the passenger's wishes, and a passenger marks drivers
+
+**What changed.** In `@iveri/contracts/taxi`, `TaxiAppRide` and `TaxiBoardRide` gain the required `wishes`,
+`TaxiAppDriverOffer` and `TaxiWebDriverOffer` the required part `wishes`, and `TaxiDriverPeriodTotals` the required
+`preferredByPassengers` and `avoidedByPassengers`. The wish and driver mark shapes and the refusal `driver-marks-full` are
+additions, as are the optional `excludedWorkerIds` and `preferredWorkerIds` of `CreateMobilityDispatchBody` in
+`@iveri/contracts/mobility`.
+
+**Who is affected.** A fixture that builds one of these shapes whole needs the new fields (an empty list, a view part and
+null or `0`). A client that maps every `TaxiRefusal` needs the new one.
+
 ## The next minor after 0.231.0 — a clinic invites clients back, and says how to prepare
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicTreatment` gains the required `returnAfterDays`,

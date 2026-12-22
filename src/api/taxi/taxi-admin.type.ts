@@ -8,6 +8,7 @@ import type { TaxiExpiryKind } from './taxi-expiry-kind.enum.js';
 import type { TaxiRideIssueKind } from './taxi-ride-issue-kind.enum.js';
 import type { TaxiRideIssueStatus } from './taxi-ride-issue-status.enum.js';
 import type { TaxiRideStatus } from './taxi-ride-status.enum.js';
+import type { TaxiRideWish } from './taxi-ride-wish.enum.js';
 
 /** A place as the passenger gave it. There is no address search, so it is coordinates only. */
 export interface TaxiPoint {
@@ -53,6 +54,8 @@ export interface TaxiBoardRide {
     riderPhone: Nullable<string>;
     /** Where exactly the passenger said they would wait; null when they said nothing or past the retention window. */
     pickupNote: Nullable<string>;
+    /** What the passenger asked of the ride; empty when nothing, or past the retention window. */
+    wishes: TaxiRideWish[];
     /** Why the passenger cancelled, when they said; null on any other ride. */
     cancellationReason: Nullable<TaxiCancellationReason>;
     /** Why an expired ride ended without a trip; null on any other ride. */
@@ -231,6 +234,13 @@ export interface TaxiDriverPeriodTotals {
     completedQuotedFares: TaxiQuotedFareTotal[];
     /** Issues passengers reported about this driver's rides in the period. */
     issues: number;
+    /**
+     * How many passengers prefer this driver now, whatever the period; null for one or two, so a count never points at
+     * a passenger. Zero is said.
+     */
+    preferredByPassengers: Nullable<number>;
+    /** How many passengers do not want this driver again; null for one or two, as above. */
+    avoidedByPassengers: Nullable<number>;
 }
 
 /**
