@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     CLINIC_REVIEW_REPLY_MAX_LENGTH,
     ClinicAppointmentStatus,
+    ClinicCallbackTopic,
     ClinicCancellationDeposit,
     ClinicConfirmationOutcome,
     ClinicConfirmationSource,
@@ -21,10 +22,15 @@ import {
     ClinicResourceStatus,
     ClinicReturnList,
     ClinicReturnStatus,
+    ClinicSpokenLanguage,
     ClinicWaitlistStatus,
     ClinicWaitlistTimeOfDay,
     CLINIC_ARRIVAL_MINUTES_AFTER,
     CLINIC_ARRIVAL_MINUTES_BEFORE,
+    CLINIC_CALLBACK_ANSWERED_SHOWN_DAYS,
+    CLINIC_CALLBACK_DAYS_OFFERED,
+    CLINIC_CALLBACK_MAX_UNANSWERED_CALLS,
+    CLINIC_CALLBACK_MIN_MINUTES_LEFT,
     CLINIC_CONFIRM_HOURS_BEFORE,
     CLINIC_DELAY_MINUTES_CHOICES,
     CLINIC_DELAY_SHOWN_HOURS_AHEAD,
@@ -122,6 +128,9 @@ describe('clinic contract', () => {
             'move-request-closed',
             'move-offer-changed',
             'arrival-closed',
+            'callback-time-gone',
+            'callback-waiting',
+            'callback-answered',
         ]);
     });
 
@@ -177,6 +186,31 @@ describe('clinic contract', () => {
         expect(CLINIC_ARRIVAL_MINUTES_AFTER).toBe(30);
         expect(CLINIC_DELAY_MINUTES_CHOICES).toEqual([10, 15, 20, 30, 45, 60, 90]);
         expect(CLINIC_DELAY_SHOWN_HOURS_AHEAD).toBe(3);
+    });
+
+    it('keeps the languages spoken at a clinic', () => {
+        expect(Object.values(ClinicSpokenLanguage)).toEqual([
+            'ka',
+            'en',
+            'ru',
+            'uk',
+            'hy',
+            'az',
+            'tr',
+            'he',
+            'ar',
+            'fa',
+            'de',
+            'fr',
+        ]);
+    });
+
+    it('keeps the wire values and limits of a call back', () => {
+        expect(Object.values(ClinicCallbackTopic)).toEqual(['booking', 'change-visit', 'payment', 'other']);
+        expect(CLINIC_CALLBACK_DAYS_OFFERED).toBe(7);
+        expect(CLINIC_CALLBACK_MIN_MINUTES_LEFT).toBe(30);
+        expect(CLINIC_CALLBACK_ANSWERED_SHOWN_DAYS).toBe(14);
+        expect(CLINIC_CALLBACK_MAX_UNANSWERED_CALLS).toBe(10);
     });
 
     it('keeps the longest period a visit report covers', () => {

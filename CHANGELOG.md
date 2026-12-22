@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — languages, and a call back at a chosen time, in the clinic
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicStaffMember` and `PublicSpecialist` gain the required
+`spokenLanguages`, `ClinicClient` gains `preferredLanguage`, and `ClinicAppointment` gains `clientPreferredLanguage` and
+`specialistSpeaksIt`. `ClinicLead` gains `clientId`, `topic`, `callOn`, `callTimeOfDay`, `callFrom`, `callUntil`,
+`callLanguage` and `unansweredCallsAt`. `ClinicRefusal` gains `callback-time-gone`, `callback-waiting` and
+`callback-answered`. `ClinicSpokenLanguage`, `ClinicCallbackTopic`, the call back shapes and their limits are additions.
+
+**Who is affected.** A client that maps every `ClinicRefusal` needs a sentence for the new ones. A fixture that builds one
+of these shapes whole needs the new fields (`[]` for the lists and `null` for the rest).
+
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 
 **What changed.** In `@iveri/contracts/chat`, `ChatMessageKind` gains `event`. Every new field is optional.
