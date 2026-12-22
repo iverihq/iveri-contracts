@@ -20,6 +20,14 @@ export interface TaxiDriverMark {
 }
 
 /**
+ * `GET` and `PUT /rides/:rideId/driver-mark`: how the passenger marked the driver of this ride, or null. It is about
+ * the driver, not the ride, so another ride with the same driver answers the same.
+ */
+export interface TaxiRideDriverMark {
+    kind: Nullable<TaxiDriverMarkKind>;
+}
+
+/**
  * `PUT /rides/:rideId/driver-mark`, by the passenger of a completed ride. Marking the same driver again replaces the
  * mark; `DELETE /driver-marks/:driverWorkerId` takes it back.
  */
