@@ -52,6 +52,14 @@ export enum SocialRefusal {
     COMMENT_EDIT_CLOSED = 'comment-edit-closed',
     /** Being told about somebody's posts needs following them first, accepted if they approve followers. */
     NOT_FOLLOWING = 'not-following',
+    /** Only somebody who follows a member, accepted if they approve followers, can be in that member's circle. */
+    NOT_A_FOLLOWER = 'not-a-follower',
+    /** A member's circle is full; somebody has to leave it first. */
+    CIRCLE_LIMIT = 'circle-limit',
+    /** Only a post with photographs or a video can be covered. */
+    COVER_NEEDS_MEDIA = 'cover-needs-media',
+    /** Staff covered this post, so its author cannot take the cover off. */
+    COVER_BY_STAFF = 'cover-by-staff',
     /** A profile already has as many pinned posts as it may; one has to be unpinned first. */
     PIN_LIMIT = 'pin-limit',
     /** A member already has as many saved collections as they may; one has to go first. */
@@ -76,5 +84,7 @@ export enum SocialRefusal {
     CONFIRMATION_INVALID = 'confirmation-invalid',
     CASE_CLAIMED = 'case-claimed',
     CASE_RESOLVED = 'case-resolved',
+    /** A case can end in a cover only for a post with photographs or a video, and never when it is about child safety. */
+    COVER_NOT_POSSIBLE = 'cover-not-possible',
     APPEAL_OWN_DECISION = 'appeal-own-decision',
 }

@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — posts for a circle and a cover over photographs, in Ezo
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `audience` and `cover`, `SocialSharedPost`
+`cover`, `SocialScheduledPost` `audience` and `isCovered`, `SocialRelationship` `isInCircle`, and `SocialCaseEvidence`
+`audience` and `isCovered`. `SocialCaseDecision` gains `cover`, and `SocialRefusal` gains `not-a-follower`, `circle-limit`,
+`cover-needs-media`, `cover-by-staff` and `cover-not-possible`. Everything else is an addition.
+
+**Who is affected.** A client that maps every `SocialCaseDecision` or `SocialRefusal` needs an entry for the new ones. A
+fixture that builds one of these shapes whole needs the new fields (`everyone`, `null` and `false`). A client that does not
+know `cover` shows a covered photograph as any other.
+
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 
 **What changed.** In `@iveri/contracts/chat`, `ChatMessageKind` gains `event`. Every new field is optional.

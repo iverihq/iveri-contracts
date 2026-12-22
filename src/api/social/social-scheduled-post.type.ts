@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialImage } from './social-image.type.js';
 import type { CreateSocialPollRequest } from './social-poll.type.js';
+import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { CreateSocialPostMedia } from './social-post.type.js';
 import type { SocialScheduledPostProblem } from './social-scheduled-post-problem.enum.js';
 import type { SocialScheduledPostStatus } from './social-scheduled-post-status.enum.js';
@@ -29,6 +30,9 @@ export interface SocialScheduledPost {
     commentsDisabled: boolean;
     /** The post's own choice of who may comment, or null when it will follow the author's setting. */
     commentAudience: Nullable<SocialCommentAudience>;
+    audience: SocialPostAudience;
+    /** Its photographs will be covered. */
+    isCovered: boolean;
     publishAt: IsoDateTime;
     status: SocialScheduledPostStatus;
     /** Null while it waits. */
@@ -52,4 +56,8 @@ export interface ScheduleSocialPostRequest {
     poll?: Nullable<CreateSocialPollRequest>;
     commentsDisabled?: boolean;
     commentAudience?: Nullable<SocialCommentAudience>;
+    /** Everyone when left out, also when replacing. */
+    audience?: SocialPostAudience;
+    /** Covers its photographs. Not covered when left out, also when replacing. */
+    isCovered?: boolean;
 }
