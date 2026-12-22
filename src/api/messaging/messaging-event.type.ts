@@ -4,6 +4,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { MessagingEventType } from './messaging-event-type.enum.js';
+import type { MessagingFailure } from './messaging-failure.enum.js';
 import type { MessagingMessageStatus } from './messaging-message.enum.js';
 import type { MessagingSenderNameState } from './messaging-sender-name.enum.js';
 
@@ -19,6 +20,7 @@ export interface MessagingMessageStatusChanged extends MessagingEventBase<Messag
     messageId: UUID;
     reference: Nullable<string>;
     status: MessagingMessageStatus;
+    failureCode: Nullable<MessagingFailure>;
     isTest: boolean;
 }
 

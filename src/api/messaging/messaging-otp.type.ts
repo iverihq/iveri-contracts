@@ -28,6 +28,8 @@ export interface MessagingOtpChallenge {
     id: UUID;
     status: MessagingOtpStatus;
     attemptsLeft: number;
+    /** Parts of the code's text, which are its credits. */
+    partCount: number;
     expiresAt: IsoDateTime;
     isTest: boolean;
 }
@@ -37,10 +39,13 @@ export interface VerifyMessagingOtpRequest extends MessagingTenantScope {
     code: string;
 }
 
-/** `GET /otp/settings` and `PUT /otp/settings`. */
+/** `GET /otp/settings?tenantId=`, and the answer of `PUT /otp/settings`. */
 export interface MessagingOtpSettings {
     /** The company's name inside the text. Null uses the workspace's name. */
     companyName: Nullable<string>;
     /** Used when a request names no language. */
     locale: MessagingLocale;
 }
+
+/** `PUT /otp/settings`. */
+export interface UpdateMessagingOtpSettingsRequest extends MessagingOtpSettings, MessagingTenantScope {}

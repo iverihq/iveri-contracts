@@ -60,6 +60,9 @@ export type MessagingMessagesPage = CursorPage<MessagingMessage>;
 /** `GET /messages`. Newest first. */
 export interface MessagingMessagesQuery extends MessagingTenantScope {
     reference?: string;
+    /** Every reference that begins with this, so a product finds what one of its parts sent. */
+    referencePrefix?: string;
+    isTest?: boolean;
     status?: MessagingMessageStatus;
     kind?: MessagingMessageKind;
     from?: IsoDateTime;

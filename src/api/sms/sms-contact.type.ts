@@ -116,3 +116,16 @@ export interface SmsConsentEvent {
 export interface SmsConsentHistory {
     items: SmsConsentEvent[];
 }
+
+/** One `POST /contacts/export`, which answers the CSV itself. Who took people's numbers out, and when. */
+export interface SmsContactExport {
+    id: UUID;
+    contactCount: number;
+    requestedByUserId: Nullable<UUID>;
+    createdAt: IsoDateTime;
+}
+
+/** `GET /contacts/exports`. Newest first. */
+export interface SmsContactExports {
+    items: SmsContactExport[];
+}
