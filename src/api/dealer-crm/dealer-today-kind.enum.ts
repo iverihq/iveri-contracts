@@ -16,4 +16,18 @@ export enum DealerTodayKind {
     LEAD_NEXT_STEP = 'lead-next-step',
     /** A planned test drive, today's or one nobody closed. */
     TEST_DRIVE = 'test-drive',
+    /** A shipment whose expected day passed. Its cars are not listed one by one. */
+    SHIPMENT_OVERDUE = 'shipment-overdue',
+    /** A shared bill nobody has marked paid. Its parts are not listed under the cars. */
+    SHIPMENT_BILL_DUE = 'shipment-bill-due',
+    /** A shipment's own date. */
+    SHIPMENT_DEADLINE = 'shipment-deadline',
+    /** A car at the port here with no free-storage day, on it or on its shipment. Its day is the day it came there. */
+    STORAGE_DAY_MISSING = 'storage-day-missing',
+    /** A job with a day on it. */
+    WORK_DUE = 'work-due',
+    /** A car being prepared whose jobs are all done. Its day is the day of the last one. */
+    WORK_FINISHED = 'work-finished',
+    /** A job done by a workshop or with parts, and no bill recorded for it. Only for whoever records costs. */
+    WORK_UNBILLED = 'work-unbilled',
 }

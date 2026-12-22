@@ -29,3 +29,13 @@ export const DEALER_IMPORT_COST_KINDS: readonly DealerCostKind[] = Object.freeze
     DealerCostKind.STORAGE,
     DealerCostKind.IMPORT_OTHER,
 ]);
+
+/** The bills one container's cars can share: none is the price of a car or a tax on one. */
+export const DEALER_SHARED_COST_KINDS: readonly DealerCostKind[] = Object.freeze([
+    DealerCostKind.CARRIAGE_ABROAD,
+    DealerCostKind.SEA_FREIGHT,
+    DealerCostKind.INSURANCE,
+    DealerCostKind.PORT_HANDLING,
+    DealerCostKind.STORAGE,
+    DealerCostKind.IMPORT_OTHER,
+]);

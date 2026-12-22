@@ -8,6 +8,7 @@ import type { DealerDocumentKind } from './dealer-document-kind.enum.js';
 import type { DealerFollowPhoto, DealerFollowStage } from './dealer-follow.type.js';
 import type { DealerMoney } from './dealer-money.type.js';
 import type { DealerPaymentKind, DealerPaymentMethod } from './dealer-payment.enum.js';
+import type { DealerShipmentKind } from './dealer-shipment.enum.js';
 
 /** `GET /clients/:clientId/account`: whether the client has their own sign-in to their cars and money. */
 export interface DealerClientAccount {
@@ -101,6 +102,22 @@ export interface DealerMyDocument {
     uploadedAt: IsoDateTime;
 }
 
+/** What a client is told of the ship their car is on. **Never its number**: other people's cars are in it. */
+export interface DealerMyShipment {
+    kind: DealerShipmentKind;
+    vesselName: Nullable<string>;
+    destinationPort: Nullable<string>;
+    departedOn: Nullable<string>;
+}
+
+/** A job somebody marked for the client. Never who does it, its parts or a note. */
+export interface DealerMyWork {
+    id: UUID;
+    title: string;
+    isDone: boolean;
+    doneOn: Nullable<string>;
+}
+
 /**
  * `GET /me/deals/:dealId`. **Never a cost, a profit, a supplier, the lowest price or a staff note.** A paper opens through
  * `GET /me/deals/:dealId/documents/:documentId/link`.
@@ -113,4 +130,8 @@ export interface DealerMyDeal extends DealerMyDealRow {
     charges: DealerMyCharge[];
     payments: DealerMyPayment[];
     documents: DealerMyDocument[];
+    /** Only while the car is in it. Null after a withdrawal. */
+    shipment: Nullable<DealerMyShipment>;
+    /** Empty after a withdrawal. */
+    work: DealerMyWork[];
 }

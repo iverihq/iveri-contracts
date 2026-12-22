@@ -8,6 +8,8 @@ import {
     DEALER_IMPORT_COST_KINDS,
     DEALER_LOCAL_CAR_STAGES,
     DEALER_ROLE_PERMISSIONS,
+    DEALER_SHARED_COST_KINDS,
+    DEALER_SHIPMENT_STATUSES,
     DealerCostKind,
     DealerRole,
 } from './index.js';
@@ -89,5 +91,15 @@ describe('dealer CRM contract', () => {
     it('puts nothing in the file of cars that visitors are not shown', () => {
         expect(new Set(DEALER_CAR_FILE_COLUMNS).size).toBe(DEALER_CAR_FILE_COLUMNS.length);
         expect(DEALER_CAR_FILE_COLUMNS.join(' ')).not.toMatch(/cost|lowest|client|deal|plate|place|note|\bid\b/);
+    });
+
+    it('keeps the states of a shipment in their order', () => {
+        expect(DEALER_SHIPMENT_STATUSES).toEqual(['planned', 'loaded', 'departed', 'arrived', 'unloaded']);
+    });
+
+    it('shares only bills whoever arranges imports may see, and never the price of a car or its customs', () => {
+        for (const kind of DEALER_SHARED_COST_KINDS) expect(DEALER_IMPORT_COST_KINDS).toContain(kind);
+        expect(DEALER_SHARED_COST_KINDS).not.toContain(DealerCostKind.HAMMER_PRICE);
+        expect(DEALER_SHARED_COST_KINDS).not.toContain(DealerCostKind.CUSTOMS);
     });
 });

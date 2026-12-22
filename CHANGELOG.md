@@ -2,17 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.241.0 — an accounting firm's keeping times, exports and two-step sign-in
+## The next minor after 0.241.0 — a dealer's containers, dates and jobs
 
-**What changed.** In `@iveri/contracts/finance-crm`, `FinanceCrmMe` gains the required `isTwoFactorMissing`; `FinanceCrmFirm`
-gains the required `keepYears` and `closure`. `FinanceCrmRefusal` gains `two-factor-required`, `name-mismatch`,
-`client-not-left`, `client-held`, `deletion-planned`, `deletion-started`, `too-many-exports`, `export-expired` and
-`confirmed-in-future`; `FinanceCrmAccessAction` gains nine actions. Kept clients, deletions, exports, the firm's closure and
-the backoffice's shapes are additions.
+**What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerCarRow.openWorkCount`;
+`DealerCar.shipment` and `.openWorkCount`; `DealerCarDeadline.assigneeUserId`; `DealerCost.shipmentCostId`, `.shipmentId` and
+`.workItemId`; `DealerTodayItem.shipmentId`, `.shipmentName`, `.workItemId` and `.assigneeUserId`; `DealerMyDeal.shipment` and
+`.work`. `DealerDeadlineKind`, `DealerTodayKind` and `DealerRefusal` gain values. Everything else is an addition.
 
-**Who is affected.** A client that maps every `FinanceCrmRefusal` or `FinanceCrmAccessAction` needs a sentence for the new
-ones. `two-factor-required` comes with a 403 from every staff route except `GET /me`. A fixture of a firm or of `GET /me`
-needs the new fields.
+**Who is affected.** `dealer-crm-api` must answer the new fields. A client that maps every Today kind, date kind or refusal
+needs a sentence for each new one, and fixtures of the types above need the new fields.
 
 ## The next minor after 0.241.0 — ratings from customers and one customer on several channels, in Unibox
 
@@ -62,6 +60,18 @@ needs a sentence for the new ones, and a fixture of a board job or an offer need
 
 **Who is affected.** A client that maps every `ClinicRefusal` needs a sentence for the new ones. A fixture that builds one
 of these shapes whole needs the new fields (`[]` for the lists and `null` for the rest).
+
+## The next minor after 0.241.0 — an accounting firm's keeping times, exports and two-step sign-in
+
+**What changed.** In `@iveri/contracts/finance-crm`, `FinanceCrmMe` gains the required `isTwoFactorMissing`; `FinanceCrmFirm`
+gains the required `keepYears` and `closure`. `FinanceCrmRefusal` gains `two-factor-required`, `name-mismatch`,
+`client-not-left`, `client-held`, `deletion-planned`, `deletion-started`, `too-many-exports`, `export-expired` and
+`confirmed-in-future`; `FinanceCrmAccessAction` gains nine actions. Kept clients, deletions, exports, the firm's closure and
+the backoffice's shapes are additions.
+
+**Who is affected.** A client that maps every `FinanceCrmRefusal` or `FinanceCrmAccessAction` needs a sentence for the new
+ones. `two-factor-required` comes with a 403 from every staff route except `GET /me`. A fixture of a firm or of `GET /me`
+needs the new fields.
 
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 

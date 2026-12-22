@@ -68,4 +68,23 @@ export enum DealerRefusal {
     DOCUMENT_TYPE = 'document-type',
     DOCUMENT_TOO_LARGE = 'document-too-large',
     TOO_MANY_DOCUMENTS = 'too-many-documents',
+    /** The car is in another shipment that is not unloaded. */
+    CAR_IN_SHIPMENT = 'car-in-shipment',
+    /** The shipment is unloaded, so its cars stay as they are until it is moved back. */
+    SHIPMENT_FINISHED = 'shipment-finished',
+    SHIPMENT_FULL = 'shipment-full',
+    /** A shared bill needs cars to be split over. */
+    SHIPMENT_EMPTY = 'shipment-empty',
+    SHIPMENT_HAS_CARS = 'shipment-has-cars',
+    /** A standing bill counts this car, or this shipment: it is taken back first. */
+    SHIPMENT_HAS_COSTS = 'shipment-has-costs',
+    /** The typed amounts do not add up to the bill. */
+    SPLIT_DIFFERS = 'split-differs',
+    /** A part of a shared bill is changed through the bill. */
+    COST_IS_SHARED = 'cost-is-shared',
+    /** The job is done or cancelled; it is opened again before it changes. */
+    WORK_ENDED = 'work-ended',
+    /** Something was recorded against the job, so it is cancelled rather than removed. */
+    WORK_HAS_COST = 'work-has-cost',
+    TOO_MANY_PARTS = 'too-many-parts',
 }
