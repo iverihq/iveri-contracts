@@ -109,8 +109,10 @@ export interface RestaurantDinerOrder {
     customerName: string | null;
     note: string | null;
     requestedFor: IsoDateTime | null;
-    /** When it is expected to be ready, for the diner to plan around. */
+    /** When it is expected to be ready, for the diner to plan around. Staff may have changed it. */
     expectedAt: IsoDateTime | null;
+    /** The time first given, once staff have changed it. Null while `expectedAt` is still that one. */
+    firstExpectedAt: IsoDateTime | null;
     subtotalMinor: number;
     discountMinor: number;
     deliveryFeeMinor: number;
@@ -121,6 +123,14 @@ export interface RestaurantDinerOrder {
     readyAt: IsoDateTime | null;
     completedAt: IsoDateTime | null;
     cancelledAt: IsoDateTime | null;
+    /** Whether the person collecting it can say now that they are here, or change or take back what they said. */
+    canSayArrived: boolean;
+    /** From when they can, `RESTAURANT_ARRIVAL_MINUTES_BEFORE` before it is expected. Null for an order nobody collects. */
+    arrivalFrom: IsoDateTime | null;
+    /** When they said they are here, or null. */
+    arrivedAt: IsoDateTime | null;
+    /** How to find them, in their own words. Null when they gave none. */
+    arrivalNote: string | null;
     /** Whether a checkout can still be opened for it. */
     canPay: boolean;
     /** Whether the person who placed it can still say how it was. */

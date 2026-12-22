@@ -18,6 +18,8 @@ export interface RestaurantReservationDish {
     lineTotalMinor: number | null;
     /** Null when it can be ordered as chosen. Null too once the dishes have been sent. */
     problem: RestaurantReservationDishProblem | null;
+    /** Staff sent the dishes without this one, so it is not coming. Always false until they are sent. */
+    isLeftOut: boolean;
 }
 
 /**
