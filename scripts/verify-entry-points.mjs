@@ -41,6 +41,7 @@ const ENTRY_POINTS = new Map([
     ['./billing', 'BillingInvoiceStatus'],
     ['./commerce', 'CommerceRefusal'],
     ['./parcel', 'ParcelStatus'],
+    ['./finance-crm', 'FinanceCrmJobState'],
 ]);
 
 // Left behind by a dual build, each of these points at a file that no longer exists.

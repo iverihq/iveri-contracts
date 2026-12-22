@@ -281,6 +281,20 @@ daily totals (`DeliveryDailyReport`).
 - **`expired` folds quote-expired into no courier found, and `failed` stays apart**, because a refused request is a
   fault on Iveri's side rather than the company's.
 
+### `api/finance-crm/` → `@iveri/contracts/finance-crm`
+
+What an accounting firm's staff read and send in `finance-crm-web`: clients and who looks after them
+(`FinanceCrmClient`, `FinanceCrmClientPeople`), deadlines and which of them a client has (`FinanceCrmDutyRule`,
+`FinanceCrmClientDuty`), jobs (`FinanceCrmJob`), and the three boards (`FinanceCrmToday`, `FinanceCrmMonth`,
+`FinanceCrmTeam`).
+
+- **A deadline is data for an accountant to confirm.** `FinanceCrmDutyRule.confirmedOn` is null until somebody has, and
+  a job says so in `isDateUnconfirmed`.
+- **Late and waiting are never states.** Both are worked out when a job is read.
+- **Filed is a person's statement.** A job says who marked it filed and when, never that the tax office took it.
+- **`FinanceCrmRefusal` is the refusals staff can act on**, sent as `details.reason`.
+- `FINANCE_CRM_LIMITS` holds the sizes both sides check.
+
 ### Why the wire shapes moved here
 
 `conduit-admin-web` hand-transcribed all of it, carefully and with comments. It still drifted:

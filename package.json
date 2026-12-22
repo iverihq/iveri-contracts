@@ -100,6 +100,10 @@
       "types": "./dist/api/parcel/index.d.ts",
       "default": "./dist/api/parcel/index.js"
     },
+    "./finance-crm": {
+      "types": "./dist/api/finance-crm/index.d.ts",
+      "default": "./dist/api/finance-crm/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,

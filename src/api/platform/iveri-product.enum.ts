@@ -13,4 +13,5 @@ export enum IveriProduct {
     UNIBOX = 'unibox',
     CONDUIT = 'conduit',
     CHAT = 'chat',
+    FINANCE_CRM = 'finance-crm',
 }
