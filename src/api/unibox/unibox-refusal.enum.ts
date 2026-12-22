@@ -55,4 +55,14 @@ export enum UniboxRefusal {
     RATING_ALREADY_ASKED = 'rating-already-asked',
     /** Joining these contacts would make one customer of too many. Carries `limit`. */
     SAME_CUSTOMER_LIMIT_REACHED = 'same-customer-limit-reached',
+    /** A reply is scheduled for a moment that has to be in the future. */
+    SEND_TIME_IN_PAST = 'send-time-in-past',
+    /** A reply is scheduled too far ahead. Carries `limitDays`. */
+    SEND_TIME_TOO_FAR = 'send-time-too-far',
+    /** The conversation holds as many scheduled replies as it may. Carries `limit`. */
+    SCHEDULED_REPLY_LIMIT_REACHED = 'scheduled-reply-limit-reached',
+    /** The scheduled reply is going out right now, so it cannot be changed, removed or sent by hand. */
+    SCHEDULED_REPLY_SENDING = 'scheduled-reply-sending',
+    /** A held scheduled reply was changed without a new time, so nothing says when it goes out. */
+    SCHEDULED_REPLY_HELD = 'scheduled-reply-held',
 }

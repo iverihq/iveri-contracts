@@ -7,10 +7,15 @@ import {
     ConversationSnoozeChoiceKind,
     LOW_RATING_MAX_SCORE,
     MESSAGE_SEARCH_MIN_LENGTH,
+    PRESENCE_EXPIRES_SECONDS,
+    PRESENCE_REPEAT_SECONDS,
+    PresenceState,
     RATING_ANSWER_HOURS,
     RATING_SCORES,
     SAME_CUSTOMER_MAX_CONTACTS,
     SameCustomerMatch,
+    ScheduledReplyHeldReason,
+    ScheduledReplyStatus,
     type UniboxAgent,
     UniboxAiHandOverReason,
     UniboxAiNotAnsweredReason,
@@ -41,6 +46,11 @@ describe('unibox contract', () => {
             'mention-not-agent',
             'rating-already-asked',
             'same-customer-limit-reached',
+            'send-time-in-past',
+            'send-time-too-far',
+            'scheduled-reply-limit-reached',
+            'scheduled-reply-sending',
+            'scheduled-reply-held',
         ]);
     });
 
@@ -55,6 +65,16 @@ describe('unibox contract', () => {
         ]);
         expect(Object.values(UniboxAiNotAnsweredReason)).toEqual(['allowance-used', 'no-answer', 'unavailable']);
         expect(Object.values(UniboxAiHandOverReason)).toEqual(['customer-asked', 'needs-person']);
+    });
+
+    it('keeps what a client words about a scheduled reply and a colleague in the thread', () => {
+        expect(Object.values(ScheduledReplyStatus)).toEqual(['waiting', 'held']);
+        expect(Object.values(ScheduledReplyHeldReason)).toEqual(['customer-wrote', 'channel-inactive']);
+        expect(Object.values(PresenceState)).toEqual(['viewing', 'writing', 'left']);
+    });
+
+    it('gives a client more than one chance to repeat its presence before it expires', () => {
+        expect(PRESENCE_EXPIRES_SECONDS).toBeGreaterThan(2 * PRESENCE_REPEAT_SECONDS);
     });
 
     it('keeps the moments an agent snoozes to', () => {

@@ -9,6 +9,7 @@ import type { ConversationRating, RatingScore } from './conversation-rating.type
 import type { ConversationSnoozeChoiceKind } from './conversation-snooze-choice-kind.enum.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
 import type { Message } from './message.type.js';
+import type { ConversationScheduledReplies } from './scheduled-reply.type.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
 
 /**
@@ -103,6 +104,9 @@ export interface Conversation {
     /** The newest time the customer was asked for a rating, answered or not. Null when nobody has asked. */
     rating: Nullable<ConversationRating>;
 
+    /** Replies written to go out later. Null when there are none. */
+    scheduledReplies: Nullable<ConversationScheduledReplies>;
+
     closedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -182,6 +186,9 @@ export interface GetConversationsQuery {
 
     /** Only conversations whose newest rating given is this score or a lower one. */
     ratedAtMost?: Nullable<RatingScore>;
+
+    /** Only conversations with a reply waiting to go out, or held. */
+    hasScheduledReply?: Nullable<boolean>;
 
     /** Case-insensitive substring of the contact's display name. */
     search?: Nullable<string>;

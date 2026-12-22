@@ -6,6 +6,7 @@ import type { RealtimeConversationEvent } from './realtime-event.enum.js';
 export const REALTIME_CLIENT_EVENT = {
     SUBSCRIBE: 'realtime.subscribe',
     UNSUBSCRIBE: 'realtime.unsubscribe',
+    PRESENCE: 'conversation.presence',
 } as const;
 
 /** Socket.IO event names a client receives. */
@@ -13,6 +14,7 @@ export const REALTIME_SERVER_EVENT = {
     READY: 'realtime.ready',
     SUBSCRIBED: 'realtime.subscribed',
     CONVERSATION_UPDATED: 'conversation.updated',
+    PRESENCE: 'conversation.presence',
     ERROR: 'realtime.error',
 } as const;
 
