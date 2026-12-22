@@ -39,6 +39,9 @@ export interface HrExpenseClaim {
     payrollPeriod: Nullable<string>;
     paidVia: Nullable<HrExpensePaidVia>;
     paidOn: Nullable<string>;
+    /** The work trip it was spent on. */
+    tripId: Nullable<UUID>;
+    tripDestination: Nullable<string>;
     createdAt: IsoDateTime;
 }
 
@@ -55,6 +58,8 @@ export interface CreateHrExpenseClaimRequest {
     amountMinor: number;
     description: string;
     submit?: string;
+    /** One of the person's own agreed trips. */
+    tripId?: UUID;
 }
 
 export interface DecideHrExpenseClaimRequest {
@@ -82,4 +87,5 @@ export interface UpdateHrExpenseClaimRequest {
     spentOn?: string;
     amountMinor?: number;
     description?: string;
+    tripId?: Nullable<UUID>;
 }

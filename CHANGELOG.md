@@ -2,6 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.226.0 — HR knows who is travelling for work, and people can ask HR a question
+
+**What changed.** In `@iveri/contracts/hr`, `HrAttendanceState` gains `travelling`, `HrAttendanceToday` the required
+`travellingCount`, `HrTimesheetDay`, `HrShift` and `HrMyWorkDay` the required `isOnTrip`, `HrWhoIsIn` and
+`HrOccupancyDay` the required `travelling`, `HrTeamCalendar` the required `trips`, `HrExpenseClaim` the required `tripId`
+and `tripDestination`, and `HrWaitingView` the required `teamTrips`. The trip and question shapes and the new refusals
+are additions.
+
+**Who is affected.** A client that maps every `HrAttendanceState` needs a label for `travelling`. A fixture that builds
+one of these shapes whole needs the new fields (`false`, `0`, an empty list or null).
+
 ## The next minor after 0.226.0 — a Conduit destination can be paused, and tested before anything is sent to it
 
 **What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `pause`, `Delivery` the required

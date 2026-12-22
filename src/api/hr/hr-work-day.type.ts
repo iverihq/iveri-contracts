@@ -12,6 +12,8 @@ export interface HrMyWorkDay {
     holidayName: Nullable<LocalizedText>;
     /** Time off, agreed or waiting, covers it. */
     isAway: boolean;
+    /** A trip, agreed or waiting, covers it. */
+    isOnTrip: boolean;
     /** Null until the person says where they will work. */
     place: Nullable<HrWorkPlace>;
     /** The office, on an office day. */
@@ -66,6 +68,8 @@ export interface HrWhoIsIn {
     date: string;
     offices: HrWorkDayOffice[];
     home: HrWorkDayPerson[];
+    /** On an agreed trip that day, wherever they had said they would be. */
+    travelling: HrWorkDayPerson[];
 }
 
 /** An office in HR's occupancy view, with its desks when HR has counted them. */
@@ -84,7 +88,7 @@ export interface HrOccupancyCount {
 
 /**
  * One day of HR's occupancy view, counting everybody on the staff list that day. Each person is in exactly one of:
- * an office, home, away (agreed time off takes the whole day) or unsaid. A day nobody works counts nobody as unsaid.
+ * an office, home, away (agreed time off takes the whole day), travelling (an agreed trip) or unsaid. A day nobody works counts nobody as unsaid.
  */
 export interface HrOccupancyDay {
     date: string;
@@ -93,6 +97,7 @@ export interface HrOccupancyDay {
     offices: HrOccupancyCount[];
     home: number;
     away: number;
+    travelling: number;
     unsaid: number;
 }
 
