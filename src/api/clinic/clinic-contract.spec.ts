@@ -10,6 +10,8 @@ import {
     ClinicDepositStatus,
     ClinicLeadKind,
     ClinicLeadStatus,
+    ClinicMoveReason,
+    ClinicMoveRequestStatus,
     ClinicPaymentMethod,
     ClinicRecordAccessAction,
     ClinicRecordMethod,
@@ -21,10 +23,16 @@ import {
     ClinicReturnStatus,
     ClinicWaitlistStatus,
     ClinicWaitlistTimeOfDay,
+    CLINIC_ARRIVAL_MINUTES_AFTER,
+    CLINIC_ARRIVAL_MINUTES_BEFORE,
     CLINIC_CONFIRM_HOURS_BEFORE,
+    CLINIC_DELAY_MINUTES_CHOICES,
+    CLINIC_DELAY_SHOWN_HOURS_AHEAD,
     CLINIC_LATE_MINUTES_CHOICES,
     CLINIC_LATE_NOTICE_HOURS_BEFORE,
     CLINIC_LATE_NOTICE_MINUTES_AFTER,
+    CLINIC_MOVE_ACCEPTED_SHOWN_DAYS,
+    CLINIC_MOVE_MAX_OPTIONS,
     CLINIC_RETURN_MAX_DAYS,
     CLINIC_RETURN_SHOWN_DAYS,
     CLINIC_RETURN_UPCOMING_DAYS,
@@ -111,6 +119,9 @@ describe('clinic contract', () => {
             'late-notice-closed',
             'confirm-closed',
             'visit-not-completed',
+            'move-request-closed',
+            'move-offer-changed',
+            'arrival-closed',
         ]);
     });
 
@@ -141,6 +152,31 @@ describe('clinic contract', () => {
         expect(Object.values(ClinicConfirmationSource)).toEqual(['client', 'desk']);
         expect(Object.values(ClinicConfirmationOutcome)).toEqual(['confirmed', 'no-answer', 'cleared']);
         expect(CLINIC_CONFIRM_HOURS_BEFORE).toBe(48);
+    });
+
+    it('keeps the wire values and limits of asking a client to move a visit', () => {
+        expect(Object.values(ClinicMoveReason)).toEqual([
+            'specialist-away',
+            'equipment-unavailable',
+            'branch-closed',
+            'other',
+        ]);
+        expect(Object.values(ClinicMoveRequestStatus)).toEqual([
+            'waiting',
+            'accepted',
+            'declined',
+            'withdrawn',
+            'closed',
+        ]);
+        expect(CLINIC_MOVE_MAX_OPTIONS).toBe(3);
+        expect(CLINIC_MOVE_ACCEPTED_SHOWN_DAYS).toBe(7);
+    });
+
+    it('keeps the windows of the day of a visit', () => {
+        expect(CLINIC_ARRIVAL_MINUTES_BEFORE).toBe(60);
+        expect(CLINIC_ARRIVAL_MINUTES_AFTER).toBe(30);
+        expect(CLINIC_DELAY_MINUTES_CHOICES).toEqual([10, 15, 20, 30, 45, 60, 90]);
+        expect(CLINIC_DELAY_SHOWN_HOURS_AHEAD).toBe(3);
     });
 
     it('keeps the longest period a visit report covers', () => {

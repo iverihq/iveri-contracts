@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.239.0 — asking a client to move a visit, and the day of the visit, in the clinic
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicAppointment` gains the required `arrivedAt`, and `MyClinicAppointment`
+the required `arrivedAt`, `canReportArrival`, `runningBehindMinutes` and `runningBehindSince`. `ClinicRefusal` gains
+`move-request-closed`, `move-offer-changed` and `arrival-closed`. The move request and specialist delay shapes, their enums
+and their limits are additions.
+
+**Who is affected.** A client that maps every `ClinicRefusal` needs a sentence for the new ones. A fixture that builds a
+whole visit needs `null` for the new times and minutes, and `false` for `canReportArrival`.
+
 ## The next minor after 0.237.0 — stored webhooks through a route, and snoozing told in full
 
 **What changed.** In `@iveri/contracts/conduit`, `Delivery` gains the required `forwardId`. The forward of stored webhooks

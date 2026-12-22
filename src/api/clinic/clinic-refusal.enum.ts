@@ -98,4 +98,14 @@ export enum ClinicRefusal {
     CONFIRM_CLOSED = 'confirm-closed',
     /** A client is asked back only after a completed visit; `details.currentStatus` is what this one is. */
     VISIT_NOT_COMPLETED = 'visit-not-completed',
+    /** The clinic's question about moving the visit was answered or taken back, or no longer matters. */
+    MOVE_REQUEST_CLOSED = 'move-request-closed',
+    /** The time is not among those the clinic offers now; it changed its offer while it was being read. */
+    MOVE_OFFER_CHANGED = 'move-offer-changed',
+    /**
+     * The visit is not one a client can say they have arrived for now: it is not booked, or it starts more than
+     * `CLINIC_ARRIVAL_MINUTES_BEFORE` minutes away or began more than `CLINIC_ARRIVAL_MINUTES_AFTER` minutes ago.
+     * `details.currentStatus` is what it is.
+     */
+    ARRIVAL_CLOSED = 'arrival-closed',
 }
