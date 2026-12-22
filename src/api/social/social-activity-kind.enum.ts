@@ -14,4 +14,6 @@ export enum SocialActivityKind {
     POLL_CLOSED = 'poll-closed',
     /** Somebody whose posts the member asked to be told about has posted. One line per post. */
     MEMBER_POSTED = 'member-posted',
+    /** Somebody shared the member's post in a post of their own, which the line opens. One line per share. */
+    POST_SHARED = 'post-shared',
 }
