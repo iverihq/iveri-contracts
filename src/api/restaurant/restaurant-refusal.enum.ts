@@ -6,6 +6,11 @@
 export enum RestaurantRefusal {
     /** A dish is off the menu or cannot be ordered right now; `details.itemId` names it. */
     DISH_UNAVAILABLE = 'dish-unavailable',
+    /**
+     * A dish is outside its hours or its category's at the time the kitchen would make it; `details.itemId` names it. For
+     * another time it may be fine.
+     */
+    DISH_NOT_SERVED = 'dish-not-served',
     /** The branch is not taking orders of that kind (eaten in, taken away, delivered, or from the table). */
     CHANNEL_CLOSED = 'channel-closed',
     /** This restaurant cannot take money online, so the order has to be paid at the restaurant. */
@@ -56,6 +61,14 @@ export enum RestaurantRefusal {
      * can still book them.
      */
     BOOKING_PAUSED = 'booking-paused',
+    /** A time that suits is free, so there is nothing to wait for; `details.freeTimes` says which. */
+    WAITLIST_TIMES_FREE = 'waitlist-times-free',
+    /** They have booked, left the list, or the evening has passed. */
+    WAITLIST_ENDED = 'waitlist-ended',
+    /** No table that suits them is free, so there is nothing to tell them. */
+    WAITLIST_NOTHING_FREE = 'waitlist-nothing-free',
+    /** The diner has no confirmed address, so staff have to call. */
+    WAITLIST_NO_EMAIL = 'waitlist-no-email',
     /** Too early or too late to say online that they are running late, or the booking has been seated or has ended. */
     LATE_NOTICE_CLOSED = 'late-notice-closed',
     /**

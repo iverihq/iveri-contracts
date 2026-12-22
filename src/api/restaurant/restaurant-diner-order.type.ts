@@ -51,7 +51,10 @@ export interface PayRestaurantOrderRequest {
     returnUrl?: string | null;
 }
 
-/** Everything the server would charge for a basket, before anybody commits to it. */
+/**
+ * Everything the server would charge for a basket, before anybody commits to it. It prices a dish outside its hours, because
+ * the time is often chosen after; `order-times` with the basket's `itemIds` says when all of it is served.
+ */
 export interface RestaurantOrderQuoteRequest {
     branchId: UUID;
     channel: RestaurantChannel;
@@ -143,7 +146,10 @@ export interface RestaurantDinerOrderPage {
     total: number;
 }
 
-/** When an order can be ready. Every time offered falls in the branch's opening hours. */
+/**
+ * When an order can be ready. Every time offered falls in the branch's opening hours and, asked with a basket's `itemIds`,
+ * in the hours of every dish named: a dish is judged at the moment the kitchen would start on it.
+ */
 export interface PublicRestaurantOrderTimes {
     channel: RestaurantChannel;
     isAccepting: boolean;
@@ -157,6 +163,11 @@ export interface PublicRestaurantOrderTimes {
      * it. Null when it is not paused.
      */
     pausedUntil: IsoDateTime | null;
+    /**
+     * Of the dishes asked about, the ones not served if ordered now, which makes `canOrderNow` false. With no `times`
+     * left either, the dishes are never served together at a time that can be ordered for.
+     */
+    notServedNowItemIds: UUID[];
 }
 
 export interface PublicRestaurantDeliveryQuote {

@@ -33,4 +33,11 @@ export enum DeliveryRefusal {
      * ended; `details.days` says how long.
      */
     ISSUE_WINDOW = 'issue-window',
+    /**
+     * The chosen collection time is too soon or too far ahead; `details.minLeadMinutes` and `details.maxDays` say how
+     * soon and how far it may be.
+     */
+    PICKUP_TIME = 'pickup-time',
+    /** A hand-over wish the courier could not follow without a detail that is missing; `details.field` names it. */
+    WISH_INCOMPLETE = 'wish-incomplete',
 }
