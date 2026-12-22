@@ -2,8 +2,8 @@
 export const GYM_WEEKLY_BOOKING_WEEKS_AHEAD = 6;
 
 /**
- * How many weeks in a row can be refused before the weekly booking stops by itself. A frozen membership and a closed day
- * do not count: both end on their own.
+ * How many weeks in a row can be refused before the weekly booking stops by itself. A frozen membership, a closed day and
+ * a class the gym called off do not count: the first two end on their own, and none is the member not coming.
  */
 export const GYM_WEEKLY_BOOKING_MAX_REFUSED_WEEKS = 4;
 
