@@ -397,6 +397,9 @@ Conduit's outbox.
 - The next minor after `0.235.0` adds the optional `OpenEmbeddedChatRequest.removedLoseHistory` to
   `@iveri/contracts/chat`, for a product whose people must not read a conversation once they are taken out of it, and
   `EmbeddedChatAttachment` with its query, for a product's server reading what was sent in a conversation it opened.
+- The next minor after `0.249.0` adds a car taken in part payment (`CreateDealerTradeInRequest`), the car a visitor offers with an
+  enquiry (`DealerOfferedCar`) and three reports (`DealerLotReport`, `DealerSoldReport`, `DealerEstimateReport`) to
+  `@iveri/contracts/dealer-crm`. No new permission. The fields that answers gain are in the CHANGELOG.
 - The next minor after `0.241.0` adds a dealer's containers with their cars and shared bills (`DealerShipment…`), one list of
   dates over cars and containers (`DealerDeadlineList`), and the yard's jobs with their parts (`DealerWork…`) to
   `@iveri/contracts/dealer-crm`. No new permission. A client's own page gains the ship and the jobs marked for them. The

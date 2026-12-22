@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { DealerCarClient } from './dealer-car.type.js';
 import type { DealerLeadKind, DealerLeadSource, DealerLeadStatus } from './dealer-lead.enum.js';
 import type { DealerTestDrive } from './dealer-test-drive.type.js';
+import type { DealerOfferedCar, DealerOfferedCarRequest } from './dealer-trade-in.type.js';
 
 /** The car somebody asked about, for whoever answers. */
 export interface DealerLeadCar {
@@ -24,6 +25,8 @@ export interface DealerLeadRow {
     name: string;
     phone: Nullable<string>;
     car: Nullable<DealerLeadCar>;
+    /** Whether they would like to give a car of their own in exchange. */
+    hasOfferedCar: boolean;
     assignedToUserId: Nullable<UUID>;
     nextStep: Nullable<string>;
     nextStepOn: Nullable<string>;
@@ -46,6 +49,8 @@ export interface DealerLead extends DealerLeadRow {
     /** The day they would like to come. A test drive is planned with its own route. */
     preferredOn: Nullable<string>;
     lostReason: Nullable<string>;
+    /** The car they would give in exchange, as they described it. Deleted with the lead. */
+    offeredCar: Nullable<DealerOfferedCar>;
     /** Null until they are made a client, and without `dealer-crm:client:read`. */
     client: Nullable<DealerCarClient>;
     /** Newest first. */
@@ -79,6 +84,7 @@ export interface CreateDealerLeadRequest {
     localeCode?: Nullable<string>;
     carId?: Nullable<UUID>;
     preferredOn?: Nullable<string>;
+    offeredCar?: Nullable<DealerOfferedCarRequest>;
     assignedToUserId?: Nullable<UUID>;
     nextStep?: Nullable<string>;
     nextStepOn?: Nullable<string>;

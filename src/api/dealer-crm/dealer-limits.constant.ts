@@ -20,6 +20,9 @@ export const DEALER_DOCUMENT_CONTENT_TYPES: readonly string[] = Object.freeze([
     'image/png',
 ]);
 
+/** The first day of each group of `GET /reports/lot`: held to 30 days, to 60, to 90, and longer. */
+export const DEALER_LOT_GROUP_DAYS = Object.freeze([0, 31, 61, 91] as const);
+
 export const DEALER_LIMITS = Object.freeze({
     photoBytes: 15 * 1024 * 1024,
     photosPerCar: 60,
@@ -54,6 +57,9 @@ export const DEALER_LIMITS = Object.freeze({
     listDays: 93,
     /** How long a finished job with no bill stays on the Today list. */
     unbilledWorkDays: 30,
+    /** The most days `GET /reports/sold` and `GET /reports/estimates` cover. */
+    reportDays: 366,
+    offeredCarNoteCharacters: 500,
     /** The largest amount, in minor units: ten million of any currency with cents. */
     amountMinor: 1_000_000_000,
 });

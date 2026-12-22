@@ -87,4 +87,8 @@ export enum DealerRefusal {
     /** Something was recorded against the job, so it is cancelled rather than removed. */
     WORK_HAS_COST = 'work-has-cost',
     TOO_MANY_PARTS = 'too-many-parts',
+    /** The value of a car taken in part payment is changed through that payment. */
+    COST_IS_TRADE_IN = 'cost-is-trade-in',
+    /** Something else happened to the car since it was taken in, so taking it back is settled by hand. */
+    TRADE_IN_IN_USE = 'trade-in-in-use',
 }
