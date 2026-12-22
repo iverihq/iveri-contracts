@@ -13,6 +13,15 @@ page and the link are additions.
 **Who is affected.** A fixture that builds one of these whole needs the new fields. A log that looks up `userId` has to
 name the actor when it is null.
 
+## The next minor after 0.226.0 — a Conduit destination can be paused, and tested before anything is sent to it
+
+**What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `pause`, `Delivery` the required
+`isHeld` and `DeliveryBacklog` the required `held`. The pause, resume, held-deliveries and test-request shapes are
+additions. `DeliveryStatus` is unchanged: a held delivery is still `pending`.
+
+**Who is affected.** A fixture that builds a whole destination, delivery or backlog needs the new fields (null, `false`
+and `0`).
+
 ## The next minor after 0.224.0 — Conduit signs deliveries and queues a destination's dead letters again
 
 **What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `isSigned` and

@@ -19,6 +19,12 @@ export const CHAT_PINNED_MESSAGE_LIMIT = 10;
 /** How many conversations one message can be forwarded to at once. */
 export const CHAT_FORWARD_TARGETS = 5;
 
+/** How many messages of one conversation can be selected, to forward or delete them together. */
+export const CHAT_SELECTED_MESSAGES = 30;
+
+/** The longest name somebody can give a contact for themselves. */
+export const CHAT_CONTACT_NAME_MAX_LENGTH = 80;
+
 /** The longest poll question. */
 export const CHAT_POLL_QUESTION_MAX_LENGTH = 300;
 

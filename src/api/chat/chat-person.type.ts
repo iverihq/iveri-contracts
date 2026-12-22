@@ -11,7 +11,13 @@ export interface ChatPersonCard {
     userId: UUID;
     /** The id an outside app knows this person by. Null for everybody signed in through Iveri. */
     externalId: Nullable<string>;
+    /** What the reader sees them by: the reader's own name for them when they gave one, otherwise their own. */
     displayName: string;
+    /**
+     * What they call themselves, only when `displayName` is the name the reader gave them. Nobody but the reader ever
+     * sees that name, so text others will read, a mention above all, has to use this one.
+     */
+    profileName?: string;
     /** Only in the Baasi network. A person inside a product has none. */
     handle: Nullable<string>;
     avatar: Nullable<ChatImage>;

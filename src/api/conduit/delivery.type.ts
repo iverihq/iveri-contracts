@@ -33,6 +33,10 @@ export interface Delivery {
     idempotencyKey: string;
 
     status: DeliveryStatus;
+
+    /** Waiting only because its destination is paused. Its status is still `pending`, and it uses up no attempts. */
+    isHeld: boolean;
+
     attemptCount: number;
 
     /** Snapshotted from the destination when enqueued. */
@@ -127,8 +131,11 @@ export interface DeliveryStats {
 }
 
 export interface DeliveryBacklog {
-    /** Queued, including rows waiting out a backoff. */
+    /** Queued, including rows waiting out a backoff and rows held by a paused destination. */
     pending: number;
+
+    /** How many of {@link pending} are held because their destination is paused. */
+    held: number;
 
     /** Claimed by a replica and being attempted. */
     inFlight: number;
@@ -207,4 +214,22 @@ export interface RedriveDeliveriesResult {
 
     /** When the last of them is due. Null when nothing was queued. */
     lastDueAt: Nullable<IsoDateTime>;
+}
+
+/** One paused destination and what waits for it. */
+export interface HeldDeliveriesGroup {
+    destinationId: UUID;
+    destinationName: string;
+    pausedAt: IsoDateTime;
+
+    /** Deliveries waiting for it to be resumed. Zero when nothing has arrived since. */
+    count: number;
+
+    /** When the oldest of them was queued. Null when there are none. */
+    oldestCreatedAt: Nullable<IsoDateTime>;
+}
+
+/** `GET /api/v1/deliveries/held`. One row per paused destination, the longest paused first. */
+export interface HeldDeliveriesGroupsList {
+    items: HeldDeliveriesGroup[];
 }

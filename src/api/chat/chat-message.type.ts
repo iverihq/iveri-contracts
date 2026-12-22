@@ -193,6 +193,39 @@ export interface ForwardChatMessageOutcome {
     refusal: Nullable<ChatRefusal>;
 }
 
+/** One of several messages to forward together. */
+export interface ForwardSelectedChatMessage {
+    messageId: UUID;
+    /** Chosen by the client per message and conversation, so a retry forwards nothing twice. */
+    clientMessageId: UUID;
+}
+
+/**
+ * Forward up to `CHAT_SELECTED_MESSAGES` messages of one conversation into another (`POST
+ * /conversations/:id/forwarded-messages`, the conversation being where they go). They arrive in the order they were
+ * said, all of them or none.
+ */
+export interface ForwardChatMessagesRequest {
+    messages: ForwardSelectedChatMessage[];
+}
+
+/** The new messages, oldest first. Fewer than asked when some were deleted since they were selected. */
+export interface ForwardChatMessagesResult {
+    messages: ChatMessage[];
+}
+
+/** Whose view a deleted message leaves: mine, or everybody's. */
+export type ChatMessageDeletion = 'me' | 'everyone';
+
+/**
+ * Delete up to `CHAT_SELECTED_MESSAGES` messages of one conversation (`POST /conversations/:id/messages/delete`). For
+ * everyone it is all of them or none: one I may not delete for everyone refuses the request.
+ */
+export interface DeleteChatMessagesRequest {
+    messageIds: UUID[];
+    for: ChatMessageDeletion;
+}
+
 export interface EditChatMessageRequest {
     body: string;
     /** Replaces the message's mentions. Omitted keeps them as they were. */
