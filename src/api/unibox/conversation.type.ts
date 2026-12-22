@@ -112,6 +112,26 @@ export interface ConversationWithMessages {
 
     /** Cursor for the next (older) page, or null when the thread is fully loaded. */
     nextCursor: Nullable<string>;
+
+    /**
+     * Cursor for the page after the newest message here, or null when this page reaches the end of the thread. Set only
+     * on a page that starts further up: one opened around a message, or read forward from it.
+     */
+    newerCursor: Nullable<string>;
+}
+
+/** Query for `GET /api/v1/conversations/:id`. At most one of `before`, `after` and `aroundMessageId`. */
+export interface GetConversationQuery {
+    limit?: number;
+
+    /** A page's `nextCursor`, for the messages before it. */
+    before?: Nullable<string>;
+
+    /** A page's `newerCursor`, for the messages after it. */
+    after?: Nullable<string>;
+
+    /** Opens the thread at this message, with as many messages after it as before. One not in the thread is a 404. */
+    aroundMessageId?: Nullable<UUID>;
 }
 
 /** `GET /api/v1/conversations`. Cursor-paged — this is the busiest list in the product. */
