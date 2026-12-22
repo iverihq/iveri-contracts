@@ -10,6 +10,8 @@ import {
     HrEquipmentRequestStatus,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
+    HrLanguage,
+    HrLanguageLevel,
     HrQuestionStatus,
     HrQuestionTopic,
     HrReferralOutcome,
@@ -105,6 +107,15 @@ describe('hr contract', () => {
         expect(Object.values(HrQuestionStatus)).toEqual(['waiting', 'answered', 'closed']);
         expect(HrRefusal.QUESTION_LIMIT).toBe('question-limit');
         expect(HrRefusal.QUESTION_MOVED).toBe('question-moved');
+    });
+
+    it('keeps the languages and levels a person can list, whose codes are stored', () => {
+        const languages = Object.values(HrLanguage);
+
+        expect(languages).toEqual(expect.arrayContaining(['ka', 'en', 'ru', 'de', 'tr', 'uk']));
+        expect(new Set(languages).size).toBe(languages.length);
+        expect(languages.every((code) => /^[a-z]{2}$/.test(code))).toBe(true);
+        expect(Object.values(HrLanguageLevel)).toEqual(['basic', 'conversational', 'fluent', 'native']);
     });
 
     it('keeps the work place wire values', () => {

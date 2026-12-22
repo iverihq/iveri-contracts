@@ -3,6 +3,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { HrEmployeeSummary } from './hr-employee.type.js';
 import type { HrEmploymentStatus } from './hr-employment-status.enum.js';
+import type { HrSpokenLanguage } from './hr-skill.type.js';
 import type { HrLeaveBalance, HrLeaveRequest, HrLeaveType } from './hr-time-off.type.js';
 import type { HrTeamTrip } from './hr-trip.type.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -21,6 +22,9 @@ export interface HrDirectoryEntry {
      * Always false for the reader themselves.
      */
     canMessage: boolean;
+    /** What they say they can help with, in their own order. */
+    skills: string[];
+    languages: HrSpokenLanguage[];
 }
 
 export interface HrDirectoryPage {

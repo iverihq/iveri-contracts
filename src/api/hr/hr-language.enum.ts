@@ -1,0 +1,37 @@
+/**
+ * The languages a person can say they speak, by ISO 639-1 code. A fixed list rather than free text, so a search for
+ * German finds everybody who speaks it, whatever language each of them uses the app in.
+ */
+export enum HrLanguage {
+    ABKHAZ = 'ab',
+    ARABIC = 'ar',
+    ARMENIAN = 'hy',
+    AZERBAIJANI = 'az',
+    BELARUSIAN = 'be',
+    BULGARIAN = 'bg',
+    CHINESE = 'zh',
+    CZECH = 'cs',
+    DUTCH = 'nl',
+    ENGLISH = 'en',
+    FRENCH = 'fr',
+    GEORGIAN = 'ka',
+    GERMAN = 'de',
+    GREEK = 'el',
+    HEBREW = 'he',
+    HINDI = 'hi',
+    ITALIAN = 'it',
+    JAPANESE = 'ja',
+    KAZAKH = 'kk',
+    KOREAN = 'ko',
+    KURDISH = 'ku',
+    OSSETIAN = 'os',
+    PERSIAN = 'fa',
+    POLISH = 'pl',
+    PORTUGUESE = 'pt',
+    ROMANIAN = 'ro',
+    RUSSIAN = 'ru',
+    SPANISH = 'es',
+    TURKISH = 'tr',
+    UKRAINIAN = 'uk',
+    UZBEK = 'uz',
+}
