@@ -4,6 +4,8 @@ export const MESSAGING_LIMITS = Object.freeze({
     textParts: 6,
     /** The most messages one request hands over. */
     batchSize: 1_000,
+    /** The most numbers one `POST /messages/reach` or `POST /suppressions/check` asks about. */
+    reachNumbers: 10_000,
     senderNameMinLength: 2,
     senderNameMaxLength: 11,
     /** The most names a company holds or waits for. */

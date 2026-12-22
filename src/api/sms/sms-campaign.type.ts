@@ -4,6 +4,8 @@ import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { MessagingMessageKind } from '../messaging/messaging-message.enum.js';
 import type { MessagingMessageStatus } from '../messaging/messaging-message.enum.js';
+import type { MessagingMessage } from '../messaging/messaging-message.type.js';
+import type { MessagingRefusal } from '../messaging/messaging-refusal.enum.js';
 
 export enum SmsCampaignState {
     DRAFT = 'draft',
@@ -74,6 +76,8 @@ export interface SmsCampaign {
     peopleCount: number;
     /** Handed over so far. */
     handedOverCount: number;
+    /** Refused while being handed over, for example stopped since the start. They have no message, so no result counts them. */
+    refusedCount: number;
     createdByUserId: Nullable<UUID>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -115,10 +119,22 @@ export interface StartSmsCampaignRequest {
     scheduledAt?: IsoDateTime;
 }
 
-/** `POST /messages`: one or a few people, from the panel. */
+/** `POST /messages`, with an `Idempotency-Key`: at most `SMS_LIMITS.sendPeople` people, from the panel. */
 export interface SendSmsRequest {
     recipients: string[];
     text: string;
     kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
     senderName?: string;
+}
+
+/** One person of a send: a message, or why there is none. */
+export interface SmsSendResult {
+    recipient: string;
+    message: Nullable<MessagingMessage>;
+    refusal: Nullable<MessagingRefusal>;
+}
+
+/** In the order asked. */
+export interface SmsSendAnswer {
+    results: SmsSendResult[];
 }

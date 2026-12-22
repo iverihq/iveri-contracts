@@ -2,7 +2,8 @@ import type { UUID } from '../../type/uuid.type.js';
 
 /**
  * `GET /public/stop/:token`. Opening it changes nothing, because link previews open links too. The number is never
- * shown whole.
+ * shown whole. `POST /public/stop/:token` is the button: it stops the company's marketing and answers the same, and
+ * pressing it twice changes nothing more.
  */
 export interface SmsStopLinkView {
     companyName: string;

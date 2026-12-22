@@ -6,7 +6,9 @@ export enum SmsRefusal {
     /** Another contact of the company has this number. */
     CONTACT_EXISTS = 'contact-exists',
     GROUP_NAME_TAKEN = 'group-name-taken',
+    TOO_MANY_GROUPS = 'too-many-groups',
     TEMPLATE_NAME_TAKEN = 'template-name-taken',
+    TOO_MANY_TEMPLATES = 'too-many-templates',
     IMPORT_TOO_LARGE = 'import-too-large',
     /** The first line names no column of numbers. */
     IMPORT_NO_NUMBER_COLUMN = 'import-no-number-column',
@@ -19,6 +21,7 @@ export enum SmsRefusal {
     CAMPAIGN_INCOMPLETE = 'campaign-incomplete',
     /** Nobody in the chosen groups can be sent to. */
     CAMPAIGN_NOBODY = 'campaign-nobody',
+    CAMPAIGN_TOO_LARGE = 'campaign-too-large',
     /** The time chosen is in the past, or outside marketing's hours. */
     CAMPAIGN_TIME = 'campaign-time',
     /** People changed since the check was shown. */
@@ -36,4 +39,6 @@ export enum SmsRefusal {
     TEXT_FIELD_UNKNOWN = 'text-field-unknown',
     /** The link was never made, or it is too old. */
     STOP_LINK_ENDED = 'stop-link-ended',
+    /** The number was proved by a code too long ago. */
+    STOP_PROOF_ENDED = 'stop-proof-ended',
 }

@@ -10,6 +10,8 @@ export const SMS_LIMITS = Object.freeze({
     importPreviewRows: 50,
     templatesPerCompany: 200,
     campaignPeople: 200_000,
+    /** People in one send from the panel. More is a campaign. */
+    sendPeople: 50,
     keysPerCompany: 10,
     webhooksPerCompany: 5,
     /** Purchases that wait for a payment at the same time. */

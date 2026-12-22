@@ -574,3 +574,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.244.0` adds `MessagingFailure` (now the type of every `failureCode`), and moves looking for a
   number or a name out of the address: `POST /messages/search` and `POST /contacts/search` take it in the body
   (`SearchMessagingMessagesRequest`, `SearchSmsContactsRequest`). Nothing used the removed query fields yet.
+- The next minor after `0.245.0` completes Tsnoba's shapes for its server: `referencePrefix` and `isTest` when listing messages,
+  a company's standing, which numbers can be reached, a send's answer per person, the log of exports, and new refusals.

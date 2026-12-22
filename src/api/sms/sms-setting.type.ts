@@ -1,5 +1,6 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
+import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { MessagingLocale } from '../messaging/messaging-otp.type.js';
 
@@ -33,6 +34,11 @@ export interface SmsAttention {
     since: Nullable<IsoDateTime>;
 }
 
+/** `GET /attention`. */
+export interface SmsAttentions {
+    items: SmsAttention[];
+}
+
 /** One company in Iveri's backoffice: what `sms-api` knows about it. */
 export interface SmsBackofficeCompany {
     tenantId: UUID;
@@ -45,3 +51,6 @@ export interface SmsBackofficeCompany {
     creditsBought: number;
     createdAt: IsoDateTime;
 }
+
+/** `GET /platform/companies`. */
+export type SmsBackofficeCompaniesPage = Paginated<SmsBackofficeCompany>;
