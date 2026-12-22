@@ -11,7 +11,7 @@ import type { DealerTodayKind } from './dealer-today-kind.enum.js';
 /** One thing that needs a person. The reader only gets the kinds their permissions let them act on. */
 export interface DealerTodayItem {
     kind: DealerTodayKind;
-    /** The cost, date, deal, lot, car, lead or test drive behind it. */
+    /** The cost, date, deal, lot, car, lead, test drive, shipment, shared bill or job behind it. */
     id: UUID;
     dueOn: string;
     /** Below zero when the day has passed. */
@@ -25,11 +25,18 @@ export interface DealerTodayItem {
     leadId: Nullable<UUID>;
     /** The lead's name, for the kinds that have one. */
     leadName: Nullable<string>;
+    shipmentId: Nullable<UUID>;
+    /** The shipment's number, or its vessel or booking when it has none. */
+    shipmentName: Nullable<string>;
+    workItemId: Nullable<UUID>;
+    /** Who sees to it, for a date or a job that names somebody. */
+    assigneeUserId: Nullable<UUID>;
     /** When a test drive starts. */
     startsAt: Nullable<IsoDateTime>;
     amount: Nullable<DealerMoney>;
     deadlineKind: Nullable<DealerDeadlineKind>;
     costKind: Nullable<DealerCostKind>;
+    /** What was written down. For a job, its title. */
     note: Nullable<string>;
 }
 

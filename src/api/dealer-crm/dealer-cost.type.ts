@@ -30,6 +30,11 @@ export interface DealerCost {
     isCorrected: boolean;
     /** Recorded after the car was handed over, so it counts in the month it arrived. */
     isAfterHandover: boolean;
+    /** The shared bill this is a part of, and its shipment. A part is paid and taken back only through its bill. */
+    shipmentCostId: Nullable<UUID>;
+    shipmentId: Nullable<UUID>;
+    /** The job on the car this was spent on. */
+    workItemId: Nullable<UUID>;
     recordedByUserId: UUID;
     recordedAt: IsoDateTime;
 }
@@ -55,6 +60,8 @@ export interface CreateDealerCostRequest {
     paidOn?: Nullable<string>;
     supplierName?: Nullable<string>;
     note?: Nullable<string>;
+    /** A job on the same car. */
+    workItemId?: Nullable<UUID>;
 }
 
 /** `POST /costs/:costId/bill`: the bill for an estimate arrived. */

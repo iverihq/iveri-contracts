@@ -42,6 +42,18 @@ export const DEALER_LIMITS = Object.freeze({
     documentBytes: 15 * 1024 * 1024,
     documentsPerDeal: 40,
     clientInviteDays: 7,
+    /** A container takes a handful; a car carrier's voyage can hold more of one company's cars. */
+    carsPerShipment: 60,
+    splitWeightMax: 1000,
+    partsPerWorkItem: 40,
+    partQuantityMax: 999,
+    workTitleCharacters: 200,
+    /** How many rows `GET /deadlines` and `GET /work` hold before they say they are cut. */
+    listRows: 500,
+    /** The most days a list of finished dates or jobs covers. */
+    listDays: 93,
+    /** How long a finished job with no bill stays on the Today list. */
+    unbilledWorkDays: 30,
     /** The largest amount, in minor units: ten million of any currency with cents. */
     amountMinor: 1_000_000_000,
 });

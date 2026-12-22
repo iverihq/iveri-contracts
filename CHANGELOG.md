@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — a dealer's containers, dates and jobs
+
+**What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerCarRow.openWorkCount`;
+`DealerCar.shipment` and `.openWorkCount`; `DealerCarDeadline.assigneeUserId`; `DealerCost.shipmentCostId`, `.shipmentId` and
+`.workItemId`; `DealerTodayItem.shipmentId`, `.shipmentName`, `.workItemId` and `.assigneeUserId`; `DealerMyDeal.shipment` and
+`.work`. `DealerDeadlineKind`, `DealerTodayKind` and `DealerRefusal` gain values. Everything else is an addition.
+
+**Who is affected.** `dealer-crm-api` must answer the new fields. A client that maps every Today kind, date kind or refusal
+needs a sentence for each new one, and fixtures of the types above need the new fields.
+
 ## The next minor after 0.241.0 — a gym's events, and a question to its members
 
 **What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `member-closed`, `event-full`, `event-started`,
