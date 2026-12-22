@@ -46,6 +46,10 @@ export interface TaxiBoardRide {
     driverArrivingAt: Nullable<IsoDateTime>;
     /** When the driver said they were at the pickup and waiting; with `startedAt` it is how long they waited. */
     driverAtPickupAt: Nullable<IsoDateTime>;
+    /** When the passenger last said they would be at the car; null when they never did. */
+    passengerReadyAt: Nullable<IsoDateTime>;
+    /** The earliest moment the driver may end the ride because nobody came; null unless they are waiting now. */
+    noShowAllowedAt: Nullable<IsoDateTime>;
     startedAt: Nullable<IsoDateTime>;
     completedAt: Nullable<IsoDateTime>;
     cancelledAt: Nullable<IsoDateTime>;
@@ -59,8 +63,10 @@ export interface TaxiBoardRide {
     pickupNote: Nullable<string>;
     /** What the passenger asked of the ride; empty when nothing, or past the retention window. */
     wishes: TaxiRideWish[];
-    /** Why the passenger cancelled, when they said; null on any other ride. */
+    /** Why it was cancelled, when somebody said; `no-show` when the driver waited and nobody came. */
     cancellationReason: Nullable<TaxiCancellationReason>;
+    /** The driver who ended it as a `no-show`; null on any other ride. A cancelled ride names no driver otherwise. */
+    noShowDriverUserId: Nullable<UUID>;
     /** Why an expired ride ended without a trip; null on any other ride. */
     expiryKind: Nullable<TaxiExpiryKind>;
 }
@@ -106,6 +112,8 @@ export interface TaxiPassengerSummary {
     /** Every ride they asked for, including quotes they never accepted. */
     rides: number;
     completedRides: number;
+    /** How many ended because a driver waited and nobody came. */
+    noShows: number;
     lastRideAt: IsoDateTime;
 }
 
@@ -187,7 +195,7 @@ export interface TaxiDailyReport {
 }
 
 /**
- * A problem a passenger reported about one of their completed rides: one per ride. `note` is null when they wrote
+ * A problem a passenger reported about one of their completed rides, or one that ended as a `no-show`: one per ride. `note` is null when they wrote
  * nothing, and once the ride is past the location retention window; `reply` is what the company wrote back when it
  * resolved it, null when it wrote nothing, and cleared with the note.
  */
@@ -237,6 +245,8 @@ export interface TaxiDriverPeriodTotals {
     completedQuotedFares: TaxiQuotedFareTotal[];
     /** Issues passengers reported about this driver's rides in the period. */
     issues: number;
+    /** Rides of the period this driver ended because nobody came to the car. */
+    noShows: number;
     /**
      * How many passengers prefer this driver now, whatever the period; null for one or two, so a count never points at
      * a passenger. Zero is said.
