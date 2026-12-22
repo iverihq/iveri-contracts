@@ -35,4 +35,7 @@ export enum FinanceCrmAccessAction {
     CONTACT_CHANGED = 'contact-changed',
     /** One of the client's people opened its page for the first time. */
     CONTACT_JOINED = 'contact-joined',
+    /** The client was told that a job is filed and what to pay, or was told a corrected amount or day. */
+    CLIENT_TOLD_FILED = 'client-told-filed',
+    FILED_NOTICE_WITHDRAWN = 'filed-notice-withdrawn',
 }

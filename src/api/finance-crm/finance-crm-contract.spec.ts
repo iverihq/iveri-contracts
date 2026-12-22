@@ -41,7 +41,7 @@ describe('finance-crm contract', () => {
 
     it('keeps the stored values of papers, and an action fits its column', () => {
         expect(Object.values(FinanceCrmPaperState)).toEqual(['new', 'checked', 'returned']);
-        expect(Object.values(FinanceCrmPaperSource)).toEqual(['staff', 'client', 'link']);
+        expect(Object.values(FinanceCrmPaperSource)).toEqual(['staff', 'client', 'link', 'chat']);
         for (const action of Object.values(FinanceCrmAccessAction)) expect(action.length).toBeLessThanOrEqual(32);
     });
 

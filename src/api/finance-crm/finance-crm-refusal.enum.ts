@@ -69,4 +69,12 @@ export enum FinanceCrmRefusal {
     DEADLINE_NOT_MONTHLY = 'deadline-not-monthly',
     /** The page address clients open is not set, so no link can be made. */
     CLIENT_PAGE_MISSING = 'client-page-missing',
+    /** Only a filed job has something to tell the client. Carries `currentState`. */
+    JOB_NOT_FILED = 'job-not-filed',
+    /** The day to pay by is more than a year from the day it was filed, so it is most likely a slip. */
+    PAY_BY_TOO_FAR = 'pay-by-too-far',
+    /** The conversation could not be read just now. Trying again may work. */
+    CONVERSATION_UNAVAILABLE = 'conversation-unavailable',
+    /** The file is no longer in this client's conversation: its message was deleted. */
+    CHAT_FILE_GONE = 'chat-file-gone',
 }
