@@ -9,6 +9,7 @@ import type {
     ChatAppUserExportReaction,
     ChatAppUserExportScheduledMessage,
 } from './chat-app.type.js';
+import type { ChatEventAnswer } from './chat-event-answer.enum.js';
 import type { ChatProfile } from './chat-person.type.js';
 
 /** Somebody in my contacts, as my export names them. */
@@ -50,6 +51,24 @@ export interface ChatDataExportFolder {
     createdAt: IsoDateTime;
 }
 
+/** An event I made. Its title is the text of the same message in `messages`. */
+export interface ChatDataExportEvent {
+    messageId: UUID;
+    conversationId: UUID;
+    startsAt: IsoDateTime;
+    place: Nullable<string>;
+    note: Nullable<string>;
+    cancelledAt: Nullable<IsoDateTime>;
+}
+
+/** What I answered to an event, mine or somebody else's. */
+export interface ChatDataExportEventAnswer {
+    messageId: UUID;
+    conversationId: UUID;
+    answer: ChatEventAnswer;
+    answeredAt: IsoDateTime;
+}
+
 /**
  * `GET /me/export`: everything Baasi holds about me, as I download it from my settings. What other people wrote is
  * theirs and is left out, as it is from an outside app's export of one of its users; the conversations I am or was in
@@ -67,6 +86,9 @@ export interface ChatDataExport {
     joinRequests: ChatDataExportJoinRequest[];
     /** In the order I keep them. Absent from a chat-api older than folders. */
     folders?: ChatDataExportFolder[];
+    /** Absent from a chat-api older than events, as is `eventAnswers`. */
+    events?: ChatDataExportEvent[];
+    eventAnswers?: ChatDataExportEventAnswer[];
     devices: ChatAppUserExportDevice[];
     exportedAt: IsoDateTime;
 }

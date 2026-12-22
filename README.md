@@ -389,6 +389,11 @@ Conduit's outbox.
 - The next minor after `0.235.0` adds the optional `OpenEmbeddedChatRequest.removedLoseHistory` to
   `@iveri/contracts/chat`, for a product whose people must not read a conversation once they are taken out of it, and
   `EmbeddedChatAttachment` with its query, for a product's server reading what was sent in a conversation it opened.
+- The next minor after `0.240.0` adds events in a Baasi group and a status line to `@iveri/contracts/chat`:
+  `ChatMessageKind.EVENT`, `ChatEvent` with its requests, answers and lists, `ChatEventAnswer`, `ChatEventRefusal`, the
+  optional `ChatMessage.event`, `SendChatMessageRequest.event`, `ChatDataExport.events` and `eventAnswers`;
+  `ChatStatusLine`, `SetChatStatusLineRequest`, `ChatStatusLineRefusal`, and the optional `statusLine` on `ChatProfile`,
+  `ChatPersonCard` and `ChatParticipant`; and the `CHAT_EVENT…` and `CHAT_STATUS_LINE…` limits.
 - The next minor after `0.233.0` adds a person's own folders for conversations to `@iveri/contracts/chat`: `ChatFolder`,
   `ChatFolders` and their requests, `ChatFolderRefusal`, `CHAT_FOLDER_LIMIT`, `CHAT_FOLDER_NAME_MAX_LENGTH` and
   `CHAT_FOLDER_CONVERSATION_LIMIT`, the optional `ChatConversationSummary.folderIds` and `ChatDataExport.folders`.

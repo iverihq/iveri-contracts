@@ -6,5 +6,7 @@ export enum ChatMessageKind {
     VOICE = 'voice',
     /** A question with answers the people in a group choose between; the question is the message's body. */
     POLL = 'poll',
+    /** Something a group plans to do, at a time; its title is the message's body. */
+    EVENT = 'event',
     SYSTEM = 'system',
 }

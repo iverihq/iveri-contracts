@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { ChatImage } from './chat-attachment.type.js';
 import type { ChatGroupAddPolicy } from './chat-group-add-policy.enum.js';
 import type { ChatPersonStatus } from './chat-person-status.enum.js';
+import type { ChatStatusLine } from './chat-status-line.type.js';
 
 /** Somebody as another person sees them. Nothing here is an email address or a phone number. */
 export interface ChatPersonCard {
@@ -23,6 +24,11 @@ export interface ChatPersonCard {
     avatar: Nullable<ChatImage>;
     /** Null when they hide it, or when the reader shares no conversation with them. */
     lastActiveAt: Nullable<IsoDateTime>;
+    /**
+     * What they say they are doing now, only to somebody they share a conversation with that both have accepted, and
+     * never across a block. Null or absent reads as none.
+     */
+    statusLine?: Nullable<ChatStatusLine>;
     /**
      * They deleted their Baasi account: their name and photograph are gone, so `displayName` is empty and a client says
      * "Deleted account" in its own words. Never true of an outside app's user, whose app may bring the same id back.
@@ -57,6 +63,8 @@ export interface ChatProfile {
     sanctionReasonKey: Nullable<string>;
     suspendedUntil: Nullable<IsoDateTime>;
     settings: ChatSettings;
+    /** Mine as it stands now: one whose time has passed is null. Absent from a chat-api older than status lines. */
+    statusLine?: Nullable<ChatStatusLine>;
     /** The personal invitation code, which anybody can use to start a conversation with me. */
     inviteCode: Nullable<string>;
 }
