@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.241.0 — what a parcel is like, and notices to couriers
+
+**What changed.** In `@iveri/contracts/delivery`, `DeliveryBoardJob` gains the required `parcelSize`, `parcelCare` and
+`parcelAsDescribed`; `DeliveryAppCourierOffer` and `DeliveryWebCourierOffer` gain the required `parcel`. `DeliveryRefusal`
+gains `parcel-too-large`, `parcel-care-refused` and `notices-full`. Everything else is an addition.
+
+**Who is affected.** The delivery BFFs build the offers and must fill `parcel`. A client that maps every `DeliveryRefusal`
+needs a sentence for the new ones, and a fixture of a board job or an offer needs the new fields.
+
 ## The next minor after 0.240.0 — an event as a kind of Baasi message
 
 **What changed.** In `@iveri/contracts/chat`, `ChatMessageKind` gains `event`. Every new field is optional.

@@ -7,7 +7,7 @@ export enum DeliveryAppViewGap {
     UNAVAILABLE = 'unavailable',
     /**
      * `iveri-mobility-api` answered 404 for that part: on a worker, this person is not set up as a courier in this
-     * workspace; on a location, the courier has sent no sample yet; on an offer's pickup, the offer is gone.
+     * workspace; on a location, the courier has sent no sample yet; on an offer's pickup or parcel, the offer is gone.
      */
     NOT_FOUND = 'not-found',
 }
