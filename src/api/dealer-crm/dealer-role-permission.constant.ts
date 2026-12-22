@@ -58,6 +58,9 @@ export const DEALER_ROLE_PERMISSIONS: Readonly<Record<DealerRole, readonly UserP
         UserPermission.DEALER_CRM_DEAL_MANAGE,
         UserPermission.DEALER_CRM_PAYMENT_READ,
         UserPermission.DEALER_CRM_PAYMENT_RECORD,
+        UserPermission.DEALER_CRM_LISTING_PUBLISH,
+        UserPermission.DEALER_CRM_LEAD_READ,
+        UserPermission.DEALER_CRM_LEAD_MANAGE,
     ]),
     [DealerRole.YARD]: Object.freeze([
         ...COLLEAGUES,
