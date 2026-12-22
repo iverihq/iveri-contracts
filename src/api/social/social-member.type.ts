@@ -24,6 +24,8 @@ export interface SocialRelationship {
     /** The viewer asked to be told in Activity when this member posts. Only ever true while following. */
     notifiesOnPosts: boolean;
     isBlocked: boolean;
+    /** The viewer has this member in their circle. Only ever true while this member follows the viewer. */
+    isInCircle: boolean;
 }
 
 export interface SocialProfile extends SocialMemberCard {

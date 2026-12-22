@@ -3,16 +3,25 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { SocialCommentAudience } from './social-comment-audience.enum.js';
+import type { SocialCoverSource } from './social-cover-source.enum.js';
 import type { SocialImage } from './social-image.type.js';
 import type { SocialMemberCard } from './social-member.type.js';
 import type { CreateSocialPollRequest, SocialPoll } from './social-poll.type.js';
+import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { SocialVideo } from './social-video.type.js';
 
 export interface SocialPost {
     id: UUID;
     author: SocialMemberCard;
+    /** Who it is for. A reader who receives one for a circle is in it, or wrote it. */
+    audience: SocialPostAudience;
     caption: Nullable<string>;
     images: SocialImage[];
+    /**
+     * Its photographs or video are to be shown blurred until the reader asks to see them, and who decided so; null
+     * when they are not. Staff's cover is the one named when both put one on.
+     */
+    cover: Nullable<SocialCoverSource>;
     /** A post carries photographs or one video, never both. */
     video: Nullable<SocialVideo>;
     /** A post with a poll carries no photograph or video. */
@@ -65,6 +74,8 @@ export interface SocialSharedPost {
     caption: Nullable<string>;
     images: SocialImage[];
     video: Nullable<SocialVideo>;
+    /** As on the post itself. */
+    cover: Nullable<SocialCoverSource>;
     /** Its poll's question. Answering is done on the post itself. */
     pollQuestion: Nullable<string>;
     createdAt: IsoDateTime;
@@ -90,6 +101,10 @@ export interface CreateSocialPostRequest {
     commentsDisabled?: boolean;
     /** Who may comment on this post; leave it out to follow your setting for all your posts. */
     commentAudience?: SocialCommentAudience;
+    /** Everyone when left out. */
+    audience?: SocialPostAudience;
+    /** Covers its photographs or video. Refused on a post with neither. */
+    isCovered?: boolean;
 }
 
 /** A new description for one photograph or the video already on the post; null clears it. */
@@ -100,7 +115,7 @@ export interface UpdateSocialPostMedia {
 
 /**
  * A poll is fixed once posted, so an edit cannot reach it, and photographs and a video stay as they
- * are: only what they are described as may change.
+ * are: only what they are described as may change. Who the post is for never changes either.
  */
 export interface UpdateSocialPostRequest {
     caption?: Nullable<string>;
@@ -109,6 +124,8 @@ export interface UpdateSocialPostRequest {
     commentAudience?: Nullable<SocialCommentAudience>;
     /** Only the media named changes; each id must already be on this post. */
     media?: UpdateSocialPostMedia[];
+    /** Puts the author's cover on or takes it off. One that staff put on cannot be taken off. */
+    isCovered?: boolean;
 }
 
 export interface SocialComment {
