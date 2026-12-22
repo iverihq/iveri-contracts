@@ -1,0 +1,34 @@
+export const SMS_LIMITS = Object.freeze({
+    contactNameLength: 80,
+    contactNoteLength: 500,
+    /** Extra fields of one contact, for use inside a text. */
+    contactFields: 10,
+    contactFieldLength: 100,
+    groupsPerCompany: 200,
+    importRows: 50_000,
+    importBytes: 10 * 1024 * 1024,
+    importPreviewRows: 50,
+    templatesPerCompany: 200,
+    campaignPeople: 200_000,
+    keysPerCompany: 10,
+    webhooksPerCompany: 5,
+    /** Purchases that wait for a payment at the same time. */
+    waitingPurchases: 3,
+    /** Requests with one live key. */
+    apiRequestsPerMinute: 600,
+    /** Requests with one test key, the documentation's console included. */
+    apiTestRequestsPerMinute: 60,
+    apiPageSize: 100,
+    /** Days the log of API calls is kept. */
+    callLogDays: 30,
+});
+
+/** What a contact holds beside the fields a company adds. Written `{firstName}` inside a text. */
+export const SMS_TEXT_FIELDS = Object.freeze(['firstName', 'lastName'] as const);
+
+/** The word in a marketing text that becomes that person's own stop link. Added at the end when a text has none. */
+export const SMS_STOP_LINK_FIELD = 'stopLink';
+
+/** A key's first characters say what it is for, so a page can refuse a live one before it is ever sent. */
+export const SMS_LIVE_KEY_PREFIX = 'tsn_live_';
+export const SMS_TEST_KEY_PREFIX = 'tsn_test_';

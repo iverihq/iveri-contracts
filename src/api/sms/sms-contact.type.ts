@@ -1,0 +1,114 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+import type { Paginated } from '../../type/paginated.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+
+/** Whether marketing may be sent to somebody. The record behind it is kept apart from the contact. */
+export enum SmsConsentState {
+    /** Nobody wrote down an agreement, so no marketing. */
+    NONE = 'none',
+    GIVEN = 'given',
+    /** They stopped it themselves, or the company wrote down that they did. */
+    STOPPED = 'stopped',
+}
+
+/** Where an agreement came from. */
+export enum SmsConsentSource {
+    /** Signed or ticked on paper. */
+    PAPER = 'paper',
+    WEBSITE = 'website',
+    /** Said in person or by phone. */
+    SPOKEN = 'spoken',
+    /** Given in another program of the company. */
+    OTHER_SYSTEM = 'other-system',
+    API = 'api',
+}
+
+export enum SmsConsentEventKind {
+    GIVEN = 'given',
+    STOPPED = 'stopped',
+}
+
+export interface SmsContact {
+    id: UUID;
+    number: string;
+    firstName: Nullable<string>;
+    lastName: Nullable<string>;
+    note: Nullable<string>;
+    fields: Record<string, string>;
+    groups: SmsContactGroupRef[];
+    consent: SmsConsentState;
+    consentAt: Nullable<IsoDateTime>;
+    createdAt: IsoDateTime;
+    updatedAt: IsoDateTime;
+}
+
+export interface SmsContactGroupRef {
+    id: UUID;
+    name: string;
+}
+
+export interface SmsContactGroup extends SmsContactGroupRef {
+    contactCount: number;
+    /** How many of them marketing may be sent to. */
+    consentCount: number;
+    createdAt: IsoDateTime;
+}
+
+export interface SmsContactGroups {
+    items: SmsContactGroup[];
+}
+
+export interface SaveSmsContactGroupRequest {
+    name: string;
+}
+
+/** `GET /contacts`. */
+export interface SmsContactsQuery {
+    /** Part of a name, or a whole number. */
+    search?: string;
+    groupId?: UUID;
+    consent?: SmsConsentState;
+    limit?: number;
+    offset?: number;
+}
+
+export type SmsContactsPage = Paginated<SmsContact>;
+
+/** An agreement being written down. */
+export interface RecordSmsConsentRequest {
+    source: SmsConsentSource;
+    /** The words the person agreed to. */
+    wording: string;
+    /** When they agreed. Never in the future. */
+    givenAt: IsoDateTime;
+}
+
+/** `POST /contacts` and `PUT /contacts/:id`. */
+export interface SaveSmsContactRequest {
+    number: string;
+    firstName?: string;
+    lastName?: string;
+    note?: string;
+    fields?: Record<string, string>;
+    groupIds?: UUID[];
+    /** Only when adding. Later an agreement is written down on its own. */
+    consent?: RecordSmsConsentRequest;
+}
+
+/** One line of the proof. Never changed or removed with the contact. */
+export interface SmsConsentEvent {
+    id: UUID;
+    kind: SmsConsentEventKind;
+    source: Nullable<SmsConsentSource>;
+    wording: Nullable<string>;
+    happenedAt: IsoDateTime;
+    /** Null when the person did it themselves. */
+    recordedByUserId: Nullable<UUID>;
+    createdAt: IsoDateTime;
+}
+
+/** `GET /contacts/:id/consent`. Newest first. */
+export interface SmsConsentHistory {
+    items: SmsConsentEvent[];
+}

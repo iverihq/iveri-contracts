@@ -1,0 +1,124 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+import type { Paginated } from '../../type/paginated.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+import type { MessagingMessageKind } from '../messaging/messaging-message.enum.js';
+import type { MessagingMessageStatus } from '../messaging/messaging-message.enum.js';
+
+export enum SmsCampaignState {
+    DRAFT = 'draft',
+    SCHEDULED = 'scheduled',
+    SENDING = 'sending',
+    /** Stopped for now: by somebody, for want of credits, or until marketing's hours begin. */
+    PAUSED = 'paused',
+    /** Everything was handed over. Reports may still come. */
+    SENT = 'sent',
+    /** Stopped for good. What was sent stays sent. */
+    STOPPED = 'stopped',
+}
+
+export enum SmsCampaignPause {
+    BY_PERSON = 'by-person',
+    NOT_ENOUGH_CREDITS = 'not-enough-credits',
+    OUTSIDE_HOURS = 'outside-hours',
+    SENDER_NAME = 'sender-name',
+    COMPANY_SUSPENDED = 'company-suspended',
+}
+
+/** Why somebody in the chosen groups is left out. */
+export enum SmsLeftOutReason {
+    NO_CONSENT = 'no-consent',
+    STOPPED = 'stopped',
+    OPERATOR_NOT_REACHED = 'operator-not-reached',
+    /** In more than one chosen group: sent to once. */
+    REPEATED = 'repeated',
+}
+
+/** A saved text. */
+export interface SmsTemplate {
+    id: UUID;
+    name: string;
+    kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
+    text: string;
+    updatedAt: IsoDateTime;
+}
+
+export interface SmsTemplates {
+    items: SmsTemplate[];
+}
+
+export type SaveSmsTemplateRequest = Pick<SmsTemplate, 'name' | 'kind' | 'text'>;
+
+/** `POST /campaigns` and `PUT /campaigns/:id`. A draft may be incomplete; starting one may not. */
+export interface SaveSmsCampaignRequest {
+    name: string;
+    kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
+    text?: string;
+    senderName?: string;
+    groupIds?: UUID[];
+}
+
+export interface SmsCampaign {
+    id: UUID;
+    name: string;
+    state: SmsCampaignState;
+    pause: Nullable<SmsCampaignPause>;
+    kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
+    text: string;
+    senderName: Nullable<string>;
+    groups: { id: UUID; name: string }[];
+    scheduledAt: Nullable<IsoDateTime>;
+    startedAt: Nullable<IsoDateTime>;
+    finishedAt: Nullable<IsoDateTime>;
+    /** Frozen when it starts. Nought before. */
+    peopleCount: number;
+    /** Handed over so far. */
+    handedOverCount: number;
+    createdByUserId: Nullable<UUID>;
+    createdAt: IsoDateTime;
+    updatedAt: IsoDateTime;
+}
+
+/** Reports by status, asked of the messaging service and never kept here. Null when it did not answer. */
+export interface SmsCampaignDetail extends SmsCampaign {
+    results: Nullable<SmsCampaignResults>;
+}
+
+export interface SmsCampaignResults {
+    byStatus: Record<MessagingMessageStatus, number>;
+    creditsSpent: number;
+}
+
+export type SmsCampaignsPage = Paginated<SmsCampaign>;
+
+/** `POST /campaigns/:id/check`. What starting it now would do. Nothing is sent. */
+export interface SmsCampaignCheck {
+    /** Sent back when starting, so nobody starts something other than what they saw. */
+    checkId: string;
+    peopleCount: number;
+    leftOut: { reason: SmsLeftOutReason; count: number }[];
+    /** The text as the first people will read it, with an invented name when nobody has one. */
+    examples: { text: string; partCount: number }[];
+    /** The most parts anybody's text takes: names make some longer. */
+    maxPartCount: number;
+    creditCount: number;
+    availableCredits: number;
+    hasEnoughCredits: boolean;
+    /** Links in the text outside Georgia's `.ge`, which an operator may bill as international. */
+    foreignLinks: string[];
+}
+
+/** `POST /campaigns/:id/start`. */
+export interface StartSmsCampaignRequest {
+    checkId: string;
+    /** Omitted, at once. */
+    scheduledAt?: IsoDateTime;
+}
+
+/** `POST /messages`: one or a few people, from the panel. */
+export interface SendSmsRequest {
+    recipients: string[];
+    text: string;
+    kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
+    senderName?: string;
+}

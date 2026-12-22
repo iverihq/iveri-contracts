@@ -86,6 +86,13 @@ describe('UserPermission', () => {
         expect(UserPermission.BILLING_PAYMENT_REFUND).not.toBe(UserPermission.BILLING_PAYMENT_CHECKOUT);
     });
 
+    it('never lets a company give itself message credits', () => {
+        // The owner holds every permission a company can hold, so one here would be free credits for everybody.
+        expect(ALL_USER_PERMISSIONS.filter((permission) => permission.startsWith('messaging:credit:'))).toEqual([
+            UserPermission.MESSAGING_CREDIT_READ,
+        ]);
+    });
+
     it.each([
         ['CONDUIT_', 'conduit:'],
         ['COMMERCE_', 'commerce:'],
@@ -101,6 +108,7 @@ describe('UserPermission', () => {
         ['SOCIAL_', 'social:'],
         ['CHAT_', 'chat:'],
         ['FINANCE_CRM_', 'finance-crm:'],
+        ['SMS_', 'sms:'],
     ])('namespaces every %s permission as %s', (keyPrefix, valuePrefix) => {
         // Identity's members predate the shared catalogue and are embedded in issued tokens
         // and stored role rows — prefixing them now would invalidate both. Every service added

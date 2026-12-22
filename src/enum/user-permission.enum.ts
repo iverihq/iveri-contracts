@@ -285,8 +285,64 @@ export enum UserPermission {
     MESSAGING_OTP_SEND = 'messaging:otp:send',
     /** Read the tenant's available and reserved message-credit balance. */
     MESSAGING_CREDIT_READ = 'messaging:credit:read',
-    /** Adjust or grant message credits; normally reserved for billing/platform workflows. */
-    MESSAGING_CREDIT_MANAGE = 'messaging:credit:manage',
+    /** See the company's sender names and where each stands. */
+    MESSAGING_SENDER_NAME_READ = 'messaging:sender-name:read',
+    /** Ask for a sender name, and choose the one used when a message names none. */
+    MESSAGING_SENDER_NAME_REQUEST = 'messaging:sender-name:request',
+    /** See who stopped the company's marketing. */
+    MESSAGING_SUPPRESSION_READ = 'messaging:suppression:read',
+    /** Put somebody on the company's stop list, or take off somebody who was put there by mistake. */
+    MESSAGING_SUPPRESSION_MANAGE = 'messaging:suppression:manage',
+
+    // Held only in Iveri's operator workspace, each with the company in `tenantId`: see `PLATFORM_PERMISSIONS`.
+
+    /** Send for the company a request names. Held by the products' own service credentials. */
+    MESSAGING_MESSAGE_SEND_ANY = 'messaging:message:send-any',
+    /** Read what happened to any company's messages, never their text, and follow the feed of events. */
+    MESSAGING_MESSAGE_READ_ANY = 'messaging:message:read-any',
+    /** Open the text of a company's messages while looking into a complaint. Every opening is logged with a reason. */
+    MESSAGING_MESSAGE_INSPECT_ANY = 'messaging:message:inspect-any',
+    /** Send and check codes for the company a request names. */
+    MESSAGING_OTP_SEND_ANY = 'messaging:otp:send-any',
+    /** Read any company's balance and ledger. */
+    MESSAGING_CREDIT_READ_ANY = 'messaging:credit:read-any',
+    /** Give credits to a company or take them back. A company never gives them to itself. */
+    MESSAGING_CREDIT_MANAGE_ANY = 'messaging:credit:manage-any',
+    /** Read any company's sender names. */
+    MESSAGING_SENDER_NAME_READ_ANY = 'messaging:sender-name:read-any',
+    /** Approve, refuse and take back sender names. */
+    MESSAGING_SENDER_NAME_REVIEW_ANY = 'messaging:sender-name:review-any',
+    /** Read and change any company's stop list. Held by the service behind the public stop page. */
+    MESSAGING_SUPPRESSION_MANAGE_ANY = 'messaging:suppression:manage-any',
+    /** Open and close the operators' routes, and write down what each costs. */
+    MESSAGING_ROUTE_MANAGE_ANY = 'messaging:route:manage-any',
+    /** Stop a company from sending, and let it send again. */
+    MESSAGING_COMPANY_SUSPEND_ANY = 'messaging:company:suspend-any',
+
+    // ══ sms-api ══════════════════════════════════════════════════════════════
+
+    /** See contacts, groups and who agreed to marketing. */
+    SMS_CONTACT_READ = 'sms:contact:read',
+    /** Add, import and change contacts and groups, and write down an agreement. */
+    SMS_CONTACT_MANAGE = 'sms:contact:manage',
+    /** Take the contacts out of the company as a file. */
+    SMS_CONTACT_EXPORT = 'sms:contact:export',
+    /** See campaigns, saved texts and their results. */
+    SMS_CAMPAIGN_READ = 'sms:campaign:read',
+    /** Write campaigns and saved texts. */
+    SMS_CAMPAIGN_MANAGE = 'sms:campaign:manage',
+    /** Start, pause and stop a campaign. This is what spends credits. */
+    SMS_CAMPAIGN_SEND = 'sms:campaign:send',
+    /** See purchases and invoices. */
+    SMS_PURCHASE_READ = 'sms:purchase:read',
+    /** Order a package. */
+    SMS_PURCHASE_CREATE = 'sms:purchase:create',
+    /** Make and stop API keys, keep webhooks, and read the log of calls. */
+    SMS_DEVELOPER_MANAGE = 'sms:developer:manage',
+    /** Set the packages on sale and their prices. Held only in Iveri's operator workspace. */
+    SMS_PACKAGE_MANAGE_ANY = 'sms:package:manage-any',
+    /** Say that a company's payment arrived, which gives it the credits. Held only in Iveri's operator workspace. */
+    SMS_PURCHASE_CONFIRM_ANY = 'sms:purchase:confirm-any',
 
     // ══ unibox-api ═══════════════════════════════════════════════════════════
 
@@ -1243,6 +1299,19 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.DELIVERY_JOB_READ_ANY,
     UserPermission.DELIVERY_JOB_CREATE_ANY,
     UserPermission.DELIVERY_JOB_OPERATE_ANY,
+    UserPermission.MESSAGING_MESSAGE_SEND_ANY,
+    UserPermission.MESSAGING_MESSAGE_READ_ANY,
+    UserPermission.MESSAGING_MESSAGE_INSPECT_ANY,
+    UserPermission.MESSAGING_OTP_SEND_ANY,
+    UserPermission.MESSAGING_CREDIT_READ_ANY,
+    UserPermission.MESSAGING_CREDIT_MANAGE_ANY,
+    UserPermission.MESSAGING_SENDER_NAME_READ_ANY,
+    UserPermission.MESSAGING_SENDER_NAME_REVIEW_ANY,
+    UserPermission.MESSAGING_SUPPRESSION_MANAGE_ANY,
+    UserPermission.MESSAGING_ROUTE_MANAGE_ANY,
+    UserPermission.MESSAGING_COMPANY_SUSPEND_ANY,
+    UserPermission.SMS_PACKAGE_MANAGE_ANY,
+    UserPermission.SMS_PURCHASE_CONFIRM_ANY,
 ]);
 
 /** Whether a permission acts across companies, and so may only be held in Iveri's operator workspace. */
