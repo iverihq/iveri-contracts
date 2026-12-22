@@ -84,4 +84,8 @@ export enum CommerceRefusal {
     NOT_AVAILABLE_YET = 'not-available-yet',
     /** A product is announced at most `details.maxDays` days ahead (merchant only). */
     AVAILABLE_FROM_TOO_FAR = 'available-from-too-far',
+    /** The order has been sent or has ended, or is not paid for yet, so it has no day to move (merchant only). */
+    SEND_BY_CLOSED = 'send-by-closed',
+    /** An order is sent between `details.from` and `details.to`, both `YYYY-MM-DD` (merchant only). */
+    SEND_BY_OUT_OF_RANGE = 'send-by-out-of-range',
 }

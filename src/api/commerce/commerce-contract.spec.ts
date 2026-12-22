@@ -7,6 +7,14 @@ import {
     DISCOUNT_CODE_PATTERN,
     CommerceRefusal,
     FEATURED_PRODUCTS_MAX,
+    ORDER_SEND_BY_MAX_DAYS_AHEAD,
+    ORDER_SEND_BY_NOTE_MAX_LENGTH,
+    OrderDispatchFilter,
+    PRODUCT_DETAIL_NAME_MAX_LENGTH,
+    PRODUCT_DETAIL_VALUE_MAX_LENGTH,
+    PRODUCT_DETAILS_MAX,
+    PRODUCT_DISPATCH_DAYS_MAX,
+    SHOP_DISPATCH_DAYS_MAX,
     ORDER_GIFT_MESSAGE_MAX_LENGTH,
     ORDER_GIFT_RECIPIENT_NAME_MAX_LENGTH,
     ORDER_GIFT_RECIPIENT_PHONE_MAX_LENGTH,
@@ -69,6 +77,17 @@ describe('commerce contract', () => {
             'email-not-confirmed',
             'not-available-yet',
             'available-from-too-far',
+            'send-by-closed',
+            'send-by-out-of-range',
+        ]);
+    });
+
+    it("bounds an order's day and a product's details as commerce-api validates them", () => {
+        expect([SHOP_DISPATCH_DAYS_MAX, PRODUCT_DISPATCH_DAYS_MAX]).toEqual([60, 90]);
+        expect([ORDER_SEND_BY_MAX_DAYS_AHEAD, ORDER_SEND_BY_NOTE_MAX_LENGTH]).toEqual([180, 300]);
+        expect(Object.values(OrderDispatchFilter)).toEqual(['to-send', 'late']);
+        expect([PRODUCT_DETAILS_MAX, PRODUCT_DETAIL_NAME_MAX_LENGTH, PRODUCT_DETAIL_VALUE_MAX_LENGTH]).toEqual([
+            20, 60, 300,
         ]);
     });
 
