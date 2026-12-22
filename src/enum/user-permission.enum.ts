@@ -1009,6 +1009,73 @@ export enum UserPermission {
     /** See the owner's reports. */
     GYM_REPORT_READ = 'gym:report:read',
 
+    // ── Dealer CRM ──────────────────────────────────────────────────────────
+    /** See cars, where each one stands, its history, photos and dates. Never a price, a cost or a client. */
+    DEALER_CRM_CAR_READ = 'dealer-crm:car:read',
+
+    /** Add and change cars, move them between stages, and keep their photos, dates and the client's follow link. */
+    DEALER_CRM_CAR_MANAGE = 'dealer-crm:car:manage',
+
+    /** See a car's asking price and the lowest price it may go for. */
+    DEALER_CRM_LISTING_READ = 'dealer-crm:listing:read',
+
+    /** Set a car's asking price and lowest allowed price, and sell below the lowest. */
+    DEALER_CRM_LISTING_MANAGE = 'dealer-crm:listing:manage',
+
+    /**
+     * See clients: names, phones and the last three digits of a personal number. Without `dealer-crm:deal:read` it
+     * reaches only clients the company imports a car for.
+     */
+    DEALER_CRM_CLIENT_READ = 'dealer-crm:client:read',
+
+    /** Add, change and remove clients. */
+    DEALER_CRM_CLIENT_MANAGE = 'dealer-crm:client:manage',
+
+    /** Read a client's whole personal number. Every reading is recorded. */
+    DEALER_CRM_IDENTITY_PAPER_READ = 'dealer-crm:identity-paper:read',
+
+    /** See what clients asked the company to import, their agreed highest bid and the lots considered. */
+    DEALER_CRM_REQUEST_READ = 'dealer-crm:request:read',
+
+    /** Take import requests, record lots and bids, and turn a won lot into a car. */
+    DEALER_CRM_REQUEST_MANAGE = 'dealer-crm:request:manage',
+
+    /** See deals and what each client must pay. */
+    DEALER_CRM_DEAL_READ = 'dealer-crm:deal:read',
+
+    /** Open a deal, add and correct its charges, record a withdrawal and hand a car over. */
+    DEALER_CRM_DEAL_MANAGE = 'dealer-crm:deal:manage',
+
+    /** Hand a car over while the client still owes money, with a reason that is kept. */
+    DEALER_CRM_DEAL_RELEASE_UNPAID = 'dealer-crm:deal:release-unpaid',
+
+    /** See everything the company spent, or expects to spend, on a car. */
+    DEALER_CRM_COST_READ = 'dealer-crm:cost:read',
+
+    /** Record, settle and correct any cost of a car. */
+    DEALER_CRM_COST_MANAGE = 'dealer-crm:cost:manage',
+
+    /**
+     * See and record only what it costs to bring a car here (auction, carriage, insurance, port, customs), for whoever
+     * arranges imports. Shows no other cost, no charge and no profit.
+     */
+    DEALER_CRM_IMPORT_COST_MANAGE = 'dealer-crm:import-cost:manage',
+
+    /** See what a car, or a month, earned. */
+    DEALER_CRM_PROFIT_READ = 'dealer-crm:profit:read',
+
+    /** See clients' payments and what is owed. */
+    DEALER_CRM_PAYMENT_READ = 'dealer-crm:payment:read',
+
+    /** Record money a client paid. */
+    DEALER_CRM_PAYMENT_RECORD = 'dealer-crm:payment:record',
+
+    /** Give money back to a client, and correct a payment recorded by mistake. */
+    DEALER_CRM_PAYMENT_REFUND = 'dealer-crm:payment:refund',
+
+    /** Change the company's name for clients, its phone and the currency its totals are in. */
+    DEALER_CRM_SETTING_MANAGE = 'dealer-crm:setting:manage',
+
     // Chat
 
     /** Open, reconcile and close conversations about something in a product. Held by that product's service key. */

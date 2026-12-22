@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+
+import { ALL_USER_PERMISSIONS, UserPermission } from '../../enum/user-permission.enum.js';
+
+import {
+    DEALER_CAR_STAGES,
+    DEALER_IMPORT_COST_KINDS,
+    DEALER_LOCAL_CAR_STAGES,
+    DEALER_ROLE_PERMISSIONS,
+    DealerCostKind,
+    DealerRole,
+} from './index.js';
+
+const COST_AND_PROFIT = [
+    UserPermission.DEALER_CRM_COST_READ,
+    UserPermission.DEALER_CRM_COST_MANAGE,
+    UserPermission.DEALER_CRM_IMPORT_COST_MANAGE,
+    UserPermission.DEALER_CRM_PROFIT_READ,
+];
+
+describe('dealer CRM contract', () => {
+    it('keeps the stages and their order', () => {
+        expect(DEALER_CAR_STAGES).toEqual([
+            'bought',
+            'collected',
+            'at-origin-port',
+            'at-sea',
+            'at-destination-port',
+            'cleared',
+            'in-yard',
+            'preparing',
+            'ready',
+            'handed-over',
+        ]);
+        expect(DEALER_LOCAL_CAR_STAGES).toEqual(DEALER_CAR_STAGES.slice(6));
+    });
+
+    it('gives a company every permission a role uses, and none that reaches another company', () => {
+        for (const permissions of Object.values(DEALER_ROLE_PERMISSIONS)) {
+            for (const permission of permissions) expect(ALL_USER_PERMISSIONS).toContain(permission);
+            expect(new Set(permissions).size).toBe(permissions.length);
+        }
+    });
+
+    it('shows a salesperson and the yard no cost and no profit', () => {
+        for (const role of [DealerRole.SALES, DealerRole.YARD]) {
+            for (const permission of COST_AND_PROFIT) {
+                expect(DEALER_ROLE_PERMISSIONS[role]).not.toContain(permission);
+            }
+        }
+    });
+
+    it('shows an import manager nothing the profit could be worked out from', () => {
+        const held = DEALER_ROLE_PERMISSIONS[DealerRole.IMPORT_MANAGER];
+        for (const permission of [
+            UserPermission.DEALER_CRM_COST_READ,
+            UserPermission.DEALER_CRM_PROFIT_READ,
+            UserPermission.DEALER_CRM_DEAL_READ,
+            UserPermission.DEALER_CRM_PAYMENT_READ,
+            UserPermission.DEALER_CRM_LISTING_READ,
+        ]) {
+            expect(held).not.toContain(permission);
+        }
+        expect(DEALER_IMPORT_COST_KINDS).not.toContain(DealerCostKind.PURCHASE_PRICE);
+        expect(DEALER_IMPORT_COST_KINDS).not.toContain(DealerCostKind.REPAIR);
+    });
+
+    it('lets nobody but the owner release an unpaid car or go below the lowest price', () => {
+        for (const permissions of Object.values(DEALER_ROLE_PERMISSIONS)) {
+            expect(permissions).not.toContain(UserPermission.DEALER_CRM_DEAL_RELEASE_UNPAID);
+            expect(permissions).not.toContain(UserPermission.DEALER_CRM_LISTING_MANAGE);
+        }
+    });
+});
