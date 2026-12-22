@@ -11,6 +11,26 @@ Breaking changes and how to move across them. Additions are described in the REA
 **Who is affected.** A client that words every `UniboxRefusal` or `UniboxNoteKind` needs a sentence for the new ones. A
 fixture that builds a whole `Conversation` needs `rating: null`, and a whole `Contact` needs `sameCustomer: []`.
 
+## The next minor after 0.241.0 — posts for a circle and a cover over photographs, in Ezo
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `audience` and `cover`, `SocialSharedPost`
+`cover`, `SocialScheduledPost` `audience` and `isCovered`, `SocialRelationship` `isInCircle`, and `SocialCaseEvidence`
+`audience` and `isCovered`. `SocialCaseDecision` gains `cover`, and `SocialRefusal` gains `not-a-follower`, `circle-limit`,
+`cover-needs-media`, `cover-by-staff` and `cover-not-possible`. Everything else is an addition.
+
+**Who is affected.** A client that maps every `SocialCaseDecision` or `SocialRefusal` needs an entry for the new ones. A
+fixture that builds one of these shapes whole needs the new fields (`everyone`, `null` and `false`). A client that does not
+know `cover` shows a covered photograph as any other.
+
+## The next minor after 0.241.0 — a gym's events, and a question to its members
+
+**What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `member-closed`, `event-full`, `event-started`,
+`event-called-off`, `event-places-taken`, `question-answered`, `question-closed` and `question-changed`. The event and question
+shapes, their enums and limits are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones. `member-closed` comes with a
+403, not a 409.
+
 ## The next minor after 0.241.0 — what a parcel is like, and notices to couriers
 
 **What changed.** In `@iveri/contracts/delivery`, `DeliveryBoardJob` gains the required `parcelSize`, `parcelCare` and

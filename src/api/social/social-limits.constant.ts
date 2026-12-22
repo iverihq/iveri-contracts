@@ -36,6 +36,8 @@ export const SOCIAL_LIMITS = {
     MUTED_WORDS_MAX: 50,
     MUTED_WORD_MAX: 40,
     MUTED_WORD_DAYS_MAX: 365,
+    /** People one member may keep in their circle. */
+    CIRCLE_MAX: 150,
     /** Collections one member may sort their saved posts into. */
     SAVED_COLLECTIONS_MAX: 50,
     SAVED_COLLECTION_NAME_MAX: 40,
