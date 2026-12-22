@@ -4,6 +4,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
+import type { FinanceCrmFiledNotice } from './finance-crm-filed-notice.type.js';
 import type { FinanceCrmJobState } from './finance-crm-job-state.enum.js';
 
 /** One piece of work for one client: a deadline's period, or a one-off. */
@@ -87,6 +88,9 @@ export interface FinanceCrmJobDetail extends FinanceCrmJob {
 
     /** What is doubtful about the deadline. */
     dutyNote: Nullable<LocalizedText>;
+
+    /** What the client was told about it, once it is filed. */
+    filedNotice: Nullable<FinanceCrmFiledNotice>;
 }
 
 /** `GET /jobs`, nearest legal date first; the ones without a date last. */

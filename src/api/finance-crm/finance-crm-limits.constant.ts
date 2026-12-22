@@ -39,6 +39,11 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     paperReminderDaysMin: -14,
     paperReminderDaysMax: 30,
     requestLinkDays: 14,
+    /** The largest amount staff can tell a client to pay, in tetri. */
+    filedAmountMinor: 10_000_000_000,
+    filingsShown: 100,
+    /** Files of a conversation asked about at once. */
+    savedChatFiles: 60,
     /** How far back a new client's deadlines can be followed from, in days. */
     trackedBackDays: 92,
 });

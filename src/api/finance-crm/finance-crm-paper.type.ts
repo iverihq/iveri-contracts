@@ -3,6 +3,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { FinanceCrmPaperChatOrigin } from './finance-crm-conversation.type.js';
 import type { FinanceCrmPaperKind } from './finance-crm-paper-kind.enum.js';
 import type { FinanceCrmPaperSource } from './finance-crm-paper-source.enum.js';
 import type { FinanceCrmPaperState } from './finance-crm-paper-state.enum.js';
@@ -31,7 +32,10 @@ export interface FinanceCrmPaper {
 
     source: FinanceCrmPaperSource;
 
-    /** The member of staff who added it. Null for what the client sent. */
+    /** Set for a paper saved from the client's conversation. */
+    chatOrigin: Nullable<FinanceCrmPaperChatOrigin>;
+
+    /** The member of staff who added it, or saved it from the conversation. Null for what the client sent. */
     addedByUserId: Nullable<UUID>;
 
     /** The client's person who sent it. For a link: whoever the link was emailed to, who may have passed it on. */
