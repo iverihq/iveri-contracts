@@ -303,6 +303,10 @@ What an accounting firm's staff read and send in `finance-crm-web`: clients and 
 - **Filed is a person's statement.** A job says who marked it filed and when, never that the tax office took it.
 - **`FinanceCrmRefusal` is the refusals staff can act on**, sent as `details.reason`.
 - `FINANCE_CRM_LIMITS` holds the sizes both sides check.
+- **Keeping times are the firm's settings, never a statement of the law** (`keepYears`, `FinanceCrmKeptClient.keptUntil`).
+  A deleted client leaves a `FinanceCrmDeletion`: when, why and how much, without its name.
+- **Iveri's staff read counts and settings** (`FinanceCrmBackofficeFirm`, `FinanceCrmStuckNotice`), never a client's name,
+  number or paper. The screens of `finance-crm-backoffice-web` are the `FinanceCrmBackoffice…View` shapes.
 
 ### Why the wire shapes moved here
 

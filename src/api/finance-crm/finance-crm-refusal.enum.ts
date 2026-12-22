@@ -77,4 +77,25 @@ export enum FinanceCrmRefusal {
     CONVERSATION_UNAVAILABLE = 'conversation-unavailable',
     /** The file is no longer in this client's conversation: its message was deleted. */
     CHAT_FILE_GONE = 'chat-file-gone',
+    /**
+     * Sent with a 403: this person signed in with a password alone. They set up a second step and sign in again.
+     * The same word identity uses.
+     */
+    TWO_FACTOR_REQUIRED = 'two-factor-required',
+    /** The typed name is not the client's, or the firm's. */
+    NAME_MISMATCH = 'name-mismatch',
+    /** Only a client who left can be kept longer or deleted. */
+    CLIENT_NOT_LEFT = 'client-not-left',
+    /** Somebody asked to keep this client; that has to be lifted first. */
+    CLIENT_HELD = 'client-held',
+    /** A deletion is planned already. Carries `deleteOn`. */
+    DELETION_PLANNED = 'deletion-planned',
+    /** The deletion has begun and cannot be stopped. */
+    DELETION_STARTED = 'deletion-started',
+    /** As many exports as may be are open. Carries `limit`. */
+    TOO_MANY_EXPORTS = 'too-many-exports',
+    /** The export is too old to download; a new one has to be asked for. */
+    EXPORT_EXPIRED = 'export-expired',
+    /** A deadline cannot have been confirmed on a day that has not come. */
+    CONFIRMED_IN_FUTURE = 'confirmed-in-future',
 }

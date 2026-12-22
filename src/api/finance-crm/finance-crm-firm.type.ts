@@ -1,6 +1,8 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 
+import type { FinanceCrmFirmClosure } from './finance-crm-firm-closure.type.js';
+
 /** `GET /firm`: how the firm works. A firm that never saved any reads the defaults. */
 export interface FinanceCrmFirm {
     /** IANA name; every "today" and every deadline is a day here. */
@@ -21,6 +23,15 @@ export interface FinanceCrmFirm {
      */
     paperReminderDays: number[];
 
+    /**
+     * How many years a client who left is kept, from the end of the last year the firm has anything of theirs for.
+     * The firm's own choice, never a statement of what the law asks.
+     */
+    keepYears: number;
+
+    /** Null unless the firm asked to leave. */
+    closure: Nullable<FinanceCrmFirmClosure>;
+
     /** Null until settings are saved. */
     updatedAt: Nullable<IsoDateTime>;
 }
@@ -33,4 +44,7 @@ export interface UpdateFinanceCrmFirmBody {
 
     /** Left out leaves them alone. */
     paperReminderDays?: number[];
+
+    /** Left out leaves it alone. */
+    keepYears?: number;
 }

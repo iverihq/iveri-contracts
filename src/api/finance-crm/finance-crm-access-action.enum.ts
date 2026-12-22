@@ -38,4 +38,14 @@ export enum FinanceCrmAccessAction {
     /** The client was told that a job is filed and what to pay, or was told a corrected amount or day. */
     CLIENT_TOLD_FILED = 'client-told-filed',
     FILED_NOTICE_WITHDRAWN = 'filed-notice-withdrawn',
+    CLIENT_HELD = 'client-held',
+    CLIENT_HOLD_LIFTED = 'client-hold-lifted',
+    DELETION_PLANNED = 'deletion-planned',
+    DELETION_CANCELLED = 'deletion-cancelled',
+    /** Names no client: nothing of it is left. */
+    CLIENT_DELETED = 'client-deleted',
+    DATA_EXPORTED = 'data-exported',
+    EXPORT_DOWNLOADED = 'export-downloaded',
+    CLOSURE_REQUESTED = 'closure-requested',
+    CLOSURE_CANCELLED = 'closure-cancelled',
 }

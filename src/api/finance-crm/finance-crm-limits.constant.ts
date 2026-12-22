@@ -46,6 +46,19 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     savedChatFiles: 60,
     /** How far back a new client's deadlines can be followed from, in days. */
     trackedBackDays: 92,
+    /** How long a client who left is kept, in years. The firm's own choice, never a statement of what the law asks. */
+    keepYearsMin: 6,
+    keepYearsMax: 20,
+    keepYearsDefault: 6,
+    holdReasonLength: 300,
+    /** Days between asking to delete a client by hand and its deletion. */
+    deletionByHandDays: 7,
+    /** Days between planning a deletion because the keeping time passed and the deletion. */
+    deletionNoticeDays: 30,
+    /** Days between a firm asking to leave and its deletion. */
+    firmClosureDays: 90,
+    openExports: 3,
+    exportDays: 7,
 });
 
 /** A Georgian identification code: nine digits for a company, eleven for a person. */

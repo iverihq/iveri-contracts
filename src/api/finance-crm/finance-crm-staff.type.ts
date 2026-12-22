@@ -23,6 +23,12 @@ export interface FinanceCrmMe {
     /** Whether this person sees every client of the firm, or only the ones they look after. */
     canSeeEveryClient: boolean;
 
+    /**
+     * This sign-in had a password only, so every other staff route answers 403 `two-factor-required`. Setting the
+     * second step up does not change it: the person signs in again.
+     */
+    isTwoFactorMissing: boolean;
+
     /** Where their reminders go. Null until identity could be asked. */
     emailAddress: Nullable<string>;
 
