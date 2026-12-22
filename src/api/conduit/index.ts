@@ -23,6 +23,8 @@ export * from './provider.type.js';
 export * from './replay.type.js';
 export * from './route-criterion-miss.enum.js';
 export * from './route-criterion.enum.js';
+export * from './route-forward-refusal-reason.enum.js';
+export * from './route-forward.type.js';
 export * from './route-test.type.js';
 export * from './route.type.js';
 export * from './signature-algorithm.enum.js';

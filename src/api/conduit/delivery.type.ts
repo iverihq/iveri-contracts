@@ -54,6 +54,9 @@ export interface Delivery {
     /** Set when an operator redrove this. */
     redrivenByUserId: Nullable<UUID>;
 
+    /** The forward of stored webhooks that queued it, or null when it was queued as the webhook arrived. */
+    forwardId: Nullable<UUID>;
+
     completedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
 }
@@ -106,6 +109,9 @@ export interface GetDeliveriesQuery {
 
     /** Everything one capture fanned out to. */
     captureId?: Nullable<UUID>;
+
+    /** Everything one forward of stored webhooks queued. */
+    forwardId?: Nullable<UUID>;
 }
 
 /**
