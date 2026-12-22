@@ -41,4 +41,6 @@ export enum TaxiRefusal {
     NOTICES_FULL = 'notices-full',
     /** The passenger already keeps as many drivers of that kind as there is room for; `details.limit` says how many. */
     DRIVER_MARKS_FULL = 'driver-marks-full',
+    /** A passenger asked for this ride themselves, so the company can neither accept its fare nor call it off here. */
+    NOT_BOOKED_BY_COMPANY = 'not-booked-by-company',
 }
