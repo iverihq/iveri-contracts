@@ -36,6 +36,15 @@ export enum SocialRefusal {
     POLL_ALREADY_VOTED = 'poll-already-voted',
     /** Nobody votes in their own poll. */
     POLL_OWN = 'poll-own',
+    /** A post that shares another carries words only, never a photograph, a video or a poll. */
+    SHARE_WITH_MEDIA = 'share-with-media',
+    /** Sharing somebody's post needs a few words of one's own. */
+    SHARE_NEEDS_WORDS = 'share-needs-words',
+    /**
+     * This post cannot be shared. Deliberately one reason for a private profile, a member who switched sharing
+     * off and somebody under 18, so it says nothing about which.
+     */
+    SHARE_NOT_ALLOWED = 'share-not-allowed',
     COMMENTS_DISABLED = 'comments-disabled',
     /** The author lets only their followers, or only people they follow, comment, and this member is neither. */
     COMMENTS_LIMITED = 'comments-limited',

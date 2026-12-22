@@ -26,3 +26,4 @@ export * from './social-saved-collection.type.js';
 export * from './social-story.type.js';
 export * from './social-video-state.enum.js';
 export * from './social-video.type.js';
+export * from './social-yard.type.js';
