@@ -55,4 +55,10 @@ export enum DeliveryRefusal {
     COMPANY_CLOSED = 'company-closed',
     /** The chosen collection time falls while the company is closed; `details.opensAt` is its next opening after it. */
     PICKUP_OUTSIDE_HOURS = 'pickup-outside-hours',
+    /** Larger than the company carries; `details.largestSize` is the largest it takes, a `DeliveryParcelSize`. */
+    PARCEL_TOO_LARGE = 'parcel-too-large',
+    /** Needs care the company cannot give; `details.refusedCare` lists which of those asked for, `DeliveryParcelCare`. */
+    PARCEL_CARE_REFUSED = 'parcel-care-refused',
+    /** Couriers are already shown as many notices as there is room for; `details.limit` says how many. */
+    NOTICES_FULL = 'notices-full',
 }
