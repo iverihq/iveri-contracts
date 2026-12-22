@@ -72,6 +72,7 @@ describe('restaurant contract', () => {
     it('keeps the refusals clients translate', () => {
         expect(Object.values(RestaurantRefusal)).toEqual([
             'dish-unavailable',
+            'dish-not-served',
             'channel-closed',
             'online-payment-unavailable',
             'sign-in-to-pay',
@@ -94,6 +95,10 @@ describe('restaurant contract', () => {
             'booking-finished',
             'booking-moved-on',
             'booking-paused',
+            'waitlist-times-free',
+            'waitlist-ended',
+            'waitlist-nothing-free',
+            'waitlist-no-email',
             'late-notice-closed',
             'online-orders-paused',
             'not-enough-left',

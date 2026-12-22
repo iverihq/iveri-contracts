@@ -32,9 +32,11 @@ export interface RestaurantMenuCategory {
     name: LocalizedText;
     description: LocalizedText | null;
     position: number;
-    /** Wall-clock times in the branch's zone. Both null means all day. */
+    /** Wall-clock times in the branch's zone. Both null means all day; closing before it opens runs past midnight. */
     availableFrom: string | null;
     availableUntil: string | null;
+    /** Sunday is 0. Empty means every day. A window past midnight belongs to the day it began on. */
+    availableDays: number[];
     status: RestaurantResourceStatus;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -46,6 +48,7 @@ export interface CreateRestaurantMenuCategoryRequest {
     position?: number;
     availableFrom?: string | null;
     availableUntil?: string | null;
+    availableDays?: number[];
 }
 
 export interface UpdateRestaurantMenuCategoryRequest extends Partial<CreateRestaurantMenuCategoryRequest> {
@@ -110,6 +113,13 @@ export interface RestaurantMenuItem {
     weightGrams: number | null;
     calories: number | null;
     isFeatured: boolean;
+    /**
+     * The dish's own hours and days, as its category's work. It is served only while both allow it; both null and no days
+     * means whenever its category is.
+     */
+    availableFrom: string | null;
+    availableUntil: string | null;
+    availableDays: number[];
     position: number;
     status: RestaurantResourceStatus;
     /** In the order they are asked. */
@@ -130,6 +140,9 @@ export interface CreateRestaurantMenuItemRequest {
     weightGrams?: number | null;
     calories?: number | null;
     isFeatured?: boolean;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
+    availableDays?: number[];
     position?: number;
     modifierGroupIds?: UUID[];
 }
