@@ -24,7 +24,7 @@ export enum TaxiRefusal {
     /** A problem was already reported for this ride; there is one report per ride. */
     ISSUE_ALREADY_REPORTED = 'issue-already-reported',
     /**
-     * Only a completed ride can have a problem reported, and only for a while after it ended; `details.days` says how
+     * Only a completed ride, or one the driver ended because nobody came, can have a problem reported, and only for a while after it ended; `details.days` says how
      * long.
      */
     ISSUE_WINDOW = 'issue-window',
@@ -43,4 +43,15 @@ export enum TaxiRefusal {
     DRIVER_MARKS_FULL = 'driver-marks-full',
     /** A passenger asked for this ride themselves, so the company can neither accept its fare nor call it off here. */
     NOT_BOOKED_BY_COMPANY = 'not-booked-by-company',
+    /** The driver has not said they are at the pickup, so nobody can have failed to come out yet. */
+    NOT_AT_PICKUP = 'not-at-pickup',
+    /** The driver has to wait a little longer before ending the ride; `details.allowedAt` says until when. */
+    NO_SHOW_TOO_EARLY = 'no-show-too-early',
+    /** Two of the planned periods overlap; `details.date` says on which day. */
+    PLAN_OVERLAPS = 'plan-overlaps',
+    /**
+     * That week is over or too far ahead to plan; `details.currentWeekFrom` and `details.lastWeekFrom` are the Mondays
+     * of the first and the last week that can be planned.
+     */
+    PLAN_WEEK_CLOSED = 'plan-week-closed',
 }

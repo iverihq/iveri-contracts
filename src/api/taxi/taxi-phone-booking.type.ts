@@ -1,7 +1,7 @@
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 
-import type { TaxiCancellationReason } from './taxi-cancellation-reason.enum.js';
+import type { TaxiStatedCancellationReason } from './taxi-cancellation-reason.enum.js';
 import type { TaxiRideWish } from './taxi-ride-wish.enum.js';
 
 /**
@@ -27,7 +27,7 @@ export interface BookTaxiRideByPhoneRequest {
 
 /** `POST /company/rides/:rideId/cancel`: only a ride the company booked itself, for as long as a passenger could. */
 export interface CancelTaxiPhoneBookingRequest {
-    reason?: TaxiCancellationReason;
+    reason?: TaxiStatedCancellationReason;
 }
 
 /** `POST /company/callers/lookup`. A body rather than a query, so a person's number is in no address or access log. */
@@ -51,6 +51,8 @@ export interface TaxiCallerPlace {
 export interface TaxiCaller {
     /** The name given last time; null for a number not seen before. */
     name: Nullable<string>;
+    /** On how many of those rides a driver waited and nobody came. */
+    noShows: number;
     /** Most recently used first, each place once. */
     places: TaxiCallerPlace[];
 }

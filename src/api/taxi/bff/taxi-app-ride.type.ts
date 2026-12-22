@@ -40,6 +40,10 @@ export interface TaxiAppRide {
     driverArrivingAt: Nullable<string>;
     /** When the driver said they were at the pickup and waiting; null until then, and on a ride they never waited for. */
     driverAtPickupAt: Nullable<string>;
+    /** When the passenger last said they would be at the car; null when they never did. */
+    passengerReadyAt: Nullable<string>;
+    /** The earliest moment the driver may end the ride because nobody came; null unless they are waiting now. */
+    noShowAllowedAt: Nullable<string>;
     startedAt: Nullable<string>;
     completedAt: Nullable<string>;
     assignmentReleasedAt: Nullable<string>;
