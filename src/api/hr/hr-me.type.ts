@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { HrEmployeeSummary } from './hr-employee.type.js';
 import type { HrEmploymentStatus } from './hr-employment-status.enum.js';
 import type { HrLeaveBalance, HrLeaveRequest, HrLeaveType } from './hr-time-off.type.js';
+import type { HrTeamTrip } from './hr-trip.type.js';
 import type { LocalizedText } from './localized-text.type.js';
 
 export interface HrDirectoryEntry {
@@ -66,6 +67,7 @@ export interface HrTeamAbsence {
 export interface HrTeamCalendar {
     holidays: HrPublicHolidayEntry[];
     absences: HrTeamAbsence[];
+    trips: HrTeamTrip[];
 }
 
 export interface HrTeamMember {

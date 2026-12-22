@@ -26,6 +26,8 @@ export interface HrShift {
     publishedAt: Nullable<string>;
     /** Time off, waiting or agreed, covers the day: a warning for the planner, never a refusal. */
     isAway: boolean;
+    /** A trip, waiting or agreed, covers the day: a warning too. */
+    isOnTrip: boolean;
     /** The shift is in a live swap, which changing or removing it calls off. */
     isInSwap: boolean;
 }

@@ -10,10 +10,13 @@ import {
     HrEquipmentRequestStatus,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
+    HrQuestionStatus,
+    HrQuestionTopic,
     HrReferralOutcome,
     HrRefusal,
     HrShiftSwapStatus,
     HrSwapWarningKind,
+    HrTripStatus,
     HrViewGap,
     HrWorkPlace,
 } from './index.js';
@@ -86,6 +89,22 @@ describe('hr contract', () => {
 
     it('keeps the refusal of an open shift that has gone', () => {
         expect(HrRefusal.OPEN_SHIFT_GONE).toBe('open-shift-gone');
+    });
+
+    it('keeps the trip statuses and refusals', () => {
+        expect(Object.values(HrTripStatus)).toEqual(['pending', 'approved', 'rejected', 'cancelled']);
+        expect(HrRefusal.TRIP_OVERLAP).toBe('trip-overlap');
+        expect(HrRefusal.TRIP_THAT_DAY).toBe('trip-that-day');
+        expect(HrRefusal.TRIP_TOO_LONG).toBe('trip-too-long');
+        expect(HrRefusal.TRIP_STARTED).toBe('trip-started');
+        expect(HrRefusal.OWN_TRIP).toBe('own-trip');
+    });
+
+    it('keeps the topics and statuses of a question to HR, and its refusals', () => {
+        expect(Object.values(HrQuestionTopic)).toEqual(['pay', 'time-off', 'documents', 'workplace', 'other']);
+        expect(Object.values(HrQuestionStatus)).toEqual(['waiting', 'answered', 'closed']);
+        expect(HrRefusal.QUESTION_LIMIT).toBe('question-limit');
+        expect(HrRefusal.QUESTION_MOVED).toBe('question-moved');
     });
 
     it('keeps the work place wire values', () => {

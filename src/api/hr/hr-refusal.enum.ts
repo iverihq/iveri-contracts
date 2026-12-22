@@ -51,6 +51,26 @@ export enum HrRefusal {
     /** Too far ahead; `details.maxDaysAhead` says how far a day may be. */
     TOO_FAR_AHEAD = 'too-far-ahead',
 
+    // Trips
+
+    /** The person already has a trip, waiting or agreed, on some of those days. */
+    TRIP_OVERLAP = 'trip-overlap',
+    /** A trip, waiting or agreed, covers some of those days, so they cannot be time off or a day at a place of work. */
+    TRIP_THAT_DAY = 'trip-that-day',
+    /** Longer than a trip may be; `details.maxDays` says how long. */
+    TRIP_TOO_LONG = 'trip-too-long',
+    /** The trip has begun, so only HR can call it off. */
+    TRIP_STARTED = 'trip-started',
+    /** Somebody else decides a person's own trip. */
+    OWN_TRIP = 'own-trip',
+
+    // Questions to HR
+
+    /** The person already has as many open questions as they may; `details.maxQuestions` says how many. */
+    QUESTION_LIMIT = 'question-limit',
+    /** A message arrived since the question was read, so it is read again before it is closed. */
+    QUESTION_MOVED = 'question-moved',
+
     // Hours
 
     /** The person is not clocked in. */
