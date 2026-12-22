@@ -1,6 +1,7 @@
 import type { IsoDateTime } from '../../../type/iso-date-time.type.js';
 import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
+import type { DeliveryCodeState } from '../delivery-code-state.enum.js';
 import type { DeliveryHandoverWish } from '../delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from '../delivery-job-status.enum.js';
 import type { DeliveryUndeliveredReason } from '../delivery-undelivered-reason.enum.js';
@@ -34,6 +35,11 @@ export interface DeliveryAppJob {
     handoverWish: Nullable<DeliveryHandoverWish>;
     /** What this courier answered about the wish when they finished. */
     handoverWishFollowed: Nullable<boolean>;
+    /** Whether the courier has to type in a code before finishing. The code itself is never sent to them. */
+    codeState: DeliveryCodeState;
+    /** How many wrong codes may still be typed; null unless `codeState` is `waiting`. */
+    codeAttemptsLeft: Nullable<number>;
+    codeConfirmedAt: Nullable<IsoDateTime>;
     quotedDistanceMeters: number;
     quotedFeeFloorMinor: number;
     quotedFeeCurrency: string;

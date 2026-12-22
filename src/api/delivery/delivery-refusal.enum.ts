@@ -40,4 +40,19 @@ export enum DeliveryRefusal {
     PICKUP_TIME = 'pickup-time',
     /** A hand-over wish the courier could not follow without a detail that is missing; `details.field` names it. */
     WISH_INCOMPLETE = 'wish-incomplete',
+    /** The delivery cannot be finished before the courier types in the code the recipient was given. */
+    CODE_REQUIRED = 'code-required',
+    /** Not the right code; `details.attemptsLeft` says how many more tries there are. */
+    CODE_WRONG = 'code-wrong',
+    /** Too many wrong codes. Only the sender can go on: with a new code, or without one. */
+    CODE_LOCKED = 'code-locked',
+    /** A code cannot be asked for together with leaving the parcel with a neighbour, who was never told it. */
+    CODE_WITH_NEIGHBOUR = 'code-with-neighbour',
+    /**
+     * The company takes no new deliveries now; `details.opensAt` says when it does (null when no opening is in sight) and
+     * `details.closedBecause` why, a `DeliveryClosedReason`.
+     */
+    COMPANY_CLOSED = 'company-closed',
+    /** The chosen collection time falls while the company is closed; `details.opensAt` is its next opening after it. */
+    PICKUP_OUTSIDE_HOURS = 'pickup-outside-hours',
 }

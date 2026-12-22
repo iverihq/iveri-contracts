@@ -48,6 +48,11 @@ export interface DeliveryTrackingView {
     cancelledAt: Nullable<IsoDateTime>;
     /** When the journey ended, or null while it has not; the link stops answering a while after. */
     endedAt: Nullable<IsoDateTime>;
+    /**
+     * Whether the courier will ask whoever opens the door for a code, which the sender has. Never the code: the link is
+     * forwarded, and the code is what shows that the right person is there.
+     */
+    needsCode: boolean;
     /** Null until a courier has the parcel and Delivery knows who they are. */
     courier: Nullable<DeliveryTrackingCourier>;
 }
