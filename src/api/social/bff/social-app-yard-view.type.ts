@@ -1,8 +1,7 @@
-import type { CursorPage } from '../../../type/cursor-page.type.js';
 import type { Nullable } from '../../../type/nil.type.js';
 import type { SocialMemberListItem } from '../social-member.type.js';
-import type { SocialPost } from '../social-post.type.js';
 import type { SocialStoryReel } from '../social-story.type.js';
+import type { SocialYardPage } from '../social-yard.type.js';
 
 import type { SocialAppBadgesView } from './social-app-badges-view.type.js';
 import type { SocialAppViewPart } from './social-app-view-part.type.js';
@@ -16,7 +15,7 @@ import type { SocialAppViewPart } from './social-app-view-part.type.js';
  * pages are social-api's `GET /yard`, through the BFF's relay.
  */
 export interface SocialAppYardView {
-    feed: CursorPage<SocialPost>;
+    feed: SocialYardPage;
     today: SocialAppViewPart<SocialStoryReel[]>;
     badges: SocialAppBadgesView;
     /** Asked only when the feed's first page is empty, as the app shows them only then; null otherwise. */
