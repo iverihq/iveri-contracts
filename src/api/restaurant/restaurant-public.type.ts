@@ -90,8 +90,20 @@ export interface PublicRestaurantMenuItem {
     weightGrams: number | null;
     calories: number | null;
     isFeatured: boolean;
-    /** On the stop-list, or outside its category's hours. Shown and not orderable. */
+    /** Can be ordered for now: neither sold out nor outside its hours. Shown either way. */
     isAvailable: boolean;
+    /** On the stop-list, or none left today. It cannot be ordered, not even for later. */
+    isSoldOut: boolean;
+    /**
+     * Whether its hours and its category's allow it now. When they do not, takeaway or delivery can still be ordered for
+     * a time inside them.
+     */
+    isServedNow: boolean;
+    /** The dish's own hours in the branch's zone, beside its category's. Both null means it has none. */
+    availableFrom: string | null;
+    availableUntil: string | null;
+    /** Sunday is 0. Empty means every day. */
+    availableDays: number[];
     /**
      * How many are left today when the kitchen is counting and only a few are (10 or fewer). Null otherwise, so a
      * diner is never shown that there are forty lamb shanks.
@@ -106,6 +118,8 @@ export interface PublicRestaurantMenuCategory {
     description: LocalizedText | null;
     availableFrom: string | null;
     availableUntil: string | null;
+    /** Sunday is 0. Empty means every day. */
+    availableDays: number[];
     items: PublicRestaurantMenuItem[];
 }
 
