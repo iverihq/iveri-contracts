@@ -22,6 +22,8 @@ export * from './chat-conversation.type.js';
 export * from './chat-data-export.type.js';
 export * from './chat-device-platform.enum.js';
 export * from './chat-embed.type.js';
+export * from './chat-folder-refusal.enum.js';
+export * from './chat-folder.type.js';
 export * from './chat-group-add-policy.enum.js';
 export * from './chat-limits.constant.js';
 export * from './chat-message-kind.enum.js';

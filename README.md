@@ -386,6 +386,9 @@ Conduit's outbox.
 - Version `0.184.0` adds the taxi phone app BFF view shapes (`TaxiAppPassengerView`, `TaxiAppDriverView`, `TaxiAppDriverOffersView` and the parts they carry as `TaxiApp…`, `TaxiAppViewPart`, `TaxiAppViewGap`) under `@iveri/contracts/taxi`.
 - Version `0.183.0` adds who reacted to a Baasi message (`ChatReactor`, `ChatReactionPeople`, `ChatMessageReactors`) and starred messages (optional `ChatMessage.isStarred`, `ChatStarredMessage`, `ChatStarredMessagePage`, `ChatStarredMessagesQuery`) under `@iveri/contracts/chat`.
 - Version `0.182.0` adds the clinic BFF view shapes under `@iveri/contracts/clinic`: the phone app's (`ClinicAppCatalogueView`, `ClinicAppAccountView`, `ClinicAppNextSession`, `ClinicAppViewPart`, `ClinicAppViewGap`), the website's (`ClinicWebAccountView`, `ClinicWebWalletView`), the staff panel's (`ClinicTenantAdminOverviewView`, `ClinicTenantAdminCalendarView`, `ClinicTenantAdminViewPart`, `ClinicTenantAdminViewGap`) and the backoffice's (`ClinicBackoffice…`).
+- The next minor after `0.233.0` adds a person's own folders for conversations to `@iveri/contracts/chat`: `ChatFolder`,
+  `ChatFolders` and their requests, `ChatFolderRefusal`, `CHAT_FOLDER_LIMIT`, `CHAT_FOLDER_NAME_MAX_LENGTH` and
+  `CHAT_FOLDER_CONVERSATION_LIMIT`, the optional `ChatConversationSummary.folderIds` and `ChatDataExport.folders`.
 - The next minor after `0.230.0` adds to `@iveri/contracts/restaurant` waiting for a table (`MyRestaurantWaitlistEntry`,
   `JoinMyRestaurantWaitlistRequest`, `RestaurantWaitlistEntry`, `BookRestaurantWaitlistEntryRequest`,
   `PublicRestaurantReservationSlots.dayTimes`, four `waitlist-…` refusals) and menus by hour (`availableDays` on a

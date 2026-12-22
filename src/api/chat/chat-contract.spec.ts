@@ -25,6 +25,9 @@ import {
     CHAT_FORWARD_TARGETS,
     CHAT_SELECTED_MESSAGES,
     CHAT_CONTACT_NAME_MAX_LENGTH,
+    CHAT_FOLDER_CONVERSATION_LIMIT,
+    CHAT_FOLDER_LIMIT,
+    CHAT_FOLDER_NAME_MAX_LENGTH,
     CHAT_GROUP_DESCRIPTION_MAX_LENGTH,
     ChatCallDirection,
     ChatCallEndReason,
@@ -40,6 +43,7 @@ import {
     ChatReportTarget,
     ChatRefusal,
     ChatUsageMetric,
+    ChatFolderRefusal,
     ChatGroupAddPolicy,
     ChatScheduledMessageStatus,
     ChatScheduleRefusal,
@@ -111,6 +115,15 @@ describe('chat contract', () => {
         const everyApp = new Set<string>(Object.values(ChatRefusal));
 
         expect(Object.values(ChatScheduleRefusal).filter((reason) => everyApp.has(reason))).toEqual([]);
+    });
+
+    it('keeps the limits of folders, and their refusals out of the ones every app has to word', () => {
+        expect([CHAT_FOLDER_LIMIT, CHAT_FOLDER_NAME_MAX_LENGTH, CHAT_FOLDER_CONVERSATION_LIMIT]).toEqual([10, 30, 200]);
+        expect(Object.values(ChatFolderRefusal)).toEqual(['folder-limit', 'folder-full', 'folder-name-taken']);
+
+        const everyApp = new Set<string>(Object.values(ChatRefusal));
+
+        expect(Object.values(ChatFolderRefusal).filter((reason) => everyApp.has(reason))).toEqual([]);
     });
 
     it('names a call in the history from my side of it', () => {

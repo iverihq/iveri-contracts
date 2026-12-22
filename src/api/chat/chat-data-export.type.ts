@@ -43,6 +43,13 @@ export interface ChatDataExportJoinRequest {
     askedAt: IsoDateTime;
 }
 
+/** One of my folders, and what I keep in it. */
+export interface ChatDataExportFolder {
+    name: string;
+    conversationIds: UUID[];
+    createdAt: IsoDateTime;
+}
+
 /**
  * `GET /me/export`: everything Baasi holds about me, as I download it from my settings. What other people wrote is
  * theirs and is left out, as it is from an outside app's export of one of its users; the conversations I am or was in
@@ -58,6 +65,8 @@ export interface ChatDataExport {
     starred: ChatDataExportStar[];
     scheduledMessages: ChatAppUserExportScheduledMessage[];
     joinRequests: ChatDataExportJoinRequest[];
+    /** In the order I keep them. Absent from a chat-api older than folders. */
+    folders?: ChatDataExportFolder[];
     devices: ChatAppUserExportDevice[];
     exportedAt: IsoDateTime;
 }
