@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { DeliveryCodeState } from './delivery-code-state.enum.js';
 import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
@@ -41,6 +42,10 @@ export interface DeliveryBoardJob {
     handoverWish: Nullable<DeliveryHandoverWish>;
     /** What the courier answered about the wish; null without one, before delivery, or when they never answered. */
     handoverWishFollowed: Nullable<boolean>;
+    /** Where the code the recipient tells the courier stands. The code itself is only ever in the sender's own answers. */
+    codeState: DeliveryCodeState;
+    /** When the courier typed the right code. */
+    codeConfirmedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
