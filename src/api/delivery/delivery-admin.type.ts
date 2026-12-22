@@ -54,6 +54,8 @@ export interface DeliveryBoardJob {
     codeState: DeliveryCodeState;
     /** When the courier typed the right code. */
     codeConfirmedAt: Nullable<IsoDateTime>;
+    /** When the sender last corrected what the courier reads. The words themselves are never on the board. */
+    detailsCorrectedAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
@@ -194,6 +196,13 @@ export interface DeliveryCourierPeriodTotals {
     deliveredQuotedFees: DeliveryQuotedFeeTotal[];
     /** Problems senders reported about this courier's jobs of the period. */
     issues: number;
+    /**
+     * How many senders prefer this courier now, whatever the period; null for one or two, so a count never points at a
+     * sender. Zero is said.
+     */
+    preferredBySenders: Nullable<number>;
+    /** How many senders do not want this courier again; null for one or two, as above. */
+    avoidedBySenders: Nullable<number>;
 }
 
 /**
