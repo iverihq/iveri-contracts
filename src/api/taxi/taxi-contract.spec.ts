@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     TaxiCancellationReason,
+    TaxiClosedReason,
     TaxiDriverMarkKind,
     TaxiExpiryKind,
     TaxiFoundItemAnswer,
@@ -29,6 +30,7 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'company-closed',
             'driver-marks-full',
             'found-item-already-reported',
             'found-item-closed',
@@ -41,6 +43,7 @@ describe('taxi contract', () => {
             'not-booked-by-company',
             'not-cancellable',
             'notices-full',
+            'pickup-outside-hours',
             'place-name-taken',
             'places-full',
             'plan-overlaps',
@@ -94,5 +97,9 @@ describe('taxi contract', () => {
 
     it('keeps the two things a passenger can say about a driver', () => {
         expect(Object.values(TaxiDriverMarkKind)).toEqual(['preferred', 'avoided']);
+    });
+
+    it('keeps the reasons a company takes no ride', () => {
+        expect(Object.values(TaxiClosedReason)).toEqual(['hours', 'day-off', 'paused']);
     });
 });

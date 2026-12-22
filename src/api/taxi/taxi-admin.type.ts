@@ -42,6 +42,10 @@ export interface TaxiBoardRide {
     quotedDistanceMeters: number;
     /** When the passenger wants collecting, for a ride booked ahead. */
     scheduledFor: Nullable<IsoDateTime>;
+    /** The time it was first booked for, once it was moved to another; null when it never was. */
+    firstScheduledFor: Nullable<IsoDateTime>;
+    /** A booking whose search for a driver has not begun, so whoever booked it can still move it. */
+    isMovable: boolean;
     createdAt: IsoDateTime;
     driverArrivingAt: Nullable<IsoDateTime>;
     /** When the driver said they were at the pickup and waiting; with `startedAt` it is how long they waited. */
