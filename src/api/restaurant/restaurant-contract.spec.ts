@@ -1,19 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    RESTAURANT_DISHES_AHEAD_MINUTES_BEFORE,
     RESTAURANT_LATE_MINUTES_CHOICES,
     RESTAURANT_LATE_NOTICE_HOURS_BEFORE,
     RESTAURANT_LATE_NOTICE_MINUTES_AFTER,
+    RESTAURANT_PROBLEM_REPORT_HOURS,
     RestaurantAllergen,
     RestaurantBillStatus,
     RestaurantChannel,
     RestaurantDietaryTag,
     RestaurantLineStatus,
     RestaurantOccasion,
+    RestaurantOrderProblemKind,
+    RestaurantOrderProblemStatus,
     RestaurantOrderSource,
     RestaurantOrderStatus,
     RestaurantPaymentMethod,
     RestaurantRefusal,
+    RestaurantReservationDishProblem,
     RestaurantResourceStatus,
     RestaurantServiceRequestKind,
     type PublicRestaurantBranchClosure,
@@ -87,6 +92,8 @@ describe('restaurant contract', () => {
             'payment-page-failed',
             'review-too-early',
             'already-reviewed',
+            'problem-report-closed',
+            'problem-already-reported',
             'bookings-off',
             'party-too-large',
             'booking-time-unavailable',
@@ -100,6 +107,10 @@ describe('restaurant contract', () => {
             'waitlist-nothing-free',
             'waitlist-no-email',
             'late-notice-closed',
+            'dishes-ahead-off',
+            'dishes-ahead-closed',
+            'dishes-already-sent',
+            'booking-not-seated',
             'online-orders-paused',
             'not-enough-left',
             'order-finished',
@@ -122,6 +133,27 @@ describe('restaurant contract', () => {
         expect(RESTAURANT_LATE_MINUTES_CHOICES).toEqual([10, 15, 20, 30, 45]);
         expect(RESTAURANT_LATE_NOTICE_HOURS_BEFORE).toBe(3);
         expect(RESTAURANT_LATE_NOTICE_MINUTES_AFTER).toBe(30);
+    });
+
+    it('keeps the dishes ahead and order problem wire values', () => {
+        expect(Object.values(RestaurantReservationDishProblem)).toEqual([
+            'off-menu',
+            'sold-out',
+            'not-served',
+            'not-enough-left',
+            'choices-changed',
+        ]);
+        expect(Object.values(RestaurantOrderProblemKind)).toEqual([
+            'missing-dish',
+            'wrong-dish',
+            'quality',
+            'packaging',
+            'late',
+            'other',
+        ]);
+        expect(Object.values(RestaurantOrderProblemStatus)).toEqual(['open', 'answered']);
+        expect(RESTAURANT_DISHES_AHEAD_MINUTES_BEFORE).toBe(60);
+        expect(RESTAURANT_PROBLEM_REPORT_HOURS).toBe(48);
     });
 
     it('tells a diner only the days and the reason a branch is closed', () => {

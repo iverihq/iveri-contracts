@@ -2,6 +2,18 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.239.0 — dishes chosen ahead with a restaurant booking, and a problem with an order
+
+**What changed.** In `@iveri/contracts/restaurant`, `RestaurantBranchSettings` (so `RestaurantBranch` too) and
+`PublicRestaurantBranch` gain the required `reservationDishesEnabled`. `MyRestaurantReservation` gains `dishCount`,
+`canChooseDishes` and `dishesSentAt`; `RestaurantReservation` gains `dishCount`, `dishesSentAt` and `dishesOrderId`.
+`RestaurantDinerOrderLine` gains `id`, and `RestaurantDinerOrder` gains `canReportProblem`, `problemReportUntil` and
+`problem`. `RestaurantRefusal` gains `dishes-ahead-off`, `dishes-ahead-closed`, `dishes-already-sent`,
+`booking-not-seated`, `problem-report-closed` and `problem-already-reported`. Everything else is an addition.
+
+**Who is affected.** A client that maps every `RestaurantRefusal` needs a sentence for the new ones. A fixture that builds
+one of these shapes whole needs the new fields (`false`, `0` and `null`, and an `id` on each order line).
+
 ## The next minor after 0.237.0 — stored webhooks through a route, and snoozing told in full
 
 **What changed.** In `@iveri/contracts/conduit`, `Delivery` gains the required `forwardId`. The forward of stored webhooks

@@ -392,6 +392,11 @@ Conduit's outbox.
 - The next minor after `0.233.0` adds a person's own folders for conversations to `@iveri/contracts/chat`: `ChatFolder`,
   `ChatFolders` and their requests, `ChatFolderRefusal`, `CHAT_FOLDER_LIMIT`, `CHAT_FOLDER_NAME_MAX_LENGTH` and
   `CHAT_FOLDER_CONVERSATION_LIMIT`, the optional `ChatConversationSummary.folderIds` and `ChatDataExport.folders`.
+- The next minor after `0.239.0` adds to `@iveri/contracts/restaurant` dishes chosen ahead with a booking
+  (`RestaurantReservationDishes`, `ChooseMyRestaurantReservationDishesRequest`, `SendRestaurantReservationDishesRequest`,
+  `RestaurantKitchenDishesAhead`, `RESTAURANT_DISHES_AHEAD_MINUTES_BEFORE`) and a problem with an online order
+  (`ReportRestaurantOrderProblemRequest`, `RestaurantOrderProblem`, `RestaurantOrderProblemPage`,
+  `AnswerRestaurantOrderProblemRequest`, `RESTAURANT_PROBLEM_REPORT_HOURS`), with six refusals.
 - The next minor after `0.230.0` adds to `@iveri/contracts/restaurant` waiting for a table (`MyRestaurantWaitlistEntry`,
   `JoinMyRestaurantWaitlistRequest`, `RestaurantWaitlistEntry`, `BookRestaurantWaitlistEntryRequest`,
   `PublicRestaurantReservationSlots.dayTimes`, four `waitlist-…` refusals) and menus by hour (`availableDays` on a

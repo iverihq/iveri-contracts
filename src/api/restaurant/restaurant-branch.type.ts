@@ -20,6 +20,8 @@ export interface RestaurantBranchSettings {
     takeawayEnabled: boolean;
     deliveryEnabled: boolean;
     reservationsEnabled: boolean;
+    /** Whether a diner can choose dishes ahead for their booking. */
+    reservationDishesEnabled: boolean;
     /** Whether an order from a table waits for a waiter. On by default, because a table code is printed. */
     tableOrdersNeedConfirmation: boolean;
     /** Basis points on a dine-in bill: 1000 is 10%. */
