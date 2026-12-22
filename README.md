@@ -547,3 +547,9 @@ and required (`scripts/verify-entry-points.mjs`), and unless nothing emitted —
 declarations — refers to a module outside the package (`scripts/verify-zero-runtime-deps.mjs`).
 Scanning the declarations matters: `import type` disappears from JavaScript and survives into a
 `.d.ts`, where a type from a package the consumer does not have fails their build just as surely.
+
+- The next minor after `0.241.0` adds, to `@iveri/contracts/conduit`, passing a repeated webhook on once (`RepeatFilter`,
+  `RepeatKeySource`, `RepeatFilterCheck`, `Endpoint.repeatFilter`, `CaptureSummary.repeatOfCaptureId`,
+  `CaptureStats.repeated`, `RouteForwardLeftOut.repeated`) and health per destination (`DestinationsHealth`,
+  `DestinationHealthDetail`, `DestinationHealthState`). The four fields on existing shapes are required, so a fixture that
+  builds one needs them.

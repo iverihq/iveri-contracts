@@ -72,13 +72,16 @@ export interface RouteForwardCounts {
     nextAfter: Nullable<string>;
 }
 
-/** Why the rest is not sent. The first two count webhooks, the other three count webhook and destination pairs. */
+/** Why the rest is not sent. The first three count webhooks, the other three count webhook and destination pairs. */
 export interface RouteForwardLeftOut {
     /** The signature did not verify, so the request is not known to come from its provider. Never forwarded. */
     unverified: number;
 
     /** The route matches, and an earlier route with `stopOnMatch` takes the webhook first. */
     stoppedEarlier: number;
+
+    /** Its endpoint's repeat filter held it back as it arrived: the request it repeats is the one to send. */
+    repeated: number;
 
     /** The destination has already answered it. Always zero with `includeAlreadySent`. */
     alreadySent: number;

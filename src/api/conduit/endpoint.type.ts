@@ -3,6 +3,8 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { RepeatFilter } from './repeat-filter.type.js';
+
 /**
  * One endpoint on the wire.
  *
@@ -31,6 +33,9 @@ export interface Endpoint {
     /** Whether a handshake verify token is configured. */
     hasVerifyToken: boolean;
 
+    /** How a webhook sent again is recognised and passed on once. Null when every one is passed on. */
+    repeatFilter: Nullable<RepeatFilter>;
+
     /** Inactive endpoints answer 410 Gone. */
     isActive: boolean;
 
@@ -51,6 +56,7 @@ export interface CreateEndpointBody {
     providerKey?: Nullable<string>;
     signingSecret?: Nullable<string>;
     verifyToken?: Nullable<string>;
+    repeatFilter?: Nullable<RepeatFilter>;
 }
 
 /**
@@ -67,6 +73,9 @@ export interface UpdateEndpointBody {
     providerKey?: Nullable<string>;
     signingSecret?: Nullable<string>;
     verifyToken?: Nullable<string>;
+
+    /** Omitted, it stays as it is; `null` turns it off; an object replaces it whole. */
+    repeatFilter?: Nullable<RepeatFilter>;
     isActive?: boolean;
 }
 
