@@ -69,6 +69,22 @@ export interface ChatDataExportEventAnswer {
     answeredAt: IsoDateTime;
 }
 
+/** Something I put on a shared list, mine or somebody else's. */
+export interface ChatDataExportChecklistItem {
+    messageId: UUID;
+    conversationId: UUID;
+    text: string;
+    addedAt: IsoDateTime;
+    doneAt: Nullable<IsoDateTime>;
+}
+
+/** A message I asked to be reminded about. */
+export interface ChatDataExportReminder {
+    messageId: UUID;
+    conversationId: UUID;
+    remindAt: IsoDateTime;
+}
+
 /**
  * `GET /me/export`: everything Baasi holds about me, as I download it from my settings. What other people wrote is
  * theirs and is left out, as it is from an outside app's export of one of its users; the conversations I am or was in
@@ -89,6 +105,9 @@ export interface ChatDataExport {
     /** Absent from a chat-api older than events, as is `eventAnswers`. */
     events?: ChatDataExportEvent[];
     eventAnswers?: ChatDataExportEventAnswer[];
+    /** Absent from a chat-api older than shared lists and reminders, as is `reminders`. */
+    checklistItems?: ChatDataExportChecklistItem[];
+    reminders?: ChatDataExportReminder[];
     devices: ChatAppUserExportDevice[];
     exportedAt: IsoDateTime;
 }

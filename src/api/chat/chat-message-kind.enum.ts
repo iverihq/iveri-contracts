@@ -8,5 +8,7 @@ export enum ChatMessageKind {
     POLL = 'poll',
     /** Something a group plans to do, at a time; its title is the message's body. */
     EVENT = 'event',
+    /** Things people tick off together; the list's title is the message's body. */
+    CHECKLIST = 'checklist',
     SYSTEM = 'system',
 }
