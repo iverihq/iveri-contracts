@@ -93,6 +93,11 @@ export interface PublicRestaurantReservationSlots {
      * that suits chooses the first and last they would take from these to wait for one.
      */
     dayTimes: IsoDateTime[];
+    /**
+     * The times somebody can ask for that day for a party that size (`POST /me/large-party-requests`): only a party above
+     * `maxPartySize`, at a branch that takes such questions. Empty otherwise. None of them says a table is free.
+     */
+    largePartyTimes: IsoDateTime[];
 }
 
 export interface BookMyRestaurantReservationRequest {
