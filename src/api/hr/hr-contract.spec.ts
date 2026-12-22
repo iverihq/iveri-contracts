@@ -6,9 +6,15 @@ import {
     HrApplicationSource,
     HrAvailabilityKind,
     HrBankChangeStatus,
+    HrBookableKind,
+    HrBookingStatus,
     HrEmploymentStatus,
     HrEquipmentRequestKind,
     HrEquipmentRequestStatus,
+    HrEventAudience,
+    HrEventReply,
+    HrEventStatus,
+    HrEventsView,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
     HrLanguage,
@@ -121,6 +127,32 @@ describe('hr contract', () => {
 
     it('keeps the kinds of answer about a day somebody can work', () => {
         expect(Object.values(HrAvailabilityKind)).toEqual(['any', 'hours', 'none']);
+    });
+
+    it('keeps what can be booked, a booking’s states and its refusals', () => {
+        expect(Object.values(HrBookableKind)).toEqual(['room', 'vehicle', 'device', 'other']);
+        expect(Object.values(HrBookingStatus)).toEqual(['booked', 'cancelled']);
+        expect(HrRefusal.BOOKING_TAKEN).toBe('booking-taken');
+        expect(HrRefusal.BOOKING_PAST).toBe('booking-past');
+        expect(HrRefusal.BOOKING_TOO_FAR).toBe('booking-too-far');
+        expect(HrRefusal.BOOKING_LIMIT).toBe('booking-limit');
+        expect(HrRefusal.BOOKING_OVER).toBe('booking-over');
+        expect(HrRefusal.BOOKABLE_CLOSED).toBe('bookable-closed');
+    });
+
+    it('keeps whom an event is for, its states, the answers and its refusals', () => {
+        expect(Object.values(HrEventAudience)).toEqual(['everybody', 'department', 'team', 'location']);
+        expect(Object.values(HrEventStatus)).toEqual(['draft', 'published', 'called-off']);
+        expect(Object.values(HrEventReply)).toEqual(['going', 'waiting', 'not-going']);
+        expect(Object.values(HrEventsView)).toEqual(['upcoming', 'past']);
+        expect(HrRefusal.EVENT_REPLIES_CLOSED).toBe('event-replies-closed');
+        expect(HrRefusal.EVENT_OVER).toBe('event-over');
+        expect(HrRefusal.EVENT_CALLED_OFF).toBe('event-called-off');
+        expect(HrRefusal.EVENT_AUDIENCE_FIXED).toBe('event-audience-fixed');
+        expect(HrRefusal.EVENT_PLACES_TAKEN).toBe('event-places-taken');
+        expect(HrRefusal.EVENT_PAST).toBe('event-past');
+        expect(HrRefusal.EVENT_PUBLISHED).toBe('event-published');
+        expect(HrRefusal.EVENT_DRAFT).toBe('event-draft');
     });
 
     it('keeps the work place wire values', () => {

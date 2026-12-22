@@ -165,6 +165,40 @@ export enum HrRefusal {
     /** The open shift was given to somebody, taken off the rota or has begun. */
     OPEN_SHIFT_GONE = 'open-shift-gone',
 
+    // Booking rooms and shared things
+
+    /** Somebody has it for some of those hours. */
+    BOOKING_TAKEN = 'booking-taken',
+    /** Those hours have already gone. */
+    BOOKING_PAST = 'booking-past',
+    /** That day is further ahead than can be booked; `details.maxDaysAhead` says how far. */
+    BOOKING_TOO_FAR = 'booking-too-far',
+    /** The person has as many bookings ahead as one person can; `details.maxBookings` says how many. */
+    BOOKING_LIMIT = 'booking-limit',
+    /** The booking has ended or was already taken back or called off. */
+    BOOKING_OVER = 'booking-over',
+    /** HR has closed it, so it takes no bookings. */
+    BOOKABLE_CLOSED = 'bookable-closed',
+
+    // Company events
+
+    /** The last day to say yes has gone. Saying no still works. */
+    EVENT_REPLIES_CLOSED = 'event-replies-closed',
+    /** The event has begun, so nothing about it changes any more. */
+    EVENT_OVER = 'event-over',
+    /** The event was called off. */
+    EVENT_CALLED_OFF = 'event-called-off',
+    /** A published event keeps whom it is for. */
+    EVENT_AUDIENCE_FIXED = 'event-audience-fixed',
+    /** More people are coming than that leaves places for; `details.going` says how many. */
+    EVENT_PLACES_TAKEN = 'event-places-taken',
+    /** The event would begin in the past. */
+    EVENT_PAST = 'event-past',
+    /** It is already published, so it is called off rather than deleted, and not published again. */
+    EVENT_PUBLISHED = 'event-published',
+    /** It is still a draft, so it is deleted rather than called off. */
+    EVENT_DRAFT = 'event-draft',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */
