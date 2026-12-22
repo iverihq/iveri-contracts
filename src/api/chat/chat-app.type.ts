@@ -94,9 +94,12 @@ export type ServerChatParticipant = Omit<EmbeddedChatParticipant, 'userId'> & { 
  */
 /**
  * Calls are not offered to other companies' apps yet, so an app's server cannot ask for them; and an app is one
- * company, so its server names no other.
+ * company, so its server names no other. Taking the history from people removed is for Iveri's own products so far.
  */
-export type OpenServerChatRequest = Omit<OpenEmbeddedChatRequest, 'participants' | 'callable' | 'tenantId'> & {
+export type OpenServerChatRequest = Omit<
+    OpenEmbeddedChatRequest,
+    'participants' | 'callable' | 'tenantId' | 'removedLoseHistory'
+> & {
     participants: ServerChatParticipant[];
 };
 

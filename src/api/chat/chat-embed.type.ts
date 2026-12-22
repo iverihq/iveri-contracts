@@ -2,6 +2,8 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ChatAttachmentKind } from './chat-attachment-kind.enum.js';
+
 /**
  * Somebody a product puts in a conversation. A user of the product's own tenant, named the way the
  * product names them. There is deliberately no phone or email field: the other side never sees either.
@@ -50,6 +52,14 @@ export interface OpenEmbeddedChatRequest {
      * false. Taxi allows it from a driver's assignment until the ride is over.
      */
     callable?: boolean;
+    /**
+     * Whether somebody no longer named in `participants` loses the whole conversation, rather than keeping what they saw
+     * while they were in it: they can no longer open it, find it or read anything in it. Being named again with
+     * `seesHistory` gives it all back. **Kept with the conversation**: omitting it on a later `PUT` keeps what was said
+     * last, and a conversation that never had it is `false`. Turning it on also takes the history from whoever was
+     * removed before; turning it off gives it back to nobody, and holds for those removed from then on.
+     */
+    removedLoseHistory?: boolean;
     link?: Nullable<{ web?: Nullable<string>; app?: Nullable<string> }>;
 }
 
@@ -86,4 +96,33 @@ export interface EmbeddedChatReference {
     conversationId: UUID;
     context: { product: string; type: string; id: string };
     closedAt: Nullable<IsoDateTime>;
+}
+
+/**
+ * `GET /embed/conversations/:conversationId/attachments/:attachmentId` and `.../content`: which conversation is meant,
+ * beside the ids in the path.
+ */
+export interface EmbeddedChatAttachmentQuery {
+    /** As on `OpenEmbeddedChatRequest`: the company the conversation was opened for, behind `chat:embed:manage-any`. */
+    tenantId?: UUID;
+    /** The product that opened it, as in its context. A conversation another product opened is a 404. */
+    product: string;
+}
+
+/**
+ * What was sent in a conversation a product opened, for that product's own server; `.../content` answers its bytes. A
+ * 404 once its message was deleted for everyone, hidden after a report or purged.
+ */
+export interface EmbeddedChatAttachment {
+    attachmentId: UUID;
+    conversationId: UUID;
+    messageId: UUID;
+    kind: ChatAttachmentKind;
+    fileName: string;
+    contentType: string;
+    byteCount: number;
+    senderUserId: UUID;
+    /** As the conversation shows them. Null when there is no name, as for somebody whose account was deleted. */
+    senderName: Nullable<string>;
+    sentAt: IsoDateTime;
 }
