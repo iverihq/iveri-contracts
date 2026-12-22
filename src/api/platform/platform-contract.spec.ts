@@ -15,6 +15,7 @@ describe('platform contract', () => {
             'unibox',
             'conduit',
             'chat',
+            'finance-crm',
             'dealer-crm',
         ]);
         expect(Object.values(LicenceKind)).toEqual(['trial', 'paid']);

@@ -1,0 +1,27 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+
+/** `GET /firm`: how the firm works. A firm that never saved any reads the defaults. */
+export interface FinanceCrmFirm {
+    /** IANA name; every "today" and every deadline is a day here. */
+    timeZone: string;
+
+    /** Today, as `YYYY-MM-DD` in that zone, so no screen takes it from the reader's clock. */
+    today: string;
+
+    /** The firm wants work finished this many working days before the legal date. */
+    internalDaysBefore: number;
+
+    /** How many days before a legal date people are reminded of what is not filed, largest first, e.g. `[5, 1]`. */
+    reminderDaysBefore: number[];
+
+    /** Null until settings are saved. */
+    updatedAt: Nullable<IsoDateTime>;
+}
+
+/** `PUT /firm`. */
+export interface UpdateFinanceCrmFirmBody {
+    timeZone: string;
+    internalDaysBefore: number;
+    reminderDaysBefore: number[];
+}

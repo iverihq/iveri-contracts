@@ -1110,6 +1110,45 @@ export enum UserPermission {
      */
     CHAT_APP_MANAGE = 'chat:app:manage',
 
+    // Finance CRM (accounting firms). Each works only on the clients a person looks after, unless they also hold
+    // `finance-crm:client:read-all`; `finance-crm-api` checks that where the rows are read.
+
+    /** See the clients one looks after: their details, deadlines and jobs. */
+    FINANCE_CRM_CLIENT_READ = 'finance-crm:client:read',
+
+    /** See every client of the firm. The owner's, or everybody's in a small firm. */
+    FINANCE_CRM_CLIENT_READ_ALL = 'finance-crm:client:read-all',
+
+    /** Add, import and change clients, confirm their deadlines, and decide who looks after them. */
+    FINANCE_CRM_CLIENT_MANAGE = 'finance-crm:client:manage',
+
+    /** Work on jobs: steps, notes, one-off jobs, what is awaited from a client. */
+    FINANCE_CRM_JOB_MANAGE = 'finance-crm:job:manage',
+
+    /** Mark a return filed or not needed, or reopen one. An assistant runs without this. */
+    FINANCE_CRM_JOB_FILE = 'finance-crm:job:file',
+
+    /** Open clients' papers. */
+    FINANCE_CRM_DOCUMENT_READ = 'finance-crm:document:read',
+
+    /** Ask clients for papers, add and remove them. */
+    FINANCE_CRM_DOCUMENT_MANAGE = 'finance-crm:document:manage',
+
+    /** See what clients pay the firm. */
+    FINANCE_CRM_FEE_READ = 'finance-crm:fee:read',
+
+    /** Agree fees and record payments. */
+    FINANCE_CRM_FEE_MANAGE = 'finance-crm:fee:manage',
+
+    /** See the whole team's workload and results. */
+    FINANCE_CRM_REPORT_READ = 'finance-crm:report:read',
+
+    /** Change how the firm works: internal dates, reminder days, its own deadlines and job templates. */
+    FINANCE_CRM_SETTINGS_MANAGE = 'finance-crm:settings:manage',
+
+    /** Read who opened and changed what. */
+    FINANCE_CRM_ACCESS_LOG_READ = 'finance-crm:access-log:read',
+
     // ── Iveri's own operators ───────────────────────────────────────────────
     // Kvali (parcel)
 
@@ -1120,6 +1159,14 @@ export enum UserPermission {
      * its rows by membership.
      */
     PARCEL_CATALOG_MANAGE_ANY = 'parcel:catalog:manage-any',
+
+    // Finance CRM
+
+    /**
+     * Keep the shared list of tax deadlines every accounting firm reads: dates, whom they apply to, their source and who
+     * confirmed them. Cross-company: Iveri's staff hold it in the operator workspace.
+     */
+    FINANCE_CRM_DEADLINE_MANAGE_ANY = 'finance-crm:deadline:manage-any',
 
     // Held only in Iveri's operator workspace, never by a company: see `PLATFORM_PERMISSIONS`.
 
@@ -1164,6 +1211,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.PLATFORM_LICENCE_CHECK,
     UserPermission.PLATFORM_BACKOFFICE_READ,
     UserPermission.PARCEL_CATALOG_MANAGE_ANY,
+    UserPermission.FINANCE_CRM_DEADLINE_MANAGE_ANY,
     UserPermission.BILLING_USAGE_RECORD_ANY,
     UserPermission.BILLING_USAGE_READ_ANY,
     UserPermission.NOTIFICATION_SEND_ANY,

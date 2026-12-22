@@ -41,6 +41,7 @@ const ENTRY_POINTS = new Map([
     ['./billing', 'BillingInvoiceStatus'],
     ['./commerce', 'CommerceRefusal'],
     ['./parcel', 'ParcelStatus'],
+    ['./finance-crm', 'FinanceCrmJobState'],
     ['./dealer-crm', 'DealerCarStage'],
 ]);
 

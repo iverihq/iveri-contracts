@@ -1,0 +1,21 @@
+/** What the access log records. Who, what and when; never the content itself. */
+export enum FinanceCrmAccessAction {
+    CLIENT_OPENED = 'client-opened',
+    CLIENT_ADDED = 'client-added',
+    CLIENT_CHANGED = 'client-changed',
+    CLIENTS_IMPORTED = 'clients-imported',
+    PEOPLE_CHANGED = 'people-changed',
+    CLIENTS_MOVED = 'clients-moved',
+    DUTY_CHANGED = 'duty-changed',
+    JOB_OPENED = 'job-opened',
+    JOB_ADDED = 'job-added',
+    JOB_CHANGED = 'job-changed',
+    JOB_FILED = 'job-filed',
+    JOB_DONE = 'job-done',
+    JOB_NOT_NEEDED = 'job-not-needed',
+    JOB_REOPENED = 'job-reopened',
+    DATES_ACCEPTED = 'dates-accepted',
+    OWN_DEADLINE_CHANGED = 'own-deadline-changed',
+    TEMPLATE_CHANGED = 'template-changed',
+    SETTINGS_CHANGED = 'settings-changed',
+}

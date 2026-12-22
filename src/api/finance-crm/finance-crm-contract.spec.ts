@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+
+import { ALL_USER_PERMISSIONS, isPlatformPermission, UserPermission } from '../../enum/user-permission.enum.js';
+
+import {
+    FINANCE_CRM_TAX_NUMBER_PATTERN,
+    FinanceCrmClientStatus,
+    FinanceCrmDutyAudience,
+    FinanceCrmDutyState,
+    FinanceCrmJobState,
+    FinanceCrmRefusal,
+} from './index.js';
+
+describe('finance-crm contract', () => {
+    it('keeps the stored wire values', () => {
+        expect(Object.values(FinanceCrmJobState)).toEqual([
+            'to-do',
+            'in-progress',
+            'in-review',
+            'filed',
+            'done',
+            'not-needed',
+        ]);
+        expect(Object.values(FinanceCrmClientStatus)).toEqual(['active', 'paused', 'left']);
+        expect(Object.values(FinanceCrmDutyState)).toEqual(['suggested', 'on', 'off', 'not-suggested']);
+        expect(Object.values(FinanceCrmDutyAudience)).toEqual([
+            'every-client',
+            'vat-payers',
+            'not-vat-payers',
+            'employers',
+            'companies',
+            'sole-traders',
+            'small-businesses',
+            'by-hand',
+        ]);
+    });
+
+    it('has no state for late or waiting, which are worked out when read', () => {
+        expect(Object.values(FinanceCrmJobState)).not.toContain('late');
+        expect(Object.values(FinanceCrmJobState)).not.toContain('waiting');
+    });
+
+    it('sends every refusal as a kebab-case key', () => {
+        for (const reason of Object.values(FinanceCrmRefusal)) {
+            expect(reason).toMatch(/^[a-z]+(-[a-z]+)*$/);
+        }
+    });
+
+    it('takes a company or a personal code and nothing else', () => {
+        expect(FINANCE_CRM_TAX_NUMBER_PATTERN.test('404000001')).toBe(true);
+        expect(FINANCE_CRM_TAX_NUMBER_PATTERN.test('01000000001')).toBe(true);
+        expect(FINANCE_CRM_TAX_NUMBER_PATTERN.test('4040000010')).toBe(false);
+        expect(FINANCE_CRM_TAX_NUMBER_PATTERN.test('40400000a')).toBe(false);
+    });
+
+    it('keeps filing apart from working on a job, and the shared deadlines for Iveri alone', () => {
+        expect(UserPermission.FINANCE_CRM_JOB_FILE).not.toBe(UserPermission.FINANCE_CRM_JOB_MANAGE);
+        expect(isPlatformPermission(UserPermission.FINANCE_CRM_DEADLINE_MANAGE_ANY)).toBe(true);
+        expect(ALL_USER_PERMISSIONS).not.toContain(UserPermission.FINANCE_CRM_DEADLINE_MANAGE_ANY);
+    });
+});
