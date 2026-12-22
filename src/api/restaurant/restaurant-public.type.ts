@@ -43,6 +43,8 @@ export interface PublicRestaurantBranch {
     takeawayEnabled: boolean;
     deliveryEnabled: boolean;
     reservationsEnabled: boolean;
+    /** Whether a diner can choose dishes ahead for a booking here. */
+    reservationDishesEnabled: boolean;
     takeawayPrepMinutes: number;
     deliveryPrepMinutes: number;
     deliveryRadiusMeters: number;

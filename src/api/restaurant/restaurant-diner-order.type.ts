@@ -6,6 +6,7 @@ import type { DeliveryUndeliveredReason } from '../delivery/delivery-undelivered
 import type { RestaurantChannel } from './restaurant-channel.enum.js';
 import type { RestaurantDeliveryState } from './restaurant-delivery-state.enum.js';
 import type { RestaurantOrderPaymentStatus } from './restaurant-order-payment-status.enum.js';
+import type { RestaurantDinerOrderProblem } from './restaurant-order-problem.type.js';
 import type { RestaurantOrderStatus } from './restaurant-order-status.enum.js';
 import type { RestaurantOrderLineRequest } from './restaurant-order.type.js';
 import type { RestaurantPayWith } from './restaurant-pay-with.enum.js';
@@ -79,6 +80,7 @@ export interface RestaurantDinerOrderLineOption {
 }
 
 export interface RestaurantDinerOrderLine {
+    id: UUID;
     itemId: UUID;
     name: LocalizedText;
     quantity: number;
@@ -123,6 +125,12 @@ export interface RestaurantDinerOrder {
     canPay: boolean;
     /** Whether the person who placed it can still say how it was. */
     canReview: boolean;
+    /** Whether they can say now that something was wrong with it. */
+    canReportProblem: boolean;
+    /** Until when they can, once it is completed; null before that and for an order nobody can report on. */
+    problemReportUntil: IsoDateTime | null;
+    /** What they said was wrong, with the restaurant's answer once there is one. */
+    problem: RestaurantDinerOrderProblem | null;
     /**
      * The Baasi conversation with the restaurant about this order, for the diner who placed it while signed in, once it
      * is open. Null on a guest's order, on a link followed without the account, and before it opens. It stays set after

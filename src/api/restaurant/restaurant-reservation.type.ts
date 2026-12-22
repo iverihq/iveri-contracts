@@ -45,6 +45,11 @@ export interface RestaurantReservation {
     cancelReason: string | null;
     /** Null for a booking staff took for somebody with no account here, whose earlier visits cannot be told apart. */
     guestHistory: RestaurantReservationGuestHistory | null;
+    /** Portions chosen ahead for it, 0 when none; `GET /reservations/:id/dishes` says which. */
+    dishCount: number;
+    /** When those dishes were sent to the kitchen, and the order they became. Both null until then. */
+    dishesSentAt: IsoDateTime | null;
+    dishesOrderId: UUID | null;
     createdAt: IsoDateTime;
     version: number;
 }
@@ -124,6 +129,12 @@ export interface MyRestaurantReservation {
     canCancel: boolean;
     /** Whether the diner can still move it to another time or party size online. */
     canMove: boolean;
+    /** Portions chosen ahead for it, 0 when none; `GET /me/reservations/:id/dishes` says which. */
+    dishCount: number;
+    /** Whether the diner can choose, change or clear dishes for it now. */
+    canChooseDishes: boolean;
+    /** When the restaurant sent those dishes to the kitchen, or null. */
+    dishesSentAt: IsoDateTime | null;
 }
 
 /**

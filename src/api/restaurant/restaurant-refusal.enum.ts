@@ -42,6 +42,10 @@ export enum RestaurantRefusal {
     REVIEW_TOO_EARLY = 'review-too-early',
     /** The order has already been reviewed. */
     ALREADY_REVIEWED = 'already-reviewed',
+    /** The order has not reached the diner yet, did so too long ago, or was not placed online. */
+    PROBLEM_REPORT_CLOSED = 'problem-report-closed',
+    /** Somebody has already said what was wrong with the order. */
+    PROBLEM_ALREADY_REPORTED = 'problem-already-reported',
     /** The branch does not take bookings. */
     BOOKINGS_OFF = 'bookings-off',
     /** A party that size is arranged by phone. */
@@ -71,6 +75,17 @@ export enum RestaurantRefusal {
     WAITLIST_NO_EMAIL = 'waitlist-no-email',
     /** Too early or too late to say online that they are running late, or the booking has been seated or has ended. */
     LATE_NOTICE_CLOSED = 'late-notice-closed',
+    /** The branch does not let diners choose dishes ahead for a booking. */
+    DISHES_AHEAD_OFF = 'dishes-ahead-off',
+    /**
+     * Too close to the booking to choose or change its dishes, or it has been seated or has ended;
+     * `details.changeUntil` is when choosing closed.
+     */
+    DISHES_AHEAD_CLOSED = 'dishes-ahead-closed',
+    /** The dishes chosen ahead are already in the kitchen. */
+    DISHES_ALREADY_SENT = 'dishes-already-sent',
+    /** The dishes chosen ahead are sent once the party is at its table. */
+    BOOKING_NOT_SEATED = 'booking-not-seated',
     /**
      * The branch has paused takeaway and delivery orders for a while because it is busy; `pausedUntil` says until when.
      * An order for a time after that is still taken.
