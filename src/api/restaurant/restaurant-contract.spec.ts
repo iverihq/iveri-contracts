@@ -9,6 +9,7 @@ import {
     RESTAURANT_LATE_NOTICE_HOURS_BEFORE,
     RESTAURANT_LATE_NOTICE_MINUTES_AFTER,
     RESTAURANT_PROBLEM_REPORT_HOURS,
+    RESTAURANT_VISIT_REVIEW_DAYS,
     RestaurantAllergen,
     RestaurantBillStatus,
     RestaurantChannel,
@@ -24,6 +25,7 @@ import {
     RestaurantRefusal,
     RestaurantReservationDishProblem,
     RestaurantResourceStatus,
+    RestaurantReviewKind,
     RestaurantServiceRequestKind,
     type PublicRestaurantBranchClosure,
     type RestaurantOrderChatStaff,
@@ -96,6 +98,7 @@ describe('restaurant contract', () => {
             'payment-page-failed',
             'review-too-early',
             'already-reviewed',
+            'review-closed',
             'problem-report-closed',
             'problem-already-reported',
             'arrival-closed',
@@ -106,6 +109,8 @@ describe('restaurant contract', () => {
             'large-party-not-needed',
             'large-party-request-ended',
             'booking-time-unavailable',
+            'area-not-offered',
+            'area-full',
             'table-taken',
             'no-table-fits',
             'booking-finished',
@@ -155,6 +160,11 @@ describe('restaurant contract', () => {
         expect(RESTAURANT_LARGE_PARTY_MAX_SIZE).toBe(100);
         expect(RESTAURANT_ARRIVAL_MINUTES_BEFORE).toBe(30);
         expect(RESTAURANT_EXPECTED_TIME_MAX_DELAY_HOURS).toBe(3);
+    });
+
+    it('keeps the review wire values', () => {
+        expect(Object.values(RestaurantReviewKind)).toEqual(['order', 'visit']);
+        expect(RESTAURANT_VISIT_REVIEW_DAYS).toBe(30);
     });
 
     it('keeps the dishes ahead and order problem wire values', () => {

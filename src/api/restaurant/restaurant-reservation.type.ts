@@ -3,6 +3,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { RestaurantOccasion } from './restaurant-occasion.enum.js';
+import type { PublicRestaurantReservationArea, RestaurantReservationArea } from './restaurant-reservation-area.type.js';
 import type { RestaurantReservationSource } from './restaurant-reservation-source.enum.js';
 import type { RestaurantReservationStatus } from './restaurant-reservation-status.enum.js';
 
@@ -39,6 +40,8 @@ export interface RestaurantReservation {
     /** When they said it. Null whenever `lateByMinutes` is. */
     lateReportedAt: IsoDateTime | null;
     tables: RestaurantReservationTable[];
+    /** Where the diner chose to sit. Null when they chose nowhere in particular, and for a booking staff took. */
+    area: RestaurantReservationArea | null;
     seatedAt: IsoDateTime | null;
     completedAt: IsoDateTime | null;
     cancelledAt: IsoDateTime | null;
@@ -98,6 +101,11 @@ export interface PublicRestaurantReservationSlots {
      * `maxPartySize`, at a branch that takes such questions. Empty otherwise. None of them says a table is free.
      */
     largePartyTimes: IsoDateTime[];
+    /**
+     * The parts of the room a party that size may choose here, in the floor plan's order. `slots` is anywhere, these are
+     * each their own. Empty where the restaurant offers no choice, and for a party too large to book online.
+     */
+    areas: PublicRestaurantReservationArea[];
 }
 
 export interface BookMyRestaurantReservationRequest {
@@ -112,6 +120,8 @@ export interface BookMyRestaurantReservationRequest {
      */
     customerName?: string;
     customerPhone?: string;
+    /** One of the areas the free times named. Null or left out: anywhere. */
+    areaId?: UUID | null;
 }
 
 export interface MyRestaurantReservation {
@@ -140,16 +150,22 @@ export interface MyRestaurantReservation {
     canChooseDishes: boolean;
     /** When the restaurant sent those dishes to the kitchen, or null. */
     dishesSentAt: IsoDateTime | null;
+    /** Where the diner chose to sit, or null for anywhere. */
+    area: RestaurantReservationArea | null;
+    /** Whether the diner can review the visit now (`POST /me/reservations/:id/review`). */
+    canReview: boolean;
 }
 
 /**
  * A diner moving their own booking. It stays the same booking, so the restaurant keeps its note and history, and the
- * new time must be one the booking's own slots offered. Left out, the party size, the note and the occasion stay as they
- * were.
+ * new time must be one the booking's own slots offered. Left out, the party size, the note, the occasion and the area
+ * stay as they were.
  */
 export interface MoveMyRestaurantReservationRequest {
     startsAt: IsoDateTime;
     partySize?: number;
     note?: string | null;
     occasion?: RestaurantOccasion | null;
+    /** Null: anywhere. */
+    areaId?: UUID | null;
 }
