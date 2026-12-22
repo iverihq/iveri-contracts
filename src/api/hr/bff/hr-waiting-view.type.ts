@@ -1,5 +1,6 @@
 import type { Nullable } from '../../../type/nil.type.js';
 import type { HrAttendanceCorrectionsPage } from '../hr-attendance.type.js';
+import type { HrMyDocumentRequest } from '../hr-document-request.type.js';
 import type { HrMyPolicy } from '../hr-document.type.js';
 import type { HrEquipmentAssignment } from '../hr-equipment.type.js';
 import type { HrExpenseClaimsPage } from '../hr-expense.type.js';
@@ -28,6 +29,8 @@ export interface HrWaitingView {
     surveys: HrMySurvey[];
     learning: HrCourseAssignment[];
     equipment: HrEquipmentAssignment[];
+    /** Papers HR asked the reader for (`/me/document-requests`): the card counts those still with the reader. */
+    documentRequests: HrMyDocumentRequest[];
     /** Shift corrections waiting on the reader (`/me/team-attendance/corrections`). */
     teamCorrections: Nullable<HrAttendanceCorrectionsPage>;
     /** Submitted claims of the people whose time off the reader decides (`/me/team/expenses?status=submitted`). */

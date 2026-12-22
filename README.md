@@ -578,4 +578,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   a company's standing, which numbers can be reached, a send's answer per person, the log of exports, and new refusals.
 - The next minor after `0.246.0` adds two features to `@iveri/contracts/hr`: papers HR asks somebody for (`HrDocumentRequest`,
   `HrMyDocumentRequest`, `HrDocumentRequestStatus`) and something wrong at the workplace (`HrWorkplaceProblem`,
-  `HrMyWorkplaceProblems`, `HrWorkplaceProblemKind`, `HrWorkplaceProblemStatus`), with their refusals.
+  `HrMyWorkplaceProblems`, `HrWorkplaceProblemKind`, `HrWorkplaceProblemStatus`), with their refusals, and
+  `HrWaitingView.documentRequests`, which a BFF building that view must fill.
