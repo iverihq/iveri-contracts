@@ -7,6 +7,7 @@ import type { GymEquipment } from './gym-equipment.enum.js';
 import type { GymExerciseCategory } from './gym-exercise-category.enum.js';
 import type { GymExerciseMeasure } from './gym-exercise-measure.enum.js';
 import type { GymMuscleGroup } from './gym-muscle-group.enum.js';
+import type { GymRoutinePublication } from './gym-ready-workout.type.js';
 import type { GymRecordKind } from './gym-record-kind.enum.js';
 import type { GymResourceStatus } from './gym-resource-status.enum.js';
 
@@ -54,6 +55,8 @@ export interface GymRoutine {
     note: Nullable<string>;
     /** Who wrote it, when a trainer did. */
     assignedByName: Nullable<string>;
+    /** What members read about it while it is published. Null for one that is not, and for every member's own. */
+    publication: Nullable<GymRoutinePublication>;
     items: GymRoutineItem[];
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
