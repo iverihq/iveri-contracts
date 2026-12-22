@@ -286,6 +286,10 @@ daily totals (`DeliveryDailyReport`).
 - **`DeliveryRefusal` is the refusals a sender or courier can act on**, sent as `details.reason` (`quote-expired`,
   `not-cancellable`, `job-moved-on`, `not-assigned-courier`, and for a proof photo `photo-too-large` with
   `maxMegabytes`, `photo-format`, `photo-unreadable`, `photo-limit` with `limit`, `photo-retry`).
+- **A sender's opinion of a courier is the sender's alone** (`DeliveryCourierMark`): the company's courier report counts them
+  and answers null for one or two.
+- **`DeliveryDetailsCorrection` says what the sender corrected and when**, beside the words themselves, because the courier may
+  have read the old ones.
 - **Proof is a yes or no and the recipient's name.** The photograph is private evidence and is never in these shapes.
 - **`expired` folds quote-expired into no courier found, and `failed` stays apart**, because a refused request is a
   fault on Iveri's side rather than the company's.

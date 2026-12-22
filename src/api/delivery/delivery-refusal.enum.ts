@@ -61,4 +61,6 @@ export enum DeliveryRefusal {
     PARCEL_CARE_REFUSED = 'parcel-care-refused',
     /** Couriers are already shown as many notices as there is room for; `details.limit` says how many. */
     NOTICES_FULL = 'notices-full',
+    /** The sender already marked as many couriers this way as one person may; `details.limit` says how many. */
+    COURIER_MARKS_FULL = 'courier-marks-full',
 }

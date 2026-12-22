@@ -12,6 +12,15 @@ not take. `DealerRefusal` gains `cost-is-trade-in` and `trade-in-in-use`. Everyt
 **Who is affected.** `dealer-crm-api` must answer the new fields. A client that builds one of these answers in a test adds them; one
 that words every payment method or refusal in a table adds the words, and one that lists the methods to choose from leaves `trade-in` out.
 
+## The next minor after 0.249.0 — preferred couriers and corrected details, in delivery
+
+**What changed.** In `@iveri/contracts/delivery`, required fields join answers: `DeliveryBoardJob.detailsCorrectedAt`;
+`DeliveryCourierPeriodTotals.preferredBySenders` and `.avoidedBySenders`; `DeliveryAppJob.detailsCorrection`. `DeliveryRefusal` gains
+`courier-marks-full`. Everything else is an addition.
+
+**Who is affected.** `delivery-api` must answer the new fields. A client that builds one of these answers in a test adds them, and one
+that words every refusal in a table adds a word.
+
 ## The next minor after 0.246.0 — choosing where to sit, and a review after a visit, in the restaurant
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantReview.orderId` may be null, and required fields join answers:
