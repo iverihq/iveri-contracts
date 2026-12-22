@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.231.0 — a clinic invites clients back, and says how to prepare
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicTreatment` gains the required `returnAfterDays`,
+`MyClinicAppointment` the required `preparation` and `ClinicClient` the required `returnRemindersEnabled`. The shapes of
+an invitation to come back and the refusal `visit-not-completed` are additions.
+
+**Who is affected.** A fixture that builds one of the three needs `returnAfterDays: null`, `preparation: null` or
+`returnRemindersEnabled: true`. A client that words every `ClinicRefusal` needs one for `visit-not-completed`.
+
 ## The next minor after 0.230.0 — a delivery booked for later, and how to hand it over
 
 **What changed.** In `@iveri/contracts/delivery`, `DeliveryJobStatus` gains `scheduled`, `DeliveryBoard` the required
