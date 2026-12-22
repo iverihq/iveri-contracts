@@ -13,6 +13,7 @@ import {
     ClinicLeadStatus,
     ClinicMoveReason,
     ClinicMoveRequestStatus,
+    ClinicNoticeStatus,
     ClinicPaymentMethod,
     ClinicRecordAccessAction,
     ClinicRecordMethod,
@@ -34,11 +35,17 @@ import {
     CLINIC_CONFIRM_HOURS_BEFORE,
     CLINIC_DELAY_MINUTES_CHOICES,
     CLINIC_DELAY_SHOWN_HOURS_AHEAD,
+    CLINIC_EARLIER_TIME_MIN_HOURS_AHEAD,
+    CLINIC_EARLIER_TIME_SEARCH_DAYS,
+    CLINIC_EARLIER_WISH_MIN_HOURS_BEFORE,
     CLINIC_LATE_MINUTES_CHOICES,
     CLINIC_LATE_NOTICE_HOURS_BEFORE,
     CLINIC_LATE_NOTICE_MINUTES_AFTER,
     CLINIC_MOVE_ACCEPTED_SHOWN_DAYS,
     CLINIC_MOVE_MAX_OPTIONS,
+    CLINIC_NOTICE_MAX_DAYS,
+    CLINIC_NOTICE_MAX_OPEN,
+    CLINIC_NOTICE_TEXT_MAX_LENGTH,
     CLINIC_RETURN_MAX_DAYS,
     CLINIC_RETURN_SHOWN_DAYS,
     CLINIC_RETURN_UPCOMING_DAYS,
@@ -131,6 +138,8 @@ describe('clinic contract', () => {
             'callback-time-gone',
             'callback-waiting',
             'callback-answered',
+            'notices-full',
+            'earlier-wish-closed',
         ]);
     });
 
@@ -168,6 +177,7 @@ describe('clinic contract', () => {
             'specialist-away',
             'equipment-unavailable',
             'branch-closed',
+            'earlier-time',
             'other',
         ]);
         expect(Object.values(ClinicMoveRequestStatus)).toEqual([
@@ -211,6 +221,21 @@ describe('clinic contract', () => {
         expect(CLINIC_CALLBACK_MIN_MINUTES_LEFT).toBe(30);
         expect(CLINIC_CALLBACK_ANSWERED_SHOWN_DAYS).toBe(14);
         expect(CLINIC_CALLBACK_MAX_UNANSWERED_CALLS).toBe(10);
+    });
+
+    it('keeps the wire values and limits of a notice', () => {
+        expect(Object.values(ClinicNoticeStatus)).toEqual(['planned', 'shown', 'ended']);
+        expect(CLINIC_NOTICE_TEXT_MAX_LENGTH).toBe(300);
+        expect(CLINIC_NOTICE_MAX_DAYS).toBe(90);
+        expect(CLINIC_NOTICE_MAX_OPEN).toBe(20);
+        expect(ClinicRefusal.NOTICES_FULL).toBe('notices-full');
+    });
+
+    it('keeps the limits of asking for an earlier time', () => {
+        expect(CLINIC_EARLIER_WISH_MIN_HOURS_BEFORE).toBe(24);
+        expect(CLINIC_EARLIER_TIME_MIN_HOURS_AHEAD).toBe(3);
+        expect(CLINIC_EARLIER_TIME_SEARCH_DAYS).toBe(14);
+        expect(ClinicRefusal.EARLIER_WISH_CLOSED).toBe('earlier-wish-closed');
     });
 
     it('keeps the longest period a visit report covers', () => {

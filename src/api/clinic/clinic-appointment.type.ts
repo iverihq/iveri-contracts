@@ -6,6 +6,7 @@ import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.j
 import type { ClinicConfirmationSource } from './clinic-confirmation-source.enum.js';
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
+import type { ClinicEarlierWish } from './clinic-earlier-wish.type.js';
 import type { ClinicSpokenLanguage } from './clinic-spoken-language.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
 
@@ -76,6 +77,8 @@ export interface ClinicAppointment {
     unansweredCallAt: Nullable<IsoDateTime>;
     /** When the client said they are at the branch, or `null`. Checking them in is still reception's to do. */
     arrivedAt: Nullable<IsoDateTime>;
+    /** That the client would come sooner if a time came free, or `null`. */
+    earlierWish: Nullable<ClinicEarlierWish>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;

@@ -9,6 +9,8 @@ export enum ClinicMoveReason {
     EQUIPMENT_UNAVAILABLE = 'equipment-unavailable',
     /** The branch is closed that day. */
     BRANCH_CLOSED = 'branch-closed',
+    /** The client asked to come sooner and a time came free. Every time offered with it is before the visit. */
+    EARLIER_TIME = 'earlier-time',
     /** Anything else, said as a change in the clinic's schedule. */
     OTHER = 'other',
 }
