@@ -579,3 +579,8 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.246.0` adds two features to `@iveri/contracts/hr`: papers HR asks somebody for (`HrDocumentRequest`,
   `HrMyDocumentRequest`, `HrDocumentRequestStatus`) and something wrong at the workplace (`HrWorkplaceProblem`,
   `HrMyWorkplaceProblems`, `HrWorkplaceProblemKind`, `HrWorkplaceProblemStatus`), with their refusals.
+- The next minor after `0.246.0` adds, to `@iveri/contracts/unibox`, a reply sent at a chosen time (`ScheduledReply`,
+  `CreateScheduledReplyBody`, `Conversation.scheduledReplies`) and who else is in a thread (`PresenceState`,
+  `RealtimePresenceRequest`, `ConversationPresenceMessage`); and to `@iveri/contracts/conduit`, a destination that pauses itself
+  while its receiver is down (`DestinationAutoPause`, `AutomaticPause`) and an alarm for a silent endpoint
+  (`Endpoint.quietSince`, `EndpointLongestGap`).
