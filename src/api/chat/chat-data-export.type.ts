@@ -14,7 +14,10 @@ import type { ChatProfile } from './chat-person.type.js';
 /** Somebody in my contacts, as my export names them. */
 export interface ChatDataExportContact {
     userId: UUID;
+    /** What they call themselves. */
     displayName: Nullable<string>;
+    /** The name I gave them for myself, when I did. */
+    ownName?: Nullable<string>;
     handle: Nullable<string>;
     addedAt: IsoDateTime;
 }
