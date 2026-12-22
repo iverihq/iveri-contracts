@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.226.0 — a post may share another post, and the Yard says where the reader left off
+
+**What changed.** In `@iveri/contracts/social`, `SocialPost` gains the required `isShare`, `sharedPost` and
+`viewerCanShare`, `SocialPreferences` gains `allowShares`, and `SocialCaseEvidence` gains `sharedPost`. The Yard answers a
+`SocialYardPage`, a cursor page with `seenUntil`, also inside `SocialWebYardView.posts` and `SocialAppYardView.feed`.
+`SocialActivityKind.POST_SHARED`, the three share refusals and `SocialYardNewPosts` are additions.
+
+**Who is affected.** A fixture that builds a whole post, preferences, case evidence or Yard page needs the new fields
+(`false`, null and `true`). A client that switches over every activity kind needs the new one.
+
 ## The next minor after 0.226.0 — a Conduit destination can be paused, and tested before anything is sent to it
 
 **What changed.** In `@iveri/contracts/conduit`, `Destination` gains the required `pause`, `Delivery` the required

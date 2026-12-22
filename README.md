@@ -343,6 +343,9 @@ Conduit's outbox.
 - Version `0.138.0` adds `profile:directory:read` and `profile:directory:read-any` with `ProfileDirectoryPage` under
   `@iveri/contracts/identity` (the names of a company's members who hold a permission), and `UniboxAgent` /
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
+- The next minor after `0.226.0` adds to `@iveri/contracts/social` sharing a post (`CreateSocialPostRequest.sharedPostId`,
+  `SocialPost.isShare`, `sharedPost`, `viewerCanShare`, `SocialPreferences.allowShares`, `SocialActivityKind.POST_SHARED`)
+  and where the reader left off in the Yard (`SocialYardPage`, `SocialYardNewPosts`).
 - The next minor after `0.225.0` adds the dealer CRM: the product `dealer-crm` (`IveriProduct.DEALER_CRM`), the
   `dealer-crm:*` permissions, and cars, costs, clients, import requests, deals, payments, profit, the Today list, the
   spreadsheet import and the client's follow link under `@iveri/contracts/dealer-crm`, with a ready role per job

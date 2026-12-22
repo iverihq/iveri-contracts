@@ -90,6 +90,11 @@ export interface SocialPreferences {
     /** Who may comment on this member's posts. */
     commentAudience: SocialCommentAudience;
     /**
+     * Whether others may share this member's posts in posts of their own. Turning it off also takes the posts out
+     * of the shares already made. A private profile's posts are never shared, whatever this says.
+     */
+    allowShares: boolean;
+    /**
      * Words or phrases that hold back somebody else's comment on this member's posts, matched without
      * regard to case anywhere in the comment, so a stem also catches its endings.
      */

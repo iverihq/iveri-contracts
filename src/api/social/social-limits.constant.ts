@@ -44,6 +44,10 @@ export const SOCIAL_LIMITS = {
     POST_SEARCH_MAX: 60,
     /** People, or tags, suggested at once while somebody writes `@` or `#`. */
     COMPOSE_SUGGESTIONS_MAX: 6,
+    /** How many posts that arrived since the Yard was read are counted; past it a client says "20+". */
+    YARD_NEW_POSTS_MAX: 20,
+    /** The Yard left alone this long means the next reading of it is a new visit. */
+    YARD_VISIT_GAP_MINUTES: 30,
     MINIMUM_AGE: 16,
 } as const;
 

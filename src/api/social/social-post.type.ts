@@ -17,6 +17,15 @@ export interface SocialPost {
     video: Nullable<SocialVideo>;
     /** A post with a poll carries no photograph or video. */
     poll: Nullable<SocialPoll>;
+    /** The author wrote these words about somebody's post (or an older one of their own), which it carries. */
+    isShare: boolean;
+    /**
+     * The post it carries, as this reader may see it now. Null on a share when it is gone, is not theirs to see
+     * or is no longer allowed to be shared, without saying which.
+     */
+    sharedPost: Nullable<SocialSharedPost>;
+    /** Whether this reader may share it. On a share, what they would share is the post it carries. */
+    viewerCanShare: boolean;
     commentsDisabled: boolean;
     /** Who may comment here: the post's own choice, or else the author's for all their posts. */
     commentAudience: SocialCommentAudience;
@@ -49,6 +58,19 @@ export interface SocialPost {
     editedAt: Nullable<IsoDateTime>;
 }
 
+/** A post inside the post that shares it: enough to read, with the rest one press away. */
+export interface SocialSharedPost {
+    id: UUID;
+    author: SocialMemberCard;
+    caption: Nullable<string>;
+    images: SocialImage[];
+    video: Nullable<SocialVideo>;
+    /** Its poll's question. Answering is done on the post itself. */
+    pollQuestion: Nullable<string>;
+    createdAt: IsoDateTime;
+    editedAt: Nullable<IsoDateTime>;
+}
+
 /** A photograph or a video upload. A post names up to ten photographs or exactly one video. */
 export interface CreateSocialPostMedia {
     id: UUID;
@@ -60,6 +82,11 @@ export interface CreateSocialPostRequest {
     media?: CreateSocialPostMedia[];
     /** Words may go with a poll; photographs and a video may not. */
     poll?: Nullable<CreateSocialPollRequest>;
+    /**
+     * The post to share. It needs words of one's own and takes no photograph, video or poll. Naming a post that is
+     * itself a share shares the post that one carries. Never changes once posted.
+     */
+    sharedPostId?: Nullable<UUID>;
     commentsDisabled?: boolean;
     /** Who may comment on this post; leave it out to follow your setting for all your posts. */
     commentAudience?: SocialCommentAudience;
