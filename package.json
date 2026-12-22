@@ -104,6 +104,10 @@
       "types": "./dist/api/finance-crm/index.d.ts",
       "default": "./dist/api/finance-crm/index.js"
     },
+    "./dealer-crm": {
+      "types": "./dist/api/dealer-crm/index.d.ts",
+      "default": "./dist/api/dealer-crm/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,

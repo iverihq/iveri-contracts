@@ -343,6 +343,10 @@ Conduit's outbox.
 - Version `0.138.0` adds `profile:directory:read` and `profile:directory:read-any` with `ProfileDirectoryPage` under
   `@iveri/contracts/identity` (the names of a company's members who hold a permission), and `UniboxAgent` /
   `UniboxAgents` under `@iveri/contracts/unibox`, so the inbox picks agents by name.
+- The next minor after `0.225.0` adds the dealer CRM: the product `dealer-crm` (`IveriProduct.DEALER_CRM`), the
+  `dealer-crm:*` permissions, and cars, costs, clients, import requests, deals, payments, profit, the Today list, the
+  spreadsheet import and the client's follow link under `@iveri/contracts/dealer-crm`, with a ready role per job
+  (`DEALER_ROLE_PERMISSIONS`). Additions only.
 - The next minor after `0.222.0` adds a gym's notices (`GymNotice`, `PublicGymNotice`, `GymNoticePhase`) and reports of
   broken equipment (`GymFault`, `GymFaultsPage`, `GymMyFaultReport`, `PublicGymOutOfOrder`, `GymFaultStatus` and the
   `GymRefusal` member `too-many-fault-reports`) under `@iveri/contracts/gym`. Additions only.
