@@ -5,6 +5,8 @@
 export enum DeliveryJobStatus {
     /** Priced and waiting for the sender to accept it. */
     QUOTED = 'quoted',
+    /** Accepted for a chosen collection time; the search for a courier starts shortly before it. */
+    SCHEDULED = 'scheduled',
     /** Confirmed, and looking for a courier. */
     DISPATCHING = 'dispatching',
     /** A courier accepted and is on the way to the pickup. */

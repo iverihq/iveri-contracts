@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    DeliveryHandoverWish,
     DeliveryJobIssueKind,
     DeliveryJobIssueStatus,
     DeliveryJobStatus,
@@ -12,6 +13,7 @@ describe('delivery contract', () => {
     it('keeps the job status wire values', () => {
         expect(Object.values(DeliveryJobStatus)).toEqual([
             'quoted',
+            'scheduled',
             'dispatching',
             'courier-assigned',
             'picked-up',
@@ -59,9 +61,19 @@ describe('delivery contract', () => {
             'photo-retry',
             'photo-too-large',
             'photo-unreadable',
+            'pickup-time',
             'place-name-taken',
             'places-full',
             'quote-expired',
+            'wish-incomplete',
+        ]);
+    });
+
+    it('keeps the ways a sender may ask for a parcel to be handed over', () => {
+        expect(Object.values(DeliveryHandoverWish)).toEqual([
+            'call-first',
+            'leave-with-neighbour',
+            'named-person-only',
         ]);
     });
 });

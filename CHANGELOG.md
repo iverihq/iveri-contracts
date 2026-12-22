@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.230.0 — a taxi ride carries the passenger's wishes, and a passenger marks drivers
+## The next minor after 0.231.0 — a taxi ride carries the passenger's wishes, and a passenger marks drivers
 
 **What changed.** In `@iveri/contracts/taxi`, `TaxiAppRide` and `TaxiBoardRide` gain the required `wishes`,
 `TaxiAppDriverOffer` and `TaxiWebDriverOffer` the required part `wishes`, and `TaxiDriverPeriodTotals` the required
@@ -12,6 +12,25 @@ additions, as are the optional `excludedWorkerIds` and `preferredWorkerIds` of `
 
 **Who is affected.** A fixture that builds one of these shapes whole needs the new fields (an empty list, a view part and
 null or `0`). A client that maps every `TaxiRefusal` needs the new one.
+
+## The next minor after 0.231.0 — a clinic invites clients back, and says how to prepare
+
+**What changed.** In `@iveri/contracts/clinic`, `ClinicTreatment` gains the required `returnAfterDays`,
+`MyClinicAppointment` the required `preparation` and `ClinicClient` the required `returnRemindersEnabled`. The shapes of
+an invitation to come back and the refusal `visit-not-completed` are additions.
+
+**Who is affected.** A fixture that builds one of the three needs `returnAfterDays: null`, `preparation: null` or
+`returnRemindersEnabled: true`. A client that words every `ClinicRefusal` needs one for `visit-not-completed`.
+
+## The next minor after 0.230.0 — a delivery booked for later, and how to hand it over
+
+**What changed.** In `@iveri/contracts/delivery`, `DeliveryJobStatus` gains `scheduled`, `DeliveryBoard` the required
+`scheduled` list, `DeliveryBoardJob` and `DeliveryAppJob` the required `pickupAt`, `handoverWish` and
+`handoverWishFollowed`, and `DeliveryTrackingView` the required `pickupAt`. `DeliveryHandoverWish` and the refusals
+`pickup-time` and `wish-incomplete` are additions.
+
+**Who is affected.** A client that maps every `DeliveryJobStatus` needs a label for `scheduled`. A fixture that builds one
+of these shapes whole needs the new fields (null, or an empty list). A shop's or restaurant's job is never `scheduled`.
 
 ## The next minor after 0.228.0 — a Unibox thread opens at a message
 
