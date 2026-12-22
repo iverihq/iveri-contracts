@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    DeliveryClosedReason,
+    DeliveryCodeState,
     DeliveryHandoverWish,
     DeliveryJobIssueKind,
     DeliveryJobIssueStatus,
@@ -33,6 +35,7 @@ describe('delivery contract', () => {
             'recipient-absent',
             'address-not-found',
             'refused',
+            'no-code',
             'other',
         ]);
     });
@@ -51,6 +54,11 @@ describe('delivery contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(DeliveryRefusal).sort()).toEqual([
+            'code-locked',
+            'code-required',
+            'code-with-neighbour',
+            'code-wrong',
+            'company-closed',
             'issue-already-reported',
             'issue-window',
             'job-moved-on',
@@ -61,6 +69,7 @@ describe('delivery contract', () => {
             'photo-retry',
             'photo-too-large',
             'photo-unreadable',
+            'pickup-outside-hours',
             'pickup-time',
             'place-name-taken',
             'places-full',
@@ -75,5 +84,10 @@ describe('delivery contract', () => {
             'leave-with-neighbour',
             'named-person-only',
         ]);
+    });
+
+    it('keeps where a hand-over code stands, and why a company is closed', () => {
+        expect(Object.values(DeliveryCodeState)).toEqual(['not-asked', 'waiting', 'locked', 'confirmed', 'waived']);
+        expect(Object.values(DeliveryClosedReason)).toEqual(['hours', 'day-off', 'paused']);
     });
 });
