@@ -19,6 +19,9 @@ export interface FinanceCrmContact {
     /** Whether requests and their reminders are emailed to them. */
     isAskedForPapers: boolean;
 
+    /** Whether they read on the client's page what the company owes the firm, and are emailed when a payment is late. */
+    seesFees: boolean;
+
     /** Whether somebody with this address, confirmed, has opened the client's page. */
     hasAccount: boolean;
 
@@ -44,4 +47,7 @@ export interface SaveFinanceCrmContactBody {
     phone?: Nullable<string>;
     localeCode: string;
     isAskedForPapers: boolean;
+
+    /** Left out leaves it alone, and off for a new person. Changing it is only for whoever may manage fees. */
+    seesFees?: boolean;
 }

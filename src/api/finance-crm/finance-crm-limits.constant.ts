@@ -59,6 +59,25 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     firmClosureDays: 90,
     openExports: 3,
     exportDays: 7,
+    /** The largest sum one fee, charge or payment may be, in tetri. */
+    feeAmountMinor: 1_000_000_000,
+    /** The latest day of the month a fee may be due. */
+    feeDueDayMax: 28,
+    /** How far back an agreed fee may begin, and those months are charged at once. */
+    feeMonthsBack: 12,
+    feeMonthsAhead: 12,
+    feeTitleLength: 160,
+    feeNoteLength: 300,
+    feeLinesShown: 200,
+    /** How often a late payment may be reminded of by itself, and on which days from the day it was due. */
+    feeReminders: 4,
+    feeReminderDaysMin: 1,
+    feeReminderDaysMax: 60,
+    /** One line of time on a job: at most a day. */
+    timeMinutesMax: 1_440,
+    timeNoteLength: 300,
+    /** What an hour costs a firm, at most, in tetri. */
+    hourCostMinor: 1_000_000,
 });
 
 /** A Georgian identification code: nine digits for a company, eleven for a person. */

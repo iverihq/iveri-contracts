@@ -48,4 +48,14 @@ export enum FinanceCrmAccessAction {
     EXPORT_DOWNLOADED = 'export-downloaded',
     CLOSURE_REQUESTED = 'closure-requested',
     CLOSURE_CANCELLED = 'closure-cancelled',
+    /** The lines about fees never carry a sum. */
+    FEE_AGREED = 'fee-agreed',
+    FEE_ENDED = 'fee-ended',
+    FEE_CHARGED = 'fee-charged',
+    FEE_CHARGE_CHANGED = 'fee-charge-changed',
+    FEE_CHARGE_CANCELLED = 'fee-charge-cancelled',
+    FEE_PAID = 'fee-paid',
+    FEE_PAYMENT_CANCELLED = 'fee-payment-cancelled',
+    /** The client was emailed that a payment to the firm is late. */
+    FEE_REMINDER_SENT = 'fee-reminder-sent',
 }

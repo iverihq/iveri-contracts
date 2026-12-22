@@ -98,4 +98,22 @@ export enum FinanceCrmRefusal {
     EXPORT_EXPIRED = 'export-expired',
     /** A deadline cannot have been confirmed on a day that has not come. */
     CONFIRMED_IN_FUTURE = 'confirmed-in-future',
+    /** That month was charged already, so a fee cannot change or end before it. Carries `month`, the last one charged. */
+    FEE_MONTH_CHARGED = 'fee-month-charged',
+    /** A fee begins at most a year back or ahead. Carries `from` and `to`. */
+    FEE_MONTH_RANGE = 'fee-month-range',
+    /** No monthly fee is agreed, so there is none to end. */
+    NO_FEE_AGREED = 'no-fee-agreed',
+    /** The client left, so no new monthly fee is agreed. */
+    CLIENT_HAS_LEFT = 'client-has-left',
+    /** The line was cancelled and stays as it was. */
+    FEE_LINE_CANCELLED = 'fee-line-cancelled',
+    /** Money cannot have come in on a day that has not come. */
+    PAID_IN_FUTURE = 'paid-in-future',
+    /** Nothing is overdue, so there is nothing to remind of. */
+    NOTHING_OVERDUE = 'nothing-overdue',
+    /** The firm does not keep time; its owner can turn it on. */
+    TIME_NOT_TRACKED = 'time-not-tracked',
+    /** Time cannot have been worked on a day that has not come. */
+    WORKED_IN_FUTURE = 'worked-in-future',
 }

@@ -29,6 +29,21 @@ export interface FinanceCrmFirm {
      */
     keepYears: number;
 
+    /**
+     * When a client is emailed that a payment to the firm is late, in days after the day it was due: `[3, 14]`. Empty, as at
+     * first, never writes.
+     */
+    feeReminderDays: number[];
+
+    /** Whether staff may type time on jobs. */
+    tracksTime: boolean;
+
+    /**
+     * What an hour of work costs the firm on average, in tetri, as its owner typed it. Null when they typed none, **and for
+     * whoever may not read fees**.
+     */
+    hourCostMinor: Nullable<number>;
+
     /** Null unless the firm asked to leave. */
     closure: Nullable<FinanceCrmFirmClosure>;
 
@@ -47,4 +62,13 @@ export interface UpdateFinanceCrmFirmBody {
 
     /** Left out leaves it alone. */
     keepYears?: number;
+
+    /** Left out leaves them alone. */
+    feeReminderDays?: number[];
+
+    /** Left out leaves it alone. */
+    tracksTime?: boolean;
+
+    /** Left out leaves it alone; null takes it away. Only for whoever may manage fees. */
+    hourCostMinor?: Nullable<number>;
 }

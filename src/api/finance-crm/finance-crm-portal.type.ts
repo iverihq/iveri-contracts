@@ -14,6 +14,9 @@ export interface FinanceCrmPortalCompany {
 
     /** Items still missing over its open requests. */
     missingCount: number;
+
+    /** Whether the firm lets this person read what the company owes it. */
+    canSeeFees: boolean;
 }
 
 /**
