@@ -571,3 +571,6 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `@iveri/contracts/sms` (contacts, consent, imports, campaigns, packages, purchases, the public API, webhooks) with a
   ready role per job (`SMS_ROLE_PERMISSIONS`), and the `sms:*` and new `messaging:*` permissions.
   `messaging:credit:manage` is gone; see the CHANGELOG.
+- The next minor after `0.244.0` adds `MessagingFailure` (now the type of every `failureCode`), and moves looking for a
+  number or a name out of the address: `POST /messages/search` and `POST /contacts/search` take it in the body
+  (`SearchMessagingMessagesRequest`, `SearchSmsContactsRequest`). Nothing used the removed query fields yet.

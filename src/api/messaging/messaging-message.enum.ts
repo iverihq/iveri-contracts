@@ -18,11 +18,12 @@ export enum MessagingMessageStatus {
     DELIVERED = 'delivered',
     /** The operator accepted it and later said it did not arrive. The credit stays spent. */
     UNDELIVERED = 'undelivered',
-    /** The operator accepted it and never said what happened. The credit stays spent. */
+    /** Nobody said what happened in time, after `sent` or `unknown`. The credit is spent. */
     EXPIRED = 'expired',
     /** The operator refused it. The credit came back. */
     FAILED = 'failed',
-    /** The operator did not answer, so it may have been sent. Never repeated by itself; a report can still settle it. */
+    /** The operator did not answer, so it may have been sent. Never repeated by itself. The credit stays held until a report
+     * settles it, or until it becomes `expired`. */
     UNKNOWN = 'unknown',
     /** The person is on the company's stop list. Never sent and never charged. */
     SUPPRESSED = 'suppressed',

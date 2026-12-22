@@ -65,12 +65,16 @@ export interface SaveSmsContactGroupRequest {
 
 /** `GET /contacts`. */
 export interface SmsContactsQuery {
-    /** Part of a name, or a whole number. */
-    search?: string;
     groupId?: UUID;
     consent?: SmsConsentState;
     limit?: number;
     offset?: number;
+}
+
+/** `POST /contacts/search`, answered with the same page. In the body, because servers log addresses. */
+export interface SearchSmsContactsRequest extends SmsContactsQuery {
+    /** Part of a name, or a whole number. */
+    search: string;
 }
 
 export type SmsContactsPage = Paginated<SmsContact>;

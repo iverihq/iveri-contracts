@@ -2,6 +2,8 @@ import type { CursorPage } from '../../type/cursor-page.type.js';
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
+import type { MessagingFailure } from '../messaging/messaging-failure.enum.js';
+import type { MessagingMessageStatus } from '../messaging/messaging-message.enum.js';
 
 export enum SmsApiKeyMode {
     LIVE = 'live',
@@ -135,8 +137,8 @@ export interface SmsWebhookPayload<TType extends SmsWebhookEvent = SmsWebhookEve
 export interface SmsWebhookMessageData {
     messageId: UUID;
     reference: Nullable<string>;
-    status: string;
-    failureCode: Nullable<string>;
+    status: MessagingMessageStatus;
+    failureCode: Nullable<MessagingFailure>;
 }
 
 /** `contact.stopped`. The company knows this person's number already. */
