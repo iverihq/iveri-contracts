@@ -2,6 +2,8 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { DestinationTestOutcome } from './destination-test-outcome.enum.js';
+
 /**
  * A URL Conduit delivers to, in gateway mode.
  *
@@ -27,8 +29,14 @@ export interface Destination {
     /** Attempts before dead-lettering. Null falls back to the service default. */
     maxAttempts: Nullable<number>;
 
-    /** Stops *new* deliveries being enqueued. Does not cancel ones already queued. */
+    /** Stops *new* deliveries being enqueued. Does not cancel ones already queued. See {@link pause} to hold them. */
     isActive: boolean;
+
+    /**
+     * Set while deliveries to this destination are held: requests that arrive are still captured and queued, and
+     * nothing is sent until it is resumed. Null when deliveries go out.
+     */
+    pause: Nullable<DestinationPause>;
 
     /**
      * Whether every delivery carries {@link CONDUIT_SIGNATURE_HEADER}. The secret itself is returned once, by
@@ -44,6 +52,16 @@ export interface Destination {
 
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
+}
+
+/** Who is holding a destination's deliveries, since when and why. */
+export interface DestinationPause {
+    pausedAt: IsoDateTime;
+
+    /** Null when a service paused it. */
+    pausedByUserId: Nullable<UUID>;
+
+    reason: Nullable<string>;
 }
 
 /** `GET /api/v1/destinations`. Offset-paginated — a small, slow-moving collection. */
@@ -123,4 +141,85 @@ export interface CreateDestinationSigningSecretBody {
 export interface DestinationSigningSecret {
     signingSecret: string;
     destination: Destination;
+}
+
+/** The longest reason a pause may carry. */
+export const MAX_PAUSE_REASON_LENGTH = 300;
+
+/**
+ * `POST /api/v1/destinations/:id/pause`. Answers the {@link Destination}.
+ *
+ * Holds its deliveries: none is sent, none uses up an attempt and none is lost. Pausing a paused destination changes
+ * nothing, its reason included.
+ */
+export interface PauseDestinationBody {
+    reason?: Nullable<string>;
+}
+
+/** The fastest pace a resume may ask for. */
+export const MAX_RESUME_PER_MINUTE = 600;
+
+/**
+ * `POST /api/v1/destinations/:id/resume`.
+ *
+ * What was held goes out oldest first at the pace given, because a receiver that has just come back up is taken down
+ * again by its whole backlog arriving together. New requests are delivered as they arrive, beside it.
+ */
+export interface ResumeDestinationBody {
+    /** Held deliveries due per minute, from 1 to {@link MAX_RESUME_PER_MINUTE}. */
+    perMinute: number;
+}
+
+export interface ResumeDestinationResult {
+    destination: Destination;
+
+    /** Deliveries that were waiting and are now due, one after another. Zero when it was not paused. */
+    released: number;
+
+    /** When the last of them is due. Null when none was waiting. */
+    lastDueAt: Nullable<IsoDateTime>;
+}
+
+/** Sent as `true` on a test request and on nothing else, so a receiver can answer it without acting on it. */
+export const CONDUIT_TEST_HEADER = 'x-conduit-test';
+
+/** The most text a test request's body may hold, in UTF-8 bytes. */
+export const MAX_DESTINATION_TEST_BODY_BYTES = 65_536;
+
+/** `POST /api/v1/destinations/:id/test`. */
+export interface TestDestinationBody {
+    /** Defaults to a small JSON object saying it is a test. An empty string sends no body. */
+    body?: string;
+
+    /** Defaults to `application/json`. */
+    contentType?: string;
+}
+
+/**
+ * One request sent to a destination now, the way a delivery is: its method, its configured headers, its signature and
+ * its timeout. Nothing is stored, retried or counted. **A receiver that refuses or does not answer is still a 200
+ * here**: that is the answer asked for.
+ */
+export interface DestinationTestResult {
+    outcome: DestinationTestOutcome;
+    method: string;
+    url: string;
+
+    /** The body exactly as sent, so a signature can be recomputed over it. */
+    sentBody: string;
+
+    /** Names of every header sent, sorted. The values of configured ones are never returned. */
+    sentHeaderNames: string[];
+
+    /** The {@link CONDUIT_SIGNATURE_HEADER} value sent. Null when the destination is not signed. */
+    signature: Nullable<string>;
+
+    /** Null when no response arrived. See `errorMessage`. */
+    responseStatus: Nullable<number>;
+
+    /** The start of the response body. */
+    responseBodyPreview: Nullable<string>;
+
+    errorMessage: Nullable<string>;
+    durationMs: number;
 }

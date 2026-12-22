@@ -11,6 +11,8 @@ export * from './connector-signature-format.enum.js';
 export * from './connector.type.js';
 export * from './delivery-status.enum.js';
 export * from './delivery.type.js';
+export * from './destination-refusal-reason.enum.js';
+export * from './destination-test-outcome.enum.js';
 export * from './destination.type.js';
 export * from './dispatch-status.enum.js';
 export * from './dispatch.type.js';
