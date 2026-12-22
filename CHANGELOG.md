@@ -10,6 +10,12 @@ Breaking changes and how to move across them. Additions are described in the REA
 so a product's conversation never carries one; a client that does not know the kind can draw the message's `body`, which is
 the event's title.
 
+## The next minor after 0.240.0 — booking shared things and company events, in HR
+
+Additions only: the `HrBookable…` and `HrBooking…` shapes with `HrBookableKind` and `HrBookingStatus`, the `HrEvent…`
+shapes with `HrEventAudience`, `HrEventReply`, `HrEventStatus` and `HrEventsView`, and fourteen `HrRefusal` members
+(`booking-…`, `bookable-closed`, `event-…`). A client that maps every `HrRefusal` needs a sentence for each.
+
 ## The next minor after 0.239.0 — dishes chosen ahead with a restaurant booking, and a problem with an order
 
 **What changed.** In `@iveri/contracts/restaurant`, `RestaurantBranchSettings` (so `RestaurantBranch` too) and
