@@ -1,6 +1,7 @@
 import type { IsoDateTime } from '../../../type/iso-date-time.type.js';
 import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
+import type { ProductDetail } from '../product-detail.type.js';
 
 import type { CommerceAppImage } from './commerce-app-image.type.js';
 import type { CommerceAppVariant } from './commerce-app-variant.type.js';
@@ -22,6 +23,14 @@ export interface CommerceAppProduct {
     inStock: boolean;
     /** When it goes on sale, while that is still ahead; null once it can be bought. */
     availableFrom: Nullable<IsoDateTime>;
+    /**
+     * Within how many calendar days the shop sends it, counted from the payment: the product's own number or the shop's.
+     * Null when neither says one, and then nothing is said. A basket is sent within the longest of its products', and
+     * says nothing when one of them is null.
+     */
+    dispatchDays: Nullable<number>;
+    /** Only on one product's own read, `[]` for none; lists leave it out. */
+    details?: ProductDetail[];
     images: CommerceAppImage[];
     variants: CommerceAppVariant[];
 }

@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.246.0 — when an order is sent, and a product's details, in the shop
+
+**What changed.** In `@iveri/contracts/commerce`, `CommerceAppProduct` gains the required `dispatchDays`, and
+`CommerceTenantAdminOverviewView` the required part `toSend`. `CommerceRefusal` gains `send-by-closed` and
+`send-by-out-of-range`. Everything else is an addition.
+
+**Who is affected.** `commerce-storefront-api` and `commerce-tenant-admin-bff` must answer the new fields. A client that words every
+`CommerceRefusal` needs a sentence for the new ones, and a fixture that builds a whole product needs `dispatchDays: null`.
+
 ## The next minor after 0.246.0 — taxi rides moved to another time, and a taxi company's working hours
 
 **What changed.** In `@iveri/contracts/taxi`, `TaxiAppRide` and `TaxiBoardRide` gain the required `firstScheduledFor` and
