@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.239.0 — a gym's sauna or court booked by the slot, and lost property
+
+**What changed.** In `@iveri/contracts/gym`, `GymRefusal` gains `facility-full`, `facility-day-limit`,
+`facility-overlap`, `facility-paused`, `facility-slot-gone`, `facility-started`, `facility-has-bookings`,
+`found-item-gone`, `found-item-promised`, `too-many-lost-reports` and `lost-report-closed`. The facility and lost property
+shapes, their enums and limits are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones.
+
 ## The next minor after 0.239.0 — asking a client to move a visit, and the day of the visit, in the clinic
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicAppointment` gains the required `arrivedAt`, and `MyClinicAppointment`
