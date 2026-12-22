@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.243.0 — a company no longer gives itself message credits
+
+**What changed.** `UserPermission.MESSAGING_CREDIT_MANAGE` (`messaging:credit:manage`) is removed. The owner of every
+company held it, so any company could grant itself credits. Its place is taken by the platform permission
+`messaging:credit:manage-any`. `IveriProduct` gains `sms`.
+
+**Who is affected.** `iveri-messaging-api`, whose grant route moves to the new permission, and `iveri-identity-api`, whose
+roles lose the old one by migration. A table with an entry for every `IveriProduct` needs one for `sms`.
+
 ## The next minor after 0.241.0 — a dealer's containers, dates and jobs
 
 **What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerCarRow.openWorkCount`;

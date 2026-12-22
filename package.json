@@ -108,6 +108,14 @@
       "types": "./dist/api/dealer-crm/index.d.ts",
       "default": "./dist/api/dealer-crm/index.js"
     },
+    "./messaging": {
+      "types": "./dist/api/messaging/index.d.ts",
+      "default": "./dist/api/messaging/index.js"
+    },
+    "./sms": {
+      "types": "./dist/api/sms/index.d.ts",
+      "default": "./dist/api/sms/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,
