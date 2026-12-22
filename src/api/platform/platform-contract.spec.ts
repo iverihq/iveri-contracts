@@ -15,6 +15,7 @@ describe('platform contract', () => {
             'unibox',
             'conduit',
             'chat',
+            'dealer-crm',
         ]);
         expect(Object.values(LicenceKind)).toEqual(['trial', 'paid']);
         expect(Object.values(LicenceStatus)).toEqual(['scheduled', 'active', 'expired', 'cancelled']);
