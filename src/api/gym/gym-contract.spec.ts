@@ -18,6 +18,8 @@ import {
     GymResourceStatus,
     GymSessionCancelledBy,
     GymSessionKind,
+    GymWeeklyBookingEnd,
+    GymWeeklyBookingWeekStatus,
 } from './index.js';
 
 describe('gym contract', () => {
@@ -108,6 +110,11 @@ describe('gym contract', () => {
             'rating-closed',
             'closed-day',
             'too-many-fault-reports',
+            'class-not-weekly',
+            'locker-taken',
+            'locker-out-of-use',
+            'locker-label-taken',
+            'locker-returned',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);
@@ -121,6 +128,25 @@ describe('gym contract', () => {
 
     it('keeps who can give up a personal session, which clients translate', () => {
         expect(Object.values(GymSessionCancelledBy).sort()).toEqual(['gym', 'member']);
+    });
+
+    it('keeps what became of a week booked every week, and why that ended, which clients translate', () => {
+        expect(Object.values(GymWeeklyBookingWeekStatus).sort()).toEqual([
+            'booked',
+            'called-off',
+            'given-up',
+            'not-booked',
+            'skipped',
+            'upcoming',
+            'waitlisted',
+        ]);
+        expect(Object.values(GymWeeklyBookingEnd).sort()).toEqual([
+            'class-changed',
+            'class-ended',
+            'gym',
+            'member',
+            'not-booked',
+        ]);
     });
 
     it('keeps the ways of paying', () => {

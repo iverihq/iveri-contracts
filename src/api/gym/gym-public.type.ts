@@ -115,6 +115,8 @@ export interface PublicGymSession {
     placeColumns: Nullable<number>;
     placesLeft: number;
     waitlistCount: number;
+    /** The class is on the weekly timetable, so a member can ask to be booked into it every week. */
+    repeatsWeekly: boolean;
 }
 
 export interface PublicGymGalleryItem {

@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.230.0 — a gym class booked every week, and lockers
+
+**What changed.** In `@iveri/contracts/gym`, `PublicGymSession` gains the required `repeatsWeekly` and `GymMyBooking` the
+required `weeklyBookingId`. The weekly booking and locker shapes, their enums and limits, and five `GymRefusal` values
+(`class-not-weekly`, `locker-taken`, `locker-out-of-use`, `locker-label-taken`, `locker-returned`) are additions.
+
+**Who is affected.** A client that maps every `GymRefusal` needs a sentence for the new ones. A fixture that builds a
+whole session or booking needs `repeatsWeekly: false` and `weeklyBookingId: null`.
+
 ## The next minor after 0.228.0 — a Unibox thread opens at a message
 
 **What changed.** In `@iveri/contracts/unibox`, `ConversationWithMessages` gains the required `newerCursor`. The message
