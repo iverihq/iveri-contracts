@@ -35,12 +35,16 @@ describe('taxi contract', () => {
             'found-item-window',
             'issue-already-reported',
             'issue-window',
+            'no-show-too-early',
             'not-assigned-driver',
+            'not-at-pickup',
             'not-booked-by-company',
             'not-cancellable',
             'notices-full',
             'place-name-taken',
             'places-full',
+            'plan-overlaps',
+            'plan-week-closed',
             'quote-expired',
             'ride-moved-on',
             'schedule-window',
@@ -55,6 +59,7 @@ describe('taxi contract', () => {
             'found-another-ride',
             'driver-asked',
             'other',
+            'no-show',
         ]);
         expect(Object.values(TaxiExpiryKind)).toEqual(['quote-not-accepted', 'no-driver-found', 'dispatch-failed']);
     });
@@ -67,6 +72,7 @@ describe('taxi contract', () => {
             'vehicle',
             'safety',
             'other',
+            'not-picked-up',
         ]);
         expect(Object.values(TaxiRideIssueStatus)).toEqual(['open', 'resolved']);
     });
