@@ -54,4 +54,11 @@ export enum TaxiRefusal {
      * of the first and the last week that can be planned.
      */
     PLAN_WEEK_CLOSED = 'plan-week-closed',
+    /**
+     * The company takes no rides now; `details.opensAt` says when it does (null when no opening is in sight) and
+     * `details.closedBecause` why, a `TaxiClosedReason`.
+     */
+    COMPANY_CLOSED = 'company-closed',
+    /** The time asked for falls while the company is closed; `details.opensAt` is its next opening after it. */
+    PICKUP_OUTSIDE_HOURS = 'pickup-outside-hours',
 }

@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.246.0 — taxi rides moved to another time, and a taxi company's working hours
+
+**What changed.** In `@iveri/contracts/taxi`, `TaxiAppRide` and `TaxiBoardRide` gain the required `firstScheduledFor` and
+`isMovable`. `TaxiRefusal` gains `company-closed` and `pickup-outside-hours`. The working hours, pause and move shapes are
+additions.
+
+**Who is affected.** `taxi-api` must answer the new fields. A client that words every `TaxiRefusal` needs a sentence for the
+two new ones, and a fixture that builds a whole ride needs `firstScheduledFor: null` and `isMovable: false`.
+
 ## The next minor after 0.243.0 — a company no longer gives itself message credits
 
 **What changed.** `UserPermission.MESSAGING_CREDIT_MANAGE` (`messaging:credit:manage`) is removed. The owner of every

@@ -33,6 +33,10 @@ export interface TaxiAppRide {
     quoteExpiresAt: string;
     /** Null for a ride wanted now. */
     scheduledFor: Nullable<string>;
+    /** The time it was first booked for, once it was moved to another; null when it never was. */
+    firstScheduledFor: Nullable<string>;
+    /** A booking whose search for a driver has not begun, so it can still be moved to another time. */
+    isMovable: boolean;
     ratingScore: Nullable<number>;
     dispatchId: Nullable<UUID>;
     assignmentId: Nullable<UUID>;
