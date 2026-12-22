@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
     DeliveryClosedReason,
     DeliveryCodeState,
+    DeliveryCourierMarkKind,
+    DELIVERY_DETAILS_UNTIL_PICKUP,
+    DeliveryHandoverDetail,
     DeliveryHandoverWish,
     DeliveryJobIssueKind,
     DeliveryJobIssueStatus,
@@ -61,6 +64,7 @@ describe('delivery contract', () => {
             'code-with-neighbour',
             'code-wrong',
             'company-closed',
+            'courier-marks-full',
             'issue-already-reported',
             'issue-window',
             'job-moved-on',
@@ -81,6 +85,21 @@ describe('delivery contract', () => {
             'quote-expired',
             'wish-incomplete',
         ]);
+    });
+
+    it('keeps the two ways a sender marks a courier', () => {
+        expect(Object.values(DeliveryCourierMarkKind)).toEqual(['preferred', 'avoided']);
+    });
+
+    it('keeps what a sender may correct, and what only until the parcel is collected', () => {
+        expect(Object.values(DeliveryHandoverDetail)).toEqual([
+            'parcel-description',
+            'pickup-note',
+            'dropoff-note',
+            'recipient-name',
+            'recipient-phone',
+        ]);
+        expect(DELIVERY_DETAILS_UNTIL_PICKUP).toEqual(['parcel-description', 'pickup-note']);
     });
 
     it('keeps the ways a sender may ask for a parcel to be handed over', () => {

@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../../type/iso-date-time.type.js';
 import type { Nullable } from '../../../type/nil.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 import type { DeliveryCodeState } from '../delivery-code-state.enum.js';
+import type { DeliveryDetailsCorrection } from '../delivery-details-correction.type.js';
 import type { DeliveryHandoverWish } from '../delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from '../delivery-job-status.enum.js';
 import type { DeliveryUndeliveredReason } from '../delivery-undelivered-reason.enum.js';
@@ -29,6 +30,8 @@ export interface DeliveryAppJob {
     dropoffNote: Nullable<string>;
     recipientName: Nullable<string>;
     recipientPhone: Nullable<string>;
+    /** What the sender corrected since asking; null when nothing was, and after the parcel is this courier's no more. */
+    detailsCorrection: Nullable<DeliveryDetailsCorrection>;
     /** When the sender wants it collected; null when they wanted a courier at once. */
     pickupAt: Nullable<IsoDateTime>;
     /** How the sender asked for it to be handed over. It never replaces the photograph and the name. */
