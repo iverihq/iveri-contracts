@@ -5,6 +5,7 @@ import { ALL_USER_PERMISSIONS, UserPermission } from '../../enum/user-permission
 import {
     QUEUE_CLOCK_TIME_PATTERN,
     QUEUE_ROLE_PERMISSIONS,
+    QUEUE_SCREEN_CODE_PATTERN,
     QUEUE_SERVICE_LETTER_PATTERN,
     QueueBackofficeViewGap,
     QueueRole,
@@ -16,6 +17,12 @@ describe('queue contract', () => {
     it('keeps the words a ticket is stored with', () => {
         expect(Object.values(QueueTicketState)).toEqual(['waiting', 'called', 'serving', 'done', 'left', 'no_show']);
         expect(Object.values(QueueTicketSource)).toEqual(['visitor', 'staff']);
+    });
+
+    it('takes six digits as the code of a television and nothing else', () => {
+        for (const code of ['482913', '000000']) expect(code).toMatch(QUEUE_SCREEN_CODE_PATTERN);
+        for (const code of ['48291', '4829134', '482 913', '48291a', ''])
+            expect(code).not.toMatch(QUEUE_SCREEN_CODE_PATTERN);
     });
 
     it('names both reasons a part of a back office screen is missing', () => {

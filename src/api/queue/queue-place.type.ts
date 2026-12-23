@@ -57,6 +57,8 @@ export interface QueuePlace {
     openingDays: QueueOpeningDay[];
     /** Whether a visitor is asked for a name. Off, no name is ever taken, by staff either. */
     asksName: boolean;
+    /** Whether a visitor needs the code the television shows now, so that a photograph lets nobody join from home. Off at first. */
+    asksScreenCode: boolean;
     isPaused: boolean;
     /** Oldest letter first. */
     services: QueueService[];
@@ -81,6 +83,11 @@ export type UpdateQueuePlaceRequest = Pick<QueuePlace, 'name' | 'address' | 'tim
 /** `PUT /places/:placeId/pause`. Answers `QueuePlace`. */
 export interface PauseQueuePlaceRequest {
     isPaused: boolean;
+}
+
+/** `PUT /places/:placeId/screen-code`. Answers `QueuePlace`. Needs `queue:place:manage`. */
+export interface AskQueueScreenCodeRequest {
+    asksScreenCode: boolean;
 }
 
 /** `POST /places/:placeId/services`, `PUT /services/:serviceId`. Both answer `QueueService`. `DELETE /services/:serviceId`. */

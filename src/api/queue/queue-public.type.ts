@@ -35,6 +35,8 @@ export interface QueuePublicPlace {
     /** When it takes people again, while closed. */
     opensAt: Nullable<IsoDateTime>;
     asksName: boolean;
+    /** Whether joining needs the code on the television. A browser that already holds a ticket here is never asked. */
+    asksScreenCode: boolean;
     services: QueuePublicService[];
 }
 
@@ -42,6 +44,8 @@ export interface QueuePublicPlace {
 export interface JoinQueueRequest {
     serviceId: UUID;
     visitorName?: string;
+    /** The six digits on the television, `QUEUE_SCREEN_CODE_PATTERN`. Ignored in a place that does not ask for them. */
+    screenCode?: string;
     /** Made up by the browser and kept there. One browser holds one live ticket in a place: asking again answers that one. */
     visitorKey: UUID;
 }
@@ -74,6 +78,21 @@ export interface QueueScreenCall {
     callCount: number;
 }
 
+/** The code a television shows now. Never printed, stored or put into a log. */
+export interface QueueScreenCode {
+    code: string;
+    /**
+     * What the television's QR opens: the place's page with the digits after a `#`, `/p/<code>#482913`. A browser sends that
+     * part to nobody; the page reads it, sends it as `screenCode` and takes it out of the address.
+     */
+    joinUrl: string;
+    /**
+     * When the next code replaces this one. An old one is still taken for two minutes, so that nobody is refused while
+     * writing a name.
+     */
+    changesAt: IsoDateTime;
+}
+
 /** `GET /public/screens/:token`: a television in the room. Numbers only, never a name. */
 export interface QueueScreen {
     placeName: QueueText;
@@ -83,5 +102,7 @@ export interface QueueScreen {
     /** The next few numbers. */
     next: string[];
     waitingCount: number;
+    /** Null in a place that does not ask for a code, and while the place takes nobody new. */
+    screenCode: Nullable<QueueScreenCode>;
     asOf: IsoDateTime;
 }
