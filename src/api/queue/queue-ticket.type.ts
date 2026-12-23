@@ -71,7 +71,7 @@ export interface QueueBoardService {
      * No visitor may join it now, because the wait no longer fits before closing. Staff still add people by hand. False in a place that
      * does not stop before closing, is closed or is paused, so there is never a second reason.
      */
-    isFullToday: boolean;
+    isFullNow: boolean;
 }
 
 export interface QueueBoardDesk {

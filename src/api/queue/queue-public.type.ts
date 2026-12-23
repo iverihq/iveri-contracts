@@ -27,7 +27,7 @@ export interface QueuePublicService {
      * It takes nobody new right now, because the wait no longer fits before closing. A shorter line opens it again, so a page never says
      * that the day is over. False while the place is closed or paused.
      */
-    isFullToday: boolean;
+    isFullNow: boolean;
 }
 
 /** `GET /public/places/:code`: what the printed code opens. No account, and nothing about anybody who waits. */
@@ -37,7 +37,7 @@ export interface QueuePublicPlace {
     /** An IANA zone: `opensAt` is said on the place's own clock, wherever the phone thinks it is. */
     timeZone: string;
     state: QueuePlaceState;
-    /** When it takes people again, while closed. */
+    /** When it opens next, within a week. Said while it is closed, and while a service is full now. */
     opensAt: Nullable<IsoDateTime>;
     asksName: boolean;
     /** Whether joining needs the code on the television. A browser that already holds a ticket here is never asked. */
@@ -80,8 +80,11 @@ export interface QueueVisitorTicket {
     sentOnAt: Nullable<IsoDateTime>;
     /** How many times this person let others go before them. */
     letPassCount: number;
-    /** Whether they may do it now: they wait or were called, somebody is behind them, and staff did not put them back. */
-    canLetPass: boolean;
+    /**
+     * How many they may let pass now: the people behind them, at most `QUEUE_LET_PASS_MAX`. 0 when it is not possible: nobody is behind
+     * them, staff put them back, or they are at the desk or over.
+     */
+    letPassUpTo: number;
     asOf: IsoDateTime;
 }
 

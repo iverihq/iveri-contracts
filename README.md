@@ -617,5 +617,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.265.0` adds two features to `@iveri/contracts/queue`: sending a person on to another service with the
   same number (`SendQueueTicketOnRequest`, `sentOnAt`) and letting somebody go first (`goesFirst`, `QueueTicketAction.GO_FIRST`).
 - The next minor after `0.272.0` adds two features to `@iveri/contracts/queue`: a visitor who lets people go before them
-  (`LetQueuePassRequest`, `canLetPass`) and a service that takes nobody new once the wait no longer fits before closing
-  (`StopQueueBeforeClosingRequest`, `isFullToday`).
+  (`LetQueuePassRequest`, `letPassUpTo`) and a service that takes nobody new once the wait no longer fits before closing
+  (`StopQueueBeforeClosingRequest`, `isFullNow`).
