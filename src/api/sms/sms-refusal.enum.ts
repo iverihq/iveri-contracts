@@ -41,4 +41,27 @@ export enum SmsRefusal {
     STOP_LINK_ENDED = 'stop-link-ended',
     /** The number was proved by a code too long ago. */
     STOP_PROOF_ENDED = 'stop-proof-ended',
+    /** The counted address is not `http` or `https`, or the text does not hold it. */
+    COUNTED_URL = 'counted-url',
+    /** The earlier campaign had no counted link, has not begun, or its links ended. */
+    FOLLOW_UP_ENDED = 'follow-up-ended',
+    /** The short link was never made, or it is too old. */
+    LINK_ENDED = 'link-ended',
+    /** A date's name is a field's too, or the other way round. */
+    CONTACT_NAME_TAKEN = 'contact-name-taken',
+    TOO_MANY_FORMS = 'too-many-forms',
+    TOO_MANY_PLACES = 'too-many-places',
+    /** The form or its place is closed, or there never was one. */
+    FORM_ENDED = 'form-ended',
+    /** Numbers cannot be confirmed now: no credits, or the form's codes for today are used up. Nobody is told which. */
+    FORM_CANNOT_CONFIRM = 'form-cannot-confirm',
+    /** An answer is missing, or is not one of the choices. `details.questionId` says which; null for one of the fields. */
+    FORM_INCOMPLETE = 'form-incomplete',
+    TOO_MANY_AUTOMATIONS = 'too-many-automations',
+    /** It is on and has to be turned off first, or it is off already. */
+    AUTOMATION_STATE = 'automation-state',
+    /** It, or whom it reaches, changed since the check was shown. */
+    AUTOMATION_CHANGED = 'automation-changed',
+    /** Another company signs in with this word. `details.suggestion` holds a free one. */
+    WORKSPACE_TAKEN = 'workspace-taken',
 }

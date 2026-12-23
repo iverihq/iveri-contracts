@@ -2,6 +2,16 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.255.0 — forms, counted links, automatic messages and statistics, in Tsnoba
+
+**What changed.** In `@iveri/contracts/sms`, required fields join answers: `SmsContact.birthday` and `.dates`; `SmsConsentEvent.form`;
+`SmsCampaign.countedUrl` and `.followUp`; `SmsCampaignDetail.openedCount` and `.linksEndAt`. `SmsConsentSource` gains `form`,
+`SmsImportColumnRole` `birthday` and `date`, `SmsImportProblem` `date-invalid`, `SmsAttentionKind` `automation-paused`, and `SmsRefusal` thirteen
+words. Everything else is an addition.
+
+**Who is affected.** `sms-api` must answer the new fields. A client that builds one of these answers in a test adds them, and one that words
+every value of these lists in a table adds the words.
+
 ## The next minor after 0.249.0 — a dealer's trade-ins and reports
 
 **What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerPayment.tradeInCar`,

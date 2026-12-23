@@ -4,6 +4,8 @@ export const SMS_LIMITS = Object.freeze({
     /** Extra fields of one contact, for use inside a text. */
     contactFields: 10,
     contactFieldLength: 100,
+    /** Dates a company keeps on one contact. */
+    contactDates: 5,
     groupsPerCompany: 200,
     importRows: 50_000,
     importBytes: 10 * 1024 * 1024,
@@ -23,6 +25,23 @@ export const SMS_LIMITS = Object.freeze({
     apiPageSize: 100,
     /** Days the log of API calls is kept. */
     callLogDays: 30,
+    formsPerCompany: 50,
+    formPlaces: 200,
+    formTitleLength: 80,
+    formIntroLength: 300,
+    formQuestions: 5,
+    formQuestionLength: 150,
+    formOptions: 10,
+    formOptionLength: 60,
+    /** The longest short answer. */
+    formAnswerLength: 500,
+    /** The most codes one form may be allowed in a day. */
+    formCodesPerDay: 2_000,
+    countedUrlLength: 1_000,
+    automationsPerCompany: 50,
+    automationDaysBefore: 90,
+    /** The longest period of statistics. */
+    statisticsDays: 366,
 });
 
 /** What a contact holds beside the fields a company adds. Written `{firstName}` inside a text. */

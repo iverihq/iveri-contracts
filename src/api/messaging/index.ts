@@ -15,6 +15,8 @@ export * from './messaging-refusal.enum.js';
 export * from './messaging-sender-name.enum.js';
 export * from './messaging-sender-name.type.js';
 export * from './messaging-standing.type.js';
+export * from './messaging-statistics.type.js';
 export * from './messaging-suppression-source.enum.js';
 export * from './messaging-suppression.type.js';
+export * from './messaging-text-help.util.js';
 export * from './messaging-text.util.js';

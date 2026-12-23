@@ -17,6 +17,7 @@ export interface SmsSettings {
 export enum SmsAttentionKind {
     LOW_BALANCE = 'low-balance',
     CAMPAIGN_PAUSED = 'campaign-paused',
+    AUTOMATION_PAUSED = 'automation-paused',
     SENDER_NAME_REFUSED = 'sender-name-refused',
     /** No approved sender name yet, so nothing can be sent. */
     NO_SENDER_NAME = 'no-sender-name',
@@ -28,7 +29,7 @@ export enum SmsAttentionKind {
 
 export interface SmsAttention {
     kind: SmsAttentionKind;
-    /** The campaign, name, purchase or webhook it is about. */
+    /** The campaign, automation, name, purchase or webhook it is about. */
     subjectId: Nullable<UUID>;
     subjectName: Nullable<string>;
     since: Nullable<IsoDateTime>;
