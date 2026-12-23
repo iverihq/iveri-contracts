@@ -8,6 +8,7 @@ import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
 import type { DeliveryParcelCare } from './delivery-parcel-care.enum.js';
 import type { DeliveryParcelSize } from './delivery-parcel-size.enum.js';
+import type { DeliveryReceiverAnswer } from './delivery-receiver-answer.enum.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
 /** A stop as the sender gave it. There is no address search, so it is coordinates only. */
@@ -25,6 +26,8 @@ export interface DeliveryPoint {
  */
 export interface DeliveryBoardJob {
     id: UUID;
+    /** What people call this delivery on the phone: ten digits made from its id, the same for everybody who sees it. */
+    number: string;
     status: DeliveryJobStatus;
     /** Null when the company asked for the delivery itself, as a shop shipping its own orders does. */
     senderUserId: Nullable<UUID>;
@@ -56,6 +59,9 @@ export interface DeliveryBoardJob {
     codeConfirmedAt: Nullable<IsoDateTime>;
     /** When the sender last corrected what the courier reads. The words themselves are never on the board. */
     detailsCorrectedAt: Nullable<IsoDateTime>;
+    /** What whoever holds the link last told the courier, and when; null when nobody did or the job's addresses are forgotten. */
+    receiverAnswer: Nullable<DeliveryReceiverAnswer>;
+    receiverAnsweredAt: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */

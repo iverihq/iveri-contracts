@@ -14,6 +14,8 @@ import {
     DeliveryJobStatus,
     DeliveryParcelCare,
     DeliveryParcelSize,
+    DELIVERY_RECEIVER_ANSWERS_MAX,
+    DeliveryReceiverAnswer,
     DeliveryRefusal,
     DeliveryUndeliveredReason,
 } from './index.js';
@@ -40,6 +42,11 @@ describe('delivery contract', () => {
     it('keeps the ways a link goes out, and how often', () => {
         expect(Object.values(DeliveryMessageWay)).toEqual(['email', 'sms', 'both']);
         expect(DELIVERY_LINK_MESSAGES_MAX).toBe(3);
+    });
+
+    it('keeps what the holder of a link can answer, and how often', () => {
+        expect(Object.values(DeliveryReceiverAnswer)).toEqual(['at-home', 'coming-out', 'ring-first', 'not-there-yet']);
+        expect(DELIVERY_RECEIVER_ANSWERS_MAX).toBe(20);
     });
 
     it('keeps the reasons a courier gives for not handing a parcel over', () => {
@@ -92,6 +99,7 @@ describe('delivery contract', () => {
             'place-name-taken',
             'places-full',
             'quote-expired',
+            'receiver-answers-full',
             'wish-incomplete',
         ]);
     });
