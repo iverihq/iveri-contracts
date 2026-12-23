@@ -1,6 +1,7 @@
 export * from './taxi-admin.type.js';
 export * from './taxi-cancellation-reason.enum.js';
 export * from './taxi-closed-reason.enum.js';
+export * from './taxi-driver-break.type.js';
 export * from './taxi-driver-mark-kind.enum.js';
 export * from './taxi-driver-mark.type.js';
 export * from './taxi-driver-notice.type.js';
@@ -16,6 +17,8 @@ export * from './taxi-phone-booking.type.js';
 export * from './taxi-refusal.enum.js';
 export * from './taxi-ride-issue-kind.enum.js';
 export * from './taxi-ride-issue-status.enum.js';
+export * from './taxi-ride-remark.enum.js';
+export * from './taxi-ride-remark.type.js';
 export * from './taxi-ride-status.enum.js';
 export * from './taxi-ride-wish.enum.js';
 export * from './taxi-ride-wish.type.js';
