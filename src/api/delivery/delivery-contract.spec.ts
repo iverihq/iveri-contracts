@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    DELIVERY_LINK_MESSAGES_MAX,
+    DeliveryMessageWay,
     DeliveryClosedReason,
     DeliveryCodeState,
     DeliveryCourierMarkKind,
@@ -33,6 +35,11 @@ describe('delivery contract', () => {
             'failed',
             'cancelled',
         ]);
+    });
+
+    it('keeps the ways a link goes out, and how often', () => {
+        expect(Object.values(DeliveryMessageWay)).toEqual(['email', 'sms', 'both']);
+        expect(DELIVERY_LINK_MESSAGES_MAX).toBe(3);
     });
 
     it('keeps the reasons a courier gives for not handing a parcel over', () => {
@@ -68,6 +75,8 @@ describe('delivery contract', () => {
             'issue-already-reported',
             'issue-window',
             'job-moved-on',
+            'link-message-nobody',
+            'link-messages-full',
             'not-assigned-courier',
             'not-cancellable',
             'notices-full',

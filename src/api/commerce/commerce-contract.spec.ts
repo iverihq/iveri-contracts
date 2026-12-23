@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    OrderMessageKind,
+    OrderMessageWay,
     COMMERCE_APP_SHELF_MAX_SLUGS,
     CommerceAppViewGap,
     DISCOUNT_CODE_MAX_LENGTH,
@@ -122,5 +124,10 @@ describe('commerce contract', () => {
     it("keeps the gaps a commerce-app view part can carry, and the shelf's cap at the saved list's", () => {
         expect(Object.values(CommerceAppViewGap)).toEqual(['unavailable', 'not-found']);
         expect(COMMERCE_APP_SHELF_MAX_SLUGS).toBe(100);
+    });
+
+    it('keeps the words of the messages about an order', () => {
+        expect(Object.values(OrderMessageKind)).toEqual(['sent', 'ready-to-collect']);
+        expect(Object.values(OrderMessageWay)).toEqual(['email', 'sms', 'both']);
     });
 });
