@@ -1,4 +1,5 @@
 export * from './bff/index.js';
+export * from './queue-backoffice.type.js';
 export * from './queue-limits.constant.js';
 export * from './queue-place.type.js';
 export * from './queue-public.type.js';
