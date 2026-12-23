@@ -35,6 +35,8 @@ export interface QueueTicket {
     calledAt: Nullable<IsoDateTime>;
     /** Every call of the number so far, also before the person was put back or sent on. */
     callCount: number;
+    /** Calls since the person last waited: what "called 3 times" means at the desk they are called to now. 0 while waiting. */
+    callsSinceWaiting: number;
     servingAt: Nullable<IsoDateTime>;
     endedAt: Nullable<IsoDateTime>;
     wasPutBack: boolean;
@@ -42,6 +44,8 @@ export interface QueueTicket {
     goesFirst: boolean;
     /** When staff sent the person on to `serviceId`, or null for the service they came for. Their wait there counts from it. */
     sentOnAt: Nullable<IsoDateTime>;
+    /** How many times the person let others go before them, from their own page. */
+    letPassCount: number;
 }
 
 /** `POST /places/:placeId/tickets`: staff add somebody without a phone. */
@@ -63,6 +67,11 @@ export interface QueueBoardService {
     waitingCount: number;
     /** How long the first person has waited in this line, or null when nobody waits. */
     longestWaitMinutes: Nullable<number>;
+    /**
+     * No visitor may join it now, because the wait no longer fits before closing. Staff still add people by hand. False in a place that
+     * does not stop before closing, is closed or is paused, so there is never a second reason.
+     */
+    isFullNow: boolean;
 }
 
 export interface QueueBoardDesk {
