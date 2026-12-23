@@ -10,5 +10,7 @@ export enum ChatMessageKind {
     EVENT = 'event',
     /** Things people tick off together; the list's title is the message's body. */
     CHECKLIST = 'checklist',
+    /** Somebody in Baasi, passed on so others can write to them; their own name is the message's body. */
+    CONTACT = 'contact',
     SYSTEM = 'system',
 }

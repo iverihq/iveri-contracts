@@ -29,6 +29,8 @@ export interface ChatPersonCard {
      * never across a block. Null or absent reads as none.
      */
     statusLine?: Nullable<ChatStatusLine>;
+    /** What they wrote about themselves. Only `GET /people/:userId` says it; absent anywhere else, or null for nothing. */
+    bio?: Nullable<string>;
     /**
      * They deleted their Baasi account: their name and photograph are gone, so `displayName` is empty and a client says
      * "Deleted account" in its own words. Never true of an outside app's user, whose app may bring the same id back.

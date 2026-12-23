@@ -8,6 +8,8 @@ import type { ChatConversationSummary } from './chat-conversation.type.js';
 import type { ChatEvent, CreateChatEventRequest } from './chat-event.type.js';
 import type { ChatMessageKind } from './chat-message-kind.enum.js';
 import type { ChatRefusal } from './chat-refusal.enum.js';
+import type { ChatSharedContact } from './chat-shared-contact.type.js';
+import type { ChatVoiceState } from './chat-voice-state.type.js';
 
 export interface ChatMessageSender {
     userId: UUID;
@@ -105,6 +107,16 @@ export interface ChatMessage {
      */
     checklist?: Nullable<ChatChecklist>;
     /**
+     * The person passed on when `kind` is `contact` and it is not deleted, otherwise null. Absent from a chat-api older
+     * than sent contacts, which has none.
+     */
+    contact?: Nullable<ChatSharedContact>;
+    /**
+     * Whether a voice note was listened to. Null for anything else, for a deleted one, in a product's conversation and for
+     * a note sent before this was kept, and absent from a chat-api older than it: all of which say nothing either way.
+     */
+    voice?: Nullable<ChatVoiceState>;
+    /**
      * Somebody forwarded it here from another conversation. Who first wrote it is never carried: the people here may
      * not know them, and they did not choose to speak here.
      */
@@ -153,6 +165,11 @@ export interface SendChatMessageRequest {
     event?: CreateChatEventRequest;
     /** A shared list in a conversation people made themselves, with none of the above but a reply. */
     checklist?: CreateChatChecklistRequest;
+    /**
+     * Pass this person on, in a conversation people made themselves, with none of the above but a reply. Somebody I could
+     * find in People, or me.
+     */
+    contactUserId?: UUID;
 }
 
 /** A poll to send, in place of a body and attachments. */
