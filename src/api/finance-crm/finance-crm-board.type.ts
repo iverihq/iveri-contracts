@@ -29,6 +29,10 @@ export interface FinanceCrmToday {
     newPaperCount: number;
     overdueRequestCount: number;
 
+    /** What clients asked for and nobody has taken, and what the caller took and has not answered. */
+    newAskCount: number;
+    takenAskCount: number;
+
     /** Whether a list was cut short; the full one is `GET /jobs`. */
     isCutShort: boolean;
 }

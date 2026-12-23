@@ -116,4 +116,14 @@ export enum FinanceCrmRefusal {
     TIME_NOT_TRACKED = 'time-not-tracked',
     /** Time cannot have been worked on a day that has not come. */
     WORKED_IN_FUTURE = 'worked-in-future',
+    /** The ask was answered or withdrawn meanwhile. Carries `currentState`. */
+    ASK_CLOSED = 'ask-closed',
+    /** An answer needs words or a paper, and declining needs words. */
+    ANSWER_EMPTY = 'answer-empty',
+    /** This company has as many open asks as it may. Carries `limit`. */
+    TOO_MANY_ASKS = 'too-many-asks',
+    /** No client the caller may see fits, so nobody would read the notice. */
+    NOTICE_FOR_NOBODY = 'notice-for-nobody',
+    /** The last day to show it has passed already. */
+    SHOWN_UNTIL_PASSED = 'shown-until-passed',
 }

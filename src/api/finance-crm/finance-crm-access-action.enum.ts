@@ -58,4 +58,13 @@ export enum FinanceCrmAccessAction {
     FEE_PAYMENT_CANCELLED = 'fee-payment-cancelled',
     /** The client was emailed that a payment to the firm is late. */
     FEE_REMINDER_SENT = 'fee-reminder-sent',
+    /** One of the client's people asked the firm for something. */
+    ASK_ADDED = 'ask-added',
+    ASK_WITHDRAWN = 'ask-withdrawn',
+    ASK_TAKEN = 'ask-taken',
+    ASK_ANSWERED = 'ask-answered',
+    ASK_DECLINED = 'ask-declined',
+    /** Names no client: it is for many. */
+    NOTICE_POSTED = 'notice-posted',
+    NOTICE_WITHDRAWN = 'notice-withdrawn',
 }

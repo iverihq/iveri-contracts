@@ -8,6 +8,8 @@ import {
     FINANCE_CRM_MONTH_PATTERN,
     FINANCE_CRM_TAX_NUMBER_PATTERN,
     FinanceCrmAccessAction,
+    FinanceCrmAskKind,
+    FinanceCrmAskState,
     FinanceCrmClientStatus,
     FinanceCrmDeletionCause,
     FinanceCrmDutyAudience,
@@ -16,6 +18,7 @@ import {
     FinanceCrmFeeList,
     FinanceCrmFeePaymentMethod,
     FinanceCrmJobState,
+    FinanceCrmNoticeAudience,
     FinanceCrmPaperSource,
     FinanceCrmPaperState,
     FinanceCrmRefusal,
@@ -72,6 +75,12 @@ describe('finance-crm contract', () => {
     it('keeps the stored words of deletions and stuck notices', () => {
         expect(Object.values(FinanceCrmDeletionCause)).toEqual(['keeping-time', 'by-hand']);
         expect(Object.values(FinanceCrmStuckNoticeKind)).toEqual(['staff-reminder', 'client-message']);
+    });
+
+    it('keeps the stored words of asks and notices', () => {
+        expect(Object.values(FinanceCrmAskKind)).toEqual(['document', 'employee', 'invoice', 'question', 'other']);
+        expect(Object.values(FinanceCrmAskState)).toEqual(['new', 'taken', 'done', 'declined', 'withdrawn']);
+        expect(Object.values(FinanceCrmNoticeAudience)).toEqual(['every-client', 'duty', 'chosen']);
     });
 
     it('keeps the words of fees and payments', () => {

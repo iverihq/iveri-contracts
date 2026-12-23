@@ -78,6 +78,17 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     timeNoteLength: 300,
     /** What an hour costs a firm, at most, in tetri. */
     hourCostMinor: 1_000_000,
+    askTextLength: 2_000,
+    askAnswerLength: 2_000,
+    /** Asks of one client that may be open at once. */
+    openAsks: 30,
+    /** How long a closed ask stays on the client's page, in days. */
+    closedAskDays: 60,
+    noticeTitleLength: 160,
+    noticeTextLength: 4_000,
+    noticeChosenClients: 200,
+    noticeClientsShown: 500,
+    noticesShown: 30,
 });
 
 /** A Georgian identification code: nine digits for a company, eleven for a person. */
