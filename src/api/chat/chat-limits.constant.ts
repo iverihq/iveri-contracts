@@ -106,6 +106,9 @@ export const CHAT_FOLDER_CONVERSATION_LIMIT = 200;
 /** How many attachments one message can carry. */
 export const CHAT_ATTACHMENTS_PER_MESSAGE = 10;
 
+/** How many of the groups two people are both in are listed. */
+export const CHAT_COMMON_GROUP_LIMIT = 50;
+
 /** The longest voice note, in seconds. */
 export const CHAT_VOICE_MAX_SECONDS = 300;
 

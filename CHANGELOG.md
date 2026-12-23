@@ -2,6 +2,12 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.258.0 — a contact passed on, and voice notes heard, in Baasi
+
+**What changed.** `ChatMessageKind` gains `contact`. Everything else in `@iveri/contracts/chat` is an optional addition.
+
+**Who is affected.** A client that words or draws every `ChatMessageKind` in a table adds one. Only Baasi's own conversations hold such a message.
+
 ## The next minor after 0.255.0 — forms, counted links, automatic messages and statistics, in Tsnoba
 
 **What changed.** In `@iveri/contracts/sms`, required fields join answers: `SmsContact.birthday` and `.dates`; `SmsConsentEvent.form`;

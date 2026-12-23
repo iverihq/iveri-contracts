@@ -250,6 +250,7 @@ describe('chat contract', () => {
             'poll',
             'event',
             'checklist',
+            'contact',
             'system',
         ]);
     });
