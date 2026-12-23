@@ -603,3 +603,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `RealtimePresenceRequest`, `ConversationPresenceMessage`); and to `@iveri/contracts/conduit`, a destination that pauses itself
   while its receiver is down (`DestinationAutoPause`, `AutomaticPause`) and an alarm for a silent endpoint
   (`Endpoint.quietSince`, `EndpointLongestGap`).
+- The next minor after `0.259.0` adds, to `@iveri/contracts/unibox`, how long a customer has waited: `Conversation.waitingSince`,
+  which **every built `Conversation` must now carry**, and `isWaiting` and `hideClosed` on `GetConversationsQuery`.

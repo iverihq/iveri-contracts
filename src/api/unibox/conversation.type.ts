@@ -79,8 +79,15 @@ export interface Conversation {
     /** Sorts the inbox. Null only for a conversation created before its first message. */
     lastMessageAt: Nullable<IsoDateTime>;
 
-    /** When the contact last said something. Drives "waiting on us" without reading the messages. */
+    /** When the contact last said something. Whether anybody has answered since is `waitingSince`. */
     lastInboundAt: Nullable<IsoDateTime>;
+
+    /**
+     * When the customer began waiting for an answer: their first message after the last reply that went out. Null when
+     * nobody waits. The same wait as in the answer times: a note, a failed reply and a rating change nothing, the AI
+     * agent's answer ends it and its words while handing over do not, and closing ends it.
+     */
+    waitingSince: Nullable<IsoDateTime>;
 
     /** Set only while `SNOOZED`. The conversation returns to `OPEN` at this time. */
     snoozedUntil: Nullable<IsoDateTime>;
@@ -165,6 +172,13 @@ export interface GetConversationsQuery {
 
     /** Leaves out snoozed conversations, as an inbox does until their time comes. Ignored with `status`. */
     hideSnoozed?: Nullable<boolean>;
+    /** Leaves out closed conversations. Ignored with `status`. */
+    hideClosed?: Nullable<boolean>;
+    /**
+     * Only conversations whose customer waits for an answer (`waitingSince`), ordered by who has waited longest instead
+     * of the newest message, whatever `status` says.
+     */
+    isWaiting?: Nullable<boolean>;
 
     /** A user id, or `'unassigned'`. */
     assigneeUserId?: Nullable<string>;
