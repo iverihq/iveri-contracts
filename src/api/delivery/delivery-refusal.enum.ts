@@ -63,4 +63,8 @@ export enum DeliveryRefusal {
     NOTICES_FULL = 'notices-full',
     /** The sender already marked as many couriers this way as one person may; `details.limit` says how many. */
     COURIER_MARKS_FULL = 'courier-marks-full',
+    /** The link to this parcel was sent as many times as it may be; `details.limit` says how many. */
+    LINK_MESSAGES_FULL = 'link-messages-full',
+    /** Neither a number an SMS can go to nor an email address was given, so there is nobody to send the link to. */
+    LINK_MESSAGE_NOBODY = 'link-message-nobody',
 }
