@@ -6,6 +6,7 @@ import type { MessagingMessageKind } from '../messaging/messaging-message.enum.j
 import type { MessagingMessageStatus } from '../messaging/messaging-message.enum.js';
 import type { MessagingMessage } from '../messaging/messaging-message.type.js';
 import type { MessagingRefusal } from '../messaging/messaging-refusal.enum.js';
+import type { MessagingFigures } from '../messaging/messaging-statistics.type.js';
 
 export enum SmsCampaignState {
     DRAFT = 'draft',
@@ -132,7 +133,13 @@ export interface SmsCampaignResults {
     creditsSpent: number;
 }
 
-export type SmsCampaignsPage = Paginated<SmsCampaign>;
+/** A campaign in the list, with how it went. */
+export interface SmsCampaignListItem extends SmsCampaign {
+    /** Null before it began, and when the messaging service did not answer. Zeros while nothing has left yet. */
+    figures: Nullable<MessagingFigures>;
+}
+
+export type SmsCampaignsPage = Paginated<SmsCampaignListItem>;
 
 /** `POST /campaigns/:id/check`. What starting it now would do. Nothing is sent. */
 export interface SmsCampaignCheck {

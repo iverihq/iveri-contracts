@@ -2,6 +2,12 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.260.0 — how a campaign went, in the list, in Tsnoba
+
+**What changed.** The items of `SmsCampaignsPage` are `SmsCampaignListItem`: a campaign with the required `figures`.
+
+**Who is affected.** `sms-tenant-admin-bff` and the panel, where a test builds a page of campaigns: add `figures: null`.
+
 ## The next minor after 0.258.0 — interviews and time on projects, in HR
 
 **What changed.** In `@iveri/contracts/hr`, `HrWaitingView` gains the required `interviews`, and `HrRefusal` gains ten words
