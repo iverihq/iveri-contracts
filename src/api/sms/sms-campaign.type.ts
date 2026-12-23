@@ -28,12 +28,12 @@ export enum SmsCampaignPause {
     COMPANY_SUSPENDED = 'company-suspended',
 }
 
-/** Why somebody in the chosen groups is left out. */
+/** Why somebody in the chosen groups and audiences is left out. */
 export enum SmsLeftOutReason {
     NO_CONSENT = 'no-consent',
     STOPPED = 'stopped',
     OPERATOR_NOT_REACHED = 'operator-not-reached',
-    /** In more than one chosen group: sent to once. */
+    /** In more than one chosen group or audience: sent to once. */
     REPEATED = 'repeated',
 }
 
@@ -66,6 +66,8 @@ export interface SaveSmsCampaignRequest {
     senderName?: string;
     /** Not together with `followUp`. */
     groupIds?: UUID[];
+    /** Beside the groups: whoever is in any of them. Not together with `followUp`. Omitted, none. */
+    audienceIds?: UUID[];
     /**
      * One address in the text, `http` or `https`, as it is written there. Each person gets a short link of their own instead,
      * and opening it is counted. Omitted or null for none.
@@ -84,6 +86,7 @@ export interface SmsCampaign {
     text: string;
     senderName: Nullable<string>;
     groups: { id: UUID; name: string }[];
+    audiences: { id: UUID; name: string }[];
     countedUrl: Nullable<string>;
     followUp: Nullable<{ campaignId: UUID; campaignName: string; audience: SmsFollowUpAudience }>;
     scheduledAt: Nullable<IsoDateTime>;

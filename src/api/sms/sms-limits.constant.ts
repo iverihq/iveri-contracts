@@ -7,6 +7,10 @@ export const SMS_LIMITS = Object.freeze({
     /** Dates a company keeps on one contact. */
     contactDates: 5,
     groupsPerCompany: 200,
+    audiencesPerCompany: 100,
+    /** Rules of one audience. */
+    audienceRules: 8,
+    audienceExamples: 5,
     importRows: 50_000,
     importBytes: 10 * 1024 * 1024,
     importPreviewRows: 50,

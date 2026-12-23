@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.271.0 — audiences that follow rules, in Tsnoba
+
+**What changed.** `@iveri/contracts/sms` gains `SmsAudience` and what belongs to it, `SMS_AUDIENCE_DAYS`, `SaveSmsCampaignRequest.audienceIds`
+and three limits. A required field joins an answer: `SmsCampaign.audiences`. `SmsRefusal` gains `audience-name-taken`, `audience-in-use` and
+`too-many-audiences`, and `group-in-use` also names audiences.
+
+**Who is affected.** `sms-api` must answer the new field. A client that builds a campaign in a test adds it, and one that words every
+`SmsRefusal` in a table adds the words.
+
 ## The next minor after 0.267.0 — a text to somebody who phoned for a taxi
 
 **What changed.** `@iveri/contracts/taxi` gains `TaxiSmsSettings`, `TaxiCallerMessages`, `TAXI_CALLER_MESSAGES_MAX`, an optional

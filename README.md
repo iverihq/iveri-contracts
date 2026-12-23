@@ -583,6 +583,8 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.260.0` adds the digital queue: the product `queue` (`IveriProduct.QUEUE`), the `queue:*` permissions,
   and places, services, desks, tickets, the desk's board, the visitor's page, the screen and statistics under
   `@iveri/contracts/queue`, with a ready role per job (`QUEUE_ROLE_PERMISSIONS`).
+- The next minor after `0.271.0` adds to `@iveri/contracts/sms` audiences that follow rules (`SmsAudience`) and `audienceIds` on a
+  campaign.
 - The next minor after `0.256.0` adds to `@iveri/contracts/sms` sign-up forms with places (`SmsForm`, `SmsPublicForm`), counted links and
   follow-ups of a campaign, automatic messages (`SmsAutomation`), statistics (`SmsStatistics`), ready texts, a company's own registration
   and requests for a call; to `@iveri/contracts/messaging` the figures by day (`MessagingStatistics`), and `findCostlyCharacters` and
