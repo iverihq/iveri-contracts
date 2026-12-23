@@ -24,6 +24,8 @@ import {
     ClinicReturnList,
     ClinicReturnStatus,
     ClinicSpokenLanguage,
+    ClinicVisitMessageKind,
+    ClinicVisitMessageWay,
     ClinicWaitlistStatus,
     ClinicWaitlistTimeOfDay,
     CLINIC_ARRIVAL_MINUTES_AFTER,
@@ -56,6 +58,11 @@ import {
 } from './index.js';
 
 describe('clinic contract', () => {
+    it('keeps the words of the messages about a visit', () => {
+        expect(Object.values(ClinicVisitMessageKind)).toEqual(['booked', 'reminder', 'moved', 'cancelled']);
+        expect(Object.values(ClinicVisitMessageWay)).toEqual(['email', 'sms', 'both']);
+    });
+
     it('keeps the resource status wire values', () => {
         expect(Object.values(ClinicResourceStatus)).toEqual(['active', 'inactive']);
     });

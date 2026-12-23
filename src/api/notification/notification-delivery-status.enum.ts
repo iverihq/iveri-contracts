@@ -45,4 +45,10 @@ export enum NotificationDeliveryStatus {
 
     /** An operator stopped it before it went out. Terminal, and not a failure. */
     CANCELLED = 'cancelled',
+
+    /**
+     * An SMS that never went, because the company or the number cannot be sent to now. Terminal, and nothing for an operator
+     * to redrive: the email went instead when one was asked for, and the delivery says why.
+     */
+    REFUSED = 'refused',
 }

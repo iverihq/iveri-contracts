@@ -7,6 +7,7 @@ describe('notification enums', () => {
     it.each([
         [NotificationChannel.EMAIL, 'email'],
         [NotificationChannel.IN_APP, 'in-app'],
+        [NotificationChannel.SMS, 'sms'],
     ])('pins the wire value of %s', (member, value) => {
         // Stored on every delivery row and named in each template's channel list. Changing one
         // orphans the rows already written with the old value from the worker that claims them.
@@ -19,6 +20,7 @@ describe('notification enums', () => {
         [NotificationDeliveryStatus.SENT, 'sent'],
         [NotificationDeliveryStatus.DEAD_LETTERED, 'dead-lettered'],
         [NotificationDeliveryStatus.CANCELLED, 'cancelled'],
+        [NotificationDeliveryStatus.REFUSED, 'refused'],
     ])('pins the wire value of %s', (member, value) => {
         expect(member).toBe(value);
     });
