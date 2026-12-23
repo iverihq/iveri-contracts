@@ -4,6 +4,8 @@ export enum DealerLeadKind {
     TEST_DRIVE = 'test-drive',
     /** A car brought in to order. */
     IMPORT_ORDER = 'import-order',
+    /** They are looking for a car the company does not have, and want to hear when it does. */
+    WANTED_CAR = 'wanted-car',
 }
 
 /** How they reached the company. */

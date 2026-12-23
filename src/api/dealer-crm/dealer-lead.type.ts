@@ -2,10 +2,12 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { DealerLeadHold } from './dealer-car-hold.type.js';
 import type { DealerCarClient } from './dealer-car.type.js';
 import type { DealerLeadKind, DealerLeadSource, DealerLeadStatus } from './dealer-lead.enum.js';
 import type { DealerTestDrive } from './dealer-test-drive.type.js';
 import type { DealerOfferedCar, DealerOfferedCarRequest } from './dealer-trade-in.type.js';
+import type { DealerLeadMatch, DealerWantedCar, DealerWantedCarRequest } from './dealer-wanted-car.type.js';
 
 /** The car somebody asked about, for whoever answers. */
 export interface DealerLeadCar {
@@ -27,6 +29,8 @@ export interface DealerLeadRow {
     car: Nullable<DealerLeadCar>;
     /** Whether they would like to give a car of their own in exchange. */
     hasOfferedCar: boolean;
+    /** What they are looking for. Any kind of enquiry may carry it. */
+    wantedCar: Nullable<DealerWantedCar>;
     assignedToUserId: Nullable<UUID>;
     nextStep: Nullable<string>;
     nextStepOn: Nullable<string>;
@@ -51,6 +55,10 @@ export interface DealerLead extends DealerLeadRow {
     lostReason: Nullable<string>;
     /** The car they would give in exchange, as they described it. Deleted with the lead. */
     offeredCar: Nullable<DealerOfferedCar>;
+    /** The company's cars that would suit them, newest first, and none once the lead is won or lost. */
+    matches: DealerLeadMatch[];
+    /** The cars kept for them. */
+    holds: DealerLeadHold[];
     /** Null until they are made a client, and without `dealer-crm:client:read`. */
     client: Nullable<DealerCarClient>;
     /** Newest first. */
@@ -85,6 +93,8 @@ export interface CreateDealerLeadRequest {
     carId?: Nullable<UUID>;
     preferredOn?: Nullable<string>;
     offeredCar?: Nullable<DealerOfferedCarRequest>;
+    /** Asked for with `wanted-car`. In a change, what is sent stands in place of the whole of it. */
+    wantedCar?: Nullable<DealerWantedCarRequest>;
     assignedToUserId?: Nullable<UUID>;
     nextStep?: Nullable<string>;
     nextStepOn?: Nullable<string>;

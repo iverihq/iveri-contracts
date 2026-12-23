@@ -14,6 +14,10 @@ export enum DealerTodayKind {
     LEAD_NEW = 'lead-new',
     /** The next step somebody wrote down for a lead. */
     LEAD_NEXT_STEP = 'lead-next-step',
+    /** The company has a car somebody was looking for, and nobody has said they were told. One for each person. */
+    LEAD_MATCH = 'lead-match',
+    /** A car kept for somebody. Its day is the last one. */
+    HOLD_ENDING = 'hold-ending',
     /** A planned test drive, today's or one nobody closed. */
     TEST_DRIVE = 'test-drive',
     /** A shipment whose expected day passed. Its cars are not listed one by one. */
