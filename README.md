@@ -591,6 +591,9 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   (`SearchMessagingMessagesRequest`, `SearchSmsContactsRequest`). Nothing used the removed query fields yet.
 - The next minor after `0.245.0` completes Tsnoba's shapes for its server: `referencePrefix` and `isTest` when listing messages,
   a company's standing, which numbers can be reached, a send's answer per person, the log of exports, and new refusals.
+- The next minor after `0.257.0` adds two features to `@iveri/contracts/hr`: interviews whose time the applicant chooses
+  (`HrInterview`, `HrMyInterview`, `HrApplicantInterview`, `HrInterviewClash`, `HrInterviewsWaiting` and their requests) and time on
+  projects (`HrProject`, `HrMyProjectWeek`, `HrProjectTimeReport` and their requests).
 - The next minor after `0.246.0` adds two features to `@iveri/contracts/hr`: papers HR asks somebody for (`HrDocumentRequest`,
   `HrMyDocumentRequest`, `HrDocumentRequestStatus`) and something wrong at the workplace (`HrWorkplaceProblem`,
   `HrMyWorkplaceProblems`, `HrWorkplaceProblemKind`, `HrWorkplaceProblemStatus`), with their refusals, and

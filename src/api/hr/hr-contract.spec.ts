@@ -16,6 +16,9 @@ import {
     HrEventReply,
     HrEventStatus,
     HrEventsView,
+    HrInterviewClashKind,
+    HrInterviewStatus,
+    HrInterviewVerdict,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
     HrLanguage,
@@ -187,6 +190,25 @@ describe('hr contract', () => {
         expect(HrRefusal.EVENT_PAST).toBe('event-past');
         expect(HrRefusal.EVENT_PUBLISHED).toBe('event-published');
         expect(HrRefusal.EVENT_DRAFT).toBe('event-draft');
+    });
+
+    it('keeps an interview’s states, the opinions, the clashes and its refusals', () => {
+        expect(Object.values(HrInterviewStatus)).toEqual(['offered', 'agreed', 'no-time', 'called-off']);
+        expect(Object.values(HrInterviewVerdict)).toEqual(['yes', 'unsure', 'no']);
+        expect(Object.values(HrInterviewClashKind)).toEqual(['away', 'travelling', 'interview']);
+        expect(HrRefusal.INTERVIEW_MOVED).toBe('interview-moved');
+        expect(HrRefusal.INTERVIEW_TIME_PAST).toBe('interview-time-past');
+        expect(HrRefusal.INTERVIEW_TIME_TAKEN).toBe('interview-time-taken');
+        expect(HrRefusal.INTERVIEW_EXISTS).toBe('interview-exists');
+        expect(HrRefusal.INTERVIEW_AHEAD).toBe('interview-ahead');
+        expect(HrRefusal.APPLICATION_CLOSED).toBe('application-closed');
+        expect(HrRefusal.INTERVIEW_OPINION_CLOSED).toBe('interview-opinion-closed');
+    });
+
+    it('keeps the refusals of time on projects', () => {
+        expect(HrRefusal.PROJECT_CLOSED).toBe('project-closed');
+        expect(HrRefusal.PROJECT_DAY_CLOSED).toBe('project-day-closed');
+        expect(HrRefusal.PROJECT_DAY_FULL).toBe('project-day-full');
     });
 
     it('keeps the work place wire values', () => {
