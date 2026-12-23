@@ -14,6 +14,8 @@ export const SMS_LIMITS = Object.freeze({
     campaignPeople: 200_000,
     /** People in one send from the panel. More is a campaign. */
     sendPeople: 50,
+    /** How many days before it leaves a message can be handed over. Its credits are held until then. */
+    sendAheadDays: 60,
     keysPerCompany: 10,
     webhooksPerCompany: 5,
     /** Purchases that wait for a payment at the same time. */

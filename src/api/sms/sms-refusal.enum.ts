@@ -66,4 +66,6 @@ export enum SmsRefusal {
     AUTOMATION_CHANGED = 'automation-changed',
     /** Another company signs in with this word. `details.suggestion` holds a free one. */
     WORKSPACE_TAKEN = 'workspace-taken',
+    /** A message cannot be handed over so long before it leaves. See `SMS_LIMITS.sendAheadDays`. */
+    SEND_TIME_TOO_FAR = 'send-time-too-far',
 }
