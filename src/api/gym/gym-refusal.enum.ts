@@ -146,4 +146,8 @@ export enum GymRefusal {
     NOT_A_NEWCOMER = 'not-a-newcomer',
     /** The gym has marked that step done, so it is neither asked for nor taken back. */
     FIRST_STEP_DONE = 'first-step-done',
+    /** The class has begun or was called off, or it is personal training, so nothing can be written about it here. */
+    CLASS_NOTE_CLOSED = 'class-note-closed',
+    /** The class's note was emailed as often as it may be (`details.limit`). It can still be saved without an email. */
+    CLASS_NOTE_EMAILS_SPENT = 'class-note-emails-spent',
 }
