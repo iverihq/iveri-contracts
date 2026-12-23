@@ -31,7 +31,7 @@ export interface SaveHrSmsSettingsRequest {
 export interface HrSmsMessage {
     id: UUID;
     kind: HrSmsMessageKind;
-    /** Whom it was for. Null once an applicant's details were removed. */
+    /** Whom it was for. Null once an applicant's details were removed, or for a reader who may not see applicants. */
     personName: Nullable<string>;
     createdAt: IsoDateTime;
     /** Null when none was sent, or when nobody could say just now. */
