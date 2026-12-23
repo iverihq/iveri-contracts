@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    type PublicRestaurantBranchClosure,
     RESTAURANT_ARRIVAL_MINUTES_BEFORE,
     RESTAURANT_DISHES_AHEAD_MINUTES_BEFORE,
     RESTAURANT_EXPECTED_TIME_MAX_DELAY_HOURS,
@@ -14,9 +15,12 @@ import {
     RestaurantBillStatus,
     RestaurantChannel,
     RestaurantDietaryTag,
-    RestaurantLineStatus,
-    RestaurantOccasion,
     RestaurantLargePartyRequestStatus,
+    RestaurantLineStatus,
+    RestaurantMessageKind,
+    RestaurantMessageWay,
+    RestaurantOccasion,
+    type RestaurantOrderChatStaff,
     RestaurantOrderProblemKind,
     RestaurantOrderProblemStatus,
     RestaurantOrderSource,
@@ -27,8 +31,6 @@ import {
     RestaurantResourceStatus,
     RestaurantReviewKind,
     RestaurantServiceRequestKind,
-    type PublicRestaurantBranchClosure,
-    type RestaurantOrderChatStaff,
 } from './index.js';
 
 describe('restaurant contract', () => {
@@ -192,5 +194,10 @@ describe('restaurant contract', () => {
         const closure: PublicRestaurantBranchClosure = { startsOn: '2027-01-01', endsOn: '2027-01-02', reason: null };
 
         expect(Object.keys(closure).sort()).toEqual(['endsOn', 'reason', 'startsOn']);
+    });
+
+    it('keeps which messages may go by SMS and how, which clients translate', () => {
+        expect(Object.values(RestaurantMessageKind)).toEqual(['reservation-reminder', 'order-ready']);
+        expect(Object.values(RestaurantMessageWay)).toEqual(['email', 'sms', 'both']);
     });
 });

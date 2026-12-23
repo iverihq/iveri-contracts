@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
     GymBookingRefusal,
     GymBookingStatus,
-    GymCheckInOutcome,
     GymChallengeMetric,
     GymChallengePhase,
+    GymCheckInOutcome,
     GymCheckInRefusal,
     GymClassAccess,
     GymEntryKind,
@@ -13,11 +13,13 @@ import {
     GymFacilityBookingStatus,
     GymFacilityDayState,
     GymFaultStatus,
-    GymFoundItemStatus,
     GymFollowUpOutcome,
+    GymFoundItemStatus,
     GymLostItemKind,
     GymLostReportStatus,
     GymMembershipStatus,
+    GymMessageKind,
+    GymMessageWay,
     GymNoticePhase,
     GymPaymentMethod,
     GymQuestionPhase,
@@ -221,5 +223,10 @@ describe('gym contract', () => {
 
     it('keeps what a published workout is for, which clients translate', () => {
         expect(Object.values(GymWorkoutGoal).sort()).toEqual(['endurance', 'general', 'mobility', 'strength']);
+    });
+
+    it('keeps which messages may go by SMS and how, which clients translate', () => {
+        expect(Object.values(GymMessageKind)).toEqual(['class-reminder', 'class-cancelled', 'membership-expiring']);
+        expect(Object.values(GymMessageWay)).toEqual(['email', 'sms', 'both']);
     });
 });
