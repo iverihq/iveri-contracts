@@ -59,8 +59,11 @@ export interface DeliveryTrackingView {
     /** What was last answered from this link, and when; null when nothing was. */
     receiverAnswer: Nullable<DeliveryReceiverAnswer>;
     receiverAnsweredAt: Nullable<IsoDateTime>;
-    /** Whether an answer can be sent now: from the moment the delivery is confirmed until it is handed over or turns back. */
-    canAnswer: boolean;
+    /**
+     * What can be answered now: from the moment the delivery is confirmed until it is handed over or turns back, else empty.
+     * `ring-first` is left out when the sender gave no number to ring.
+     */
+    possibleAnswers: DeliveryReceiverAnswer[];
     /** Null until a courier has the parcel and Delivery knows who they are. */
     courier: Nullable<DeliveryTrackingCourier>;
 }
