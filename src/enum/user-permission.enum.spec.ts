@@ -109,6 +109,7 @@ describe('UserPermission', () => {
         ['CHAT_', 'chat:'],
         ['FINANCE_CRM_', 'finance-crm:'],
         ['SMS_', 'sms:'],
+        ['QUEUE_', 'queue:'],
     ])('namespaces every %s permission as %s', (keyPrefix, valuePrefix) => {
         // Identity's members predate the shared catalogue and are embedded in issued tokens
         // and stored role rows — prefixing them now would invalidate both. Every service added
