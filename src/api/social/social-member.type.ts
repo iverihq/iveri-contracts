@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialFollowState } from './social-follow-state.enum.js';
 import type { SocialMemberStatus } from './social-member-status.enum.js';
+import type { SocialNoticeChoices } from './social-notice-choices.type.js';
 
 /** The smallest face of a person: what appears beside a post, a comment or a message. */
 export interface SocialMemberCard {
@@ -103,4 +104,11 @@ export interface SocialPreferences {
      * regard to case anywhere in the comment, so a stem also catches its endings.
      */
     hiddenWords: string[];
+    /** Whose acts they are told about, by sort. */
+    notices: SocialNoticeChoices;
+}
+
+/** Only what is given changes, one sort of notice at a time as well. */
+export interface UpdateSocialPreferencesRequest extends Partial<Omit<SocialPreferences, 'notices'>> {
+    notices?: Partial<SocialNoticeChoices>;
 }

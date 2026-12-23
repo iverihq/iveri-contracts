@@ -11,6 +11,8 @@ import {
     SocialCoverSource,
     SocialFollowState,
     SocialMemberStatus,
+    SocialNamingState,
+    SocialNoticeAudience,
     SocialPollOutcome,
     SocialPostAudience,
     SocialModerationReason,
@@ -179,6 +181,18 @@ describe('social contract', () => {
         expect(Object.values(SocialPostAudience)).toEqual(['everyone', 'circle']);
         expect(Object.values(SocialRefusal)).toEqual(expect.arrayContaining(['not-a-follower', 'circle-limit']));
         expect(SOCIAL_LIMITS.CIRCLE_MAX).toBe(150);
+    });
+
+    it('keeps who can be named in a photograph, what they answered and the line that asks them', () => {
+        expect(Object.values(SocialNamingState)).toEqual(['asked', 'shown', 'hidden']);
+        expect(SocialActivityKind.NAMED_IN_PHOTO).toBe('named-in-photo');
+        expect(SocialRefusal.PEOPLE_NEED_MEDIA).toBe('people-need-media');
+        expect(SocialRefusal.PERSON_NOT_NAMEABLE).toBe('person-not-nameable');
+        expect(SOCIAL_LIMITS.POST_PEOPLE_MAX).toBe(10);
+    });
+
+    it('keeps whose acts a member may choose to be told about', () => {
+        expect(Object.values(SocialNoticeAudience)).toEqual(['everyone', 'following', 'nobody']);
     });
 
     it('keeps who can cover a photograph, and when one cannot be', () => {
