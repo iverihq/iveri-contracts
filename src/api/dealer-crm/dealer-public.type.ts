@@ -11,6 +11,7 @@ import type { DealerMoney } from './dealer-money.type.js';
 import type { DealerPublicCarSort } from './dealer-public-car-sort.enum.js';
 import type { DealerSiteLinks } from './dealer-site.type.js';
 import type { DealerOfferedCarRequest } from './dealer-trade-in.type.js';
+import type { DealerWantedCarRequest } from './dealer-wanted-car.type.js';
 
 /**
  * What anybody may read about a dealer and the cars it published, under `/public/:slug`.
@@ -46,7 +47,7 @@ export interface PublicDealerCarRow {
     colour: Nullable<string>;
     /** Null when the dealer asks people to ask. */
     price: Nullable<DealerMoney>;
-    /** Somebody has agreed to buy it. */
+    /** Somebody has agreed to buy it, or it is kept for somebody for a few days. Never which, or who. */
     isReserved: boolean;
     /** It has not arrived in Georgia yet. */
     isOnTheWay: boolean;
@@ -133,6 +134,8 @@ export interface CreateDealerEnquiryRequest {
     preferredOn?: Nullable<string>;
     /** A car of their own they would give in exchange. Nothing is promised for it. */
     offeredCar?: Nullable<DealerOfferedCarRequest>;
+    /** The car they are looking for. Asked for with `wanted-car`. */
+    wantedCar?: Nullable<DealerWantedCarRequest>;
     localeCode?: DealerLocale;
     /** Must be true: the visitor agreed that the company keeps this to answer them. */
     isConsentGiven: boolean;

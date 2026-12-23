@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.262.0 — a car somebody is looking for, and one kept for a few days, for a dealer
+
+**What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerLeadRow.wantedCar`; `DealerLead.matches` and
+`.holds`; `DealerCarRow.heldUntil`; `DealerCar.hold`. `DealerLeadKind` gains `wanted-car`, `DealerTodayKind` `lead-match` and
+`hold-ending`, and `DealerRefusal` `car-held` and `lead-closed`. Everything else is an addition.
+
+**Who is affected.** `dealer-crm-api` must answer the new fields. A client that builds one of these answers in a test adds them, and one
+that words every value of these lists in a table adds the words.
+
 ## The next minor after 0.260.0 — how a campaign went, in the list, in Tsnoba
 
 **What changed.** The items of `SmsCampaignsPage` are `SmsCampaignListItem`: a campaign with the required `figures`.

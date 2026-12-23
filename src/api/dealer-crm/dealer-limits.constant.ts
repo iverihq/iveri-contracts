@@ -60,6 +60,10 @@ export const DEALER_LIMITS = Object.freeze({
     /** The most days `GET /reports/sold` and `GET /reports/estimates` cover. */
     reportDays: 366,
     offeredCarNoteCharacters: 500,
+    /** The most days ahead a car is kept for somebody. */
+    holdDays: 14,
+    /** How many cars one enquiry lists, and how many people one car does. */
+    matchRows: 30,
     /** The largest amount, in minor units: ten million of any currency with cents. */
     amountMinor: 1_000_000_000,
 });

@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { DealerFuel, DealerGearbox, DealerMileageUnit, DealerSteeringSide } from './dealer-car-detail.enum.js';
 import type { DealerCarExit } from './dealer-car-exit.enum.js';
+import type { DealerCarHold } from './dealer-car-hold.type.js';
 import type { DealerCarOwner } from './dealer-car-owner.enum.js';
 import type { DealerCarSource } from './dealer-car-source.enum.js';
 import type { DealerCarStage } from './dealer-car-stage.enum.js';
@@ -80,6 +81,8 @@ export interface DealerCarRow {
     isPublished: boolean;
     /** Jobs somebody still has to finish. */
     openWorkCount: number;
+    /** The last day it is kept for somebody, or null. */
+    heldUntil: Nullable<string>;
 }
 
 export interface DealerCarStageEvent {
@@ -138,6 +141,8 @@ export interface DealerCar extends DealerCarFacts {
     /** Jobs somebody still has to finish. Handing the car over with some open is allowed, so a screen says so first. */
     openWorkCount: number;
     requestId: Nullable<UUID>;
+    /** Null while nobody waits for it, and from the day after the last one. */
+    hold: Nullable<DealerCarHold>;
     /** The deal it was given in part payment for. Null for any other car, and without `dealer-crm:deal:read`. */
     tradeInDealId: Nullable<UUID>;
     createdAt: IsoDateTime;

@@ -6,12 +6,15 @@ import {
     DEALER_CAR_FILE_COLUMNS,
     DEALER_CAR_STAGES,
     DEALER_IMPORT_COST_KINDS,
+    DEALER_LIMITS,
     DEALER_LOCAL_CAR_STAGES,
     DEALER_LOT_GROUP_DAYS,
     DEALER_ROLE_PERMISSIONS,
     DEALER_SHARED_COST_KINDS,
     DEALER_SHIPMENT_STATUSES,
     DealerCostKind,
+    DealerLeadKind,
+    DealerMatchOutcome,
     DealerPaymentMethod,
     DealerRole,
 } from './index.js';
@@ -121,5 +124,11 @@ describe('dealer CRM contract', () => {
     it('groups the lot from the first day on, without a gap', () => {
         expect(DEALER_LOT_GROUP_DAYS[0]).toBe(0);
         expect([...DEALER_LOT_GROUP_DAYS]).toEqual([...DEALER_LOT_GROUP_DAYS].sort((a, b) => a - b));
+    });
+
+    it('asks for a car nobody has yet, and keeps one for no longer than two weeks', () => {
+        expect(Object.values(DealerLeadKind)).toEqual(['question', 'test-drive', 'import-order', 'wanted-car']);
+        expect(Object.values(DealerMatchOutcome)).toEqual(['told', 'not-suitable']);
+        expect(DEALER_LIMITS.holdDays).toBe(14);
     });
 });

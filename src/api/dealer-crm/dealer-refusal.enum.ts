@@ -91,4 +91,8 @@ export enum DealerRefusal {
     COST_IS_TRADE_IN = 'cost-is-trade-in',
     /** Something else happened to the car since it was taken in, so taking it back is settled by hand. */
     TRADE_IN_IN_USE = 'trade-in-in-use',
+    /** The car is kept for somebody else until a day; that is ended first. */
+    CAR_HELD = 'car-held',
+    /** The enquiry is won or lost, so nothing is kept for it. */
+    LEAD_CLOSED = 'lead-closed',
 }
