@@ -1,0 +1,106 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+
+export enum QueueTicketState {
+    WAITING = 'waiting',
+    /** A desk called the number; the person is on the way. */
+    CALLED = 'called',
+    SERVING = 'serving',
+    DONE = 'done',
+    /** The person left the queue, or the day ended. */
+    LEFT = 'left',
+    NO_SHOW = 'no_show',
+}
+
+export enum QueueTicketSource {
+    /** The person scanned the code. */
+    VISITOR = 'visitor',
+    /** Staff added somebody without a phone. */
+    STAFF = 'staff',
+}
+
+/** A ticket as the place's staff see it. */
+export interface QueueTicket {
+    id: UUID;
+    serviceId: UUID;
+    /** `A12`. Starts again every day. */
+    number: string;
+    state: QueueTicketState;
+    source: QueueTicketSource;
+    /** Erased the next morning. */
+    visitorName: Nullable<string>;
+    deskId: Nullable<UUID>;
+    joinedAt: IsoDateTime;
+    calledAt: Nullable<IsoDateTime>;
+    /** How many times the number was called. */
+    callCount: number;
+    servingAt: Nullable<IsoDateTime>;
+    endedAt: Nullable<IsoDateTime>;
+    wasPutBack: boolean;
+}
+
+/** `POST /places/:placeId/tickets`: staff add somebody without a phone. */
+export interface AddQueueTicketRequest {
+    serviceId: UUID;
+    visitorName: Nullable<string>;
+}
+
+export interface QueueBoardService {
+    serviceId: UUID;
+    waitingCount: number;
+    /** How long the first person has waited, or null when nobody waits. */
+    longestWaitMinutes: Nullable<number>;
+}
+
+export interface QueueBoardDesk {
+    deskId: UUID;
+    isOpen: boolean;
+    /** Who opened it, when that person still works here. */
+    openedByUserId: Nullable<UUID>;
+    /** The person called to it or served at it. */
+    ticket: Nullable<QueueTicket>;
+}
+
+/** `GET /places/:placeId/board`: today, for the desk's screen. Every action on a ticket or a desk answers it again. */
+export interface QueueBoard {
+    placeId: UUID;
+    /** `YYYY-MM-DD` on the place's own clock. */
+    day: string;
+    isPaused: boolean;
+    services: QueueBoardService[];
+    desks: QueueBoardDesk[];
+    /** In the order they will be called. */
+    waiting: QueueTicket[];
+    /** Today's people who did not come and can still be put back, the latest first. */
+    missed: QueueTicket[];
+    servedCount: number;
+    /** The moment this was true, so a screen that lost its connection can say how old it is. */
+    asOf: IsoDateTime;
+}
+
+/** `POST /desks/:deskId/next`: ends the service of whoever is at the desk and calls the next person. */
+export interface CallNextQueueTicketRequest {
+    /** The ticket the desk's screen shows now, or null for none. A press made twice then calls nobody by mistake. */
+    currentTicketId: Nullable<UUID>;
+}
+
+/** Answers `next`. `ticket` is null when nobody waits for what this desk does. */
+export interface CalledQueueTicket {
+    ticket: Nullable<QueueTicket>;
+    board: QueueBoard;
+}
+
+/**
+ * `POST /tickets/:ticketId/:action`. Each answers `QueueBoard`.
+ * `call-again` repeats the call, `serve` says the person came, `done` ends the service, `no-show` says nobody came,
+ * `put-back` makes somebody who did not come next in line, once, and `remove` takes a waiting person out.
+ */
+export enum QueueTicketAction {
+    CALL_AGAIN = 'call-again',
+    SERVE = 'serve',
+    DONE = 'done',
+    NO_SHOW = 'no-show',
+    PUT_BACK = 'put-back',
+    REMOVE = 'remove',
+}

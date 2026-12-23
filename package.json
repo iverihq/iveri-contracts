@@ -116,6 +116,10 @@
       "types": "./dist/api/sms/index.d.ts",
       "default": "./dist/api/sms/index.js"
     },
+    "./queue": {
+      "types": "./dist/api/queue/index.d.ts",
+      "default": "./dist/api/queue/index.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,

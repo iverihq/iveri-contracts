@@ -344,6 +344,17 @@ export enum UserPermission {
     /** Say that a company's payment arrived, which gives it the credits. Held only in Iveri's operator workspace. */
     SMS_PURCHASE_CONFIRM_ANY = 'sms:purchase:confirm-any',
 
+    // ══ queue-api ════════════════════════════════════════════════════════════
+
+    /** See places, their services, desks and the links behind the printed code and the screen. */
+    QUEUE_PLACE_READ = 'queue:place:read',
+    /** Add and change places, services, desks and hours, and replace a link. */
+    QUEUE_PLACE_MANAGE = 'queue:place:manage',
+    /** See today's queue, open a desk, call people and add somebody by hand. */
+    QUEUE_DESK_WORK = 'queue:desk:work',
+    /** See how many came, waited and left. */
+    QUEUE_STATISTICS_READ = 'queue:statistics:read',
+
     // ══ unibox-api ═══════════════════════════════════════════════════════════
 
     // ── Channel ─────────────────────────────────────────────────────────────

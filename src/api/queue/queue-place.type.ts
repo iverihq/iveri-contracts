@@ -1,0 +1,109 @@
+import type { IsoDateTime } from '../../type/iso-date-time.type.js';
+import type { Nullable } from '../../type/nil.type.js';
+import type { UUID } from '../../type/uuid.type.js';
+
+import type { QueueText } from './queue-text.type.js';
+
+/** One day of the week a place takes people. A day that is absent is closed; hours never cross midnight. */
+export interface QueueOpeningDay {
+    /** 1 for Monday to 7 for Sunday. */
+    weekday: number;
+    /** `HH:MM` on the place's own clock. */
+    opensAt: string;
+    /** `HH:MM`, after `opensAt`. New people are taken until then; whoever waits is still served. */
+    closesAt: string;
+}
+
+export interface QueueService {
+    id: UUID;
+    placeId: UUID;
+    name: QueueText;
+    /** The letter of its numbers, `A` in `A12`. One per service of a place. */
+    letter: string;
+    isActive: boolean;
+    position: number;
+}
+
+export interface QueueDesk {
+    id: UUID;
+    placeId: UUID;
+    /** What the visitor is sent to: `2`, `Room 3`. */
+    name: string;
+    serviceIds: UUID[];
+    isOpen: boolean;
+}
+
+/** `GET /places`. */
+export interface QueuePlaceRow {
+    id: UUID;
+    name: QueueText;
+    address: Nullable<string>;
+    isPaused: boolean;
+    waitingCount: number;
+    openDeskCount: number;
+}
+
+export interface QueuePlaces {
+    places: QueuePlaceRow[];
+}
+
+/** `GET /places/:placeId`. */
+export interface QueuePlace {
+    id: UUID;
+    name: QueueText;
+    address: Nullable<string>;
+    /** An IANA zone: the day, the hours and the numbers follow it. */
+    timeZone: string;
+    openingDays: QueueOpeningDay[];
+    /** Whether a visitor is asked for a name. Off, no name is ever taken, by staff either. */
+    asksName: boolean;
+    isPaused: boolean;
+    /** Oldest letter first. */
+    services: QueueService[];
+    desks: QueueDesk[];
+    createdAt: IsoDateTime;
+}
+
+/** `POST /places`. It starts with one service and one desk, so the first person can be taken at once. */
+export interface CreateQueuePlaceRequest {
+    name: QueueText;
+    address: Nullable<string>;
+    timeZone: string;
+    openingDays: QueueOpeningDay[];
+    asksName: boolean;
+    firstServiceName: QueueText;
+    firstDeskName: string;
+}
+
+/** `PUT /places/:placeId`. */
+export type UpdateQueuePlaceRequest = Pick<QueuePlace, 'name' | 'address' | 'timeZone' | 'openingDays' | 'asksName'>;
+
+/** `PUT /places/:placeId/pause`. */
+export interface PauseQueuePlaceRequest {
+    isPaused: boolean;
+}
+
+/** `POST /places/:placeId/services`, `PUT /services/:serviceId`. */
+export interface SaveQueueServiceRequest {
+    name: QueueText;
+    letter: string;
+    isActive: boolean;
+    position: number;
+}
+
+/** `POST /places/:placeId/desks`, `PUT /desks/:deskId`. */
+export interface SaveQueueDeskRequest {
+    name: string;
+    serviceIds: UUID[];
+}
+
+/**
+ * `GET /places/:placeId/links`. `POST /places/:placeId/links/join` and `POST /places/:placeId/links/screen` replace one of
+ * them, and the old one stops answering: a printed code then has to be printed again.
+ */
+export interface QueuePlaceLinks {
+    /** What the printed code opens. */
+    joinUrl: string;
+    /** What a television opens. */
+    screenUrl: string;
+}
