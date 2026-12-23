@@ -16,7 +16,13 @@ one that words every refusal in a table adds the words.
 
 **Who is affected.** A client that words or draws every `ChatMessageKind` in a table adds one. Only Baasi's own conversations hold such a message.
 
-## The next minor after 0.255.0 — forms, counted links, automatic messages and statistics, in Tsnoba
+## The next minor after 0.258.0 — a group in use, in Tsnoba
+
+**What changed.** `SmsRefusal` gains `group-in-use`: a group that a form or an automatic message puts to use cannot be deleted.
+
+**Who is affected.** A client that words every refusal in a table adds the word.
+
+## The next minor after 0.256.0 — forms, counted links, automatic messages and statistics, in Tsnoba
 
 **What changed.** In `@iveri/contracts/sms`, required fields join answers: `SmsContact.birthday` and `.dates`; `SmsConsentEvent.form`;
 `SmsCampaign.countedUrl` and `.followUp`; `SmsCampaignDetail.openedCount` and `.linksEndAt`. `SmsConsentSource` gains `form`,

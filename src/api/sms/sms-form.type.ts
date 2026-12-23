@@ -75,6 +75,10 @@ export interface SaveSmsFormRequest {
     codesPerDay: number;
 }
 
+/**
+ * `GET /forms/:id`. `POST /forms/:id/open` lets people in and `POST /forms/:id/close` stops them; both have no body and answer the form.
+ * `DELETE /forms/:id` takes the form, its places and its answers away for good. Contacts and the proof of agreements stay.
+ */
 export interface SmsForm {
     id: UUID;
     state: SmsFormState;
@@ -95,6 +99,7 @@ export interface SmsForm {
     updatedAt: IsoDateTime;
 }
 
+/** `GET /forms`, the newest first. */
 export interface SmsForms {
     items: SmsForm[];
 }
