@@ -18,6 +18,10 @@ export interface QueueDayFigures extends QueueFigures {
     day: string;
 }
 
+/**
+ * One service. Somebody sent on counts in each service they were in, and as served where they were sent on from, so these add up to
+ * more than the place's total, which counts people.
+ */
 export interface QueueServiceFigures extends QueueFigures {
     serviceId: UUID;
 }

@@ -60,13 +60,19 @@ export interface QueueVisitorTicket {
     serviceName: QueueText;
     number: string;
     state: QueueTicketState;
-    /** People before this one, while waiting. */
+    /** People before this one, while waiting. It may grow: staff can put somebody back, send them on or let them go first. */
     aheadCount: Nullable<number>;
     estimate: Nullable<QueueWaitEstimate>;
     /** Where to go, once called. */
     deskName: Nullable<string>;
+    /** Never goes back, so a page that made its sound for one call makes it for the next, also after being sent on. */
     callCount: number;
     joinedAt: IsoDateTime;
+    /**
+     * When staff sent the person on to `serviceName`, or null for the service they came for. The number and the link stay,
+     * and `state` is `waiting` again.
+     */
+    sentOnAt: Nullable<IsoDateTime>;
     asOf: IsoDateTime;
 }
 

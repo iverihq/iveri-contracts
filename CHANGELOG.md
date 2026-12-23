@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.265.0 — sent on to another service, and going first, in the queue
+
+**What changed.** In `@iveri/contracts/queue`, required fields join answers: `QueueTicket.goesFirst` and `.sentOnAt`, and
+`QueueVisitorTicket.sentOnAt`. `QueueTicketAction` gains `go-first` and `go-in-turn`. Everything else is an addition.
+
+**Who is affected.** `queue-api` must answer the new fields. A client that builds one of these answers in a test adds them, one that words
+every action in a table adds the words, and `queue-tenant-admin-bff` lets the new addresses through.
+
 ## The next minor after 0.262.0 — a car somebody is looking for, and one kept for a few days, for a dealer
 
 **What changed.** In `@iveri/contracts/dealer-crm`, required fields join answers: `DealerLeadRow.wantedCar`; `DealerLead.matches` and

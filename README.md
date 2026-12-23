@@ -608,3 +608,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   (`Endpoint.quietSince`, `EndpointLongestGap`).
 - The next minor after `0.259.0` adds, to `@iveri/contracts/unibox`, how long a customer has waited: `Conversation.waitingSince`,
   which **every built `Conversation` must now carry**, and `isWaiting` and `hideClosed` on `GetConversationsQuery`.
+- The next minor after `0.265.0` adds two features to `@iveri/contracts/queue`: sending a person on to another service with the
+  same number (`SendQueueTicketOnRequest`, `sentOnAt`) and letting somebody go first (`goesFirst`, `QueueTicketAction.GO_FIRST`).
