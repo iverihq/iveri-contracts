@@ -6,7 +6,7 @@ Breaking changes and how to move across them. Additions are described in the REA
 
 **What changed.** In `@iveri/contracts/sms`, required fields join answers: `SmsContact.birthday` and `.dates`; `SmsConsentEvent.form`;
 `SmsCampaign.countedUrl` and `.followUp`; `SmsCampaignDetail.openedCount` and `.linksEndAt`. `SmsConsentSource` gains `form`,
-`SmsImportColumnRole` `birthday` and `date`, `SmsImportProblem` `date-invalid`, `SmsAttentionKind` `automation-paused`, and `SmsRefusal` fifteen
+`SmsImportColumnRole` `birthday` and `date`, `SmsImportProblem` `date-invalid`, `SmsAttentionKind` `automation-paused`, and `SmsRefusal` thirteen
 words. Everything else is an addition.
 
 **Who is affected.** `sms-api` must answer the new fields. A client that builds one of these answers in a test adds them, and one that words
