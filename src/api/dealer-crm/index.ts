@@ -7,6 +7,8 @@ export * from './dealer-car-stage.enum.js';
 export * from './dealer-car.type.js';
 export * from './dealer-client-account.type.js';
 export * from './dealer-client-kind.enum.js';
+export * from './dealer-client-message-kind.enum.js';
+export * from './dealer-client-message.type.js';
 export * from './dealer-client.type.js';
 export * from './dealer-cost-kind.enum.js';
 export * from './dealer-cost-payer.enum.js';
