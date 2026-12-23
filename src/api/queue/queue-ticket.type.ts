@@ -46,6 +46,12 @@ export interface AddQueueTicketRequest {
     visitorName: Nullable<string>;
 }
 
+/** Answers `POST /places/:placeId/tickets`: staff tell the person this number. */
+export interface AddedQueueTicket {
+    ticket: QueueTicket;
+    board: QueueBoard;
+}
+
 export interface QueueBoardService {
     serviceId: UUID;
     waitingCount: number;
@@ -62,7 +68,10 @@ export interface QueueBoardDesk {
     ticket: Nullable<QueueTicket>;
 }
 
-/** `GET /places/:placeId/board`: today, for the desk's screen. Every action on a ticket or a desk answers it again. */
+/**
+ * `GET /places/:placeId/board`: today, for the desk's screen. `POST /desks/:deskId/open`, `POST /desks/:deskId/close` and every
+ * action on a ticket answer it again.
+ */
 export interface QueueBoard {
     placeId: UUID;
     /** `YYYY-MM-DD` on the place's own clock. */

@@ -47,7 +47,7 @@ export interface QueuePlaces {
     places: QueuePlaceRow[];
 }
 
-/** `GET /places/:placeId`. */
+/** `GET /places/:placeId`. `DELETE` takes the place away, unless people wait or are served in it. */
 export interface QueuePlace {
     id: UUID;
     name: QueueText;
@@ -64,7 +64,7 @@ export interface QueuePlace {
     createdAt: IsoDateTime;
 }
 
-/** `POST /places`. It starts with one service and one desk, so the first person can be taken at once. */
+/** `POST /places`. Answers `QueuePlace`. It starts with one service and one desk, so the first person can be taken at once. */
 export interface CreateQueuePlaceRequest {
     name: QueueText;
     address: Nullable<string>;
@@ -75,15 +75,15 @@ export interface CreateQueuePlaceRequest {
     firstDeskName: string;
 }
 
-/** `PUT /places/:placeId`. */
+/** `PUT /places/:placeId`. Answers `QueuePlace`. */
 export type UpdateQueuePlaceRequest = Pick<QueuePlace, 'name' | 'address' | 'timeZone' | 'openingDays' | 'asksName'>;
 
-/** `PUT /places/:placeId/pause`. */
+/** `PUT /places/:placeId/pause`. Answers `QueuePlace`. */
 export interface PauseQueuePlaceRequest {
     isPaused: boolean;
 }
 
-/** `POST /places/:placeId/services`, `PUT /services/:serviceId`. */
+/** `POST /places/:placeId/services`, `PUT /services/:serviceId`. Both answer `QueueService`. `DELETE /services/:serviceId`. */
 export interface SaveQueueServiceRequest {
     name: QueueText;
     letter: string;
@@ -91,7 +91,7 @@ export interface SaveQueueServiceRequest {
     position: number;
 }
 
-/** `POST /places/:placeId/desks`, `PUT /desks/:deskId`. */
+/** `POST /places/:placeId/desks`, `PUT /desks/:deskId`. Both answer `QueueDesk`. `DELETE /desks/:deskId`. */
 export interface SaveQueueDeskRequest {
     name: string;
     serviceIds: UUID[];
@@ -99,7 +99,8 @@ export interface SaveQueueDeskRequest {
 
 /**
  * `GET /places/:placeId/links`. `POST /places/:placeId/links/join` and `POST /places/:placeId/links/screen` replace one of
- * them, and the old one stops answering: a printed code then has to be printed again.
+ * them and answer both; the old one stops answering, so a printed code then has to be printed again. Reading needs
+ * `queue:place:read`, replacing `queue:place:manage`.
  */
 export interface QueuePlaceLinks {
     /** What the printed code opens. */
