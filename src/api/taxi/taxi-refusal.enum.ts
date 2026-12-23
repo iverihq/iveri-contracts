@@ -65,4 +65,8 @@ export enum TaxiRefusal {
     REMARK_WINDOW = 'remark-window',
     /** The driver has a ride to finish first. */
     BREAK_DURING_RIDE = 'break-during-ride',
+    /** This ride's caller was already sent as many texts as there is room for; `details.limit` says how many. */
+    CALLER_MESSAGES_FULL = 'caller-messages-full',
+    /** The company sends no SMS, or the caller's number is not one an SMS can go to. */
+    CALLER_NOT_REACHABLE = 'caller-not-reachable',
 }

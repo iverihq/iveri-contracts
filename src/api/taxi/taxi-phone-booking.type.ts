@@ -23,6 +23,8 @@ export interface BookTaxiRideByPhoneRequest {
     /** Left out, the search starts as soon as the caller agrees to the fare. */
     scheduledFor?: IsoDateTime;
     wishes?: TaxiRideWish[];
+    /** The language to text the caller in: `en`, `ru` or `ka`. Left out, Georgian. */
+    callerLocaleCode?: string;
 }
 
 /** `POST /company/rides/:rideId/cancel`: only a ride the company booked itself, for as long as a passenger could. */

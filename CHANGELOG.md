@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.267.0 — a text to somebody who phoned for a taxi
+
+**What changed.** `@iveri/contracts/taxi` gains `TaxiSmsSettings`, `TaxiCallerMessages`, `TAXI_CALLER_MESSAGES_MAX`, an optional
+`callerLocaleCode` on `BookTaxiRideByPhoneRequest`, and the refusals `caller-messages-full` and `caller-not-reachable`.
+
+**Who is affected.** Nobody has to change. A client that words every `TaxiRefusal` in a table adds the two words.
+
 ## The next minor after 0.265.0 — sent on to another service, and going first, in the queue
 
 **What changed.** In `@iveri/contracts/queue`, required fields join answers: `QueueTicket.goesFirst` and `.sentOnAt`, and
