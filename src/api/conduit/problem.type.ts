@@ -29,7 +29,7 @@ export interface ConduitProblem {
     peakCount: Nullable<number>;
 }
 
-/** `GET /api/v1/problems`: those that last first, then the latest to begin. */
+/** `GET /api/v1/problems`: the latest to begin first. */
 export interface ConduitProblemsQuery {
     /** Only those that last, or only those that are over. Omitted, both. */
     isOpen?: boolean;

@@ -8,10 +8,10 @@ export enum ConduitProblemKind {
     /** A destination holds its deliveries by itself, because its receiver is down. */
     DESTINATION_HELD = 'destination-held',
 
-    /** Deliveries to a destination used up their attempts and wait for a person. */
+    /** Deliveries to a destination ran out of attempts, and none has got through to it since. */
     DELIVERIES_FAILED = 'deliveries-failed',
 
-    /** Sends through a connection used up their attempts and wait for a person. */
+    /** Sends through a connection ran out of attempts, and none has got through since. */
     DISPATCHES_FAILED = 'dispatches-failed',
 
     /** An endpoint with an alarm has had no webhook for longer than its hours. */
