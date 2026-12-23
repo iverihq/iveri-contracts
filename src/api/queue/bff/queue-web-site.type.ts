@@ -1,8 +1,8 @@
-import type { JoinQueueRequest } from '../queue-public.type.js';
+import type { JoinQueueRequest, LetQueuePassRequest } from '../queue-public.type.js';
 
 /**
  * What `queue-web-bff` takes for the visitor's pages. The code or the token is in the body, because servers, proxies and
- * error reports write addresses down. Each answers what `queue-api` answers, and only `join` and `ticket/leave` change anything.
+ * error reports write addresses down. Each answers what `queue-api` answers, and only `join`, `ticket/leave` and `ticket/let-pass` change anything.
  */
 
 /** `POST /api/v1/site/place`. Answers `QueuePublicPlace`. */
@@ -17,6 +17,11 @@ export interface QueueWebJoinRequest extends JoinQueueRequest {
 
 /** `POST /api/v1/site/ticket` and `POST /api/v1/site/ticket/leave`. Both answer `QueueVisitorTicket`. */
 export interface QueueWebTicketRequest {
+    token: string;
+}
+
+/** `POST /api/v1/site/ticket/let-pass`. Answers `QueueVisitorTicket`. */
+export interface QueueWebLetPassRequest extends LetQueuePassRequest {
     token: string;
 }
 

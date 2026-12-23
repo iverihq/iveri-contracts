@@ -23,6 +23,8 @@ export interface QueuePublicService {
     waitingCount: number;
     /** Null while too few people were served today to say. */
     estimate: Nullable<QueueWaitEstimate>;
+    /** It takes nobody new now, because the wait no longer fits before closing. It may take people again when the line is shorter. */
+    isFullToday: boolean;
 }
 
 /** `GET /public/places/:code`: what the printed code opens. No account, and nothing about anybody who waits. */
@@ -73,7 +75,22 @@ export interface QueueVisitorTicket {
      * and `state` is `waiting` again.
      */
     sentOnAt: Nullable<IsoDateTime>;
+    /** How many times this person let others go before them. */
+    letPassCount: number;
+    /** Whether they may do it now: they wait or were called, somebody is behind them, and staff did not put them back. */
+    canLetPass: boolean;
     asOf: IsoDateTime;
+}
+
+/**
+ * `POST /public/tickets/:token/let-pass`. Answers `QueueVisitorTicket`. The person goes behind `count` people, or behind the last one when
+ * fewer wait, with the same number and link. Somebody who was called waits again, and the desk is free.
+ */
+export interface LetQueuePassRequest {
+    /** 1 to `QUEUE_LET_PASS_MAX`. */
+    count: number;
+    /** `letPassCount` as the page shows it. A request that was sent twice is then answered the ticket as it is. */
+    letPassCount: number;
 }
 
 export interface QueueScreenCall {

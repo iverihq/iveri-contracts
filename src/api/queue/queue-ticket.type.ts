@@ -42,6 +42,8 @@ export interface QueueTicket {
     goesFirst: boolean;
     /** When staff sent the person on to `serviceId`, or null for the service they came for. Their wait there counts from it. */
     sentOnAt: Nullable<IsoDateTime>;
+    /** How many times the person let others go before them, from their own page. */
+    letPassCount: number;
 }
 
 /** `POST /places/:placeId/tickets`: staff add somebody without a phone. */
@@ -63,6 +65,8 @@ export interface QueueBoardService {
     waitingCount: number;
     /** How long the first person has waited in this line, or null when nobody waits. */
     longestWaitMinutes: Nullable<number>;
+    /** No visitor may join it now, because the wait no longer fits before closing. Staff still add people by hand. */
+    isFullToday: boolean;
 }
 
 export interface QueueBoardDesk {

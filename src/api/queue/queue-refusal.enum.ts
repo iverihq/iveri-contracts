@@ -8,12 +8,16 @@ export enum QueueRefusal {
     SERVICE_CLOSED = 'service-closed',
     /** As many people wait as the place takes. */
     QUEUE_FULL = 'queue-full',
+    /** The wait no longer fits before today's closing. `details.opensAt` when it opens again within a week. */
+    FULL_TODAY = 'full-today',
     /** The place asks for the code on its television and none was sent: it was turned on while the page was open. */
     SCREEN_CODE_NEEDED = 'screen-code-needed',
     /** Not a code the television shows, or one it showed too long ago. The person looks at the television again. */
     SCREEN_CODE_WRONG = 'screen-code-wrong',
     /** The ticket is past the point where this can be done. */
     TICKET_STATE = 'ticket-state',
+    /** Nobody is behind this person, so there is nobody to let pass. */
+    NOBODY_BEHIND = 'nobody-behind',
     /** Somebody who did not come is put back once. */
     TICKET_PUT_BACK_ALREADY = 'ticket-put-back-already',
     /** The desk has to be opened first. */

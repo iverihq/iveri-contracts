@@ -8,6 +8,8 @@ export const QUEUE_PLACE_ADDRESS_MAX_LENGTH = 200;
 export const QUEUE_SERVICE_NAME_MAX_LENGTH = 60;
 export const QUEUE_DESK_NAME_MAX_LENGTH = 30;
 export const QUEUE_VISITOR_NAME_MAX_LENGTH = 40;
+/** People a visitor may let go before them at once. */
+export const QUEUE_LET_PASS_MAX = 10;
 /** Days one statistics question may cover. */
 export const QUEUE_STATISTICS_MAX_DAYS = 92;
 /** Services finished today before a wait in minutes is said; until then only how many are ahead. */

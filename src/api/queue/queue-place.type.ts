@@ -59,6 +59,8 @@ export interface QueuePlace {
     asksName: boolean;
     /** Whether a visitor needs the code the television shows now, so that a photograph lets nobody join from home. Off at first. */
     asksScreenCode: boolean;
+    /** Whether a service takes no new visitor once the wait reaches past closing. Off at first. */
+    stopsBeforeClosing: boolean;
     isPaused: boolean;
     /** Oldest letter first. */
     services: QueueService[];
@@ -88,6 +90,15 @@ export interface PauseQueuePlaceRequest {
 /** `PUT /places/:placeId/screen-code`. Answers `QueuePlace`. Needs `queue:place:manage`. */
 export interface AskQueueScreenCodeRequest {
     asksScreenCode: boolean;
+}
+
+/**
+ * `PUT /places/:placeId/last-number`. Answers `QueuePlace`. Needs `queue:place:manage`. While on, a service takes no new visitor when
+ * the upper end of its estimate is after today's closing time, and takes them again when the line is shorter. Without an estimate
+ * it stops nobody.
+ */
+export interface StopQueueBeforeClosingRequest {
+    stopsBeforeClosing: boolean;
 }
 
 /** `POST /places/:placeId/services`, `PUT /services/:serviceId`. Both answer `QueueService`. `DELETE /services/:serviceId`. */
