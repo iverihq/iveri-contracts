@@ -2,6 +2,7 @@ export * from './bff/index.js';
 export * from './sms-audience.type.js';
 export * from './sms-automation.type.js';
 export * from './sms-campaign.type.js';
+export * from './sms-code.type.js';
 export * from './sms-contact.type.js';
 export * from './sms-developer.type.js';
 export * from './sms-form.type.js';
