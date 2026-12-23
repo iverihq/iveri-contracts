@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
+import type { DeliveryReceiverAnswer } from './delivery-receiver-answer.enum.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
 /**
@@ -30,6 +31,8 @@ export interface DeliveryTrackingCourier {
  * reason a parcel is going back is the courier's choice from a list, never their own words.
  */
 export interface DeliveryTrackingView {
+    /** The delivery's number, to say on the phone: ten digits, and nothing a stranger can look anything up with. */
+    number: string;
     status: DeliveryJobStatus;
     requestedAt: IsoDateTime;
     /** When the sender wants it collected; null when they wanted a courier at once. */
@@ -53,6 +56,14 @@ export interface DeliveryTrackingView {
      * forwarded, and the code is what shows that the right person is there.
      */
     needsCode: boolean;
+    /** What was last answered from this link, and when; null when nothing was. */
+    receiverAnswer: Nullable<DeliveryReceiverAnswer>;
+    receiverAnsweredAt: Nullable<IsoDateTime>;
+    /**
+     * What can be answered now: from the moment the delivery is confirmed until it is handed over or turns back, else empty.
+     * `ring-first` is left out when the sender gave no number to ring.
+     */
+    possibleAnswers: DeliveryReceiverAnswer[];
     /** Null until a courier has the parcel and Delivery knows who they are. */
     courier: Nullable<DeliveryTrackingCourier>;
 }

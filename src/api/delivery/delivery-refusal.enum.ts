@@ -67,4 +67,6 @@ export enum DeliveryRefusal {
     LINK_MESSAGES_FULL = 'link-messages-full',
     /** Neither a number an SMS can go to nor an email address was given, so there is nobody to send the link to. */
     LINK_MESSAGE_NOBODY = 'link-message-nobody',
+    /** The answer from the link changed as many times as it may; `details.limit` says how many. */
+    RECEIVER_ANSWERS_FULL = 'receiver-answers-full',
 }
