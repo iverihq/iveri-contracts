@@ -95,4 +95,12 @@ export enum DealerRefusal {
     CAR_HELD = 'car-held',
     /** The enquiry is won or lost, so nothing is kept for it. */
     LEAD_CLOSED = 'lead-closed',
+    /** The dealer has not turned on writing to its clients. */
+    MESSAGES_OFF = 'messages-off',
+    /** Clients would not know who writes to them. */
+    COMPANY_NAME_MISSING = 'company-name-missing',
+    /** The client has neither a Georgian mobile number nor an email address. */
+    CLIENT_UNREACHABLE = 'client-unreachable',
+    /** The car has no private page yet, or it was closed. */
+    NO_FOLLOW_LINK = 'no-follow-link',
 }
