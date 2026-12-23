@@ -18,6 +18,8 @@ export * from './gym-class-note.type.js';
 export * from './gym-class-rating.constant.js';
 export * from './gym-class-type.type.js';
 export * from './gym-common.type.js';
+export * from './gym-desk-note.constant.js';
+export * from './gym-desk-note.type.js';
 export * from './gym-door.type.js';
 export * from './gym-duration-unit.enum.js';
 export * from './gym-entry-kind.enum.js';

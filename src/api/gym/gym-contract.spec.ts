@@ -150,6 +150,7 @@ describe('gym contract', () => {
             'first-step-done',
             'class-note-closed',
             'class-note-emails-spent',
+            'desk-book-full',
         ]);
 
         const others = new Set<string>([...Object.values(GymBookingRefusal), ...Object.values(GymCheckInRefusal)]);

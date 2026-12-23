@@ -150,4 +150,6 @@ export enum GymRefusal {
     CLASS_NOTE_CLOSED = 'class-note-closed',
     /** The class's note was emailed as often as it may be (`details.limit`). It can still be saved without an email. */
     CLASS_NOTE_EMAILS_SPENT = 'class-note-emails-spent',
+    /** The branch's book already holds as many unfinished notes as it may (`details.limit`). */
+    DESK_BOOK_FULL = 'desk-book-full',
 }

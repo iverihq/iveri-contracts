@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.271.0 — a gym's training days and the desk's book
+
+**What changed.** `@iveri/contracts/gym` gains `GymDeskNote`, `GymDeskBook`, `CreateGymDeskNoteRequest` and three limits, and
+`SetGymRoutineDaysRequest`. A required field joins an answer: `GymRoutine.weekdays`. `GymRefusal` gains `desk-book-full`.
+
+**Who is affected.** `gym-api` must answer the new field. A client that builds a routine in a test adds it, and one that words every
+`GymRefusal` in a table adds the words.
+
 ## The next minor after 0.271.0 — audiences that follow rules, in Tsnoba
 
 **What changed.** `@iveri/contracts/sms` gains `SmsAudience` and what belongs to it, `SMS_AUDIENCE_DAYS`, `SaveSmsCampaignRequest.audienceIds`
