@@ -5,7 +5,7 @@ Breaking changes and how to move across them. Additions are described in the REA
 ## The next minor after 0.272.0 — letting people pass, and the last number of a day, in the queue
 
 **What changed.** In `@iveri/contracts/queue`, required fields join answers: `QueueVisitorTicket.letPassCount` and `.canLetPass`,
-`QueueTicket.letPassCount`, `QueuePlace.stopsBeforeClosing`, `QueuePublicService.isFullToday` and `QueueBoardService.isFullToday`.
+`QueueTicket.letPassCount` and `.callsSinceWaiting`, `QueuePlace.stopsBeforeClosing`, `QueuePublicService.isFullToday` and `QueueBoardService.isFullToday`.
 `QueueRefusal` gains `full-today` and `nobody-behind`. Everything else is an addition.
 
 **Who is affected.** `queue-api` must answer the new fields. A client that builds one of these answers in a test adds them, and one that

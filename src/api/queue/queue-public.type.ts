@@ -23,7 +23,10 @@ export interface QueuePublicService {
     waitingCount: number;
     /** Null while too few people were served today to say. */
     estimate: Nullable<QueueWaitEstimate>;
-    /** It takes nobody new now, because the wait no longer fits before closing. It may take people again when the line is shorter. */
+    /**
+     * It takes nobody new right now, because the wait no longer fits before closing. A shorter line opens it again, so a page never says
+     * that the day is over. False while the place is closed or paused.
+     */
     isFullToday: boolean;
 }
 
