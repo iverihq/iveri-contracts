@@ -166,6 +166,12 @@ describe('social contract', () => {
         expect([SOCIAL_LIMITS.SCHEDULE_MINUTES_MIN, SOCIAL_LIMITS.SCHEDULE_DAYS_MAX]).toEqual([5, 30]);
     });
 
+    it('names the refusal and the limits of unfinished posts and of a quiet time', () => {
+        expect(Object.values(SocialRefusal)).toContain('draft-limit');
+        expect(SOCIAL_LIMITS.POST_DRAFTS_MAX).toBe(20);
+        expect(SOCIAL_LIMITS.QUIET_TIME_DAYS).toEqual([1, 3, 7]);
+    });
+
     it('keeps who a post is for, and the refusals and limit of a circle', () => {
         const forAFew: CreateSocialPostRequest = { caption: 'At ours at eight', audience: SocialPostAudience.CIRCLE };
 

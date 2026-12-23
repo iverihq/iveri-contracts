@@ -53,6 +53,8 @@ export interface SocialMe extends SocialProfile {
     deletionScheduledFor: Nullable<IsoDateTime>;
     acceptedTermsVersion: string;
     unreadActivityCount: number;
+    /** Until when only people they know can reach them; null when they asked for no quiet time. */
+    quietUntil: Nullable<IsoDateTime>;
 }
 
 export interface CreateSocialProfileRequest {

@@ -70,6 +70,8 @@ export enum SocialRefusal {
     MUTED_WORD_LIMIT = 'muted-word-limit',
     /** A member already has as many posts waiting to be published as they may. */
     SCHEDULED_POST_LIMIT = 'scheduled-post-limit',
+    /** A member already keeps as many unfinished posts as they may; one has to go first. */
+    DRAFT_LIMIT = 'draft-limit',
     /** The time to publish at is too soon, already past, or too far away. */
     SCHEDULE_TIME_INVALID = 'schedule-time-invalid',
     CANNOT_FOLLOW_SELF = 'cannot-follow-self',

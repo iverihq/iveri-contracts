@@ -145,6 +145,8 @@ export interface SocialStaffMember extends SocialMemberCard {
     suspensionCount: number;
     reportCount: number;
     joinedAt: IsoDateTime;
+    /** They asked that only people they know reach them until then, often a sign of a pile-on; null when they did not. */
+    quietUntil: Nullable<IsoDateTime>;
 }
 
 export interface SocialStaffMemberDetail extends SocialStaffMember {
