@@ -24,4 +24,10 @@ export enum NotificationChannel {
      * other half queued, or a rollback leaves the two halves disagreeing about what happened.
      */
     IN_APP = 'in-app',
+
+    /**
+     * A text message to a Georgian mobile number, in the name and on the credits of the company it is for. Needs
+     * `recipient.phoneNumber` and a template with an SMS text. A template never lists it: each submission asks for it.
+     */
+    SMS = 'sms',
 }

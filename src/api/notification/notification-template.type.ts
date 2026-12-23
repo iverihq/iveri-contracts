@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { NotificationChannel } from './notification-channel.enum.js';
+import type { NotificationTemplateSms } from './notification-sms.type.js';
 
 /**
  * What a notification *type* means: which channels it reaches and which strings it renders.
@@ -56,6 +57,9 @@ export interface NotificationTemplate {
      */
     requiredVariables: string[];
 
+    /** The SMS it can send when a submission asks for one. Null when it has none. */
+    sms: Nullable<NotificationTemplateSms>;
+
     /**
      * False for a tenant's own row, true for one of the platform's.
      *
@@ -75,4 +79,6 @@ export interface UpsertNotificationTemplateBody {
     subjectMessageKey?: Nullable<string>;
     bodyMessageKey: string;
     requiredVariables?: Nullable<string[]>;
+    /** Left out on an override of a built-in, the built-in's own SMS stays. */
+    sms?: Nullable<NotificationTemplateSms>;
 }

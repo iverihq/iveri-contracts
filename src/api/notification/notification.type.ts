@@ -5,6 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { NotificationChannel } from './notification-channel.enum.js';
 import type { NotificationDeliveryStatus } from './notification-delivery-status.enum.js';
+import type { NotificationSmsOutcome, SubmitNotificationSms } from './notification-sms.type.js';
 
 /** Who a notification is for, and in what language. */
 export interface NotificationRecipient {
@@ -18,6 +19,9 @@ export interface NotificationRecipient {
 
     /** Required by {@link NotificationChannel.EMAIL}. */
     emailAddress: Nullable<string>;
+
+    /** Needed by {@link NotificationChannel.SMS}. `+995…`, whatever way it was submitted. */
+    phoneNumber: Nullable<string>;
 
     /**
      * BCP-47. The language of the **recipient**, not of whoever submitted the notification.
@@ -72,6 +76,9 @@ export interface NotificationDelivery {
     /** When the recipient opened it. In-app only; email opens are not tracked. */
     readAt: Nullable<IsoDateTime>;
 
+    /** What became of the SMS. Null on every other channel. */
+    sms: Nullable<NotificationSmsOutcome>;
+
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -122,8 +129,16 @@ export interface SubmitNotificationBody {
     recipient: {
         userId?: Nullable<UUID>;
         emailAddress?: Nullable<string>;
+        /** `5XX XX XX XX`, `995…` or `+995…`. One that cannot be sent to is no error: the email goes instead. */
+        phoneNumber?: Nullable<string>;
         localeCode?: Nullable<string>;
     };
+
+    /**
+     * Send it by SMS too, or instead of the email. Refused for a template without an SMS text. The company's own sender name
+     * and credits are used, and whatever stops the SMS is dealt with here, so the caller only submits.
+     */
+    sms?: Nullable<SubmitNotificationSms>;
 
     variables?: Nullable<Record<string, string | number>>;
 
