@@ -2,11 +2,17 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.257.0 — a group in use, in Tsnoba
+## The next minor after 0.258.0 — a group in use, in Tsnoba
 
 **What changed.** `SmsRefusal` gains `group-in-use`: a group that a form or an automatic message puts to use cannot be deleted.
 
 **Who is affected.** A client that words every refusal in a table adds the word.
+
+## The next minor after 0.258.0 — a contact passed on, and voice notes heard, in Baasi
+
+**What changed.** `ChatMessageKind` gains `contact`. Everything else in `@iveri/contracts/chat` is an optional addition.
+
+**Who is affected.** A client that words or draws every `ChatMessageKind` in a table adds one. Only Baasi's own conversations hold such a message.
 
 ## The next minor after 0.256.0 — forms, counted links, automatic messages and statistics, in Tsnoba
 

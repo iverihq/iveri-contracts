@@ -412,6 +412,10 @@ Conduit's outbox.
   (`RestaurantLargePartyRequest`, `largePartyRequestsEnabled`, `largePartyTimes`), collecting an order (`arrivedAt`,
   `arrivalNote`, `expectedAt`, `firstExpectedAt`) and `isLeftOut` on a dish chosen ahead. The new fields are required, so a
   fixture that builds one of those types needs them.
+- The next minor after `0.258.0` adds to `@iveri/contracts/chat` passing somebody's contact on (`ChatMessageKind.CONTACT`,
+  `ChatSharedContact`, the optional `ChatMessage.contact` and `SendChatMessageRequest.contactUserId`), whether a voice note was
+  listened to (`ChatVoiceState`, the optional `ChatMessage.voice`), the groups two people share (`ChatCommonGroup`,
+  `ChatCommonGroupList`, `CHAT_COMMON_GROUP_LIMIT`), and the optional `ChatPersonCard.bio`.
 - The next minor after `0.240.0` adds events in a Baasi group and a status line to `@iveri/contracts/chat`:
   `ChatMessageKind.EVENT`, `ChatEvent` with its requests, answers and lists, `ChatEventAnswer`, `ChatEventRefusal`, the
   optional `ChatMessage.event`, `SendChatMessageRequest.event`, `ChatDataExport.events` and `eventAnswers`;
