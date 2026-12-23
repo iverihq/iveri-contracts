@@ -1,4 +1,5 @@
 export * from './bff/index.js';
+export * from './sms-audience.type.js';
 export * from './sms-automation.type.js';
 export * from './sms-campaign.type.js';
 export * from './sms-contact.type.js';
