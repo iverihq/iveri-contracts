@@ -57,6 +57,8 @@ export interface GymRoutine {
     assignedByName: Nullable<string>;
     /** What members read about it while it is published. Null for one that is not, and for every member's own. */
     publication: Nullable<GymRoutinePublication>;
+    /** The days of the week its member trains it, 1 (Monday) to 7, in order. Always empty for a routine of the gym's. */
+    weekdays: number[];
     items: GymRoutineItem[];
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
@@ -76,6 +78,12 @@ export interface SaveGymRoutineRequest {
     name: string;
     note?: Nullable<string>;
     items: GymRoutineItemInput[];
+}
+
+/** The days a member trains one of their routines. Several routines may share a day; an empty list takes it off all. */
+export interface SetGymRoutineDaysRequest {
+    /** 1 (Monday) to 7, each once. */
+    weekdays: number[];
 }
 
 export interface AssignGymRoutineRequest {
