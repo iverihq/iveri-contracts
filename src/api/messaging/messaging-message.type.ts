@@ -142,3 +142,19 @@ export interface CancelMessagingMessagesRequest extends MessagingTenantScope {
 export interface CancelledMessagingMessages {
     cancelledCount: number;
 }
+
+/**
+ * `POST /messages/:id/cancel`, answered with the `MessagingMessage`, now `cancelled` and its credits back. Asked again it
+ * answers the same. One that no longer waits is a 409, `MessagingRefusal.MESSAGE_LEFT`.
+ */
+export type CancelMessagingMessageRequest = MessagingTenantScope;
+
+/** `GET /messages/month`. This calendar month in Tbilisi, without test messages. */
+export interface MessagingMonth {
+    /** `2026-12`. */
+    month: string;
+    /** Handed to an operator this month. What still waits or never left is not in it. */
+    sentCount: number;
+    /** What those cost. */
+    creditsSpent: number;
+}
