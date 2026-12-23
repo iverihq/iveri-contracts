@@ -145,25 +145,20 @@ export interface SmsApiSaveContactRequest {
     hasConsent?: boolean;
 }
 
-/** Also the answer of `POST /v1/contacts/find`, which asks for a number in the body, because servers log addresses. */
-export interface SmsApiContact {
+/** What a key may know about somebody it saved. It can add people and never read them back, so a stolen key takes no list out. */
+export interface SmsApiSavedContact {
     number: string;
-    firstName: Nullable<string>;
-    lastName: Nullable<string>;
-    birthday: Nullable<string>;
-    fields: Record<string, string>;
-    dates: Record<string, string>;
-    groups: string[];
+    /** False when the company had this number already. */
+    isNew: boolean;
     consent: SmsConsentState;
     isTest: boolean;
 }
 
-/** `POST /v1/contacts/find` and `POST /v1/contacts/stop`, which ends marketing to a number whether it is a contact or not. */
-export interface SmsApiNumberRequest {
+/** `POST /v1/contacts/stop`: ends marketing to a number, whether it is a contact or not. In the body, because servers log addresses. */
+export interface SmsApiStopRequest {
     number: string;
 }
 
-/** `POST /v1/contacts/stop`. */
 export interface SmsApiStop {
     number: string;
     consent: SmsConsentState.STOPPED;
