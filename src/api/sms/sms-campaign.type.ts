@@ -13,7 +13,7 @@ export enum SmsCampaignState {
     SENDING = 'sending',
     /** Stopped for now: by somebody, for want of credits, or until marketing's hours begin. */
     PAUSED = 'paused',
-    /** Everything was handed over. Reports may still come. */
+    /** Everything was handed over. Adverts may still wait for the hours of marketing, and reports may still come. */
     SENT = 'sent',
     /** Stopped for good. What was sent stays sent. */
     STOPPED = 'stopped',
@@ -86,6 +86,22 @@ export interface SmsCampaign {
 /** Reports by status, asked of the messaging service and never kept here. Null when it did not answer. */
 export interface SmsCampaignDetail extends SmsCampaign {
     results: Nullable<SmsCampaignResults>;
+    /** Why the people of `refusedCount` were refused, the most first. Empty when nobody was. */
+    refusals: SmsCampaignRefusal[];
+    /**
+     * `POST /campaigns/:id/stop` would still call something back: it is planned, sending or paused, or it is `sent` and some of
+     * its messages have not left yet. False for a `sent` one when the messaging service did not answer.
+     */
+    isStoppable: boolean;
+}
+
+export interface SmsCampaignRefusal {
+    /**
+     * `RECIPIENT_STOPPED` is somebody who stopped after the campaign began. Campaigns sent before 2026-12-24 have them
+     * under `CONSENT_MISSING`.
+     */
+    reason: MessagingRefusal;
+    count: number;
 }
 
 export interface SmsCampaignResults {
@@ -119,7 +135,10 @@ export interface StartSmsCampaignRequest {
     scheduledAt?: IsoDateTime;
 }
 
-/** `POST /messages`, with an `Idempotency-Key`: at most `SMS_LIMITS.sendPeople` people, from the panel. */
+/**
+ * `POST /messages`, with an `Idempotency-Key`: at most `SMS_LIMITS.sendPeople` people, from the panel. `POST /messages/:id/cancel`
+ * calls one back that has not left yet and answers it; too late is a 409, `MessagingRefusal.MESSAGE_LEFT`.
+ */
 export interface SendSmsRequest {
     recipients: string[];
     text: string;
