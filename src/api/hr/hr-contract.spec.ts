@@ -28,6 +28,8 @@ import {
     HrReferralOutcome,
     HrRefusal,
     HrShiftSwapStatus,
+    HrSmsMessageKind,
+    HrSmsWay,
     HrSwapWarningKind,
     HrTripStatus,
     HrViewGap,
@@ -209,6 +211,11 @@ describe('hr contract', () => {
         expect(HrRefusal.PROJECT_CLOSED).toBe('project-closed');
         expect(HrRefusal.PROJECT_DAY_CLOSED).toBe('project-day-closed');
         expect(HrRefusal.PROJECT_DAY_FULL).toBe('project-day-full');
+    });
+
+    it('keeps what may go by SMS, and how', () => {
+        expect(Object.values(HrSmsMessageKind)).toEqual(['shift-changed', 'time-off-answered', 'interview']);
+        expect(Object.values(HrSmsWay)).toEqual(['email', 'sms', 'both']);
     });
 
     it('keeps the work place wire values', () => {
