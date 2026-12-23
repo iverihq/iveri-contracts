@@ -57,6 +57,10 @@ export const SOCIAL_LIMITS = {
     SCHEDULE_DAYS_MAX: 30,
     /** How long a post that could not be published is kept for its author to correct. */
     SCHEDULED_POST_KEPT_DAYS: 7,
+    /** Unfinished posts one member may keep. */
+    POST_DRAFTS_MAX: 20,
+    /** How many days a quiet time may last. */
+    QUIET_TIME_DAYS: [1, 3, 7],
     MINIMUM_AGE: 16,
 } as const;
 
