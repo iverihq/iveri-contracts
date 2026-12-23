@@ -32,6 +32,8 @@ export enum SmsApiErrorCode {
     SENDER_NAME_NEEDED = 'sender_name_needed',
     SENDER_NAME_NOT_APPROVED = 'sender_name_not_approved',
     CONSENT_MISSING = 'consent_missing',
+    /** Marketing to somebody who stopped it. */
+    NUMBER_STOPPED = 'number_stopped',
     NOT_ENOUGH_CREDITS = 'not_enough_credits',
     DAILY_LIMIT_REACHED = 'daily_limit_reached',
     BATCH_TOO_LARGE = 'batch_too_large',

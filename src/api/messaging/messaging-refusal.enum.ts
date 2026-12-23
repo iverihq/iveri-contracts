@@ -26,6 +26,11 @@ export enum MessagingRefusal {
     TEXT_TOO_LONG = 'text-too-long',
     /** Marketing without a record that the person agreed. */
     CONSENT_MISSING = 'consent-missing',
+    /**
+     * Marketing to somebody who stopped this company's marketing. Said by `sms-api`; messaging itself takes such a
+     * message and ends it as `suppressed`.
+     */
+    RECIPIENT_STOPPED = 'recipient-stopped',
     /** Marketing without the way to stop inside the text. */
     STOP_LINK_MISSING = 'stop-link-missing',
     /** Codes were asked for too often for this number, company or caller; `details.retryAfterSeconds` says when. */
