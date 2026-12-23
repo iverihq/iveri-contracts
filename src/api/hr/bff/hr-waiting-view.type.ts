@@ -4,6 +4,7 @@ import type { HrMyDocumentRequest } from '../hr-document-request.type.js';
 import type { HrMyPolicy } from '../hr-document.type.js';
 import type { HrEquipmentAssignment } from '../hr-equipment.type.js';
 import type { HrExpenseClaimsPage } from '../hr-expense.type.js';
+import type { HrMyInterview } from '../hr-interview.type.js';
 import type { HrCourseAssignment } from '../hr-learning.type.js';
 import type { HrChecklistTask } from '../hr-onboarding.type.js';
 import type { HrReview } from '../hr-performance.type.js';
@@ -31,6 +32,8 @@ export interface HrWaitingView {
     equipment: HrEquipmentAssignment[];
     /** Papers HR asked the reader for (`/me/document-requests`): the card counts those still with the reader. */
     documentRequests: HrMyDocumentRequest[];
+    /** Interviews the reader helps with (`/me/interviews`): the card counts those that began and have no opinion yet. */
+    interviews: HrMyInterview[];
     /** Shift corrections waiting on the reader (`/me/team-attendance/corrections`). */
     teamCorrections: Nullable<HrAttendanceCorrectionsPage>;
     /** Submitted claims of the people whose time off the reader decides (`/me/team/expenses?status=submitted`). */
