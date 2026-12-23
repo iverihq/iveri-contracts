@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.272.0 — a code of their own for everybody a campaign reaches
+
+**What changed.** `@iveri/contracts/sms` gains `SmsCampaignCode`, `SmsPersonalCode`, `SmsCodeState`, `LookUpSmsCodeRequest`,
+`SMS_CODE_FIELD` and three limits. Required fields join answers: `SmsCampaign.code` and `SmsCampaignDetail.usedCodeCount`. `SmsRefusal`
+gains `campaign-code`, `code-unknown`, `code-used` and `code-ended`; `SmsRole` gains `sms-cashier`; the permission `sms:code:use` is new.
+
+**Who is affected.** `sms-api` must answer the new fields, and gives the permission to roles of companies that already send. A client
+that words every `SmsRefusal` or `SmsRole` in a table adds the words.
+
 ## The next minor after 0.271.0 — a gym's training days and the desk's book
 
 **What changed.** `@iveri/contracts/gym` gains `GymDeskNote`, `GymDeskBook`, `CreateGymDeskNoteRequest` and three limits, and

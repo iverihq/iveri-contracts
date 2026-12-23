@@ -8,6 +8,8 @@ import type { MessagingMessage } from '../messaging/messaging-message.type.js';
 import type { MessagingRefusal } from '../messaging/messaging-refusal.enum.js';
 import type { MessagingFigures } from '../messaging/messaging-statistics.type.js';
 
+import type { SmsCampaignCode } from './sms-code.type.js';
+
 export enum SmsCampaignState {
     DRAFT = 'draft',
     SCHEDULED = 'scheduled',
@@ -75,6 +77,11 @@ export interface SaveSmsCampaignRequest {
     countedUrl?: Nullable<string>;
     /** Instead of groups: the people a sent campaign with a counted link was handed over for. */
     followUp?: Nullable<{ campaignId: UUID; audience: SmsFollowUpAudience }>;
+    /**
+     * A code of their own for each person, where the text says `{code}` (`SMS_CODE_FIELD`): the text must say it, or starting is
+     * refused. A contact's own field of that name gives way to it. Omitted or null for none.
+     */
+    code?: Nullable<SmsCampaignCode>;
 }
 
 export interface SmsCampaign {
@@ -89,6 +96,7 @@ export interface SmsCampaign {
     audiences: { id: UUID; name: string }[];
     countedUrl: Nullable<string>;
     followUp: Nullable<{ campaignId: UUID; campaignName: string; audience: SmsFollowUpAudience }>;
+    code: Nullable<SmsCampaignCode>;
     scheduledAt: Nullable<IsoDateTime>;
     startedAt: Nullable<IsoDateTime>;
     finishedAt: Nullable<IsoDateTime>;
@@ -113,6 +121,8 @@ export interface SmsCampaignDetail extends SmsCampaign {
      * run the page are not counted.
      */
     openedCount: Nullable<number>;
+    /** People whose code was used. Null without codes. */
+    usedCodeCount: Nullable<number>;
     /** Until when the short links work and the campaign can be followed up. Null without a counted link or before it began. */
     linksEndAt: Nullable<IsoDateTime>;
     /**

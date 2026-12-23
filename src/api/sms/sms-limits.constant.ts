@@ -44,6 +44,12 @@ export const SMS_LIMITS = Object.freeze({
     /** The most codes one form may be allowed in a day. */
     formCodesPerDay: 2_000,
     countedUrlLength: 1_000,
+    /** What a personal code gives, in words. */
+    codeLabelLength: 60,
+    /** Letters and digits of a personal code. */
+    codeLength: 8,
+    /** How far away a code's last day may be. */
+    codeDays: 366,
     automationsPerCompany: 50,
     automationDaysBefore: 90,
     /** The longest period of statistics. */
@@ -55,6 +61,9 @@ export const SMS_TEXT_FIELDS = Object.freeze(['firstName', 'lastName'] as const)
 
 /** The word in a marketing text that becomes that person's own stop link. Added at the end when a text has none. */
 export const SMS_STOP_LINK_FIELD = 'stopLink';
+
+/** The word in a campaign's text that becomes that person's own code, when the campaign gives codes. */
+export const SMS_CODE_FIELD = 'code';
 
 /** A key's first characters say what it is for, so a page can refuse a live one before it is ever sent. */
 export const SMS_LIVE_KEY_PREFIX = 'tsn_live_';

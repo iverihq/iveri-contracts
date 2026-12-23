@@ -16,7 +16,7 @@ describe('sms contract', () => {
         }
     });
 
-    it('lets neither role buy or take the contacts away', () => {
+    it('lets no role buy or take the contacts away', () => {
         for (const permissions of Object.values(SMS_ROLE_PERMISSIONS)) {
             expect(permissions).not.toContain(UserPermission.SMS_PURCHASE_CREATE);
             expect(permissions).not.toContain(UserPermission.SMS_CONTACT_EXPORT);
@@ -28,6 +28,11 @@ describe('sms contract', () => {
         const held = SMS_ROLE_PERMISSIONS[SmsRole.DEVELOPER];
         expect(held).not.toContain(UserPermission.SMS_CONTACT_READ);
         expect(held).not.toContain(UserPermission.SMS_CAMPAIGN_READ);
+    });
+
+    it('shows a cashier the codes and nothing about the people they were sent to', () => {
+        const held = SMS_ROLE_PERMISSIONS[SmsRole.CASHIER].filter((permission) => /^(sms|messaging):/.test(permission));
+        expect(held).toEqual([UserPermission.SMS_CODE_USE]);
     });
 
     it('tells a live key from a test key by its first characters', () => {

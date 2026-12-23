@@ -52,6 +52,12 @@ export enum SmsRefusal {
     STOP_PROOF_ENDED = 'stop-proof-ended',
     /** The counted address is not `http` or `https`, or the text does not hold it. */
     COUNTED_URL = 'counted-url',
+    /** The campaign gives codes and its text has no `{code}`, or the last day is before the campaign or too far away. */
+    CAMPAIGN_CODE = 'campaign-code',
+    CODE_UNKNOWN = 'code-unknown',
+    /** `details.usedAt`. */
+    CODE_USED = 'code-used',
+    CODE_ENDED = 'code-ended',
     /** The earlier campaign had no counted link, has not begun, or its links ended. */
     FOLLOW_UP_ENDED = 'follow-up-ended',
     /** The short link was never made, or it is too old. */

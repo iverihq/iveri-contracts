@@ -333,6 +333,8 @@ export enum UserPermission {
     SMS_CAMPAIGN_MANAGE = 'sms:campaign:manage',
     /** Start, pause and stop a campaign. This is what spends credits. */
     SMS_CAMPAIGN_SEND = 'sms:campaign:send',
+    /** Look up a personal code of a campaign and mark it used. Shows no number and no name. */
+    SMS_CODE_USE = 'sms:code:use',
     /** See purchases and invoices. */
     SMS_PURCHASE_READ = 'sms:purchase:read',
     /** Order a package. */
