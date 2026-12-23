@@ -8,6 +8,10 @@ export enum QueueRefusal {
     SERVICE_CLOSED = 'service-closed',
     /** As many people wait as the place takes. */
     QUEUE_FULL = 'queue-full',
+    /** The place asks for the code on its television and none was sent: it was turned on while the page was open. */
+    SCREEN_CODE_NEEDED = 'screen-code-needed',
+    /** Not a code the television shows, or one it showed too long ago. The person looks at the television again. */
+    SCREEN_CODE_WRONG = 'screen-code-wrong',
     /** The ticket is past the point where this can be done. */
     TICKET_STATE = 'ticket-state',
     /** Somebody who did not come is put back once. */

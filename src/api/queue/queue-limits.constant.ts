@@ -14,6 +14,10 @@ export const QUEUE_STATISTICS_MAX_DAYS = 92;
 export const QUEUE_ESTIMATE_MIN_SERVED = 5;
 /** How often the visitor's page, the screen and the desk ask again. */
 export const QUEUE_POLL_SECONDS = 5;
+/** The changing code of a television: six digits, shown in two groups of three. */
+export const QUEUE_SCREEN_CODE_PATTERN = /^\d{6}$/;
+/** How long a television shows one code before the next. */
+export const QUEUE_SCREEN_CODE_SECONDS = 60;
 /** The letter before a number, one per service of a place. */
 export const QUEUE_SERVICE_LETTER_PATTERN = /^[A-Z]$/;
 /** `HH:MM`, from 00:00 to 23:59. */
