@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.257.0 — interviews and time on projects, in HR
+
+**What changed.** In `@iveri/contracts/hr`, `HrWaitingView` gains the required `interviews`, and `HrRefusal` gains ten words
+(`interview-*`, `application-closed` and `project-*`). Everything else is an addition.
+
+**Who is affected.** `hr-web-bff` and `hr-app-bff` must answer `interviews`. A client that builds a `HrWaitingView` in a test adds it, and
+one that words every refusal in a table adds the words.
+
 ## The next minor after 0.255.0 — forms, counted links, automatic messages and statistics, in Tsnoba
 
 **What changed.** In `@iveri/contracts/sms`, required fields join answers: `SmsContact.birthday` and `.dates`; `SmsConsentEvent.form`;

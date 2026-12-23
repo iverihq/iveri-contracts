@@ -219,6 +219,32 @@ export enum HrRefusal {
     /** Somebody else has it too, so its reporter cannot take it back for them. */
     WORKPLACE_PROBLEM_SHARED = 'workplace-problem-shared',
 
+    // Interviews
+
+    /** The applicant or whoever hires has answered, moved or called it off since the reader looked. */
+    INTERVIEW_MOVED = 'interview-moved',
+    /** That time has already gone, or a time offered would be in the past. */
+    INTERVIEW_TIME_PAST = 'interview-time-past',
+    /** An interviewer has another interview then. */
+    INTERVIEW_TIME_TAKEN = 'interview-time-taken',
+    /** The applicant already has an interview ahead or one they have not answered. */
+    INTERVIEW_EXISTS = 'interview-exists',
+    /** The applicant has an interview ahead, so it is called off before they are turned down or hired. */
+    INTERVIEW_AHEAD = 'interview-ahead',
+    /** The applicant was hired, turned down or withdrew. */
+    APPLICATION_CLOSED = 'application-closed',
+    /** An opinion is written from when the interview begins until some days later; `details.days` says how many. */
+    INTERVIEW_OPINION_CLOSED = 'interview-opinion-closed',
+
+    // Time on projects
+
+    /** The project is closed, or it is not for the reader. */
+    PROJECT_CLOSED = 'project-closed',
+    /** Time is put down for today and some days back; `details.maxDaysBack` says how many. */
+    PROJECT_DAY_CLOSED = 'project-day-closed',
+    /** A day has only 24 hours. */
+    PROJECT_DAY_FULL = 'project-day-full',
+
     // The company's own records
 
     /** The company's licence covers no more people; `details.seats` says how many it covers. */
