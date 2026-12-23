@@ -33,17 +33,23 @@ export interface QueueTicket {
     deskId: Nullable<UUID>;
     joinedAt: IsoDateTime;
     calledAt: Nullable<IsoDateTime>;
-    /** How many times the number was called. */
+    /** Every call of the number so far, also before the person was put back or sent on. */
     callCount: number;
     servingAt: Nullable<IsoDateTime>;
     endedAt: Nullable<IsoDateTime>;
     wasPutBack: boolean;
+    /** Staff let this person through before the others. Why is neither asked nor kept, and no public page says it. */
+    goesFirst: boolean;
+    /** When staff sent the person on to `serviceId`, or null for the service they came for. Their wait there counts from it. */
+    sentOnAt: Nullable<IsoDateTime>;
 }
 
 /** `POST /places/:placeId/tickets`: staff add somebody without a phone. */
 export interface AddQueueTicketRequest {
     serviceId: UUID;
     visitorName: Nullable<string>;
+    /** Left out, the person waits in turn. */
+    goesFirst?: boolean;
 }
 
 /** Answers `POST /places/:placeId/tickets`: staff tell the person this number. */
@@ -55,7 +61,7 @@ export interface AddedQueueTicket {
 export interface QueueBoardService {
     serviceId: UUID;
     waitingCount: number;
-    /** How long the first person has waited, or null when nobody waits. */
+    /** How long the first person has waited in this line, or null when nobody waits. */
     longestWaitMinutes: Nullable<number>;
 }
 
@@ -104,6 +110,7 @@ export interface CalledQueueTicket {
  * `POST /tickets/:ticketId/:action`. Each answers `QueueBoard`.
  * `call-again` repeats the call, `serve` says the person came, `done` ends the service, `no-show` says nobody came,
  * `put-back` makes somebody who did not come next in line, once, and `remove` takes a waiting person out.
+ * `go-first` lets a waiting person through before the others and `go-in-turn` takes that back; either may be repeated.
  */
 export enum QueueTicketAction {
     CALL_AGAIN = 'call-again',
@@ -112,4 +119,20 @@ export enum QueueTicketAction {
     NO_SHOW = 'no-show',
     PUT_BACK = 'put-back',
     REMOVE = 'remove',
+    GO_FIRST = 'go-first',
+    GO_IN_TURN = 'go-in-turn',
+}
+
+/**
+ * `POST /tickets/:ticketId/send-on`. Answers `QueueBoard`. Sends a person who is called, served or waiting to another service of the
+ * place, with the same number and the same link. They wait there by when they came to the place, and the desk is free.
+ *
+ * Asking again is answered the same while the person still waits there. A service that is switched off is `service-closed`;
+ * a person who is over, or no longer in `fromServiceId`, is `ticket-state`.
+ */
+export interface SendQueueTicketOnRequest {
+    /** The service the screen shows the person in, so that a screen that is behind never takes them from another desk. */
+    fromServiceId: UUID;
+    /** Where they go. */
+    serviceId: UUID;
 }

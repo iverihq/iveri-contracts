@@ -9,6 +9,7 @@ import {
     QUEUE_SERVICE_LETTER_PATTERN,
     QueueBackofficeViewGap,
     QueueRole,
+    QueueTicketAction,
     QueueTicketSource,
     QueueTicketState,
 } from './index.js';
@@ -17,6 +18,19 @@ describe('queue contract', () => {
     it('keeps the words a ticket is stored with', () => {
         expect(Object.values(QueueTicketState)).toEqual(['waiting', 'called', 'serving', 'done', 'left', 'no_show']);
         expect(Object.values(QueueTicketSource)).toEqual(['visitor', 'staff']);
+    });
+
+    it('keeps the words of the actions, which are the end of an address', () => {
+        expect(Object.values(QueueTicketAction)).toEqual([
+            'call-again',
+            'serve',
+            'done',
+            'no-show',
+            'put-back',
+            'remove',
+            'go-first',
+            'go-in-turn',
+        ]);
     });
 
     it('takes six digits as the code of a television and nothing else', () => {
