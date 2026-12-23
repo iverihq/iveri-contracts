@@ -3,6 +3,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { CaptureOutcome } from './capture-outcome.enum.js';
 import type { SignatureVerdict } from './signature-verdict.enum.js';
 
 /** A capture without its body — one row of the list. */
@@ -44,6 +45,12 @@ export interface CaptureSummary {
      */
     repeatOfCaptureId: Nullable<UUID>;
 
+    /**
+     * What became of it, as of now. Null for a provider's handshake, which is answered and never passed on, and for a
+     * request so old that its deliveries are no longer kept.
+     */
+    outcome: Nullable<CaptureOutcome>;
+
     receivedAt: IsoDateTime;
 }
 
@@ -73,8 +80,19 @@ export interface CaptureDetail extends CaptureSummary {
     isSpilled: boolean;
 }
 
+/** The shortest and the longest text {@link GetCapturesQuery.contains} looks for. */
+export const CAPTURE_SEARCH_MIN_LENGTH = 3;
+export const CAPTURE_SEARCH_MAX_LENGTH = 200;
+
 /** `GET /api/v1/capture`. */
-export type CapturesPage = CursorPage<CaptureSummary>;
+export interface CapturesPage extends CursorPage<CaptureSummary> {
+    /**
+     * How far back this page looked, when it was asked for an `outcome` or for what a request `contains`. Such a page
+     * looks through a limited number of requests, so it may hold few or none and still have a `nextCursor`: the search
+     * goes on from there. Null when everything was looked through, and on every other page.
+     */
+    searchedBackTo: Nullable<IsoDateTime>;
+}
 
 /**
  * Query for `GET /api/v1/capture`.
@@ -95,6 +113,15 @@ export interface GetCapturesQuery {
 
     /** True: only repeats an endpoint's filter held back. False: everything else. */
     isRepeat?: Nullable<boolean>;
+
+    /** Only requests with this outcome. */
+    outcome?: Nullable<CaptureOutcome>;
+
+    /**
+     * Only requests holding exactly this text, capitals included, in the body, the headers, the path or the query. A
+     * body too large to be kept beside its request (`isSpilled`) is not looked through.
+     */
+    contains?: Nullable<string>;
 }
 
 /**
