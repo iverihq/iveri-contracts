@@ -139,4 +139,10 @@ export enum RestaurantRefusal {
     UNPUBLISH_FIRST = 'unpublish-first',
     /** The restaurant's profile has not been set up, so nothing can be ordered yet. */
     SETUP_INCOMPLETE = 'setup-incomplete',
+    /** Not a booking still ahead or, for its diner, too long before it (`RESTAURANT_CONFIRMATION_HOURS_BEFORE`). */
+    CONFIRMATION_CLOSED = 'confirmation-closed',
+    /** The evening has ended or was called off, so it does not change any more. */
+    EVENING_OVER = 'evening-over',
+    /** The branch has another evening in those hours (`details.eveningId`). */
+    EVENING_OVERLAPS = 'evening-overlaps',
 }

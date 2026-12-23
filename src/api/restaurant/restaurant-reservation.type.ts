@@ -2,6 +2,8 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
+import type { RestaurantConfirmationSource } from './restaurant-confirmation-source.enum.js';
+import type { MyRestaurantReservationEvening } from './restaurant-evening.type.js';
 import type { RestaurantOccasion } from './restaurant-occasion.enum.js';
 import type { PublicRestaurantReservationArea, RestaurantReservationArea } from './restaurant-reservation-area.type.js';
 import type { RestaurantReservationSource } from './restaurant-reservation-source.enum.js';
@@ -55,6 +57,10 @@ export interface RestaurantReservation {
     dishesOrderId: UUID | null;
     createdAt: IsoDateTime;
     version: number;
+    /** When somebody said that the party is coming, for the time it is booked for now. Moving a booking clears it. */
+    confirmedAt: IsoDateTime | null;
+    /** Who said so. Null whenever `confirmedAt` is. */
+    confirmedBy: RestaurantConfirmationSource | null;
 }
 
 /** Staff taking a booking by phone, or sitting somebody who walked in. */
@@ -154,6 +160,12 @@ export interface MyRestaurantReservation {
     area: RestaurantReservationArea | null;
     /** Whether the diner can review the visit now (`POST /me/reservations/:id/review`). */
     canReview: boolean;
+    /** When the diner or the restaurant noted that they are coming, or null. */
+    confirmedAt: IsoDateTime | null;
+    /** Whether the diner can say now that they are coming (`POST /me/reservations/:id/confirm`). */
+    canConfirm: boolean;
+    /** The evening with a programme it falls on, or null. A called off one stays, so that they read it. */
+    evening: MyRestaurantReservationEvening | null;
 }
 
 /**

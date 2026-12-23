@@ -141,6 +141,9 @@ describe('restaurant contract', () => {
             'both-bills-paid',
             'unpublish-first',
             'setup-incomplete',
+            'confirmation-closed',
+            'evening-over',
+            'evening-overlaps',
         ]);
     });
 

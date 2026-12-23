@@ -132,6 +132,8 @@ export interface GymMyBooking {
     ratingOpenUntil: Nullable<IsoDateTime>;
     /** The class booked every week this place came from, while it still goes on; null for a place booked by hand. */
     weeklyBookingId: Nullable<UUID>;
+    /** What the gym tells everybody booked on this class or waiting for it; null when nothing is, and once called off. */
+    note: Nullable<LocalizedText>;
 }
 
 /**

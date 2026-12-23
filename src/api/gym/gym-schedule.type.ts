@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { GymBookingStatus } from './gym-booking-status.enum.js';
+import type { GymClassNote } from './gym-class-note.type.js';
 import type { GymMediaImage } from './gym-common.type.js';
 import type { GymResourceStatus } from './gym-resource-status.enum.js';
 import type { GymSessionCancelledBy } from './gym-session-cancelled-by.enum.js';
@@ -114,6 +115,8 @@ export interface GymMemberBooking {
 
 export interface GymSessionDetail extends GymSession {
     bookings: GymBooking[];
+    /** What everybody booked on it is told; null when nothing is. */
+    note: Nullable<GymClassNote>;
 }
 
 export interface CreateGymSessionRequest {
