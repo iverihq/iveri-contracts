@@ -6,6 +6,8 @@ export enum SmsRefusal {
     /** Another contact of the company has this number. */
     CONTACT_EXISTS = 'contact-exists',
     GROUP_NAME_TAKEN = 'group-name-taken',
+    /** People join this group by a form or are greeted in it, so it stays. `details.formTitles` and `details.automationNames`. */
+    GROUP_IN_USE = 'group-in-use',
     TOO_MANY_GROUPS = 'too-many-groups',
     TEMPLATE_NAME_TAKEN = 'template-name-taken',
     TOO_MANY_TEMPLATES = 'too-many-templates',
