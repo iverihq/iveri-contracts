@@ -29,6 +29,8 @@ export interface QueuePublicService {
 export interface QueuePublicPlace {
     name: QueueText;
     address: Nullable<string>;
+    /** An IANA zone: `opensAt` is said on the place's own clock, wherever the phone thinks it is. */
+    timeZone: string;
     state: QueuePlaceState;
     /** When it takes people again, while closed. */
     opensAt: Nullable<IsoDateTime>;
