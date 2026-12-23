@@ -3,8 +3,8 @@
  * than showing the API's English.
  *
  * Two audiences read these. The first six, `review-not-purchased`, `shop-on-break`, the five `discount-code-*` refusals
- * a checkout meets, the four from `questions-waiting-full` to `email-not-confirmed` and `not-available-yet` reach a shopper
- * through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
+ * a checkout meets, the four from `questions-waiting-full` to `email-not-confirmed`, `not-available-yet` and `delivery-details-closed`
+ * reach a shopper through `commerce-storefront-api`, which passes on the reason and nothing else; the rest are the
  * merchant's, in the panel. **A detail named here is the merchant's**: the shopfront never forwards one, because
  * `out-of-stock`'s `quantityAvailable` is exactly the number a shop must not publish. The one exception is
  * `discount-code-below-minimum`'s minimum, which the shop states on the code itself.
@@ -88,4 +88,6 @@ export enum CommerceRefusal {
     SEND_BY_CLOSED = 'send-by-closed',
     /** An order is sent between `details.from` and `details.to`, both `YYYY-MM-DD` (merchant only). */
     SEND_BY_OUT_OF_RANGE = 'send-by-out-of-range',
+    /** The shop has begun to prepare the order, or it ended, so the shopper can no longer change where it goes. */
+    DELIVERY_DETAILS_CLOSED = 'delivery-details-closed',
 }
