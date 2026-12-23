@@ -176,6 +176,10 @@ provider's consent page (Slack's install, a person's own Slack), and `oauth2-jwt
 service account acts as a named user (Google's domain-wide delegation). A connection may belong to
 one person, and only that person or a service on their behalf can send through it.
 
+Problems: `ConduitProblem` is one stretch of time in which a destination, a connection or an endpoint was in trouble
+(`ConduitProblemKind`), and `ConduitProblemAlertMessage` is what a destination of the workspace's choice is sent when one
+begins and when it ends. `id` is the same on a repeat, and `text` is a sentence a team chat's incoming webhook shows.
+
 ### `api/unibox/` → `@iveri/contracts/unibox`
 
 `unibox-api`'s surface: `Channel` and its `ChannelIngestSecretResponse`, `Contact` with its
