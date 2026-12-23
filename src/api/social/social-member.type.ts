@@ -22,6 +22,11 @@ export interface SocialRelationship {
     /** Whether this member follows the viewer. */
     followedBy: SocialFollowState;
     isMuted: boolean;
+    /**
+     * What this member writes under the viewer's posts waits for the viewer. Nobody else is ever told, this member
+     * included.
+     */
+    holdsComments: boolean;
     /** The viewer asked to be told in Activity when this member posts. Only ever true while following. */
     notifiesOnPosts: boolean;
     isBlocked: boolean;

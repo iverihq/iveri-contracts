@@ -167,7 +167,8 @@ export interface SocialComment {
     /** The one comment its post's author pinned to the top of the thread. */
     isPinned: boolean;
     /**
-     * Held back because it contains one of the post author's hidden words. Only that author is ever told:
+     * Held back: it contains one of the post author's hidden words, the author holds what its writer comments, or
+     * the author hid it by hand. Only that author is ever told:
      * everybody else either does not see the comment or, for its own writer, sees it as usual.
      */
     isHidden: boolean;
