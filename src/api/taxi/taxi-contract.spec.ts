@@ -30,6 +30,7 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'break-during-ride',
             'company-closed',
             'driver-marks-full',
             'found-item-already-reported',
@@ -49,6 +50,7 @@ describe('taxi contract', () => {
             'plan-overlaps',
             'plan-week-closed',
             'quote-expired',
+            'remark-window',
             'ride-moved-on',
             'schedule-window',
         ]);

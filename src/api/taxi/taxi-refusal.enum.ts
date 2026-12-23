@@ -61,4 +61,8 @@ export enum TaxiRefusal {
     COMPANY_CLOSED = 'company-closed',
     /** The time asked for falls while the company is closed; `details.opensAt` is its next opening after it. */
     PICKUP_OUTSIDE_HOURS = 'pickup-outside-hours',
+    /** A ride has to have stars before anything is said about it, and only for a while after it ended; `details.days`. */
+    REMARK_WINDOW = 'remark-window',
+    /** The driver has a ride to finish first. */
+    BREAK_DURING_RIDE = 'break-during-ride',
 }
