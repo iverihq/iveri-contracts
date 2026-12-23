@@ -50,6 +50,8 @@ export interface MessagingMessage {
     /** Why it did not go or did not arrive, in a stable word. */
     failureCode: Nullable<MessagingFailure>;
     createdAt: IsoDateTime;
+    /** The moment it waits for: the one it was asked for, or 10:00 for an advert at night. Null when it waits for none. */
+    leavesAt: Nullable<IsoDateTime>;
     sentAt: Nullable<IsoDateTime>;
     /** When its last status was reached, once nothing changes it any more. */
     finishedAt: Nullable<IsoDateTime>;

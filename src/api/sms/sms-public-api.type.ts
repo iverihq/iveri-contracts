@@ -7,6 +7,8 @@ import type { MessagingTextEncoding } from '../messaging/messaging-message.enum.
 import type { MessagingOtpStatus } from '../messaging/messaging-otp-status.enum.js';
 import type { MessagingSenderNameState } from '../messaging/messaging-sender-name.enum.js';
 
+import type { SmsConsentState } from './sms-contact.type.js';
+
 /** The header a key is sent in: `Authorization: Bearer tsn_test_…`. Never in an address, where servers log it. */
 export const SMS_API_KEY_HEADER = 'authorization';
 
@@ -37,6 +39,12 @@ export enum SmsApiErrorCode {
     NOT_ENOUGH_CREDITS = 'not_enough_credits',
     DAILY_LIMIT_REACHED = 'daily_limit_reached',
     BATCH_TOO_LARGE = 'batch_too_large',
+    /** It cannot be called back any more. */
+    MESSAGE_LEFT = 'message_left',
+    /** The company has no group of this name. */
+    GROUP_NOT_FOUND = 'group_not_found',
+    /** The company uses this name for a date already, or for a field. */
+    FIELD_NAME_TAKEN = 'field_name_taken',
     TOO_MANY_CODES = 'too_many_codes',
     CODE_WRONG = 'code_wrong',
     CODE_EXPIRED = 'code_expired',
@@ -73,6 +81,8 @@ export interface SmsApiSendMessageRequest {
     reference?: string;
     /** Marketing only: that this person agreed. */
     hasConsent?: boolean;
+    /** Not before this moment, at most `SMS_LIMITS.sendAheadDays` from now. One that has passed means at once. */
+    sendAt?: IsoDateTime;
 }
 
 export interface SmsApiMessage {
@@ -86,6 +96,8 @@ export interface SmsApiMessage {
     isTest: boolean;
     failureCode: Nullable<MessagingFailure>;
     createdAt: IsoDateTime;
+    /** The moment it waits for: `sendAt`, or 10:00 in Tbilisi for marketing at night. Null when it waits for none. */
+    leavesAt: Nullable<IsoDateTime>;
     sentAt: Nullable<IsoDateTime>;
     finishedAt: Nullable<IsoDateTime>;
 }
@@ -95,6 +107,8 @@ export interface SmsApiBatchRequest {
     kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
     from?: string;
     reference?: string;
+    /** For all of them. */
+    sendAt?: IsoDateTime;
     messages: { to: string; text: string; hasConsent?: boolean }[];
 }
 
@@ -110,6 +124,55 @@ export interface SmsApiMessageList {
     items: SmsApiMessage[];
     /** Send it back as `after`. Null at the end. */
     next: Nullable<string>;
+}
+
+/**
+ * `POST /v1/contacts`. Adds a person or fills in the one the company has: what is sent replaces, what is left out stays.
+ * Repeating it changes nothing, so it needs no `Idempotency-Key`. A test key checks it and saves nothing.
+ */
+export interface SmsApiSaveContactRequest {
+    number: string;
+    firstName?: string;
+    lastName?: string;
+    /** `12-23`: a month and a day, never a year. */
+    birthday?: string;
+    fields?: Record<string, string>;
+    /** `{ 'insurance ends': '2027-03-01' }`. */
+    dates?: Record<string, string>;
+    /** Names of groups the company has. The person joins them and leaves none. */
+    groups?: string[];
+    /** That this person agreed to marketing. Brings back nobody who ever stopped it. */
+    hasConsent?: boolean;
+}
+
+/** Also the answer of `POST /v1/contacts/find`, which asks for a number in the body, because servers log addresses. */
+export interface SmsApiContact {
+    number: string;
+    firstName: Nullable<string>;
+    lastName: Nullable<string>;
+    birthday: Nullable<string>;
+    fields: Record<string, string>;
+    dates: Record<string, string>;
+    groups: string[];
+    consent: SmsConsentState;
+    isTest: boolean;
+}
+
+/** `POST /v1/contacts/find` and `POST /v1/contacts/stop`, which ends marketing to a number whether it is a contact or not. */
+export interface SmsApiNumberRequest {
+    number: string;
+}
+
+/** `POST /v1/contacts/stop`. */
+export interface SmsApiStop {
+    number: string;
+    consent: SmsConsentState.STOPPED;
+    isTest: boolean;
+}
+
+/** `GET /v1/groups`. */
+export interface SmsApiGroups {
+    items: { name: string; contactCount: number }[];
 }
 
 /** `POST /v1/otp`, with `Idempotency-Key`. */

@@ -176,6 +176,8 @@ export interface SendSmsRequest {
     senderName?: string;
     /** Only to `MESSAGING_TEST_RECIPIENTS`: free, reaches nobody, and needs neither an agreement nor an approved name. */
     isTest?: boolean;
+    /** Not before this moment, at most `SMS_LIMITS.sendAheadDays` from now. One that has passed means at once. */
+    sendAt?: IsoDateTime;
 }
 
 /** `POST /public/links/:token/open`, asked by the page behind `…/l/<token>`. An unknown or old one is a 404, `link-ended`. */
