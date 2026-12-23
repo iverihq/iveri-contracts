@@ -17,6 +17,9 @@ export interface FinanceCrmPortalCompany {
 
     /** Whether the firm lets this person read what the company owes it. */
     canSeeFees: boolean;
+
+    /** Notices of the firm this person has not read. */
+    unreadNoticeCount: number;
 }
 
 /**
