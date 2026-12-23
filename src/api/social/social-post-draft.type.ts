@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialImage } from './social-image.type.js';
+import type { SocialMemberCard } from './social-member.type.js';
 import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { CreateSocialPostMedia } from './social-post.type.js';
 
@@ -26,6 +27,8 @@ export interface SocialPostDraft {
     commentAudience: Nullable<SocialCommentAudience>;
     audience: SocialPostAudience;
     isCovered: boolean;
+    /** Who will be named in its photographs. Nobody is asked before it is a post, and one who no longer can be is left out. */
+    people: SocialMemberCard[];
     createdAt: IsoDateTime;
     /** When it was last kept. */
     updatedAt: IsoDateTime;
@@ -47,6 +50,8 @@ export interface SaveSocialPostDraftRequest {
     audience?: SocialPostAudience;
     /** Remembered with or without photographs, since they may still be added. */
     isCovered?: boolean;
+    /** Nobody when left out, also when replacing. */
+    peopleIds?: UUID[];
 }
 
 /** Gives a finished one a time, after which it waits with the scheduled posts and is no longer a draft. */

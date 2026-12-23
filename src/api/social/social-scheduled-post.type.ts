@@ -4,6 +4,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialImage } from './social-image.type.js';
+import type { SocialMemberCard } from './social-member.type.js';
 import type { CreateSocialPollRequest } from './social-poll.type.js';
 import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { CreateSocialPostMedia } from './social-post.type.js';
@@ -33,6 +34,8 @@ export interface SocialScheduledPost {
     audience: SocialPostAudience;
     /** Its photographs will be covered. */
     isCovered: boolean;
+    /** Who will be named in its photographs. Nobody is asked before it is a post, and one who no longer can be is left out. */
+    people: SocialMemberCard[];
     publishAt: IsoDateTime;
     status: SocialScheduledPostStatus;
     /** Null while it waits. */
@@ -60,4 +63,6 @@ export interface ScheduleSocialPostRequest {
     audience?: SocialPostAudience;
     /** Covers its photographs. Not covered when left out, also when replacing. */
     isCovered?: boolean;
+    /** Who is in its photographs. Nobody when left out, also when replacing. */
+    peopleIds?: UUID[];
 }

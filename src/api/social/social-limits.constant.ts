@@ -12,6 +12,8 @@ export const SOCIAL_LIMITS = {
     STORY_CAPTION_MAX: 200,
     ALT_TEXT_MAX: 500,
     POST_IMAGES_MAX: 10,
+    /** People a post may say are in its photographs or video. */
+    POST_PEOPLE_MAX: 10,
     REPORT_DETAIL_MAX: 1000,
     APPEAL_STATEMENT_MAX: 2000,
     MODERATION_NOTE_MAX: 2000,

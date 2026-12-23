@@ -21,4 +21,9 @@ export enum SocialActivityKind {
      * but the list of what is waiting, which says why. One line per post.
      */
     POST_NOT_PUBLISHED = 'post-not-published',
+    /**
+     * Somebody the member follows says they are in the photographs of a post, which the line opens and where they
+     * answer. Nobody else reads their name there before they do. One line per post.
+     */
+    NAMED_IN_PHOTO = 'named-in-photo',
 }

@@ -60,6 +60,13 @@ export enum SocialRefusal {
     COVER_NEEDS_MEDIA = 'cover-needs-media',
     /** Staff covered this post, so its author cannot take the cover off. */
     COVER_BY_STAFF = 'cover-by-staff',
+    /** Only a post with photographs or a video can say who is in them. */
+    PEOPLE_NEED_MEDIA = 'people-need-media',
+    /**
+     * Somebody named in a photograph is not among those who can be: only people who follow the author can, and on a
+     * post for the author's circle only people in it.
+     */
+    PERSON_NOT_NAMEABLE = 'person-not-nameable',
     /** A profile already has as many pinned posts as it may; one has to be unpinned first. */
     PIN_LIMIT = 'pin-limit',
     /** A member already has as many saved collections as they may; one has to go first. */

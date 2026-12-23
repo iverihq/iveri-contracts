@@ -6,8 +6,10 @@ import type { SocialCommentAudience } from './social-comment-audience.enum.js';
 import type { SocialCoverSource } from './social-cover-source.enum.js';
 import type { SocialImage } from './social-image.type.js';
 import type { SocialMemberCard } from './social-member.type.js';
+import type { SocialNamingState } from './social-naming-state.enum.js';
 import type { CreateSocialPollRequest, SocialPoll } from './social-poll.type.js';
 import type { SocialPostAudience } from './social-post-audience.enum.js';
+import type { SocialPostPerson } from './social-post-person.type.js';
 import type { SocialVideo } from './social-video.type.js';
 
 export interface SocialPost {
@@ -24,6 +26,13 @@ export interface SocialPost {
     cover: Nullable<SocialCoverSource>;
     /** A post carries photographs or one video, never both. */
     video: Nullable<SocialVideo>;
+    /**
+     * Who is in its photographs or video, in the order they were named, and only those whose name this reader may
+     * read there. A private account's name is among them once its owner agreed.
+     */
+    people: SocialPostPerson[];
+    /** Whether the author says this reader is in it, and what they answered; null when the author does not. */
+    viewerNaming: Nullable<SocialNamingState>;
     /** A post with a poll carries no photograph or video. */
     poll: Nullable<SocialPoll>;
     /** The author wrote these words about somebody's post (or an older one of their own), which it carries. */
@@ -105,6 +114,11 @@ export interface CreateSocialPostRequest {
     audience?: SocialPostAudience;
     /** Covers its photographs or video. Refused on a post with neither. */
     isCovered?: boolean;
+    /**
+     * Who is in its photographs or video, at most `SOCIAL_LIMITS.POST_PEOPLE_MAX`. Each follows the author, and is
+     * asked: nobody else reads a name before its owner agrees. Refused on a post with neither.
+     */
+    peopleIds?: UUID[];
 }
 
 /** A new description for one photograph or the video already on the post; null clears it. */
@@ -126,6 +140,11 @@ export interface UpdateSocialPostRequest {
     media?: UpdateSocialPostMedia[];
     /** Puts the author's cover on or takes it off. One that staff put on cannot be taken off. */
     isCovered?: boolean;
+    /**
+     * Everybody the author says is in it, replacing who was. Whoever stays keeps their answer, and somebody who said
+     * no is not asked again. Does not mark the post edited.
+     */
+    peopleIds?: UUID[];
 }
 
 export interface SocialComment {

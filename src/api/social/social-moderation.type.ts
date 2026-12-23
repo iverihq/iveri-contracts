@@ -52,7 +52,16 @@ export interface SocialCaseEvidence {
     audience: Nullable<SocialPostAudience>;
     /** Its photographs or video were already covered when it was reported. */
     isCovered: boolean;
+    /** Who a reported post said was in its photographs, as it was when it was reported. Empty for anything else. */
+    people: SocialCaseEvidencePerson[];
     createdAt: Nullable<IsoDateTime>;
+}
+
+export interface SocialCaseEvidencePerson {
+    memberId: UUID;
+    handle: string;
+    /** They had agreed to being named. */
+    hasAgreed: boolean;
 }
 
 export interface SocialCaseEvidencePoll {
