@@ -22,6 +22,8 @@ export enum SmsConsentSource {
     /** Given in another program of the company. */
     OTHER_SYSTEM = 'other-system',
     API = 'api',
+    /** The person ticked the box on one of the company's forms and proved the number with a code. */
+    FORM = 'form',
 }
 
 export enum SmsConsentEventKind {
@@ -36,6 +38,10 @@ export interface SmsContact {
     lastName: Nullable<string>;
     note: Nullable<string>;
     fields: Record<string, string>;
+    /** `12-23`: a day and a month, never a year. */
+    birthday: Nullable<string>;
+    /** Dates the company keeps, by its own names: `{ 'insurance ends': '2027-03-01' }`. For automatic messages, and inside a text. */
+    dates: Record<string, string>;
     groups: SmsContactGroupRef[];
     consent: SmsConsentState;
     consentAt: Nullable<IsoDateTime>;
@@ -95,6 +101,9 @@ export interface SaveSmsContactRequest {
     lastName?: string;
     note?: string;
     fields?: Record<string, string>;
+    birthday?: Nullable<string>;
+    /** At most `SMS_LIMITS.contactDates`. A name is used either by a date or by a field. Omitted, left as they are. */
+    dates?: Record<string, string>;
     groupIds?: UUID[];
     /** Only when adding. Later an agreement is written down on its own. */
     consent?: RecordSmsConsentRequest;
@@ -109,6 +118,8 @@ export interface SmsConsentEvent {
     happenedAt: IsoDateTime;
     /** Null when the person did it themselves. */
     recordedByUserId: Nullable<UUID>;
+    /** Where it was given, for `form`. */
+    form: Nullable<{ title: string; placeName: string }>;
     createdAt: IsoDateTime;
 }
 

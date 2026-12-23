@@ -2,9 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { ALL_USER_PERMISSIONS, UserPermission } from '../../enum/user-permission.enum.js';
 
-import { SMS_LIVE_KEY_PREFIX, SMS_ROLE_PERMISSIONS, SMS_TEST_KEY_PREFIX, SmsRole } from './index.js';
+import { SMS_LIVE_KEY_PREFIX, SMS_ROLE_PERMISSIONS, SMS_TEST_KEY_PREFIX, SmsConsentSource, SmsRole } from './index.js';
 
 describe('sms contract', () => {
+    it('names every source of an agreement in the 16 letters its column holds', () => {
+        for (const source of Object.values(SmsConsentSource)) expect(source.length).toBeLessThanOrEqual(16);
+    });
+
     it('gives a company every permission a role uses, and none that reaches another company', () => {
         for (const permissions of Object.values(SMS_ROLE_PERMISSIONS)) {
             for (const permission of permissions) expect(ALL_USER_PERMISSIONS).toContain(permission);

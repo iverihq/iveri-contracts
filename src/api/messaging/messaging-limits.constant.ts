@@ -6,6 +6,9 @@ export const MESSAGING_LIMITS = Object.freeze({
     batchSize: 1_000,
     /** The most numbers one `POST /messages/reach` or `POST /suppressions/check` asks about. */
     reachNumbers: 10_000,
+    /** The longest period `GET /messages/statistics` answers, in days. */
+    statisticsDays: 366,
+    statisticsReferences: 200,
     senderNameMinLength: 2,
     senderNameMaxLength: 11,
     /** The most names a company holds or waits for. */

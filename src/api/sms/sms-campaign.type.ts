@@ -51,13 +51,27 @@ export interface SmsTemplates {
 
 export type SaveSmsTemplateRequest = Pick<SmsTemplate, 'name' | 'kind' | 'text'>;
 
+/** Whom a campaign writes to again, by what they did with the counted link of an earlier one. */
+export enum SmsFollowUpAudience {
+    OPENED = 'opened',
+    NOT_OPENED = 'not-opened',
+}
+
 /** `POST /campaigns` and `PUT /campaigns/:id`. A draft may be incomplete; starting one may not. */
 export interface SaveSmsCampaignRequest {
     name: string;
     kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
     text?: string;
     senderName?: string;
+    /** Not together with `followUp`. */
     groupIds?: UUID[];
+    /**
+     * One address in the text, `http` or `https`, as it is written there. Each person gets a short link of their own instead,
+     * and opening it is counted. Omitted or null for none.
+     */
+    countedUrl?: Nullable<string>;
+    /** Instead of groups: the people a sent campaign with a counted link was handed over for. */
+    followUp?: Nullable<{ campaignId: UUID; audience: SmsFollowUpAudience }>;
 }
 
 export interface SmsCampaign {
@@ -69,6 +83,8 @@ export interface SmsCampaign {
     text: string;
     senderName: Nullable<string>;
     groups: { id: UUID; name: string }[];
+    countedUrl: Nullable<string>;
+    followUp: Nullable<{ campaignId: UUID; campaignName: string; audience: SmsFollowUpAudience }>;
     scheduledAt: Nullable<IsoDateTime>;
     startedAt: Nullable<IsoDateTime>;
     finishedAt: Nullable<IsoDateTime>;
@@ -88,6 +104,13 @@ export interface SmsCampaignDetail extends SmsCampaign {
     results: Nullable<SmsCampaignResults>;
     /** Why the people of `refusedCount` were refused, the most first. Empty when nobody was. */
     refusals: SmsCampaignRefusal[];
+    /**
+     * People who opened the counted link, each once. Null without such a link. Programs that open links for a preview and do not
+     * run the page are not counted.
+     */
+    openedCount: Nullable<number>;
+    /** Until when the short links work and the campaign can be followed up. Null without a counted link or before it began. */
+    linksEndAt: Nullable<IsoDateTime>;
     /**
      * `POST /campaigns/:id/stop` would still call something back: it is planned, sending or paused, or it is `sent` and some of
      * its messages have not left yet. False for a `sent` one when the messaging service did not answer.
@@ -144,6 +167,14 @@ export interface SendSmsRequest {
     text: string;
     kind: MessagingMessageKind.TRANSACTIONAL | MessagingMessageKind.MARKETING;
     senderName?: string;
+    /** Only to `MESSAGING_TEST_RECIPIENTS`: free, reaches nobody, and needs neither an agreement nor an approved name. */
+    isTest?: boolean;
+}
+
+/** `POST /public/links/:token/open`, asked by the page behind `…/l/<token>`. An unknown or old one is a 404, `link-ended`. */
+export interface SmsOpenedLink {
+    /** The address the campaign was written with. Never anything a request can choose. */
+    url: string;
 }
 
 /** One person of a send: a message, or why there is none. */

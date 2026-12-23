@@ -19,6 +19,8 @@ export enum SmsImportProblem {
     /** The same number is on an earlier line. */
     REPEATED = 'repeated',
     VALUE_TOO_LONG = 'value-too-long',
+    /** Not a date, in a column of dates or birthdays. */
+    DATE_INVALID = 'date-invalid',
 }
 
 export enum SmsImportColumnRole {
@@ -26,6 +28,10 @@ export enum SmsImportColumnRole {
     FIRST_NAME = 'first-name',
     LAST_NAME = 'last-name',
     NOTE = 'note',
+    /** A day and a month, in any form a spreadsheet writes a date. The year is not kept. */
+    BIRTHDAY = 'birthday',
+    /** A date kept under its own heading. */
+    DATE = 'date',
     /** Kept as an extra field under its own heading. */
     FIELD = 'field',
     IGNORED = 'ignored',

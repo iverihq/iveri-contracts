@@ -572,6 +572,10 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `CaptureStats.repeated`, `RouteForwardLeftOut.repeated`) and health per destination (`DestinationsHealth`,
   `DestinationHealthDetail`, `DestinationHealthState`). The four fields on existing shapes are required, so a fixture that
   builds one needs them.
+- The next minor after `0.255.0` adds to `@iveri/contracts/sms` sign-up forms with places (`SmsForm`, `SmsPublicForm`), counted links and
+  follow-ups of a campaign, automatic messages (`SmsAutomation`), statistics (`SmsStatistics`), ready texts, a company's own registration
+  and requests for a call; to `@iveri/contracts/messaging` the figures by day (`MessagingStatistics`), and `findCostlyCharacters` and
+  `writeGeorgianInLatin` beside `measureMessagingText`.
 - The next minor after `0.243.0` adds Tsnoba, SMS for companies: the product `sms` (`IveriProduct.SMS`), the shapes of
   `iveri-messaging-api` under `@iveri/contracts/messaging` (messages, batches, credits, sender names, the stop list, codes,
   routes, the feed of events, `measureMessagingText` and `normalizeGeorgianMobile`), the product's own under
