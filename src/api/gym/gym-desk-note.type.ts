@@ -11,7 +11,7 @@ export interface GymDeskNote {
     branchId: UUID;
     /** Plain text; line breaks are kept. */
     body: string;
-    /** Null when whoever wrote it no longer works here. */
+    /** Null when whoever wrote it is not on the gym's staff list. */
     authorName: Nullable<string>;
     createdAt: IsoDateTime;
     /** Null while it waits. */
