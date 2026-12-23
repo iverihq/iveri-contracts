@@ -6,6 +6,7 @@ import {
     QUEUE_CLOCK_TIME_PATTERN,
     QUEUE_ROLE_PERMISSIONS,
     QUEUE_SERVICE_LETTER_PATTERN,
+    QueueBackofficeViewGap,
     QueueRole,
     QueueTicketSource,
     QueueTicketState,
@@ -15,6 +16,10 @@ describe('queue contract', () => {
     it('keeps the words a ticket is stored with', () => {
         expect(Object.values(QueueTicketState)).toEqual(['waiting', 'called', 'serving', 'done', 'left', 'no_show']);
         expect(Object.values(QueueTicketSource)).toEqual(['visitor', 'staff']);
+    });
+
+    it('names both reasons a part of a back office screen is missing', () => {
+        expect(Object.values(QueueBackofficeViewGap)).toEqual(['unavailable', 'not-allowed']);
     });
 
     it('gives a company every permission a role uses, each once', () => {
