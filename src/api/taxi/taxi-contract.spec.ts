@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    TAXI_CALLER_MESSAGES_MAX,
     TaxiCancellationReason,
     TaxiClosedReason,
     TaxiDriverMarkKind,
@@ -99,6 +100,12 @@ describe('taxi contract', () => {
 
     it('keeps the two things a passenger can say about a driver', () => {
         expect(Object.values(TaxiDriverMarkKind)).toEqual(['preferred', 'avoided']);
+    });
+
+    it('sends a caller three texts at most', () => {
+        expect(TAXI_CALLER_MESSAGES_MAX).toBe(3);
+        expect(TaxiRefusal.CALLER_MESSAGES_FULL).toBe('caller-messages-full');
+        expect(TaxiRefusal.CALLER_NOT_REACHABLE).toBe('caller-not-reachable');
     });
 
     it('keeps the reasons a company takes no ride', () => {

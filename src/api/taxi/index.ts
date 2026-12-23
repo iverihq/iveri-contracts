@@ -1,4 +1,5 @@
 export * from './taxi-admin.type.js';
+export * from './taxi-caller-message.type.js';
 export * from './taxi-cancellation-reason.enum.js';
 export * from './taxi-closed-reason.enum.js';
 export * from './taxi-driver-break.type.js';
