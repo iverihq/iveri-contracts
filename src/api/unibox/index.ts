@@ -11,6 +11,7 @@ export * from './conversation-label.type.js';
 export * from './conversation-rating.type.js';
 export * from './conversation-snooze-choice-kind.enum.js';
 export * from './conversation-status.enum.js';
+export * from './conversation-workload.type.js';
 export * from './conversation.type.js';
 export * from './message-author-type.enum.js';
 export * from './message-content-type.enum.js';
