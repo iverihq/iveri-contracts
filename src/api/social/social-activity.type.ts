@@ -3,7 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { SocialActivityKind } from './social-activity-kind.enum.js';
-import type { SocialMemberCard } from './social-member.type.js';
+import type { SocialMemberCard, SocialRelationship } from './social-member.type.js';
 import type { SocialPollOutcome } from './social-poll-outcome.enum.js';
 
 /**
@@ -31,6 +31,11 @@ export interface SocialActivityItem {
     noticeId: Nullable<UUID>;
     /** For a closed poll, how it ended; null on every other kind. */
     pollResult: Nullable<SocialActivityPollResult>;
+    /**
+     * For a line about **one** person who followed the reader or asked to: how the reader stands with them, so that
+     * following back needs no visit to their profile. Null on every other line, one about several people included.
+     */
+    relationship: Nullable<SocialRelationship>;
     latestAt: IsoDateTime;
     isRead: boolean;
 }
