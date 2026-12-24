@@ -61,6 +61,8 @@ export const DEALER_LIMITS = Object.freeze({
     reportDays: 366,
     /** How many movements `GET /reports/movements` lists before it says it is cut. */
     movementRows: 2000,
+    /** How many names `GET /suppliers` offers. */
+    supplierNames: 200,
     offeredCarNoteCharacters: 500,
     /** The most days ahead a car is kept for somebody. */
     holdDays: 14,

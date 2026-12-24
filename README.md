@@ -626,6 +626,9 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.272.0` adds two features to `@iveri/contracts/queue`: a visitor who lets people go before them
   (`LetQueuePassRequest`, `letPassUpTo`) and a service that takes nobody new once the wait no longer fits before closing
   (`StopQueueBeforeClosingRequest`, `isFullNow`).
+- The next minor after `0.284.0` adds to `@iveri/contracts/dealer-crm` what is owed and was paid to each supplier (`DealerSupplierReport`), the
+  names offered while a bill is typed (`DealerSupplierNames`, `DEALER_LIMITS.supplierNames`) and an order for the staff's list of cars
+  (`DealerCarSort`). Additions only.
 - The next minor after `0.280.0` adds, to `@iveri/contracts/conduit`, pausing an outbound connection (`ConnectionPause`,
   `PauseConnectionBody`, `ResumeConnectionBody`, `HeldDispatchesGroup`). **A built `Connection` and `Dispatch` must now carry**
   `pause` and `isHeld`.
