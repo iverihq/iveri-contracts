@@ -137,7 +137,11 @@ export interface CreatorScreenAlert {
     shownAt: IsoDateTime;
 }
 
-/** `GET /public/screens/:token`: the stream and the second phone. Never a sum of the day. */
+/**
+ * `GET /public/screens/:token`: the stream and the second phone. Never a sum of the day.
+ *
+ * `POST /screen/clear` takes every message off both. No body, answers 204, needs `creator:message:moderate`.
+ */
 export interface CreatorScreen {
     channelName: string;
     /** The latest messages somebody let through, the newest first. Empty after the screen was cleared. */

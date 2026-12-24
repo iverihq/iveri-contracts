@@ -39,7 +39,12 @@ export interface CreatorLink {
     url: string;
 }
 
-/** `GET /channel` of `creator-api`. A company has one channel; a company without one is answered 404. */
+/**
+ * `GET /channel` of `creator-api`. A company has one channel; a company without one is answered 404.
+ *
+ * `POST /channel/submit` sends it for a check, `POST /channel/pause` takes a break and `POST /channel/resume` ends it. No body;
+ * each answers `CreatorChannel` and needs `creator:channel:manage`.
+ */
 export interface CreatorChannel {
     id: UUID;
     slug: string;

@@ -96,6 +96,7 @@ export enum CreatorGoalState {
     FINISHED = 'finished',
 }
 
+/** `GET /goals` answers `CreatorGoal[]`: the open ones first, then the finished, the newest first. */
 export interface CreatorGoal {
     id: UUID;
     name: CreatorText;
