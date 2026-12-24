@@ -209,3 +209,16 @@ export interface DealerCarStageCount {
     stage: DealerCarStage;
     count: number;
 }
+
+/**
+ * What `GET /cars` and `GET /cars/stages` take beside their other filters. A car with no asking price is left out as soon as
+ * either bound is given, and one priced in another currency is compared at the latest rate kept. Asking for a range without
+ * `dealer-crm:listing:read` is refused with 403, because the answer would tell the prices.
+ */
+export interface DealerCarPriceQuery {
+    /** Hundredths, or whole units in a currency that has none. Both bounds are included. */
+    priceFromMinor?: number;
+    priceToMinor?: number;
+    /** What the two bounds are in. Without it, the currency the company adds up in. */
+    priceCurrency?: string;
+}
