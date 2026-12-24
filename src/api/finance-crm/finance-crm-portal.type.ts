@@ -35,6 +35,32 @@ export interface FinanceCrmPortalMe {
     companies: FinanceCrmPortalCompany[];
 }
 
+/**
+ * `GET /portal/contact?clientId=`: what the firm has written down about the signed-in person at this company, as far as
+ * it is theirs to know. What the firm decides about them, such as who is asked for papers, is not in it.
+ */
+export interface FinanceCrmPortalContact {
+    clientId: UUID;
+    name: string;
+
+    /** Read only. It is what lets them in, so only the firm changes it. */
+    email: Nullable<string>;
+    phone: Nullable<string>;
+
+    /** The language the firm's emails and messages reach them in. */
+    localeCode: string;
+}
+
+/**
+ * `PUT /portal/contact?clientId=`: the person corrects it. All three are sent, `phone: null` takes the number away. It
+ * changes this company only, and is written to the firm's access log as `contact-changed`.
+ */
+export interface SaveFinanceCrmPortalContactBody {
+    name: string;
+    phone: Nullable<string>;
+    localeCode: string;
+}
+
 /** A request as the client's people read it. */
 export interface FinanceCrmPortalRequest {
     id: UUID;
