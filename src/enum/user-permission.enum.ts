@@ -532,9 +532,20 @@ export enum UserPermission {
      */
     BILLING_PAYMENT_REFUND = 'billing:payment:refund',
     /**
-     * Operate recurring authorizations and charges, reconciliation, and merchant credentials.
+     * Take later payments from a card a payer agreed to keep: turn a verified payment into that agreement, charge it, and
+     * withdraw it. **Separate from `manage`**, which also writes the merchant's bank credentials and settles by hand what a
+     * bank never answered: a product that takes monthly support needs neither.
      *
-     * Refunds moved to {@link UserPermission.BILLING_PAYMENT_REFUND} on the same terms.
+     * **Moved rather than added**, so a key that charges needs this one before billing asks for it. It carries no refund
+     * and no read: a month is given back with {@link UserPermission.BILLING_PAYMENT_REFUND} and read again with
+     * {@link UserPermission.BILLING_PAYMENT_READ}.
+     */
+    BILLING_PAYMENT_CHARGE = 'billing:payment:charge',
+    /**
+     * Operate the merchant account: reconciliation, settling by hand what a bank never answered, and its credentials.
+     *
+     * Refunds moved to {@link UserPermission.BILLING_PAYMENT_REFUND} and saved cards to
+     * {@link UserPermission.BILLING_PAYMENT_CHARGE} on the same terms.
      *
      * Creating a payment session moved to {@link UserPermission.BILLING_PAYMENT_CHECKOUT}. That was
      * affordable as a move rather than an addition because **nothing in the fleet called that route
