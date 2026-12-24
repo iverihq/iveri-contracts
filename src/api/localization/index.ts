@@ -7,6 +7,7 @@ export * from './release.type.js';
 export * from './render.type.js';
 export * from './translation-match-kind.enum.js';
 export * from './translation-memory.type.js';
+export * from './translation-search.type.js';
 export * from './translation-status.enum.js';
 export * from './translation.type.js';
 export * from './variable-type.enum.js';
