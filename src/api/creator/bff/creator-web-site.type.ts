@@ -42,3 +42,9 @@ export interface CreatorWebRefundRequest extends AskCreatorRefundRequest {
 export interface CreatorWebReportRequest extends ReportCreatorChannelRequest {
     slug: string;
 }
+
+/** `GET /api/v1/site/settings`. Answered by the BFF itself, also while `creator-api` is down. */
+export interface CreatorWebSettings {
+    /** True while payments run on the test provider and no money moves. The pages then say so and cannot hide it. */
+    paymentsAreTrial: boolean;
+}
