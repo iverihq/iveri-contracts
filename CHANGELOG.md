@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.273.0 — a note kept with a saved place, and trips for work
+
+**What changed.** In `@iveri/contracts/taxi`, a required field joins an answer: `TaxiAppSavedPlace.pickupNote`. New: `TAXI_PLACE_NOTE_MAX`,
+`TaxiWorkTripMark`, `TaxiWorkTrip` and `TaxiWorkTripMonth`.
+
+**Who is affected.** `taxi-api` must answer the new field. A client that builds a saved place in a test adds it.
+
 ## The next minor after 0.272.0 — letting people pass, and the last number of a day, in the queue
 
 **What changed.** In `@iveri/contracts/queue`, required fields join answers: `QueueVisitorTicket.letPassCount` and `.letPassUpTo`,

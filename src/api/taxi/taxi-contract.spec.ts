@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     TAXI_CALLER_MESSAGES_MAX,
+    TAXI_PLACE_NOTE_MAX,
     TaxiCancellationReason,
     TaxiClosedReason,
     TaxiDriverMarkKind,
@@ -112,5 +113,9 @@ describe('taxi contract', () => {
 
     it('keeps the reasons a company takes no ride', () => {
         expect(Object.values(TaxiClosedReason)).toEqual(['hours', 'day-off', 'paused']);
+    });
+
+    it('keeps a place note as long as the note a ride takes', () => {
+        expect(TAXI_PLACE_NOTE_MAX).toBe(140);
     });
 });

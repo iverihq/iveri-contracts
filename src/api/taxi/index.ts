@@ -23,6 +23,8 @@ export * from './taxi-ride-remark.type.js';
 export * from './taxi-ride-status.enum.js';
 export * from './taxi-ride-wish.enum.js';
 export * from './taxi-ride-wish.type.js';
+export * from './taxi-saved-place.constant.js';
+export * from './taxi-work-trip.type.js';
 export * from './taxi-working-hours.constant.js';
 export * from './taxi-working-hours.type.js';
 export * from './bff/index.js';
