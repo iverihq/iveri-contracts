@@ -6,6 +6,8 @@ export const QUEUE_MAX_WAITING_PER_SERVICE = 300;
 export const QUEUE_PLACE_NAME_MAX_LENGTH = 100;
 export const QUEUE_PLACE_ADDRESS_MAX_LENGTH = 200;
 export const QUEUE_SERVICE_NAME_MAX_LENGTH = 60;
+/** What to bring or do before joining, in one language. */
+export const QUEUE_SERVICE_INSTRUCTIONS_MAX_LENGTH = 300;
 export const QUEUE_DESK_NAME_MAX_LENGTH = 30;
 export const QUEUE_VISITOR_NAME_MAX_LENGTH = 40;
 /** People a visitor may let go before them at once. */

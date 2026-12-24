@@ -11,6 +11,12 @@ and `ConnectionRefusalReason`.
 **Who is affected.** `conduit-api` must answer the new fields. A client that builds a `Connection` or a `Dispatch` in a test adds them. A product
 that sends through Conduit changes nothing: a held dispatch is accepted as before and reads `pending`.
 
+## The next minor after 0.280.0 — following back from Ezo's activity
+
+**What changed.** In `@iveri/contracts/social`, a required field joins an answer: `SocialActivityItem.relationship`.
+
+**Who is affected.** `social-api` must answer the new field. A client that builds an activity line in a test adds it.
+
 ## The next minor after 0.273.0 — a note kept with a saved place, and trips for work
 
 **What changed.** In `@iveri/contracts/taxi`, a required field joins an answer: `TaxiAppSavedPlace.pickupNote`. New: `TAXI_PLACE_NOTE_MAX`,
