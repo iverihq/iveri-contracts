@@ -122,6 +122,12 @@ export interface GetCapturesQuery {
      * body too large to be kept beside its request (`isSpilled`) is not looked through.
      */
     contains?: Nullable<string>;
+
+    /**
+     * Only requests received before this moment, so the list begins there instead of at the newest request. The moment
+     * itself is left out. It narrows together with every other filter, and stays the same while `after` pages on.
+     */
+    receivedBefore?: Nullable<IsoDateTime>;
 }
 
 /**
