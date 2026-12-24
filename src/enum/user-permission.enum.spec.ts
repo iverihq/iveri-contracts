@@ -86,6 +86,14 @@ describe('UserPermission', () => {
         expect(UserPermission.BILLING_PAYMENT_REFUND).not.toBe(UserPermission.BILLING_PAYMENT_CHECKOUT);
     });
 
+    it('keeps charging a saved card apart from the merchant account and from giving money back', () => {
+        // A product that takes monthly support charges with this alone, and can write no bank credentials.
+        expect(UserPermission.BILLING_PAYMENT_CHARGE).toBe('billing:payment:charge');
+        expect(UserPermission.BILLING_PAYMENT_CHARGE).not.toBe(UserPermission.BILLING_PAYMENT_MANAGE);
+        expect(UserPermission.BILLING_PAYMENT_CHARGE).not.toBe(UserPermission.BILLING_PAYMENT_REFUND);
+        expect(ALL_USER_PERMISSIONS).toContain(UserPermission.BILLING_PAYMENT_CHARGE);
+    });
+
     it('never lets a company give itself message credits', () => {
         // The owner holds every permission a company can hold, so one here would be free credits for everybody.
         expect(ALL_USER_PERMISSIONS.filter((permission) => permission.startsWith('messaging:credit:'))).toEqual([
