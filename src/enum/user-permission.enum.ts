@@ -357,6 +357,21 @@ export enum UserPermission {
     /** See how many came, waited and left. */
     QUEUE_STATISTICS_READ = 'queue:statistics:read',
 
+    // ══ creator-api ══════════════════════════════════════════════════════════
+
+    /** See the channel, its goals and levels of monthly support. */
+    CREATOR_CHANNEL_READ = 'creator:channel:read',
+    /** Change the channel, goals and levels, and replace the address of the screen on the stream. */
+    CREATOR_CHANNEL_MANAGE = 'creator:channel:manage',
+    /** Read viewers' messages with their amounts, let them onto the stream, hide them and clear the screen. */
+    CREATOR_MESSAGE_MODERATE = 'creator:message:moderate',
+    /** See payments, monthly supporters, totals and statements. */
+    CREATOR_MONEY_READ = 'creator:money:read',
+    /** Set the account number the bank pays to. In no ready role: only the owner holds it. */
+    CREATOR_PAYOUT_MANAGE = 'creator:payout:manage',
+    /** Check, stop and allow channels, and decide reports and refunds. Held only in Iveri's operator workspace. */
+    CREATOR_REVIEW_MANAGE_ANY = 'creator:review:manage-any',
+
     // ══ unibox-api ═══════════════════════════════════════════════════════════
 
     // ── Channel ─────────────────────────────────────────────────────────────
@@ -1325,6 +1340,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.MESSAGING_COMPANY_SUSPEND_ANY,
     UserPermission.SMS_PACKAGE_MANAGE_ANY,
     UserPermission.SMS_PURCHASE_CONFIRM_ANY,
+    UserPermission.CREATOR_REVIEW_MANAGE_ANY,
 ]);
 
 /** Whether a permission acts across companies, and so may only be held in Iveri's operator workspace. */

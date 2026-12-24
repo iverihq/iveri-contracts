@@ -580,6 +580,9 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `CaptureStats.repeated`, `RouteForwardLeftOut.repeated`) and health per destination (`DestinationsHealth`,
   `DestinationHealthDetail`, `DestinationHealthState`). The four fields on existing shapes are required, so a fixture that
   builds one needs them.
+- The next minor after `0.274.0` adds the creator platform: the product `creator` (`IveriProduct.CREATOR`), the `creator:*`
+  permissions, and a channel, gifts with messages, goals, monthly support, the viewer's pages, the screen on the stream and the back
+  office under `@iveri/contracts/creator`, with a ready role per job (`CREATOR_ROLE_PERMISSIONS`).
 - The next minor after `0.260.0` adds the digital queue: the product `queue` (`IveriProduct.QUEUE`), the `queue:*` permissions,
   and places, services, desks, tickets, the desk's board, the visitor's page, the screen and statistics under
   `@iveri/contracts/queue`, with a ready role per job (`QUEUE_ROLE_PERMISSIONS`).
