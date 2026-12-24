@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.287.0 — public holidays in Unibox's answer times
+
+**What changed.** In `@iveri/contracts/unibox`, required fields join answers: `UniboxWorkingHours.areHolidaysOff`, `AnswerTimes.areHolidaysOff`
+and `AnswerTimes.holidaysOff`. New: `SetUniboxWorkingHoursBody`, the request, where the field is optional.
+
+**Who is affected.** `unibox-api` must answer the new fields. A client that builds an `AnswerTimes` in a test adds them.
+
 ## The next minor after 0.282.0 — a route that holds itself, and a last moment for a message
 
 **What changed.** In `@iveri/contracts/messaging`, required fields join an answer: `MessagingRoute.hold` and `.limitUnit`. `MessagingRefusal`
