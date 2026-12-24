@@ -17,4 +17,5 @@ export enum IveriProduct {
     DEALER_CRM = 'dealer-crm',
     SMS = 'sms',
     QUEUE = 'queue',
+    CREATOR = 'creator',
 }

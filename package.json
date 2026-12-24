@@ -116,6 +116,10 @@
       "types": "./dist/api/sms/index.d.ts",
       "default": "./dist/api/sms/index.js"
     },
+    "./creator": {
+      "types": "./dist/api/creator/index.d.ts",
+      "default": "./dist/api/creator/index.js"
+    },
     "./queue": {
       "types": "./dist/api/queue/index.d.ts",
       "default": "./dist/api/queue/index.js"

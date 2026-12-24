@@ -45,6 +45,7 @@ const ENTRY_POINTS = new Map([
     ['./dealer-crm', 'DealerCarStage'],
     ['./messaging', 'MessagingMessageStatus'],
     ['./sms', 'SmsCampaignState'],
+    ['./creator', 'CreatorGiftState'],
     ['./queue', 'QueueTicketState'],
 ]);
 
