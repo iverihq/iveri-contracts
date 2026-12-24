@@ -73,6 +73,7 @@ describe('delivery contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(DeliveryRefusal).sort()).toEqual([
+            'break-during-job',
             'code-locked',
             'code-required',
             'code-with-neighbour',

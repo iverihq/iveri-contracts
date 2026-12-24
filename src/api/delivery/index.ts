@@ -3,6 +3,7 @@ export * from './delivery-closed-reason.enum.js';
 export * from './delivery-code.constant.js';
 export * from './delivery-code.type.js';
 export * from './delivery-code-state.enum.js';
+export * from './delivery-courier-break.type.js';
 export * from './delivery-courier-mark.constant.js';
 export * from './delivery-courier-mark.type.js';
 export * from './delivery-courier-mark-kind.enum.js';
