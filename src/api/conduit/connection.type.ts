@@ -2,6 +2,7 @@ import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { ConnectionPause } from './connection-pause.type.js';
 import type { ConnectionVerificationVerdict } from './connection-verification-verdict.enum.js';
 import type { ConnectorAuthType } from './connector-auth-type.enum.js';
 
@@ -92,8 +93,15 @@ export interface Connection {
      */
     previousSigningSecretExpiresAt: Nullable<IsoDateTime>;
 
-    /** Stops *new* dispatches being accepted. Does not cancel ones already queued. */
+    /** Stops *new* dispatches being accepted. Does not cancel ones already queued. See {@link pause} to hold them. */
     isActive: boolean;
+
+    /**
+     * Set while dispatches through this connection are held: they are still accepted and queued, and nothing is sent until
+     * it is resumed. Null when they go out, and always null on a person's own connection, which is held together with the
+     * company's.
+     */
+    pause: Nullable<ConnectionPause>;
 
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;

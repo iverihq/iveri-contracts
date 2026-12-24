@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.280.0 — pausing an outbound connection in Conduit
+
+**What changed.** In `@iveri/contracts/conduit`, required fields join answers: `Connection.pause`, `Dispatch.isHeld` and `DispatchBacklog.held`.
+New: `ConnectionPause`, `PauseConnectionBody`, `ResumeConnectionBody`, `ResumeConnectionResult`, `HeldDispatchesGroup`, `HeldDispatchesGroupsList`
+and `ConnectionRefusalReason`.
+
+**Who is affected.** `conduit-api` must answer the new fields. A client that builds a `Connection` or a `Dispatch` in a test adds them. A product
+that sends through Conduit changes nothing: a held dispatch is accepted as before and reads `pending`.
+
 ## The next minor after 0.280.0 — following back from Ezo's activity
 
 **What changed.** In `@iveri/contracts/social`, a required field joins an answer: `SocialActivityItem.relationship`.
