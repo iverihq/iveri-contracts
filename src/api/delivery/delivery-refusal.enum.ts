@@ -73,4 +73,6 @@ export enum DeliveryRefusal {
     PLAN_OVERLAPS = 'plan-overlaps',
     /** That week is over or too far ahead to plan; `details.currentWeekFrom` and `details.lastWeekFrom` are the ends. */
     PLAN_WEEK_CLOSED = 'plan-week-closed',
+    /** The courier has a delivery to finish first, so no break begins; `details.jobId` is that one. */
+    BREAK_DURING_JOB = 'break-during-job',
 }
