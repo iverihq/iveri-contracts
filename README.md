@@ -580,6 +580,8 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `CaptureStats.repeated`, `RouteForwardLeftOut.repeated`) and health per destination (`DestinationsHealth`,
   `DestinationHealthDetail`, `DestinationHealthState`). The four fields on existing shapes are required, so a fixture that
   builds one needs them.
+- The next minor after `0.280.0` adds to `@iveri/contracts/dealer-crm` what came in and went out between two days (`DealerMovementReport`,
+  `DealerMovementKind`, `DEALER_LIMITS.movementRows`) and the bills a dealer has still to pay (`DealerUnpaidBillReport`). Additions only.
 - The next minor after `0.277.0` adds to `@iveri/contracts/conduit` an optional `GetCapturesQuery.receivedBefore`, so a list of captures
   can begin at a chosen moment.
 - The next minor after `0.274.0` adds the creator platform: the product `creator` (`IveriProduct.CREATOR`), the `creator:*`
