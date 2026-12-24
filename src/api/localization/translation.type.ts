@@ -58,6 +58,14 @@ export interface UpsertTranslationBody {
 export interface BulkUpsertTranslationsBody {
     localeCode: string;
     entries: BulkTranslationEntry[];
+    /**
+     * These are the texts a repository holds, sent again on every seed or deploy.
+     *
+     * Then a text somebody has changed in the service since the files last brought it is not overwritten: it is kept and
+     * named in {@link BulkUpsertTranslationsResult.corrections}. A text that already says the same is left untouched,
+     * its status included, so a translation waiting to be read again keeps waiting.
+     */
+    fromSourceFiles?: boolean;
 }
 
 export interface BulkTranslationEntry {
@@ -77,6 +85,23 @@ export interface BulkTranslationEntry {
 export interface BulkUpsertTranslationsResult {
     written: number;
     rejected: RejectedTranslation[];
+    /** Texts changed in the service since the files last brought them. Only in answer to `fromSourceFiles`. */
+    corrections?: CorrectedTranslation[];
+}
+
+/** A text a person changed in the service, met by an import of the files it once came from. */
+export interface CorrectedTranslation {
+    messageKey: string;
+    /** The person's wording. */
+    value: string;
+    status: TranslationStatus;
+    /** What the files said when they last brought this text; null when they never had. */
+    previousFileValue: Nullable<string>;
+    /**
+     * False when the file's new wording took its place: the source text was reworded and the file translated it anew, so
+     * the correction was of a sentence that is gone. `value` is then the only place that still names it.
+     */
+    isKept: boolean;
 }
 
 export interface RejectedTranslation {
