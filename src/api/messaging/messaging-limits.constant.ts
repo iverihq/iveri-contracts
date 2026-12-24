@@ -26,7 +26,15 @@ export const MESSAGING_LIMITS = Object.freeze({
     marketingUntilHour: 21,
 });
 
-/** How many characters fit in one part, and in each part of a longer text. */
+/**
+ * How many characters fit in one part, and in each part of a longer text.
+ *
+ * One SMS carries 140 bytes, which is 1120 bits. A character of the GSM alphabet takes 7 of them, so 160 fit. Any
+ * other, Georgian included, takes 16, so 70 fit.
+ *
+ * Each part of a longer text begins with a header of 6 bytes, by which the phone joins the parts again. 134 bytes are
+ * left for the text, which hold 153 characters of 7 bits or 67 of 16.
+ */
 export const MESSAGING_PART_SIZE = Object.freeze({
     gsm: Object.freeze({ single: 160, multi: 153 }),
     unicode: Object.freeze({ single: 70, multi: 67 }),

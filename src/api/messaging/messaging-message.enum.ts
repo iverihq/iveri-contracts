@@ -51,8 +51,8 @@ export const MESSAGING_CHARGED_STATUSES: readonly MessagingMessageStatus[] = Obj
 
 /** The alphabet a text is sent in, which decides how much fits in one part. */
 export enum MessagingTextEncoding {
-    /** GSM 03.38: 160 characters in one part, 153 in each part of a longer text. */
+    /** GSM 03.38, 7 bits a character: 160 in one part, 153 in each part of a longer text. */
     GSM = 'gsm',
-    /** Any other letter, Georgian included: 70 characters in one part, 67 in each part of a longer text. */
+    /** Any other letter, Georgian included, 16 bits a character: 70 in one part, 67 in each part of a longer text. */
     UNICODE = 'unicode',
 }
