@@ -7,6 +7,7 @@ import {
     CREATOR_MONTH_PATTERN,
     CREATOR_ROLE_PERMISSIONS,
     CREATOR_SLUG_PATTERN,
+    CreatorBackofficeViewGap,
     CreatorChannelState,
     CreatorGiftState,
     CreatorMembershipState,
@@ -20,6 +21,10 @@ describe('creator contract', () => {
         expect(Object.values(CreatorGiftState)).toEqual(['pending', 'paid', 'failed', 'refunded']);
         expect(Object.values(CreatorMessageState)).toEqual(['waiting', 'shown', 'hidden']);
         expect(Object.values(CreatorMembershipState)).toEqual(['pending', 'active', 'overdue', 'cancelled', 'ended']);
+    });
+
+    it('names both reasons a part of a back office screen is missing', () => {
+        expect(Object.values(CreatorBackofficeViewGap)).toEqual(['unavailable', 'not-allowed']);
     });
 
     it('gives a company every permission a role uses, each once', () => {

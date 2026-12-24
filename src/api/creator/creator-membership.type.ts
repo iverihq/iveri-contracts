@@ -5,7 +5,7 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { CreatorText } from './creator-text.type.js';
 
-/** One level of monthly support. */
+/** One level of monthly support. `GET /levels` answers `CreatorLevel[]`, the smallest amount first. */
 export interface CreatorLevel {
     id: UUID;
     name: CreatorText;
