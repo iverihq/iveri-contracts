@@ -41,12 +41,21 @@ export interface UniboxWorkingPeriod {
 }
 
 /**
- * `PUT /api/v1/answer-times/working-hours`, and what it answers. At most one period a day, none running into the next.
+ * What `PUT /api/v1/answer-times/working-hours` answers. At most one period a day, none running into the next.
  * They decide only which seconds of a wait count: nobody is kept from writing or answering outside them.
  */
 export interface UniboxWorkingHours {
     /** Empty for around the clock, which is where every company starts. */
     periods: UniboxWorkingPeriod[];
+    /** Whether Georgia's public holidays count as days off. Without hours it changes nothing. */
+    areHolidaysOff: boolean;
+}
+
+/** `PUT /api/v1/answer-times/working-hours`. */
+export interface SetUniboxWorkingHoursBody {
+    periods: UniboxWorkingPeriod[];
+    /** Left out, the company's choice stays as it is. */
+    areHolidaysOff?: boolean;
 }
 
 /** The waits that started on one day. */
@@ -75,6 +84,10 @@ export interface AnswerTimes {
     timeZone: string;
     /** The hours the seconds are counted in. Empty when every hour counts. */
     workingPeriods: UniboxWorkingPeriod[];
+    /** Whether Georgia's public holidays count as days off beside the hours. */
+    areHolidaysOff: boolean;
+    /** The public holidays of the report that did not count, `YYYY-MM-DD`, oldest first. */
+    holidaysOff: string[];
     totals: AnswerTimesFigures;
     /** Every day of the report, the quiet ones included, oldest first. */
     days: AnswerTimesDay[];
