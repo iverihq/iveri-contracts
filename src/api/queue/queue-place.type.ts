@@ -18,6 +18,8 @@ export interface QueueService {
     id: UUID;
     placeId: UUID;
     name: QueueText;
+    /** What to bring or do before joining ("bring your ID", "come fasting"), or null. Visitors read it before they take a number. */
+    instructions: Nullable<QueueText>;
     /** The letter of its numbers, `A` in `A12`. One per service of a place. */
     letter: string;
     isActive: boolean;
@@ -104,6 +106,8 @@ export interface StopQueueBeforeClosingRequest {
 /** `POST /places/:placeId/services`, `PUT /services/:serviceId`. Both answer `QueueService`. `DELETE /services/:serviceId`. */
 export interface SaveQueueServiceRequest {
     name: QueueText;
+    /** Each language up to `QUEUE_SERVICE_INSTRUCTIONS_MAX_LENGTH`. Null takes them away; left out, a change keeps what is there. */
+    instructions?: Nullable<QueueText>;
     letter: string;
     isActive: boolean;
     position: number;
