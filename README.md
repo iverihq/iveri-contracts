@@ -624,3 +624,6 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.272.0` adds two features to `@iveri/contracts/queue`: a visitor who lets people go before them
   (`LetQueuePassRequest`, `letPassUpTo`) and a service that takes nobody new once the wait no longer fits before closing
   (`StopQueueBeforeClosingRequest`, `isFullNow`).
+- The next minor after `0.280.0` adds, to `@iveri/contracts/conduit`, pausing an outbound connection (`ConnectionPause`,
+  `PauseConnectionBody`, `ResumeConnectionBody`, `HeldDispatchesGroup`). **A built `Connection` and `Dispatch` must now carry**
+  `pause` and `isHeld`.
