@@ -8,6 +8,7 @@ import type { ConversationLabelRef } from './conversation-label.type.js';
 import type { ConversationRating, RatingScore } from './conversation-rating.type.js';
 import type { ConversationSnoozeChoiceKind } from './conversation-snooze-choice-kind.enum.js';
 import type { ConversationStatus } from './conversation-status.enum.js';
+import type { MessageContentType } from './message-content-type.enum.js';
 import type { Message } from './message.type.js';
 import type { ConversationScheduledReplies } from './scheduled-reply.type.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
@@ -75,6 +76,12 @@ export interface Conversation {
      * in the reader's language instead of showing the English preview. Null otherwise.
      */
     lastMessageSystemNote: Nullable<UniboxSystemNote>;
+
+    /**
+     * What the last message carries, so the list can say "Photo" where `lastMessagePreview` is null or only a caption.
+     * Null on an empty conversation, and on one whose last message is older than this field.
+     */
+    lastMessageContentType: Nullable<MessageContentType>;
 
     /** Sorts the inbox. Null only for a conversation created before its first message. */
     lastMessageAt: Nullable<IsoDateTime>;
