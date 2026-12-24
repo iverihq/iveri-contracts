@@ -69,4 +69,8 @@ export enum DeliveryRefusal {
     LINK_MESSAGE_NOBODY = 'link-message-nobody',
     /** The answer from the link changed as many times as it may; `details.limit` says how many. */
     RECEIVER_ANSWERS_FULL = 'receiver-answers-full',
+    /** Two of the planned periods overlap, a neighbouring week's included; `details.date` is the day of the later one. */
+    PLAN_OVERLAPS = 'plan-overlaps',
+    /** That week is over or too far ahead to plan; `details.currentWeekFrom` and `details.lastWeekFrom` are the ends. */
+    PLAN_WEEK_CLOSED = 'plan-week-closed',
 }

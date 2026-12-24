@@ -5,6 +5,8 @@ export * from './conduit-usage.type.js';
 export * from './connect-attempt-status.enum.js';
 export * from './connect.type.js';
 export * from './connection-fetch.type.js';
+export * from './connection-pause.type.js';
+export * from './connection-refusal-reason.enum.js';
 export * from './connection-verification-verdict.enum.js';
 export * from './connection.type.js';
 export * from './connector-auth-type.enum.js';

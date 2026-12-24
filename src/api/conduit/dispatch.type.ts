@@ -67,6 +67,10 @@ export interface Dispatch {
     idempotencyKey: Nullable<string>;
 
     status: DispatchStatus;
+
+    /** Waiting only because its connection is paused. Its status is still `pending`, and it uses up no attempts. */
+    isHeld: boolean;
+
     attemptCount: number;
 
     /** Snapshotted from the connector's retry policy when accepted. */
@@ -260,9 +264,13 @@ export interface DispatchStats {
 export interface DispatchBacklog {
     /**
      * Queued, including rows pushed out by a connector's rate limit — a deferral costs no
-     * attempt, so a busy connection legitimately shows a backlog here while nothing is wrong.
+     * attempt, so a busy connection legitimately shows a backlog here while nothing is wrong. Rows held by a paused
+     * connection are in it too.
      */
     pending: number;
+
+    /** How many of {@link pending} are held because their connection is paused. */
+    held: number;
 
     inFlight: number;
 

@@ -183,6 +183,9 @@ export interface GetConversationsQuery {
     /** A user id, or `'unassigned'`. */
     assigneeUserId?: Nullable<string>;
 
+    /** Only conversations with this contact, or with one joined to it as the same customer. */
+    contactId?: Nullable<UUID>;
+
     teamId?: Nullable<UUID>;
 
     channelId?: Nullable<UUID>;

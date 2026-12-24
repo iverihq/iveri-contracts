@@ -98,6 +98,8 @@ describe('delivery contract', () => {
             'pickup-time',
             'place-name-taken',
             'places-full',
+            'plan-overlaps',
+            'plan-week-closed',
             'quote-expired',
             'receiver-answers-full',
             'wish-incomplete',
