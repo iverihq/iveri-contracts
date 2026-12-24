@@ -3,7 +3,8 @@ import { MessagingTextEncoding } from './messaging-message.enum.js';
 
 /**
  * GSM 03.38, the basic table: one place of 7 bits each. Georgian letters, the lari sign, a backtick and the curly
- * quotes a phone's keyboard puts in are not here, and one of them is enough to send the whole text in 16 bits a character.
+ * quotes a phone's keyboard puts in are not here, and one of them is enough to send the whole text in 16 bits a
+ * character.
  */
 const GSM_BASIC = new Set(
     '@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?' +
