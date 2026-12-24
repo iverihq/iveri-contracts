@@ -59,6 +59,8 @@ export const DEALER_LIMITS = Object.freeze({
     unbilledWorkDays: 30,
     /** The most days `GET /reports/sold` and `GET /reports/estimates` cover. */
     reportDays: 366,
+    /** How many movements `GET /reports/movements` lists before it says it is cut. */
+    movementRows: 2000,
     offeredCarNoteCharacters: 500,
     /** The most days ahead a car is kept for somebody. */
     holdDays: 14,

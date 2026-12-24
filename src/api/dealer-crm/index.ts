@@ -31,6 +31,8 @@ export * from './dealer-locale.type.js';
 export * from './dealer-lot-outcome.enum.js';
 export * from './dealer-match-outcome.enum.js';
 export * from './dealer-money.type.js';
+export * from './dealer-movement-kind.enum.js';
+export * from './dealer-movement.type.js';
 export * from './dealer-payment.enum.js';
 export * from './dealer-photo-moment.enum.js';
 export * from './dealer-profit.type.js';
