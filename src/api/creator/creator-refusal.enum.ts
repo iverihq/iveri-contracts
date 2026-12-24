@@ -7,6 +7,8 @@ export enum CreatorRefusal {
     CHANNEL_STATE = 'channel-state',
     /** The channel takes no money now: it is a draft, being checked, paused or stopped. */
     CHANNEL_NOT_TAKING = 'channel-not-taking',
+    /** Not a Georgian account number, or its two check digits do not fit the rest: something in it is mistyped. */
+    ACCOUNT_NUMBER_WRONG = 'account-number-wrong',
     AMOUNT_OUT_OF_RANGE = 'amount-out-of-range',
     /** The payment service did not answer. Nothing was taken. */
     PAYMENT_UNAVAILABLE = 'payment-unavailable',
@@ -17,7 +19,10 @@ export enum CreatorRefusal {
     GOAL_STATE = 'goal-state',
     /** The level is switched off, so nobody new can choose it. */
     LEVEL_CLOSED = 'level-closed',
-    /** This email already supports the channel every month. */
+    /**
+     * No longer sent, and kept for a service that still runs an older version. Whoever types an address learns nothing about
+     * it: a second monthly support begins like a first one, and only the email to that address says that there are two.
+     */
     ALREADY_A_MEMBER = 'already-a-member',
     MEMBERSHIP_STATE = 'membership-state',
     /** More than `CREATOR_REFUND_HOURS` passed. */
