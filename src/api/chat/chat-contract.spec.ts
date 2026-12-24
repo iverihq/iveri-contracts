@@ -54,6 +54,7 @@ import {
     type ChatJoinRequest,
     type ChatLastMessagePreview,
     type ChatReactor,
+    type ChatMentionedMessagesQuery,
     type ChatStarredConversation,
     type ChatStarredMessage,
     type ChatStarredMessagesQuery,
@@ -455,6 +456,17 @@ describe('chat contract', () => {
         const query: Required<ChatStarredMessagesQuery> = { product: 'hr', cursor: 'c', limit: 30 };
 
         expect(query.product).toBe('hr');
+    });
+
+    it('narrows the messages that name me to one product, or to one conversation', () => {
+        const query: Required<ChatMentionedMessagesQuery> = {
+            product: 'hr',
+            conversationId: '00000000-0000-4000-8000-000000000000',
+            cursor: 'c',
+            limit: 30,
+        };
+
+        expect(Object.keys(query).sort()).toEqual(['conversationId', 'cursor', 'limit', 'product']);
     });
 
     it('gives an embedded participant no way to carry a phone number or an email address', () => {
