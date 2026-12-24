@@ -195,7 +195,8 @@ begins and when it ends. `id` is the same on a repeat, and `text` is a sentence 
   `MessageSearchConversation` it was said in. `GET /conversations/:id` then opens at it with `aroundMessageId`, and
   `newerCursor` with `after` reads towards the newest message.
 - **`AnswerTimes`** is how long customers waited for a reply, by day and by who answered (`GET /answer-times`), its days
-  cut in the company's time zone (`PUT /answer-times/time-zone`). What a wait is stands on `AnswerTimesFigures`.
+  cut in the company's time zone (`PUT /answer-times/time-zone`) and its seconds counted within the company's working
+  hours (`UniboxWorkingHours`, `PUT /answer-times/working-hours`). What a wait is stands on `AnswerTimesFigures`.
 - **`ConversationRating`** is a question for a score from 1 to 5 an agent sent and what the customer answered
   (`POST /conversations/:id/rating-requests`, `rating` on every `Conversation`); `Ratings` is the report (`GET /ratings`).
 - **`ConversationCustomer`** is everywhere else the person in a thread writes from. Contacts are joined, never merged

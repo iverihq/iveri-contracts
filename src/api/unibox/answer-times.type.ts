@@ -13,8 +13,8 @@ export type AnswerTimesDays = (typeof ANSWER_TIMES_DAYS)[number];
  *
  * A **wait** starts at the first message a customer writes after the company's last reply (or after the conversation was
  * closed) and ends at the next reply that went out, an agent's or the AI agent's. Messages the customer adds meanwhile
- * belong to the same wait, a failed reply ends nothing, and a note is not a reply. The clock never stops: nights and
- * days off count, because the customer waited through them.
+ * belong to the same wait, a failed reply ends nothing, and a note is not a reply. Only the company's working hours count
+ * as time; a company that has not entered them counts nights and days off too.
  */
 export interface AnswerTimesFigures {
     /** Waits that started, which is `answered + closedUnanswered + waiting`. */
@@ -28,6 +28,25 @@ export interface AnswerTimesFigures {
     medianSeconds: Nullable<number>;
     /** Nine answered waits in ten were no longer than this. Null when none was answered. */
     ninetiethSeconds: Nullable<number>;
+}
+
+/**
+ * One day's working hours, as wall-clock times in the company's zone. `dayOfWeek` is 0 for Sunday and the times are
+ * `HH:mm`. A `closesAt` at or before `opensAt` runs past midnight and belongs to the day it began.
+ */
+export interface UniboxWorkingPeriod {
+    dayOfWeek: number;
+    opensAt: string;
+    closesAt: string;
+}
+
+/**
+ * `PUT /api/v1/answer-times/working-hours`, and what it answers. At most one period a day, none running into the next.
+ * They decide only which seconds of a wait count: nobody is kept from writing or answering outside them.
+ */
+export interface UniboxWorkingHours {
+    /** Empty for around the clock, which is where every company starts. */
+    periods: UniboxWorkingPeriod[];
 }
 
 /** The waits that started on one day. */
@@ -54,6 +73,8 @@ export interface AnswerTimes {
     to: string;
     /** The company's IANA time zone, which decides where a day begins. */
     timeZone: string;
+    /** The hours the seconds are counted in. Empty when every hour counts. */
+    workingPeriods: UniboxWorkingPeriod[];
     totals: AnswerTimesFigures;
     /** Every day of the report, the quiet ones included, oldest first. */
     days: AnswerTimesDay[];
