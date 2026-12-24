@@ -16,4 +16,6 @@ export enum NotificationSmsProblem {
     SERVICE_UNAVAILABLE = 'service-unavailable',
     /** The text could not be written, so nothing was sent rather than something broken. */
     TEXT_UNAVAILABLE = 'text-unavailable',
+    /** Its last moment, `SubmitNotificationSms.sendBy`, passed before it could leave. */
+    TOO_LATE = 'too-late',
 }

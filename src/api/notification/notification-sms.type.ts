@@ -31,6 +31,11 @@ export interface SubmitNotificationSms {
     mode: NotificationSmsMode;
     /** Left out, nobody in the company is written to; the readiness still says what is wrong. */
     companyContact?: Nullable<NotificationCompanyContact>;
+    /**
+     * The last moment the SMS is of use, such as the start of the visit it reminds of. Passed, it ends as
+     * `NotificationSmsProblem.TOO_LATE`, costs nothing, and no email takes its place.
+     */
+    sendBy?: Nullable<IsoDateTime>;
 }
 
 /** What became of the SMS of one delivery. */

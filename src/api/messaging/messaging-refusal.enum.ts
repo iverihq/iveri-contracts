@@ -44,6 +44,8 @@ export enum MessagingRefusal {
     /** A test message goes only to the invented numbers in `MESSAGING_TEST_RECIPIENTS`. */
     TEST_NUMBER_NEEDED = 'test-number-needed',
     BATCH_TOO_LARGE = 'batch-too-large',
+    /** `sendBy` has passed, or is not later than `sendAt`. */
+    SEND_BY_PASSED = 'send-by-passed',
     /** Too late to call the message back: it left, is leaving now, or ended. A one-time code is never called back. */
     MESSAGE_LEFT = 'message-left',
 }

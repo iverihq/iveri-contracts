@@ -12,3 +12,17 @@ export enum MessagingRouteState {
     PAUSED = 'paused',
     LIVE = 'live',
 }
+
+/** Why a route holds itself. A person who stops one sets `MessagingRouteState.PAUSED` instead. */
+export enum MessagingRouteHoldReason {
+    /** There is no connection to the operator, so nothing was handed over. */
+    NO_CONNECTION = 'no-connection',
+    /** The operator let several messages in a row go without an answer. */
+    NO_ANSWER = 'no-answer',
+}
+
+/** What an operator's limit counts. */
+export enum MessagingRouteLimitUnit {
+    PARTS = 'parts',
+    MESSAGES = 'messages',
+}

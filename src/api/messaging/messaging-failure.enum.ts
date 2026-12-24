@@ -4,7 +4,7 @@ export enum MessagingFailure {
     OPERATOR_REFUSED = 'operator-refused',
     /** `failed`: the operator took nothing for as long as we tried. */
     OPERATOR_BUSY = 'operator-busy',
-    /** `failed`: a code whose time had passed before it could leave. */
+    /** `failed`: its last moment passed before it could leave, a code's or the `sendBy` it was sent with. */
     TOO_LATE = 'too-late',
     /** `undelivered`. */
     NOT_DELIVERED = 'not-delivered',
