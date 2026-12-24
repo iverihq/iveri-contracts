@@ -20,6 +20,8 @@ export enum QueuePlaceState {
 export interface QueuePublicService {
     id: UUID;
     name: QueueText;
+    /** What to bring or do, read before a number is taken. */
+    instructions: Nullable<QueueText>;
     waitingCount: number;
     /** Null while too few people were served today to say. */
     estimate: Nullable<QueueWaitEstimate>;
@@ -63,6 +65,8 @@ export interface QueueVisitorTicket {
     token: string;
     placeName: QueueText;
     serviceName: QueueText;
+    /** What `serviceName` asks people to bring or do. Null when it asks for nothing. */
+    serviceInstructions: Nullable<QueueText>;
     number: string;
     state: QueueTicketState;
     /** People before this one, while waiting. It may grow: staff can put somebody back, send them on or let them go first. */
