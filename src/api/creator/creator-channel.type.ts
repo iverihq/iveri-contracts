@@ -66,15 +66,21 @@ export interface CreatorChannel {
     createdAt: IsoDateTime;
 }
 
+/**
+ * `PUT /channel/pictures/:kind` (multipart, one file) sets or replaces a picture and `DELETE` takes it away. Both answer
+ * `CreatorChannel` and need `creator:channel:manage`.
+ */
+export enum CreatorPictureKind {
+    AVATAR = 'avatar',
+    COVER = 'cover',
+}
+
 /** `POST /channel` and `PUT /channel`. Both answer `CreatorChannel`. */
 export interface SaveCreatorChannelRequest {
     slug: string;
     name: string;
     about: CreatorText;
     links: CreatorLink[];
-    /** Files of `iveri-files-api`. Null takes the picture away; a missing field leaves it. */
-    avatarFileId?: Nullable<UUID>;
-    coverFileId?: Nullable<UUID>;
     holdsMessages: boolean;
     blockedWords: string[];
     /** The creator says they are 18 or older. */
