@@ -366,3 +366,27 @@ export interface MarkChatReadRequest {
     /** Everything up to and including this sequence number has been read. */
     seq: number;
 }
+
+/** A message in which somebody named me with `@`, enough to list it and open its conversation at it. */
+export interface ChatMentionedMessage extends Omit<ChatStarredMessage, 'starredAt'> {
+    /** I have not read this far in its conversation yet, as `unreadMentionCount` counts it. */
+    isUnread: boolean;
+}
+
+/** `GET /me/mentions`: the messages that name me, newest first. Never my own. */
+export interface ChatMentionedMessagePage {
+    messages: ChatMentionedMessage[];
+    /** Pass back as `cursor` for the next page. */
+    nextCursor: Nullable<string>;
+}
+
+/** `GET /me/mentions`. */
+export interface ChatMentionedMessagesQuery {
+    /** Only messages in this product's conversations, as {@link ChatStarredMessagesQuery.product} narrows. */
+    product?: string;
+    /** Only messages of this conversation. One I cannot read answers an empty page. */
+    conversationId?: UUID;
+    cursor?: string;
+    /** At most 100. */
+    limit?: number;
+}
