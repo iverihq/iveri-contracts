@@ -83,6 +83,11 @@ export interface SmsApiSendMessageRequest {
     hasConsent?: boolean;
     /** Not before this moment, at most `SMS_LIMITS.sendAheadDays` from now. One that has passed means at once. */
     sendAt?: IsoDateTime;
+    /**
+     * Not after this moment, later than now and than `sendAt`. When it passes first, the message ends as `failed` with
+     * `too-late` and its credits come back.
+     */
+    sendBy?: IsoDateTime;
 }
 
 export interface SmsApiMessage {
@@ -109,6 +114,8 @@ export interface SmsApiBatchRequest {
     reference?: string;
     /** For all of them. */
     sendAt?: IsoDateTime;
+    /** For all of them. */
+    sendBy?: IsoDateTime;
     messages: { to: string; text: string; hasConsent?: boolean }[];
 }
 

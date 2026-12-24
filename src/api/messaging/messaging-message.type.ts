@@ -32,6 +32,11 @@ export interface SendMessagingMessageRequest extends MessagingTenantScope {
     isTest?: boolean;
     /** Not before this moment. Omitted, at once. */
     sendAt?: IsoDateTime;
+    /**
+     * Not after this moment: a reminder of a visit is of no use once the visit began. Later than now and than `sendAt`.
+     * Passed, the message ends as `failed` with `MessagingFailure.TOO_LATE` and its credits come back.
+     */
+    sendBy?: IsoDateTime;
 }
 
 export interface MessagingMessage {
@@ -96,6 +101,8 @@ export interface SendMessagingBatchRequest extends MessagingTenantScope {
     reference?: string;
     isTest?: boolean;
     sendAt?: IsoDateTime;
+    /** As for one message. */
+    sendBy?: IsoDateTime;
     items: MessagingBatchItem[];
 }
 

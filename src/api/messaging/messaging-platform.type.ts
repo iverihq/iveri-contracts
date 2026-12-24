@@ -5,7 +5,21 @@ import type { UUID } from '../../type/uuid.type.js';
 
 import type { MessagingCreditBalance } from './messaging-credit.type.js';
 import type { MessagingMessageKind, MessagingMessageStatus } from './messaging-message.enum.js';
-import type { MessagingOperator, MessagingRouteState } from './messaging-operator.enum.js';
+import type {
+    MessagingOperator,
+    MessagingRouteHoldReason,
+    MessagingRouteLimitUnit,
+    MessagingRouteState,
+} from './messaging-operator.enum.js';
+
+/**
+ * A route that stopped by itself. Messages are still taken and wait, using up no try. It opens again by itself when the
+ * operator answers.
+ */
+export interface MessagingRouteHold {
+    since: IsoDateTime;
+    reason: MessagingRouteHoldReason;
+}
 
 /** One operator's route, as Iveri's staff see it. */
 export interface MessagingRoute {
@@ -13,7 +27,11 @@ export interface MessagingRoute {
     state: MessagingRouteState;
     /** True until a contract gives a real connection: nothing reaches a phone. */
     isFake: boolean;
+    /** Apart from `state`: a route staff paused is never opened by itself. Null while it is not held. */
+    hold: Nullable<MessagingRouteHold>;
+    /** How many of `limitUnit` a second. */
     messagesPerSecond: number;
+    limitUnit: MessagingRouteLimitUnit;
     /** What the operator charges Iveri for one part, in tetri, up to four decimals. Null until somebody types it. */
     costPerPart: Nullable<string>;
     /** Over the last 30 days. */
@@ -31,6 +49,7 @@ export interface MessagingRoutes {
 export interface UpdateMessagingRouteRequest {
     state?: MessagingRouteState;
     messagesPerSecond?: number;
+    limitUnit?: MessagingRouteLimitUnit;
     costPerPart?: Nullable<string>;
 }
 

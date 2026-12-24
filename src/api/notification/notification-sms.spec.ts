@@ -30,6 +30,7 @@ describe('notification sms contract', () => {
             'operator-not-reached',
             'service-unavailable',
             'text-unavailable',
+            'too-late',
         ]);
     });
 

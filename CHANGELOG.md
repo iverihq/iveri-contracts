@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.282.0 — a route that holds itself, and a last moment for a message
+
+**What changed.** In `@iveri/contracts/messaging`, required fields join an answer: `MessagingRoute.hold` and `.limitUnit`. `MessagingRefusal`
+gains `send-by-passed`, and `NotificationSmsProblem` gains `too-late`. Everything else is an optional field of a request.
+
+**Who is affected.** `iveri-messaging-api` must answer the new fields. A client that builds a route in a test adds them, and one that words
+every refusal or problem in a table adds the words.
+
 ## The next minor after 0.280.0 — pausing an outbound connection in Conduit
 
 **What changed.** In `@iveri/contracts/conduit`, required fields join answers: `Connection.pause`, `Dispatch.isHeld` and `DispatchBacklog.held`.
