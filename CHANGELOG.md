@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.306.0 — replies that never reached the customer in Unibox
+
+**What changed.** In `@iveri/contracts/unibox` two required fields join answers: `Conversation.unsentSince` and `Channel.unsentConversationCount`.
+`GetConversationsQuery` gains the optional `hasUnsentReply`.
+
+**Who is affected.** `unibox-api` answers the fields and knows the filter before `unibox-web` asks for it. A fixture that builds a `Conversation` or a
+`Channel` adds them.
+
 ## The next minor after 0.302.0 — a reply that knows what its writer had seen
 
 **What changed.** `UniboxRefusal` in `@iveri/contracts/unibox` gains `answered-meanwhile`. `SendMessageBody` gains the optional `lastSeenMessageId`.
