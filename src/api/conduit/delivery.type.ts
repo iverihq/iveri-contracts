@@ -112,6 +112,12 @@ export interface GetDeliveriesQuery {
 
     /** Everything one forward of stored webhooks queued. */
     forwardId?: Nullable<UUID>;
+
+    /**
+     * Only deliveries created before this moment, so the list begins there instead of at the newest one. The moment itself is
+     * left out. It narrows together with every other filter, and stays the same while `after` pages on.
+     */
+    createdBefore?: Nullable<IsoDateTime>;
 }
 
 /**
