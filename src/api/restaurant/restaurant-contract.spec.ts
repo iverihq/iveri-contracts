@@ -86,6 +86,7 @@ describe('restaurant contract', () => {
         expect(Object.values(RestaurantRefusal)).toEqual([
             'dish-unavailable',
             'dish-not-served',
+            'price-changed',
             'channel-closed',
             'online-payment-unavailable',
             'sign-in-to-pay',

@@ -45,6 +45,11 @@ export interface PlaceRestaurantOrderRequest {
      * says nothing about the payment: the order is read again.
      */
     returnUrl?: string | null;
+    /**
+     * The total the diner was shown, delivery and offers included. It is never what is charged: an order that would cost
+     * more is refused with `price-changed`, and one that costs less is placed at the lower price. Left out: not checked.
+     */
+    expectedTotalMinor?: number | null;
 }
 
 /** Opening the payment page again, optionally naming where the bank's page returns to (as on placing). */
