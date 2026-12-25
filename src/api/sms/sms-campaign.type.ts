@@ -193,6 +193,26 @@ export interface SendSmsRequest {
     sendAt?: IsoDateTime;
 }
 
+/**
+ * `POST /messages/table`, with an `Idempotency-Key`: 1 to `SMS_LIMITS.tableRows` messages, each with a text and a time of its
+ * own, out of a table somebody pasted. Always service messages (`transactional`) and never adverts. Answers `SmsSendAnswer`, a
+ * line's result in its place.
+ */
+export interface SendSmsTableRequest {
+    rows: SmsTableRow[];
+    senderName?: string;
+}
+
+export interface SmsTableRow {
+    recipient: string;
+    /** As this person reads it. Nothing in it is filled in. */
+    text: string;
+    /** As for `SendSmsRequest`. */
+    sendAt?: IsoDateTime;
+    /** Not after this moment: the visit it reminds of. Too late, it is not sent and costs nothing. After `sendAt`. */
+    sendBy?: IsoDateTime;
+}
+
 /** `POST /public/links/:token/open`, asked by the page behind `…/l/<token>`. An unknown or old one is a 404, `link-ended`. */
 export interface SmsOpenedLink {
     /** The address the campaign was written with. Never anything a request can choose. */

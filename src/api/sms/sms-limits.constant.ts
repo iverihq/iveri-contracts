@@ -18,6 +18,8 @@ export const SMS_LIMITS = Object.freeze({
     campaignPeople: 200_000,
     /** People in one send from the panel. More is a campaign. */
     sendPeople: 50,
+    /** Lines of one pasted table, each a message of its own. */
+    tableRows: 100,
     /** How many days before it leaves a message can be handed over. Its credits are held until then. */
     sendAheadDays: 60,
     keysPerCompany: 10,
@@ -54,6 +56,8 @@ export const SMS_LIMITS = Object.freeze({
     automationDaysBefore: 90,
     /** The longest period of statistics. */
     statisticsDays: 366,
+    /** How far the forecast of the credits looks, today included. */
+    forecastDays: 30,
 });
 
 /** What a contact holds beside the fields a company adds. Written `{firstName}` inside a text. */

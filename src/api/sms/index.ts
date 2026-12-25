@@ -4,6 +4,7 @@ export * from './sms-automation.type.js';
 export * from './sms-campaign.type.js';
 export * from './sms-code.type.js';
 export * from './sms-contact.type.js';
+export * from './sms-credit-forecast.type.js';
 export * from './sms-developer.type.js';
 export * from './sms-form.type.js';
 export * from './sms-import.type.js';
