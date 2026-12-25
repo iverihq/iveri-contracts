@@ -17,6 +17,8 @@ export interface SmsSettings {
 export enum SmsAttentionKind {
     LOW_BALANCE = 'low-balance',
     CAMPAIGN_PAUSED = 'campaign-paused',
+    /** The credits will not reach a campaign that begins within a week. */
+    CREDITS_SHORT = 'credits-short',
     AUTOMATION_PAUSED = 'automation-paused',
     SENDER_NAME_REFUSED = 'sender-name-refused',
     /** No approved sender name yet, so nothing can be sent. */

@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.298.0 — a table of reminders and a forecast of the credits in Tsnoba
+
+**What changed.** `SmsAttentionKind` in `@iveri/contracts/sms` gains `credits-short`. New: `SendSmsTableRequest`, `SmsTableRow`, `SmsCreditForecast`,
+`SmsForecastItem`, `SmsForecastDay`, `SmsForecastItemKind`, `SMS_LIMITS.tableRows` and `SMS_LIMITS.forecastDays`.
+
+**Who is affected.** `sms-tenant-admin-web` words every matter that needs attention in a table over the whole enum. It adds the row and goes out before
+`sms-api` answers the new value.
+
 ## The next minor after 0.295.0 — a sale with a first and a last day
 
 **What changed.** `CommerceRefusal` in `@iveri/contracts/commerce` gains `price-changed`, `sale-days-out-of-range` and `already-on-sale`.
