@@ -54,6 +54,7 @@ describe('mobility contracts', () => {
             'searching',
             'offered',
             'assigned',
+            'handed-back',
             'expired',
             'cancelled',
             'failed',

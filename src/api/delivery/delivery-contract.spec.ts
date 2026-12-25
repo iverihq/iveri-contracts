@@ -7,6 +7,7 @@ import {
     DeliveryCodeState,
     DeliveryCourierMarkKind,
     DELIVERY_DETAILS_UNTIL_PICKUP,
+    DeliveryHandBackReason,
     DeliveryHandoverDetail,
     DeliveryHandoverWish,
     DeliveryJobIssueKind,
@@ -56,6 +57,16 @@ describe('delivery contract', () => {
             'refused',
             'no-code',
             'other',
+        ]);
+    });
+
+    it('keeps the reasons a courier gives for giving a delivery back', () => {
+        expect(Object.values(DeliveryHandBackReason)).toEqual([
+            'vehicle-trouble',
+            'cannot-reach-pickup',
+            'parcel-too-large',
+            'running-late',
+            'personal',
         ]);
     });
 
