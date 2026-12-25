@@ -160,6 +160,11 @@ export interface SmsCampaignCheck {
     checkId: string;
     peopleCount: number;
     leftOut: { reason: SmsLeftOutReason; count: number }[];
+    /**
+     * How many more an advert leaves out because messages have stopped arriving at their number (`MESSAGING_UNREACHED`). Apart from
+     * `leftOut`, whose reasons an open page of an older panel has no words for.
+     */
+    unreachedCount?: number;
     /** The text as the first people will read it, with an invented name when nobody has one. */
     examples: { text: string; partCount: number }[];
     /** The most parts anybody's text takes: names make some longer. */

@@ -45,6 +45,8 @@ export interface SmsContact {
     groups: SmsContactGroupRef[];
     consent: SmsConsentState;
     consentAt: Nullable<IsoDateTime>;
+    /** Since when messages do not arrive at the number (`MESSAGING_UNREACHED`), and adverts leave it out. Null for everybody else. */
+    unreachedSince?: Nullable<IsoDateTime>;
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }
@@ -73,6 +75,8 @@ export interface SaveSmsContactGroupRequest {
 export interface SmsContactsQuery {
     groupId?: UUID;
     consent?: SmsConsentState;
+    /** Only those whom messages do not reach any more. */
+    isUnreached?: boolean;
     limit?: number;
     offset?: number;
 }
@@ -84,6 +88,18 @@ export interface SearchSmsContactsRequest extends SmsContactsQuery {
 }
 
 export type SmsContactsPage = Paginated<SmsContact>;
+
+/**
+ * `POST /contacts/unreached/try-again`. Adverts go to them again until messages have failed as often once more. Without
+ * `contactIds`, everybody whom messages do not reach.
+ */
+export interface TryUnreachedSmsContactsRequest {
+    contactIds?: UUID[];
+}
+
+export interface TriedUnreachedSmsContacts {
+    contactCount: number;
+}
 
 /** An agreement being written down. */
 export interface RecordSmsConsentRequest {

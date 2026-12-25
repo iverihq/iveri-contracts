@@ -20,3 +20,4 @@ export * from './messaging-suppression-source.enum.js';
 export * from './messaging-suppression.type.js';
 export * from './messaging-text-help.util.js';
 export * from './messaging-text.util.js';
+export * from './messaging-unreached-number.type.js';
