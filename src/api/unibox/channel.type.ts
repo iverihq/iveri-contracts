@@ -71,6 +71,9 @@ export interface Channel {
     /** When a message was last received or sent here. Null until the first one. */
     lastActivityAt: Nullable<IsoDateTime>;
 
+    /** Conversations here with a reply that never reached the customer (`Conversation.unsentSince`). */
+    unsentConversationCount: number;
+
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }

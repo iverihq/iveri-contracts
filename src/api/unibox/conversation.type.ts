@@ -96,6 +96,13 @@ export interface Conversation {
      */
     waitingSince: Nullable<IsoDateTime>;
 
+    /**
+     * Since when a reply is known not to have reached the customer, a person's or the AI agent's; the earliest one's time.
+     * Null when there is none, and again once something is sent after that time or the conversation is closed. A rating
+     * question that failed does not count, and neither does a reply that failed before this field existed.
+     */
+    unsentSince: Nullable<IsoDateTime>;
+
     /** Set only while `SNOOZED`. The conversation returns to `OPEN` at this time. */
     snoozedUntil: Nullable<IsoDateTime>;
 
@@ -213,6 +220,9 @@ export interface GetConversationsQuery {
 
     /** Only conversations with a reply waiting to go out, or held. */
     hasScheduledReply?: Nullable<boolean>;
+
+    /** Only conversations with a reply that never reached the customer (`unsentSince`). */
+    hasUnsentReply?: Nullable<boolean>;
 
     /** Case-insensitive substring of the contact's display name. */
     search?: Nullable<string>;
