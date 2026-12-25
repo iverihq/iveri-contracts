@@ -12,6 +12,8 @@ export * from './delivery-courier-notice.type.js';
 export * from './delivery-courier-plan.constant.js';
 export * from './delivery-courier-plan.type.js';
 export * from './delivery-details-correction.type.js';
+export * from './delivery-hand-back.type.js';
+export * from './delivery-hand-back-reason.enum.js';
 export * from './delivery-handover-detail.enum.js';
 export * from './delivery-handover-wish.enum.js';
 export * from './delivery-job-issue.type.js';

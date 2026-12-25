@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.294.0 — a courier gives a delivery back before collecting it
+
+**What changed.** `MobilityDispatchStatus` in `@iveri/contracts/mobility` gains `handed-back`, a state a dispatch ends in. In
+`@iveri/contracts/delivery`, a required field joins an answer: `DeliveryBoardJob.handBacks`. New: `DeliveryHandBackReason`,
+`DeliveryJobHandBack`, `DeliveryHandBackReceipt` and `HandBackDeliveryJobRequest`.
+
+**Who is affected.** `iveri-mobility-api` and `delivery-api` must answer the new values. A table over every `MobilityDispatchStatus` adds a
+row, and a client that builds a `DeliveryBoardJob` in a test adds the field. Taxi changes nothing: a plain release is as it was.
+
 ## The next minor after 0.293.0 — a restaurant's bill paid dish by dish
 
 **What changed.** In `@iveri/contracts/restaurant`, required fields join answers: `RestaurantPayment.dishes`, `RestaurantBill.paidDishes` and

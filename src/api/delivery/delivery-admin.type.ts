@@ -4,6 +4,7 @@ import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { DeliveryCodeState } from './delivery-code-state.enum.js';
+import type { DeliveryJobHandBack } from './delivery-hand-back.type.js';
 import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
 import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
 import type { DeliveryParcelCare } from './delivery-parcel-care.enum.js';
@@ -62,6 +63,8 @@ export interface DeliveryBoardJob {
     /** What whoever holds the link last told the courier, and when; null when nobody did or the job's addresses are forgotten. */
     receiverAnswer: Nullable<DeliveryReceiverAnswer>;
     receiverAnsweredAt: Nullable<IsoDateTime>;
+    /** The couriers who gave it back before collecting it, the first one first; empty when nobody did. */
+    handBacks: DeliveryJobHandBack[];
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
