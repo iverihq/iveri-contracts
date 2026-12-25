@@ -37,8 +37,18 @@ export interface MessagingSenderNameStateChanged extends MessagingEventBase<Mess
     state: MessagingSenderNameState;
 }
 
+/** Names the record, not the number. */
+export interface MessagingUnreachedNumberChanged extends MessagingEventBase<
+    MessagingEventType.UNREACHED_NUMBER_ADDED | MessagingEventType.UNREACHED_NUMBER_REMOVED
+> {
+    unreachedNumberId: UUID;
+}
+
 export type MessagingEvent =
-    MessagingMessageStatusChanged | MessagingSuppressionChanged | MessagingSenderNameStateChanged;
+    | MessagingMessageStatusChanged
+    | MessagingSuppressionChanged
+    | MessagingSenderNameStateChanged
+    | MessagingUnreachedNumberChanged;
 
 /**
  * `GET /events?after=&limit=`, oldest first, for a product's server with `messaging:message:read-any`. `nextCursor` is
