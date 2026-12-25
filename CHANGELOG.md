@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.293.0 — a restaurant's bill paid dish by dish
+
+**What changed.** In `@iveri/contracts/restaurant`, required fields join answers: `RestaurantPayment.dishes`, `RestaurantBill.paidDishes` and
+`PublicRestaurantTableBill.paidDishes`. `RestaurantRefusal` gains `dish-already-paid` and `bill-changed`. New: `RestaurantBillDish`, and the
+optional `dishes` of `RecordRestaurantPaymentRequest`.
+
+**Who is affected.** `restaurant-api` must answer the new fields, and goes out before the clients that read them. A client that builds a bill or
+a payment in a test adds them, and one that words every refusal in a table adds the words.
+
 ## The next minor after 0.292.0 — a file through a connection in Conduit
 
 **What changed.** In `@iveri/contracts/conduit`, `ConnectorOperation` gains a required `file`, null for an operation that gives none. New:

@@ -134,6 +134,8 @@ describe('restaurant contract', () => {
             'not-in-kitchen',
             'bill-closed',
             'more-than-owing',
+            'dish-already-paid',
+            'bill-changed',
             'refund-exceeds-payment',
             'bill-orders-open',
             'bill-money-owing',

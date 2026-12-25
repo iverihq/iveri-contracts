@@ -6,6 +6,14 @@ import type { RestaurantChannel } from './restaurant-channel.enum.js';
 import type { RestaurantOrder } from './restaurant-order.type.js';
 import type { RestaurantPaymentMethod } from './restaurant-payment-method.enum.js';
 
+/** Some or all portions of one line on a bill: two of five plates of khinkali. */
+export interface RestaurantBillDish {
+    /** The line of an order on the bill. */
+    lineId: UUID;
+    /** At least one, and never more than the line holds. */
+    quantity: number;
+}
+
 export interface RestaurantPayment {
     id: UUID;
     billId: UUID;
@@ -20,6 +28,8 @@ export interface RestaurantPayment {
     tenderedMinor: number | null;
     /** What was given back from `tenderedMinor`, worked out by the server. Null whenever `tenderedMinor` is. */
     changeMinor: number | null;
+    /** What was paid for, dish by dish. Empty for a payment of an amount, an online payment and a refund. */
+    dishes: RestaurantBillDish[];
     /** The payment a refund gives back. */
     refundOfId: UUID | null;
     note: string | null;
@@ -65,6 +75,11 @@ export interface RestaurantBill {
     tipMinor: number;
     orders: RestaurantOrder[];
     payments: RestaurantPayment[];
+    /**
+     * The portions already paid for by name, one entry per line. A payment given back in full pays for nothing any more;
+     * one given back in part still does. Money paid as an amount is in `paidMinor` and names no dish.
+     */
+    paidDishes: RestaurantBillDish[];
     openedAt: IsoDateTime;
     closedAt: IsoDateTime | null;
     /** Set on a bill whose orders were joined onto another; it is cancelled and holds nothing. */
@@ -93,6 +108,12 @@ export interface RecordRestaurantPaymentRequest {
     /** Cash only: what the diner handed over, at least `amountMinor` plus `tipMinor`. The change is the rest. */
     tenderedMinor?: number | null;
     note?: string | null;
+    /**
+     * The dishes this pays for. `amountMinor` is then what the server says they cost: their part of the bill's total,
+     * so with the service charge, and never more than is owing. A portion already paid for is refused
+     * (`dish-already-paid`), and an amount that is not that sum any more too (`bill-changed`).
+     */
+    dishes?: RestaurantBillDish[];
 }
 
 export interface RefundRestaurantPaymentRequest {
