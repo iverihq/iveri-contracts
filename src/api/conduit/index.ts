@@ -27,6 +27,8 @@ export * from './dispatch-status.enum.js';
 export * from './dispatch.type.js';
 export * from './endpoint-silence.type.js';
 export * from './endpoint.type.js';
+export * from './file-fetch-failure.enum.js';
+export * from './file-fetch.type.js';
 export * from './handshake-kind.enum.js';
 export * from './match-operator.enum.js';
 export * from './problem-alert-moment.enum.js';
