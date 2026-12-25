@@ -5,4 +5,6 @@ export enum ConfigurationAction {
     DELETED = 'deleted',
     PAUSED = 'paused',
     RESUMED = 'resumed',
+    /** Only a program: its key works no more, and it stays in the list. */
+    STOPPED = 'stopped',
 }

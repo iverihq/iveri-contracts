@@ -6,4 +6,6 @@ export enum ConfigurationSubject {
     ROUTE = 'route',
     CONNECTOR = 'connector',
     CONNECTION = 'connection',
+    /** One of the company's own programs, which sends with a key: see `Program`. */
+    PROGRAM = 'program',
 }
