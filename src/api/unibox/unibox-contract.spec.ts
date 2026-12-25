@@ -51,6 +51,12 @@ describe('unibox contract', () => {
             'scheduled-reply-limit-reached',
             'scheduled-reply-sending',
             'scheduled-reply-held',
+            'file-gone',
+            'file-too-large',
+            'file-not-supported',
+            'file-removed',
+            'file-loading',
+            'file-unavailable',
         ]);
     });
 

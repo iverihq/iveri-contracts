@@ -65,4 +65,16 @@ export enum UniboxRefusal {
     SCHEDULED_REPLY_SENDING = 'scheduled-reply-sending',
     /** A held scheduled reply was changed without a new time, so nothing says when it goes out. */
     SCHEDULED_REPLY_HELD = 'scheduled-reply-held',
+    /** The provider no longer has the file a customer sent. Final. */
+    FILE_GONE = 'file-gone',
+    /** The file is larger than Unibox keeps. Final. */
+    FILE_TOO_LARGE = 'file-too-large',
+    /** The channel's connection gives no files. Final. */
+    FILE_NOT_SUPPORTED = 'file-not-supported',
+    /** The file was kept for as long as files are, and deleted since. Final. */
+    FILE_REMOVED = 'file-removed',
+    /** The file is being fetched from the provider right now. Carries `retryAfterSeconds`. */
+    FILE_LOADING = 'file-loading',
+    /** The file could not be fetched just now, and is not asked for again before `retryAfterSeconds`. */
+    FILE_UNAVAILABLE = 'file-unavailable',
 }
