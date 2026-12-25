@@ -155,7 +155,10 @@ export interface ChatConversation extends ChatConversationSummary {
     myLastReadSeq: number;
     writableUntil: Nullable<IsoDateTime>;
     closedAt: Nullable<IsoDateTime>;
-    /** A group's invitation code, shown to its owner and admins. */
+    /**
+     * The code of the group's oldest invitation link that still lets people in, shown to its owner and admins. Null
+     * when none does. `GET /conversations/:conversationId/invite-links` lists them all.
+     */
     inviteCode: Nullable<string>;
     /** What a group is for, written by its owners and admins. Null when nobody wrote one, and outside groups. */
     description: Nullable<string>;

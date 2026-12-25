@@ -633,3 +633,7 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
 - The next minor after `0.280.0` adds, to `@iveri/contracts/conduit`, pausing an outbound connection (`ConnectionPause`,
   `PauseConnectionBody`, `ResumeConnectionBody`, `HeldDispatchesGroup`). **A built `Connection` and `Dispatch` must now carry**
   `pause` and `isHeld`.
+- The next minor after `0.302.0` adds several invitation links for one group to `@iveri/contracts/chat`: `ChatInviteLink`,
+  `CreateChatInviteLinkRequest`, `ChatInviteLinkRefusal`, `CHAT_INVITE_LINKS_PER_GROUP`, `CHAT_INVITE_LINK_NAME_MAX_LENGTH`,
+  `CHAT_INVITE_LINK_MAX_HOURS` and `CHAT_INVITE_LINK_MAX_USES`. `ChatConversation.inviteCode` stays, and is now the oldest link
+  that still lets people in.
