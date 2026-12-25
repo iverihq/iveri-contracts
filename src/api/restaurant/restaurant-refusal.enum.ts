@@ -122,6 +122,10 @@ export enum RestaurantRefusal {
     BILL_CLOSED = 'bill-closed',
     /** More than is owing on the bill; `details.balanceMinor` says what is. */
     MORE_THAN_OWING = 'more-than-owing',
+    /** Somebody has already paid for one of the dishes named; `details.lineId` says which. */
+    DISH_ALREADY_PAID = 'dish-already-paid',
+    /** The dishes named do not come to that amount, because the bill has moved; `details.amountMinor` says what they do. */
+    BILL_CHANGED = 'bill-changed',
     /** More than is left of the payment to give back; `details.refundableMinor` says what is. */
     REFUND_EXCEEDS_PAYMENT = 'refund-exceeds-payment',
     /** The bill still has orders to finish. */
