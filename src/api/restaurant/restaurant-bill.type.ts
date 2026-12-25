@@ -183,3 +183,58 @@ export interface RestaurantSalesReport {
     byHour: RestaurantSalesByHour[];
     topItems: RestaurantSalesByItem[];
 }
+
+/** How long guests waited for one station's part of an order. */
+export interface RestaurantKitchenTimeByStation {
+    stationId: UUID;
+    /** The station's name today, also of one that is no longer used. */
+    name: Record<string, string>;
+    ticketCount: number;
+    /** The middle ticket: half took less, half took more. */
+    typicalSeconds: number;
+    lateCount: number;
+}
+
+export interface RestaurantKitchenTimeByHour {
+    /** The hour the order reached the kitchen, in the branch's zone, 0 to 23. */
+    hour: number;
+    ticketCount: number;
+    typicalSeconds: number;
+    lateCount: number;
+}
+
+export interface RestaurantKitchenTimeByItem {
+    itemId: UUID;
+    /** As it was last sold. */
+    name: Record<string, string>;
+    /** Lines of orders, not portions: five plates on one line are ready together. */
+    lineCount: number;
+    typicalSeconds: number;
+}
+
+/**
+ * How long the kitchen took, from an order reaching it to the last plate of a station's ticket being marked ready
+ * (`GET /reports/kitchen`).
+ *
+ * Only what the kitchen itself marked counts. A plate nobody marked before the order was handed over says nothing about
+ * cooking, so its ticket is in `unmarkedCount` and in no time. An order asked for a later time is left out: it waits on
+ * purpose.
+ */
+export interface RestaurantKitchenReport {
+    branchId: UUID;
+    from: string;
+    to: string;
+    /** From how many minutes a ticket counts as late: the branch's own `kitchenLateMinutes` today. */
+    lateMinutes: number;
+    ticketCount: number;
+    /** Null while no ticket was measured. */
+    typicalSeconds: number | null;
+    /** Nine tickets of ten were ready within this. Null while no ticket was measured. */
+    slowSeconds: number | null;
+    lateCount: number;
+    unmarkedCount: number;
+    byStation: RestaurantKitchenTimeByStation[];
+    byHour: RestaurantKitchenTimeByHour[];
+    /** The slowest first, only dishes cooked often enough to say something. */
+    slowestItems: RestaurantKitchenTimeByItem[];
+}
