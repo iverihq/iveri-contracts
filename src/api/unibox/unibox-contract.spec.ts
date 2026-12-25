@@ -57,6 +57,7 @@ describe('unibox contract', () => {
             'file-removed',
             'file-loading',
             'file-unavailable',
+            'answered-meanwhile',
         ]);
     });
 

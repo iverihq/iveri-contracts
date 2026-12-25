@@ -163,6 +163,33 @@ export interface SendMessageBody {
      * which is evidence, an outbound duplicate is a mistake the customer sees.
      */
     idempotencyKey?: Nullable<string>;
+
+    /**
+     * The newest message the writer had been shown when they began to write.
+     *
+     * Named, the reply is refused with `answered-meanwhile` when a colleague or the AI agent has answered the customer
+     * since, so that nobody is answered twice without somebody having decided it. To send it all the same, send it again
+     * with {@link AnsweredMeanwhileDetails.messageId} here: the writer knows of that answer now. Left out or null, nothing
+     * is compared.
+     */
+    lastSeenMessageId?: Nullable<UUID>;
+}
+
+/**
+ * What an `answered-meanwhile` refusal carries beside its `reason`: which answer it was, and never its words.
+ *
+ * The newest one, when there are several.
+ */
+export interface AnsweredMeanwhileDetails {
+    messageId: UUID;
+
+    /** `agent`, or `ai` for the AI agent. */
+    authorType: MessageAuthorType;
+
+    /** The colleague who answered. Null for the AI agent. */
+    authorUserId: Nullable<UUID>;
+
+    answeredAt: IsoDateTime;
 }
 
 /**
