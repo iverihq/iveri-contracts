@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.292.0 — a file through a connection in Conduit
+
+**What changed.** In `@iveri/contracts/conduit`, `ConnectorOperation` gains a required `file`, null for an operation that gives none. New:
+`ConnectorFileOperation`, `FetchFileRequest`, `FileFetchFailure`, `FILE_FETCH_CONTENT_TYPES`, `FILE_FETCH_MAX_BYTES` and the platform
+permission `conduit:file:fetch-any`.
+
+**Who is affected.** `conduit-api` must answer the new field, and takes a connector without it. A client that edits a connector has to send
+back the `file` it read, or saving takes it away.
+
 ## The next minor after 0.287.0 — public holidays in Unibox's answer times
 
 **What changed.** In `@iveri/contracts/unibox`, required fields join answers: `UniboxWorkingHours.areHolidaysOff`, `AnswerTimes.areHolidaysOff`

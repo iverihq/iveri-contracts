@@ -178,6 +178,24 @@ export interface ConnectorAuthManifestInput {
 }
 
 /**
+ * Where a file's address stands in a provider's answer, and where that address may lead.
+ *
+ * A provider keeps its files on another host than its API and names the address in an answer, so this is the one address
+ * Conduit follows that nobody wrote down beforehand. The list is what keeps it inside: the connection's credential goes
+ * along, and it goes to no other origin.
+ */
+export interface ConnectorFileOperation {
+    /** A dotted path to the address in the JSON answer: `url`. */
+    addressField: string;
+
+    /**
+     * The origins a file may be taken from, exactly as written: `https://lookaside.fbsbx.com`. Scheme, host and port all
+     * have to be the same; there is no wildcard, and a redirect is never followed.
+     */
+    allowedOrigins: string[];
+}
+
+/**
  * One thing a connector can be asked to do.
  *
  * A dispatch names an operation by {@link key} rather than supplying a URL, and that is the
@@ -215,6 +233,14 @@ export interface ConnectorOperation {
      * full of things that worked teaches an operator to stop reading it. Empty for most operations.
      */
     alreadyAppliedStatuses: number[];
+
+    /**
+     * Set when this operation's answer names a file to be handed on; null for every other operation. `GET` only.
+     *
+     * Such an operation is asked through `POST /connections/file` alone. A dispatch or a fetch of it is refused, because
+     * its answer holds a short-lived address that opens the file.
+     */
+    file: Nullable<ConnectorFileOperation>;
 }
 
 /** Requests per minute, and how many may arrive at once. Applied per connection. */

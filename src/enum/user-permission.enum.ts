@@ -200,6 +200,15 @@ export enum UserPermission {
      * Held by a product's own service key, beside its connection, never by a person.
      */
     CONDUIT_CONNECTION_FETCH = 'conduit:connection:fetch',
+    /**
+     * Take a file a provider keeps through a connection of the company the request names in `tenantId`:
+     * `POST /connections/file`, for operations that give a file only. A platform permission, held only by a service
+     * credential in Iveri's operator workspace, so `unibox-api` can open the photograph a company's customer sent.
+     *
+     * Its own permission rather than a wider {@link UserPermission.CONDUIT_CONNECTION_FETCH}, which reads whatever any
+     * connection's `GET` operations answer: this one opens files and nothing else.
+     */
+    CONDUIT_FILE_FETCH_ANY = 'conduit:file:fetch-any',
 
     // ── Dispatch (outbound) ─────────────────────────────────────────────────
     /**
@@ -1333,6 +1342,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.CONDUIT_DISPATCH_SEND_ANY,
     UserPermission.CONDUIT_DISPATCH_READ_ANY,
     UserPermission.CONDUIT_DISPATCH_OPERATE_ANY,
+    UserPermission.CONDUIT_FILE_FETCH_ANY,
     UserPermission.UNIBOX_REALTIME_PUBLISH_ANY,
     UserPermission.UNIBOX_AI_RUN_ANY,
     UserPermission.DELIVERY_JOB_READ_ANY,
