@@ -44,3 +44,11 @@ export interface CreatedProgram {
     program: Program;
     key: string;
 }
+
+/** `DELETE /api/v1/programs/:programId`. Sent again for one already stopped, it stops nothing and only writes what is missing. */
+export interface StoppedProgram {
+    program: Program;
+
+    /** False when the key is stopped and the log of changes could not be told, several times over. */
+    isLogged: boolean;
+}
