@@ -1,6 +1,7 @@
-import type { CursorPage } from '../../type/cursor-page.type.js';
 import type { IsoDateTime } from '../../type/iso-date-time.type.js';
 import type { UUID } from '../../type/uuid.type.js';
+
+import type { MessagingTenantScope } from './messaging-message.type.js';
 
 /** When a number counts as one that is not reached any more. */
 export const MESSAGING_UNREACHED = Object.freeze({
@@ -27,7 +28,15 @@ export interface MessagingUnreachedNumber {
     isEnded: boolean;
 }
 
-/** `GET /unreached-numbers`. The latest first, without ended ones. */
-export type MessagingUnreachedNumbersPage = CursorPage<MessagingUnreachedNumber>;
+/**
+ * `POST /unreached-numbers/try-again`. Messages have to fail as often once more before a number counts again. Without `ids`,
+ * all of the company's.
+ */
+export interface TryMessagingUnreachedNumbersRequest extends MessagingTenantScope {
+    /** At most `MESSAGING_LIMITS.reachNumbers`. One that has ended, or is not the company's, is passed over. */
+    ids?: UUID[];
+}
 
-// `DELETE /unreached-numbers/:id?tenantId=` ends one, to write to it again. Counting begins anew.
+export interface TriedMessagingUnreachedNumbers {
+    numberCount: number;
+}
