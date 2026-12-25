@@ -11,6 +11,11 @@ export enum RestaurantRefusal {
      * another time it may be fine.
      */
     DISH_NOT_SERVED = 'dish-not-served',
+    /**
+     * The order would cost more than the page showed: a dish of the day or an offer ended, or a price or the delivery fee
+     * went up. Nothing was placed; `details.totalMinor` is the new total and `details.currency` its currency.
+     */
+    PRICE_CHANGED = 'price-changed',
     /** The branch is not taking orders of that kind (eaten in, taken away, delivered, or from the table). */
     CHANNEL_CLOSED = 'channel-closed',
     /** This restaurant cannot take money online, so the order has to be paid at the restaurant. */

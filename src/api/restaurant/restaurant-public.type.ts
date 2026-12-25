@@ -149,6 +149,8 @@ export interface PublicRestaurantTable {
 export interface PublicRestaurantTableOrderRequest {
     lines: RestaurantOrderLineRequest[];
     note?: string | null;
+    /** What the dishes came to on the page, offers included, checked as an online order's total is. */
+    expectedTotalMinor?: number | null;
 }
 
 export interface PublicRestaurantTableOrderLine {
