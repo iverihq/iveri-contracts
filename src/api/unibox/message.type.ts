@@ -6,26 +6,34 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { MessageAuthorType } from './message-author-type.enum.js';
 import type { MessageContentType } from './message-content-type.enum.js';
 import type { MessageDirection } from './message-direction.enum.js';
+import type { MessageFileStatus } from './message-file-status.enum.js';
 import type { MessageStatus } from './message-status.enum.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
 
-/** A file attached to a message. Media is referenced by provider URL until `iveri-files-api` exists. */
+/**
+ * A file that came with a message. The provider's own address and id for it are never told: they can open the file
+ * without asking who is looking.
+ */
 export interface MessageAttachment {
     contentType: MessageContentType;
 
-    /**
-     * Where the media lives.
-     *
-     * Today this is the provider's own URL, which for most platforms is short-lived and requires
-     * the channel's credentials to fetch — so it is not something a browser can render directly.
-     * Re-hosting is `iveri-files-api`'s job (build-order step 10 territory), and this field is
-     * what will point at it instead.
-     */
+    /** The file at `GET /conversations/:id/messages/:messageId/files/:fileId`; null when there is no file to open. */
+    fileId: Nullable<UUID>;
+
+    /** Null exactly when `fileId` is. */
+    fileStatus: Nullable<MessageFileStatus>;
+
+    /** The name, type and size as the provider told them. A claim, never a reason to trust the file. */
+    fileName: Nullable<string>;
+    mimeType: Nullable<string>;
+    sizeBytes: Nullable<number>;
+}
+
+/** A file an agent's reply sends, named the way the provider can fetch it. */
+export interface OutgoingAttachment {
+    contentType: MessageContentType;
     url: Nullable<string>;
-
-    /** The provider's media id, which is what a re-host job would need to fetch it. */
     externalMediaId: Nullable<string>;
-
     fileName: Nullable<string>;
     mimeType: Nullable<string>;
     sizeBytes: Nullable<number>;
@@ -145,7 +153,7 @@ export interface SendMessageBody {
 
     contentType?: Nullable<MessageContentType>;
 
-    attachments?: Nullable<MessageAttachment[]>;
+    attachments?: Nullable<OutgoingAttachment[]>;
 
     /**
      * The caller's idempotency key, scoped to the conversation.
