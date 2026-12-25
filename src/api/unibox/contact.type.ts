@@ -125,3 +125,27 @@ export interface UpdateContactBody {
     /** Replaces the whole set. Omit to leave it alone; `[]` clears it. */
     tags?: Nullable<string[]>;
 }
+
+/**
+ * What goes with a contact for good: `GET /api/v1/contacts/:id/deletion` counts it before somebody decides, and
+ * `DELETE /api/v1/contacts/:id` answers what it removed.
+ *
+ * Only a person with `unibox:contact:manage` may do either; an API key is refused. There is no undo: the contact, its
+ * conversations and everything in them are removed, and whoever writes from the same number afterwards is a new contact.
+ * Contacts joined to it stay (see {@link Contact.sameCustomer}). A second deletion answers 404, as an unknown contact does.
+ */
+export interface ContactDeletion {
+    conversationCount: number;
+
+    /** What the customer wrote and what was answered. */
+    messageCount: number;
+
+    /** What the team wrote for itself in those conversations. */
+    noteCount: number;
+
+    /** Photos and other files of the customer that can still be opened. */
+    fileCount: number;
+
+    /** Replies that have not gone out and never will. */
+    scheduledReplyCount: number;
+}
