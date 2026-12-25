@@ -16,6 +16,8 @@ export * from './restaurant-dishes-ahead.constant.js';
 export * from './restaurant-dishes-ahead.type.js';
 export * from './restaurant-evening.constant.js';
 export * from './restaurant-evening.type.js';
+export * from './restaurant-favourite-dishes.constant.js';
+export * from './restaurant-favourite-dishes.type.js';
 export * from './restaurant-floor.type.js';
 export * from './restaurant-kitchen.type.js';
 export * from './restaurant-large-party-request-status.enum.js';
