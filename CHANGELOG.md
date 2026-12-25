@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.295.0 — a sale with a first and a last day
+
+**What changed.** `CommerceRefusal` in `@iveri/contracts/commerce` gains `price-changed`, `sale-days-out-of-range` and `already-on-sale`.
+`CommerceAppProduct` gains the optional `saleEndsOn` and `saleEndsAt`.
+
+**Who is affected.** A client that words every refusal in a table over the whole enum adds the three; only `price-changed` reaches a shopper.
+
 ## The next minor after 0.294.0 — a courier gives a delivery back before collecting it
 
 **What changed.** `MobilityDispatchStatus` in `@iveri/contracts/mobility` gains `handed-back`, a state a dispatch ends in. In

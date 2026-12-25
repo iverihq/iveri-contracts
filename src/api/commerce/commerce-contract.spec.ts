@@ -83,6 +83,9 @@ describe('commerce contract', () => {
             'send-by-closed',
             'send-by-out-of-range',
             'delivery-details-closed',
+            'price-changed',
+            'sale-days-out-of-range',
+            'already-on-sale',
         ]);
     });
 

@@ -19,6 +19,13 @@ export interface CommerceAppProduct {
     fromPriceMinor: number;
     /** The "was" price of the form `fromPriceMinor` comes from; null unless above it. */
     fromCompareAtPriceMinor: Nullable<number>;
+    /**
+     * The last day the sale prices hold, `YYYY-MM-DD` in the shop's time zone, while a sale with an end runs. Null for any
+     * other product, and absent from an older shopfront.
+     */
+    saleEndsOn?: Nullable<string>;
+    /** The moment those prices end, so an open screen reads the product again then. Set exactly when `saleEndsOn` is. */
+    saleEndsAt?: Nullable<IsoDateTime>;
     /** Whether a shopper can buy it now: false while sold out, and while only announced. */
     inStock: boolean;
     /** When it goes on sale, while that is still ahead; null once it can be bought. */
