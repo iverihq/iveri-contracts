@@ -75,6 +75,8 @@ export interface SmsAutomationCheck {
     /** `welcome`: a guess, from how many joined in the last 30 days. */
     isGuess: boolean;
     leftOut: { reason: SmsLeftOutReason; count: number }[];
+    /** How many more are left out because messages have stopped arriving at their number, as in `SmsCampaignCheck`. */
+    unreachedCount?: number;
     examples: { text: string; partCount: number }[];
     maxPartCount: number;
     creditCount: number;
