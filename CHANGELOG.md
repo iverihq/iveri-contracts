@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.302.0 — a reply that knows what its writer had seen
+
+**What changed.** `UniboxRefusal` in `@iveri/contracts/unibox` gains `answered-meanwhile`. `SendMessageBody` gains the optional `lastSeenMessageId`.
+New: `AnsweredMeanwhileDetails`.
+
+**Who is affected.** `unibox-api` must know the field before a client sends it. The refusal reaches only a client that sends it.
+
 ## The next minor after 0.298.0 — a table of reminders and a forecast of the credits in Tsnoba
 
 **What changed.** `SmsAttentionKind` in `@iveri/contracts/sms` gains `credits-short`. New: `SendSmsTableRequest`, `SmsTableRow`, `SmsCreditForecast`,
