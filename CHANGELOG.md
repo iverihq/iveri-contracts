@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.293.0 — a courier gives a delivery back before collecting it
+## The next minor after 0.294.0 — a courier gives a delivery back before collecting it
 
 **What changed.** `MobilityDispatchStatus` in `@iveri/contracts/mobility` gains `handed-back`, a state a dispatch ends in. In
 `@iveri/contracts/delivery`, a required field joins an answer: `DeliveryBoardJob.handBacks`. New: `DeliveryHandBackReason`,
@@ -10,6 +10,15 @@ Breaking changes and how to move across them. Additions are described in the REA
 
 **Who is affected.** `iveri-mobility-api` and `delivery-api` must answer the new values. A table over every `MobilityDispatchStatus` adds a
 row, and a client that builds a `DeliveryBoardJob` in a test adds the field. Taxi changes nothing: a plain release is as it was.
+
+## The next minor after 0.293.0 — a restaurant's bill paid dish by dish
+
+**What changed.** In `@iveri/contracts/restaurant`, required fields join answers: `RestaurantPayment.dishes`, `RestaurantBill.paidDishes` and
+`PublicRestaurantTableBill.paidDishes`. `RestaurantRefusal` gains `dish-already-paid` and `bill-changed`. New: `RestaurantBillDish`, and the
+optional `dishes` of `RecordRestaurantPaymentRequest`.
+
+**Who is affected.** `restaurant-api` must answer the new fields, and goes out before the clients that read them. A client that builds a bill or
+a payment in a test adds them, and one that words every refusal in a table adds the words.
 
 ## The next minor after 0.292.0 — a file through a connection in Conduit
 

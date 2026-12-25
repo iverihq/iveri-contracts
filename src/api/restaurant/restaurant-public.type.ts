@@ -4,6 +4,7 @@ import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { RestaurantAllergen } from './restaurant-allergen.enum.js';
 import type { RestaurantBillStatus } from './restaurant-bill-status.enum.js';
+import type { RestaurantBillDish } from './restaurant-bill.type.js';
 import type { PublicRestaurantBranchClosure } from './restaurant-branch-closure.type.js';
 import type { RestaurantOpeningPeriod } from './restaurant-branch.type.js';
 import type { RestaurantDietaryTag } from './restaurant-dietary-tag.enum.js';
@@ -174,6 +175,8 @@ export interface PublicRestaurantTableBill {
     paidMinor: number;
     balanceMinor: number;
     orders: PublicRestaurantTableOrder[];
+    /** The portions somebody at the table has already paid for by name, one entry per line. */
+    paidDishes: RestaurantBillDish[];
     openRequests: RestaurantServiceRequestKind[];
 }
 
