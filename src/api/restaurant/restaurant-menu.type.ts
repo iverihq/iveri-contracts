@@ -166,6 +166,23 @@ export interface RestaurantBranchItem {
     portionsLeft: number | null;
     /** When the count stops, which is the end of the branch's business day. Null when nobody is counting. */
     portionsUntil: IsoDateTime | null;
+    /**
+     * A dish of the day until then. A moment that has passed is the last day it was one, kept so it can be chosen again;
+     * null is never. A hidden dish is on the menu while it is a dish of the day.
+     */
+    dayDishUntil: IsoDateTime | null;
+    /** What it cost or costs as a dish of the day. Null is the branch's usual price. */
+    dayPriceMinor: number | null;
+}
+
+/**
+ * Makes a dish one of the branch's dishes of the day until the end of its business day, or changes how it is one. The
+ * whole choice is sent: a price left out is the usual price.
+ */
+export interface SetRestaurantDayDishRequest {
+    priceMinor?: number | null;
+    /** Portions to count, 0 to 999, as `SetRestaurantItemPortionsRequest`. Left out, a count already running goes on. */
+    count?: number;
 }
 
 /** Starts counting a dish's portions for the rest of the branch's business day, or sets the count again. */

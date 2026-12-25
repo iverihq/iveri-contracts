@@ -114,6 +114,11 @@ export interface PublicRestaurantMenuItem {
      * diner is never shown that there are forty lamb shanks.
      */
     portionsLeft: number | null;
+    /**
+     * One of today's dishes until then, at the price of the day in `priceMinor`; null when it is not one. The moment is
+     * sent and not a yes or no, so a page left open over the end of the day can stop saying so.
+     */
+    dayDishUntil: IsoDateTime | null;
     modifierGroups: PublicRestaurantModifierGroup[];
 }
 
