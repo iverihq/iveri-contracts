@@ -26,6 +26,11 @@ import {
     CHAT_SELECTED_MESSAGES,
     CHAT_CONTACT_NAME_MAX_LENGTH,
     CHAT_FOLDER_CONVERSATION_LIMIT,
+    CHAT_GROUP_MAX_MEMBERS,
+    CHAT_INVITE_LINK_MAX_HOURS,
+    CHAT_INVITE_LINK_MAX_USES,
+    CHAT_INVITE_LINK_NAME_MAX_LENGTH,
+    CHAT_INVITE_LINKS_PER_GROUP,
     CHAT_FOLDER_LIMIT,
     CHAT_FOLDER_NAME_MAX_LENGTH,
     CHAT_GROUP_DESCRIPTION_MAX_LENGTH,
@@ -44,6 +49,7 @@ import {
     ChatRefusal,
     ChatUsageMetric,
     ChatFolderRefusal,
+    ChatInviteLinkRefusal,
     ChatGroupAddPolicy,
     ChatScheduledMessageStatus,
     ChatScheduleRefusal,
@@ -90,6 +96,14 @@ describe('chat contract', () => {
         expect(ChatRefusal.POLL_CLOSED).toBe('poll-closed');
         expect(ChatRefusal.NOT_IN_THIS_CONVERSATION).toBe('not-in-this-conversation');
         expect([CHAT_POLL_MIN_OPTIONS, CHAT_POLL_MAX_OPTIONS, CHAT_FORWARD_TARGETS]).toEqual([2, 10, 5]);
+    });
+
+    it('keeps the refusal and limits of a group’s invitation links', () => {
+        expect(Object.values(ChatInviteLinkRefusal)).toEqual(['invite-link-limit']);
+        expect(CHAT_INVITE_LINKS_PER_GROUP).toBe(10);
+        expect(CHAT_INVITE_LINK_NAME_MAX_LENGTH).toBe(40);
+        expect(CHAT_INVITE_LINK_MAX_HOURS).toBe(365 * 24);
+        expect(CHAT_INVITE_LINK_MAX_USES).toBe(CHAT_GROUP_MAX_MEMBERS);
     });
 
     it('keeps the shared list and reminder refusals clients translate, and their limits', () => {

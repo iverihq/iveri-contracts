@@ -10,6 +10,18 @@ export const CHAT_GROUP_TITLE_MAX_LENGTH = 80;
 /** The longest group description. */
 export const CHAT_GROUP_DESCRIPTION_MAX_LENGTH = 500;
 
+/** How many invitation links one group can have at once, those that have ended included until they are closed. */
+export const CHAT_INVITE_LINKS_PER_GROUP = 10;
+
+/** The longest name of an invitation link. */
+export const CHAT_INVITE_LINK_NAME_MAX_LENGTH = 40;
+
+/** The longest an invitation link with an end can work, in hours: a year. */
+export const CHAT_INVITE_LINK_MAX_HOURS = 8760;
+
+/** The most people one invitation link with a limit can let in: as many as a group can hold. */
+export const CHAT_INVITE_LINK_MAX_USES = CHAT_GROUP_MAX_MEMBERS;
+
 /** How many people one message can name with `@`. */
 export const CHAT_MENTIONS_PER_MESSAGE = 50;
 

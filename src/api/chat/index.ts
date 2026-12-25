@@ -31,6 +31,8 @@ export * from './chat-event.type.js';
 export * from './chat-folder-refusal.enum.js';
 export * from './chat-folder.type.js';
 export * from './chat-group-add-policy.enum.js';
+export * from './chat-invite-link-refusal.enum.js';
+export * from './chat-invite-link.type.js';
 export * from './chat-limits.constant.js';
 export * from './chat-message-kind.enum.js';
 export * from './chat-message.type.js';
