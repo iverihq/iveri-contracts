@@ -77,4 +77,9 @@ export enum UniboxRefusal {
     FILE_LOADING = 'file-loading',
     /** The file could not be fetched just now, and is not asked for again before `retryAfterSeconds`. */
     FILE_UNAVAILABLE = 'file-unavailable',
+    /**
+     * Somebody else answered the customer after the writer of this reply began. Carries `AnsweredMeanwhileDetails`; the
+     * reply was not sent, and goes out when it is sent again naming that answer as the last message seen.
+     */
+    ANSWERED_MEANWHILE = 'answered-meanwhile',
 }
