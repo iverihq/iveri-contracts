@@ -90,4 +90,13 @@ export enum CommerceRefusal {
     SEND_BY_OUT_OF_RANGE = 'send-by-out-of-range',
     /** The shop has begun to prepare the order, or it ended, so the shopper can no longer change where it goes. */
     DELIVERY_DETAILS_CLOSED = 'delivery-details-closed',
+    /**
+     * The order would cost more than the page it was placed from showed: a sale ended, or the shop raised a price or its
+     * delivery fee meanwhile. Nothing was placed; the client reads the basket again and shows the new total. Reaches a shopper.
+     */
+    PRICE_CHANGED = 'price-changed',
+    /** A sale's first or last day is outside `details.from` to `details.to`, both `YYYY-MM-DD` (merchant only). */
+    SALE_DAYS_OUT_OF_RANGE = 'sale-days-out-of-range',
+    /** A sale that begins later was asked for products already on sale now; `details.productCount` says how many (merchant only). */
+    ALREADY_ON_SALE = 'already-on-sale',
 }
