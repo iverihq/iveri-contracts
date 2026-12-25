@@ -16,6 +16,7 @@ export * from './conversation.type.js';
 export * from './message-author-type.enum.js';
 export * from './message-content-type.enum.js';
 export * from './message-direction.enum.js';
+export * from './message-failure-cause.enum.js';
 export * from './message-file-status.enum.js';
 export * from './message-search.type.js';
 export * from './message-status.enum.js';
