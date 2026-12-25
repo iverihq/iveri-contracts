@@ -34,6 +34,7 @@ export * from './match-operator.enum.js';
 export * from './problem-alert-moment.enum.js';
 export * from './problem-kind.enum.js';
 export * from './problem.type.js';
+export * from './program.type.js';
 export * from './provider.type.js';
 export * from './repeat-filter.type.js';
 export * from './repeat-key-source.enum.js';

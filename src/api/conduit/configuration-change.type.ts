@@ -48,7 +48,8 @@ export type ConfigurationFieldValue = string | number | boolean;
 /**
  * `GET /api/v1/configuration-changes`: the latest first.
  *
- * Needs the `read` permission of all six subjects, because the list names every one of them.
+ * Needs the `read` permission of endpoints, providers, destinations, routes, connectors and connections, because the list
+ * names every one of them.
  */
 export interface ConfigurationChangesQuery {
     subject?: ConfigurationSubject;
@@ -62,3 +63,13 @@ export interface ConfigurationChangesQuery {
 }
 
 export type ConfigurationChangesPage = CursorPage<ConfigurationChange>;
+
+/**
+ * `POST /api/v1/configuration-changes/programs/:programId/created` and `/stopped`, answered with a 204.
+ *
+ * Identity keeps a program's key, so whoever makes or stops one there tells Conduit, with the person's own token. Told
+ * twice, it is recorded once.
+ */
+export interface RecordProgramChangeBody {
+    name: string;
+}
