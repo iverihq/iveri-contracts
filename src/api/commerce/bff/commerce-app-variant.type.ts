@@ -12,5 +12,10 @@ export interface CommerceAppVariant {
     priceMinor: number;
     /** The price the shop says it was before a sale, shown struck through; null unless above `priceMinor`. */
     compareAtPriceMinor: Nullable<number>;
+    /**
+     * The place, from zero, in the product's `images` of the one that shows this form (its colour, say). Null or absent (an
+     * older shopfront): none does, and the first stands for it.
+     */
+    imageIndex?: Nullable<number>;
     inStock: boolean;
 }
