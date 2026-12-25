@@ -3,7 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 export enum SmsForecastItemKind {
-    /** A campaign with a time to begin. */
+    /** A campaign with a time to begin, or the rest of one that is under way. */
     CAMPAIGN = 'campaign',
     /** An automatic message that is on. What it needs is spread over the days, because whom it reaches is known only then. */
     AUTOMATION = 'automation',
@@ -35,12 +35,12 @@ export interface SmsForecastItem {
     kind: SmsForecastItemKind;
     id: UUID;
     name: string;
-    /** Null for an automatic message. */
+    /** When it begins or began. Null for an automatic message. */
     beginsAt: Nullable<IsoDateTime>;
     /** What it needs in these days. Null: it cannot be worked out, and nothing is counted for it. */
     creditCount: Nullable<number>;
-    /** Whether the credits are there when it begins, after everything before it. Always true for an automatic message. */
-    isCovered: boolean;
+    /** How many are not there when it begins, after everything before it. Always 0 for an automatic message. */
+    missingCredits: number;
 }
 
 export interface SmsForecastDay {
