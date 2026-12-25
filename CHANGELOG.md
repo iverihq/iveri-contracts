@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.308.0 — why a reply in Unibox did not arrive
+
+**What changed.** In `@iveri/contracts/unibox` three required fields join answers: `Message.failureCause`, `Message.failedAt` and
+`Channel.failingSince`. New: `MessageFailureCause`.
+
+**Who is affected.** `unibox-api` answers them before `unibox-web` shows them; a client reads a missing one as null. A fixture that builds a
+`Message` or a `Channel` adds them.
+
 ## The next minor after 0.306.0 — replies that never reached the customer in Unibox
 
 **What changed.** In `@iveri/contracts/unibox` two required fields join answers: `Conversation.unsentSince` and `Channel.unsentConversationCount`.

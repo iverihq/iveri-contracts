@@ -74,6 +74,12 @@ export interface Channel {
     /** Conversations here with a reply that never reached the customer (`Conversation.unsentSince`). */
     unsentConversationCount: number;
 
+    /**
+     * Since when replies through this channel do not arrive: those to several customers failed one after the other, and
+     * not for a reason of the customer's own. Null otherwise, and again with the first reply that arrives.
+     */
+    failingSince: Nullable<IsoDateTime>;
+
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }

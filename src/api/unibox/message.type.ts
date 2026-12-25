@@ -6,6 +6,7 @@ import type { UUID } from '../../type/uuid.type.js';
 import type { MessageAuthorType } from './message-author-type.enum.js';
 import type { MessageContentType } from './message-content-type.enum.js';
 import type { MessageDirection } from './message-direction.enum.js';
+import type { MessageFailureCause } from './message-failure-cause.enum.js';
 import type { MessageFileStatus } from './message-file-status.enum.js';
 import type { MessageStatus } from './message-status.enum.js';
 import type { UniboxSystemNote } from './unibox-system-note.type.js';
@@ -78,8 +79,18 @@ export interface Message {
 
     status: MessageStatus;
 
-    /** Why a `FAILED` message failed, in words an agent can act on. Null otherwise. */
+    /** What was recorded about a `FAILED` message, in English and for support. A person is told `failureCause`. */
     failureReason: Nullable<string>;
+
+    /** Why a `FAILED` message failed. Null on every other message. */
+    failureCause: Nullable<MessageFailureCause>;
+
+    /**
+     * When a `FAILED` message was known to have failed. Null once somebody said that nothing is to be done about it
+     * (`POST /conversations/:id/messages/:messageId/settle-failure`), on failures from before the time was kept, and on
+     * every other message.
+     */
+    failedAt: Nullable<IsoDateTime>;
 
     /**
      * The provider's own message id.
