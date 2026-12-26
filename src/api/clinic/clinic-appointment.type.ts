@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { ClinicAppointmentStatus } from './clinic-appointment-status.enum.js';
+import type { ClinicCompletionSource } from './clinic-completion-source.enum.js';
 import type { ClinicConfirmationSource } from './clinic-confirmation-source.enum.js';
 import type { ClinicDepositOnCancel } from './clinic-deposit-on-cancel.enum.js';
 import type { ClinicDepositStatus } from './clinic-deposit-status.enum.js';
@@ -79,6 +80,10 @@ export interface ClinicAppointment {
     arrivedAt: Nullable<IsoDateTime>;
     /** That the client would come sooner if a time came free, or `null`. */
     earlierWish: Nullable<ClinicEarlierWish>;
+    /** When the visit was marked as finished, or `null`: also on a visit finished before this was kept. */
+    completedAt: Nullable<IsoDateTime>;
+    /** Who marked it; `null` exactly when `completedAt` is. */
+    completedBy: Nullable<ClinicCompletionSource>;
     lines: ClinicAppointmentLine[];
     note: Nullable<string>;
     createdAt: IsoDateTime;
