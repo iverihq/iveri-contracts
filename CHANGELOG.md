@@ -2,7 +2,7 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
-## The next minor after 0.310.0 — a company calls a delivery off, and the price of a return, in delivery
+## The next minor after 0.311.0 — a company calls a delivery off, and the price of a return, in delivery
 
 **What changed.** In `@iveri/contracts/delivery`, required fields join answers: `DeliveryBoardJob.callOff`, `DeliveryBoardJob.returnPrice` and
 `DeliveryDailyTotals.returnFees`. New: `DeliveryCallOffReason`, `DeliveryReturnPriceKind` and the types around them.
