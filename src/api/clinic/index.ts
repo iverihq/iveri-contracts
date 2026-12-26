@@ -5,6 +5,7 @@ export * from './clinic-callback.constant.js';
 export * from './clinic-callback.type.js';
 export * from './clinic-cancellation-deposit.enum.js';
 export * from './clinic-client.type.js';
+export * from './clinic-completion-source.enum.js';
 export * from './clinic-confirmation-outcome.enum.js';
 export * from './clinic-confirmation-source.enum.js';
 export * from './clinic-confirmation.constant.js';

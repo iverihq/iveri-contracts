@@ -21,6 +21,8 @@ export enum ChatRefusal {
     NOT_IN_THIS_CONVERSATION = 'not-in-this-conversation',
     LAST_OWNER = 'last-owner',
     INVITATION_EXPIRED = 'invitation-expired',
+    /** An owner or admin removed this person from the group: no invitation link lets them back in until one adds them again. */
+    REMOVED_FROM_GROUP = 'removed-from-group',
     SUSPENDED = 'suspended',
     ATTACHMENT_REFUSED = 'attachment-refused',
     REQUEST_PENDING = 'request-pending',

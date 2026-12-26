@@ -121,4 +121,6 @@ export enum ClinicRefusal {
      * less than `CLINIC_EARLIER_WISH_MIN_HOURS_BEFORE` hours. `details.currentStatus` is what it is.
      */
     EARLIER_WISH_CLOSED = 'earlier-wish-closed',
+    /** The visit is with another specialist, or the signed-in person is no specialist here; reception can finish it. */
+    NOT_OWN_VISIT = 'not-own-visit',
 }
