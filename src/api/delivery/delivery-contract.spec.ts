@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
     DELIVERY_LINK_MESSAGES_MAX,
+    DELIVERY_RETURN_SHARE_MAX_PERCENT,
+    DeliveryCallOffReason,
     DeliveryMessageWay,
     DeliveryClosedReason,
     DeliveryCodeState,
@@ -18,6 +20,7 @@ import {
     DELIVERY_RECEIVER_ANSWERS_MAX,
     DeliveryReceiverAnswer,
     DeliveryRefusal,
+    DeliveryReturnPriceKind,
     DeliveryUndeliveredReason,
 } from './index.js';
 
@@ -68,6 +71,21 @@ describe('delivery contract', () => {
             'running-late',
             'personal',
         ]);
+    });
+
+    it('keeps the reasons a company gives for calling a delivery off', () => {
+        expect(Object.values(DeliveryCallOffReason)).toEqual([
+            'sender-asked',
+            'cannot-carry-out',
+            'pickup-problem',
+            'parcel-not-carried',
+            'other',
+        ]);
+    });
+
+    it('keeps who pays when a parcel comes back', () => {
+        expect(Object.values(DeliveryReturnPriceKind)).toEqual(['nobody', 'fixed', 'share']);
+        expect(DELIVERY_RETURN_SHARE_MAX_PERCENT).toBe(100);
     });
 
     it('keeps what a sender reports about a delivery, and where a report stands', () => {
