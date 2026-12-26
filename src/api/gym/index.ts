@@ -15,6 +15,7 @@ export * from './gym-class-access.enum.js';
 export * from './gym-class-level.enum.js';
 export * from './gym-class-note.constant.js';
 export * from './gym-class-note.type.js';
+export * from './gym-reason-for-members.constant.js';
 export * from './gym-class-rating.constant.js';
 export * from './gym-class-type.type.js';
 export * from './gym-common.type.js';
