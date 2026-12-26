@@ -24,7 +24,7 @@ export interface TaxiWorkTrip {
     dropoffLongitude: Nullable<number>;
     quotedDistanceMeters: number;
     tripMinutes: number;
-    /** The price shown before the ride, not a charge: nothing settles a fare yet. */
+    /** The quoted fare with any paid waiting, not a charge: nothing settles a fare yet. */
     quotedFareMinor: number;
     quotedFareCurrency: string;
 }

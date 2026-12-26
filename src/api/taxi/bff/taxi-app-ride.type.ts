@@ -2,8 +2,11 @@ import type { Nullable } from '../../../type/nil.type.js';
 import type { Paginated } from '../../../type/paginated.type.js';
 import type { UUID } from '../../../type/uuid.type.js';
 import type { TaxiCancellationReason } from '../taxi-cancellation-reason.enum.js';
+import type { TaxiCompanyCancellationReason } from '../taxi-company-cancellation-reason.enum.js';
+import type { TaxiRideFare } from '../taxi-ride-fare.type.js';
 import type { TaxiRideStatus } from '../taxi-ride-status.enum.js';
 import type { TaxiRideWish } from '../taxi-ride-wish.enum.js';
+import type { TaxiTimeSuggestion } from '../taxi-time-suggestion.type.js';
 
 /**
  * A ride as `taxi-api` answers it to its passenger or its driver (`/rides`, `/rides/driver`), carried by `taxi-app-bff`
@@ -30,6 +33,8 @@ export interface TaxiAppRide {
     quotedDistanceMeters: number;
     quotedFareMinor: number;
     quotedFareCurrency: string;
+    /** What it costs, line by line. */
+    fare: TaxiRideFare;
     quoteExpiresAt: string;
     /** Null for a ride wanted now. */
     scheduledFor: Nullable<string>;
@@ -37,6 +42,8 @@ export interface TaxiAppRide {
     firstScheduledFor: Nullable<string>;
     /** A booking whose search for a driver has not begun, so it can still be moved to another time. */
     isMovable: boolean;
+    /** Another time the company asked about; null when there is none, and always when the driver reads the ride. */
+    timeSuggestion: Nullable<TaxiTimeSuggestion>;
     ratingScore: Nullable<number>;
     dispatchId: Nullable<UUID>;
     assignmentId: Nullable<UUID>;
@@ -65,6 +72,10 @@ export interface TaxiAppRide {
     /** Null when the passenger gave no number, or past the retention window; never without `riderName`. */
     riderPhone: Nullable<string>;
     cancellationReason: Nullable<TaxiCancellationReason>;
+    /** Why the company called it off, and in its own words when it added any; null unless the company did. */
+    companyCancellationReason: Nullable<TaxiCompanyCancellationReason>;
+    /** Null as well once the ride is past the location retention window. */
+    companyCancellationNote: Nullable<string>;
     version: number;
     createdAt: string;
     updatedAt: string;

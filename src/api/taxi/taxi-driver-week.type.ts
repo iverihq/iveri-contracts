@@ -11,7 +11,7 @@ export interface TaxiDriverWeekRide {
     quotedDistanceMeters: number;
     /** From the start of the trip to its end, at least 1. */
     tripMinutes: number;
-    /** Quoted, not earned: nothing settles a fare yet. */
+    /** The quoted fare with any paid waiting. Not earned: nothing settles a fare yet. */
     quotedFareMinor: number;
     quotedFareCurrency: string;
 }

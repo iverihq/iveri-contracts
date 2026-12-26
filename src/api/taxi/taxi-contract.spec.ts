@@ -5,6 +5,7 @@ import {
     TAXI_PLACE_NOTE_MAX,
     TaxiCancellationReason,
     TaxiClosedReason,
+    TaxiCompanyCancellationReason,
     TaxiDriverMarkKind,
     TaxiExpiryKind,
     TaxiFoundItemAnswer,
@@ -14,6 +15,7 @@ import {
     TaxiRideIssueStatus,
     TaxiRideStatus,
     TaxiRideWish,
+    TaxiTimeSuggestionStatus,
 } from './index.js';
 
 describe('taxi contract', () => {
@@ -32,6 +34,7 @@ describe('taxi contract', () => {
 
     it('keeps the refusal wire values clients translate', () => {
         expect(Object.values(TaxiRefusal).sort()).toEqual([
+            'booked-by-company',
             'break-during-ride',
             'caller-messages-full',
             'caller-not-reachable',
@@ -57,6 +60,8 @@ describe('taxi contract', () => {
             'remark-window',
             'ride-moved-on',
             'schedule-window',
+            'suggestion-open',
+            'suggestion-over',
         ]);
     });
 
@@ -71,6 +76,23 @@ describe('taxi contract', () => {
             'no-show',
         ]);
         expect(Object.values(TaxiExpiryKind)).toEqual(['quote-not-accepted', 'no-driver-found', 'dispatch-failed']);
+    });
+
+    it("keeps the company's own reasons for calling a ride off, short enough for its tally", () => {
+        const reasons = Object.values(TaxiCompanyCancellationReason);
+        expect(reasons).toEqual([
+            'no-driver-available',
+            'cannot-reach-pickup',
+            'weather-or-roads',
+            'closing-early',
+            'booked-twice',
+            'other',
+        ]);
+        expect(Math.max(...reasons.map((reason) => `company:${reason}`.length))).toBeLessThanOrEqual(30);
+    });
+
+    it('keeps where a suggested time stands', () => {
+        expect(Object.values(TaxiTimeSuggestionStatus)).toEqual(['open', 'accepted', 'declined', 'expired']);
     });
 
     it('keeps the ride issue kinds and statuses the company panel counts', () => {

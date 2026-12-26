@@ -69,4 +69,10 @@ export enum TaxiRefusal {
     CALLER_MESSAGES_FULL = 'caller-messages-full',
     /** The company sends no SMS, or the caller's number is not one an SMS can go to. */
     CALLER_NOT_REACHABLE = 'caller-not-reachable',
+    /** The company booked this ride for a caller, so it moves it itself rather than suggesting a time to nobody. */
+    BOOKED_BY_COMPANY = 'booked-by-company',
+    /** The passenger has not answered the last suggestion yet; it has to be taken back before another is made. */
+    SUGGESTION_OPEN = 'suggestion-open',
+    /** The suggested time was taken back, replaced, answered already or ran out; the booking stands as it is shown. */
+    SUGGESTION_OVER = 'suggestion-over',
 }
