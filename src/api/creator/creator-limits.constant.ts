@@ -15,6 +15,15 @@ export const CREATOR_MESSAGE_MAX_LENGTH = 200;
 export const CREATOR_REPORT_MAX_LENGTH = 1000;
 /** The channel's own part of the address: `/mtis-samzareulo`. */
 export const CREATOR_SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/;
+/** The same for a new creator, without two hyphens in a row: it is also the word the company signs in with, and identity takes none. */
+export const CREATOR_SIGN_UP_SLUG_PATTERN = /^(?=.{3,40}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** Identity's own rule for a password: its length and nothing else. */
+export const CREATOR_PASSWORD_MIN_LENGTH = 12;
+export const CREATOR_PASSWORD_MAX_LENGTH = 128;
+export const CREATOR_PERSON_NAME_MAX_LENGTH = 100;
+export const CREATOR_INVITATION_NOTE_MAX_LENGTH = 500;
+/** How far ahead the last day of an invitation may be. */
+export const CREATOR_INVITATION_MAX_DAYS = 90;
 /** A Georgian account number: the only kind the banks split a payment to. */
 export const CREATOR_IBAN_PATTERN = /^GE\d{2}[A-Z]{2}\d{16}$/;
 /** `YYYY-MM`. */

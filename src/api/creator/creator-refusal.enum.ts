@@ -30,4 +30,14 @@ export enum CreatorRefusal {
     REFUND_ALREADY_ASKED = 'refund-already-asked',
     /** Somebody else decided this in the meantime. */
     ALREADY_DECIDED = 'already-decided',
+    /** A new creator needs an invitation now: for signing up without one, and for a company that came another way and begins a channel. */
+    INVITATION_NEEDED = 'invitation-needed',
+    /** The link is unknown, used, withdrawn or over. It is not said which. */
+    INVITATION_INVALID = 'invitation-invalid',
+    /** The same sign-up is being made at this moment. Nothing went wrong; the same form can be sent again in a few seconds. */
+    SIGN_UP_RUNNING = 'sign-up-running',
+    /** The address has an invitation that is not used or withdrawn. `details.invitationId` is the one to send again. */
+    ALREADY_INVITED = 'already-invited',
+    /** The invitation's state does not allow this. `details.state` is the `CreatorInvitationState` it has now. */
+    INVITATION_STATE = 'invitation-state',
 }

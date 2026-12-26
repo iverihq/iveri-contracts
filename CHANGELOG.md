@@ -31,6 +31,14 @@ row of the month or `FinanceCrmMe` adds the field.
 
 **Who is affected.** `hr-api` answers the fields before its clients show them; a client reads a missing one as an empty
 list or zero counts. A fixture that builds one of these adds them.
+## The next minor after 0.311.0 — a creator signs up with an invitation
+
+**What changed.** `CreatorRefusal` in `@iveri/contracts/creator` gains `invitation-needed`, `invitation-invalid`, `sign-up-running`,
+`already-invited` and `invitation-state`. New: `CreatorSignUpMode`, `CreatorInvitation` with its states, and what the panel's and the back
+office's BFFs answer.
+
+**Who is affected.** `POST /channel` can answer `invitation-needed` to a company that has no channel, so `creator-tenant-admin-web` words it
+before `creator-api` sends it. A table that is complete over `CreatorRefusal` needs five rows.
 
 ## The next minor after 0.310.0 — somebody removed from a group stays out of its links
 
