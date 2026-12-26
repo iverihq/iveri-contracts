@@ -12,6 +12,26 @@ Breaking changes and how to move across them. Additions are described in the REA
 
 **Who is affected.** `hr-api` answers the fields before its clients show them; a client reads a missing one as an empty
 list or zero counts. A fixture that builds one of these adds them.
+## The next minor after 0.310.0 — somebody removed from a group stays out of its links
+
+**What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's
+invitation link after an owner or admin removed this person. Adding them again ends it.
+
+**Who is affected.** A client gives the reason its sentence before `chat-api` sends it. A table that is complete over `ChatRefusal` needs a row.
+## The next minor after 0.310.0 — who finished a visit at a clinic
+
+**What changed.** In `@iveri/contracts/clinic` two required fields join `ClinicAppointment`: `completedAt` and `completedBy`. `ClinicRefusal`
+gains `not-own-visit`. New: `ClinicCompletionSource`.
+
+**Who is affected.** `clinic-api` answers the fields before `clinic-tenant-admin-web` shows them; a client reads a missing one as null. A fixture
+that builds a `ClinicAppointment` adds them.
+## The next minor after 0.310.0 — why a gym class was called off, for its members
+
+**What changed.** In `@iveri/contracts/gym` one required field joins two answers: `GymSession.reasonForMembers` and
+`GymMyBooking.reasonForMembers`. `CancelGymSessionRequest` gains the optional `reasonForMembers`. New: `WriteGymReasonForMembersRequest`,
+`GYM_REASON_FOR_MEMBERS_MAX_LENGTH`. `cancelReason` stays what it was: for staff only.
+
+**Who is affected.** `gym-api` must know the field before the panel sends it. A fixture that builds a `GymSession` or a `GymMyBooking` adds it.
 
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 
