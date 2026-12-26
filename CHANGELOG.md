@@ -2,6 +2,13 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — somebody removed from a group stays out of its links
+
+**What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's
+invitation link after an owner or admin removed this person. Adding them again ends it.
+
+**Who is affected.** A client gives the reason its sentence before `chat-api` sends it. A table that is complete over `ChatRefusal` needs a row.
+
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 
 **What changed.** In `@iveri/contracts/unibox` three required fields join answers: `Message.failureCause`, `Message.failedAt` and
