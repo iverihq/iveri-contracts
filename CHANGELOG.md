@@ -21,12 +21,24 @@ row of the month or `FinanceCrmMe` adds the field.
 
 **Who is affected.** `delivery-api` answers them before the clients show them; a client reads a missing one as null or empty. A fixture that builds a
 `DeliveryBoardJob` or a `DeliveryDailyTotals` adds them.
+## The next minor after 0.311.0 — corrections of days off, attendance rules and a company's first week in HR
+
+**What changed.** In `@iveri/contracts/hr` required fields join answers: `HrLeaveBalance.corrections`; `marks` on
+`HrTimesheetDay`, `HrAttendanceTodayRow` and `HrAttendanceSummaryRow`; `rules` on `HrAttendanceSummary` and
+`HrMyAttendance`. New: `HrLeaveCorrection`, `HrAttendanceRuleKind`, `HrAttendanceMarkKind`, `HrAttendanceRule`,
+`HrAttendanceRules`, `SaveHrAttendanceRulesRequest`, `HrAttendanceMark`, `HrAttendanceMarkCounts`,
+`HR_ATTENDANCE_RULE_MINUTES`, `StartHrCompanyRequest`.
+
+**Who is affected.** `hr-api` answers the fields before its clients show them; a client reads a missing one as an empty
+list or zero counts. A fixture that builds one of these adds them.
+
 ## The next minor after 0.310.0 — somebody removed from a group stays out of its links
 
 **What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's
 invitation link after an owner or admin removed this person. Adding them again ends it.
 
 **Who is affected.** A client gives the reason its sentence before `chat-api` sends it. A table that is complete over `ChatRefusal` needs a row.
+
 ## The next minor after 0.310.0 — who finished a visit at a clinic
 
 **What changed.** In `@iveri/contracts/clinic` two required fields join `ClinicAppointment`: `completedAt` and `completedBy`. `ClinicRefusal`
@@ -34,6 +46,7 @@ gains `not-own-visit`. New: `ClinicCompletionSource`.
 
 **Who is affected.** `clinic-api` answers the fields before `clinic-tenant-admin-web` shows them; a client reads a missing one as null. A fixture
 that builds a `ClinicAppointment` adds them.
+
 ## The next minor after 0.310.0 — why a gym class was called off, for its members
 
 **What changed.** In `@iveri/contracts/gym` one required field joins two answers: `GymSession.reasonForMembers` and
@@ -887,6 +900,7 @@ the confirmation email), `RequestEmailConfirmationBody` (`POST /auth/me/email-co
 
 **Moving across.** An API key and an unconfirmed person send `emailVerifiedAt: null`. A client that sends anything
 personal to the address (an order confirmation, a receipt) waits until it is set.
+
 ## 0.113.0 — A gym session says who gave up its one place
 
 **What changed.** In `@iveri/contracts/gym`, `GymSession` (and so `GymSessionDetail` and `GymMemberBooking.session`)
@@ -898,6 +912,7 @@ now only what a person typed when calling a session off, and is null in that cas
 
 **Moving across.** A session nobody gave up sends `cancelledBy: null`. A client shows `cancelledBy` in its own words
 and never matches the English text `gym-api` used to write into `cancelReason`.
+
 ## 0.112.0 — A clinic visit says when it was cancelled
 
 **What changed.** In `@iveri/contracts/clinic`, `ClinicAppointment` and `MyClinicAppointment` gain a required
@@ -908,6 +923,7 @@ apps.
 
 **Moving across.** A visit that has not been cancelled sends `cancelledAt: null`. A deposit is late only when
 `depositPaidAt` is after `cancelledAt`; a visit paid and then cancelled is not.
+
 ## 0.109.0 — An Ezo post can carry a short video
 
 **What changed.** In `@iveri/contracts/social`, `SocialPost` gains a required `video: SocialVideo | null`, and
@@ -920,6 +936,7 @@ apps.
 over `SocialRefusal` that has to name every member.
 
 **Moving across.** A post with no video sends `video: null`; evidence with none sends `videos: []`.
+
 ## 0.108.0 — Mentions, pinned messages, group descriptions and a call history in Baasi
 
 **What changed.** `ChatMessage` gains two required fields: `mentions` (the people it names with `@`) and `pinnedAt`.

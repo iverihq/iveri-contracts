@@ -28,6 +28,17 @@ export interface HrEmployeeTimeOff {
     ledger: HrLedgerEntry[];
 }
 
+/**
+ * A balance changed by hand, as its person sees it: when and by how much. HR's note on it is in `HrLedgerEntry`, which
+ * only HR reads.
+ */
+export interface HrLeaveCorrection {
+    /** The day it was made, in the company's time zone. */
+    date: string;
+    /** Below zero when days were taken away. */
+    halfDays: number;
+}
+
 export interface HrLeaveBalance {
     leaveTypeId: UUID;
     leaveTypeName: LocalizedText;
@@ -44,6 +55,8 @@ export interface HrLeaveBalance {
     periodEnd: string;
     /** While somebody is still waiting to be allowed this kind of leave, the first day they may take it. */
     availableFrom: Nullable<string>;
+    /** What was changed by hand this year, oldest first, and already inside `grantedHalfDays`. */
+    corrections: HrLeaveCorrection[];
 }
 
 export interface HrLeaveEligibilityException {

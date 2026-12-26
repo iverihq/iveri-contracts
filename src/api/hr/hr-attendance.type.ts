@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
 import type { HrAttendanceCorrectionStatus } from './hr-attendance-correction-status.enum.js';
+import type { HrAttendanceMark, HrAttendanceMarkCounts, HrAttendanceRule } from './hr-attendance-rule.type.js';
 import type { HrAttendanceSource } from './hr-attendance-source.enum.js';
 import type { HrAttendanceState } from './hr-attendance-state.enum.js';
 import type { LocalizedText } from './localized-text.type.js';
@@ -43,6 +44,8 @@ export interface HrAttendanceEntry {
 export interface HrAttendanceSummary {
     from: string;
     to: string;
+    /** The rules that are on. With none, every count is zero and there is nothing to filter by. */
+    rules: HrAttendanceRule[];
     rows: HrAttendanceSummaryRow[];
 }
 
@@ -54,6 +57,7 @@ export interface HrAttendanceSummaryRow {
     expectedMinutes: number;
     overtimeMinutes: number;
     daysWorked: number;
+    marks: HrAttendanceMarkCounts;
 }
 
 export interface HrAttendanceToday {
@@ -75,6 +79,8 @@ export interface HrAttendanceTodayRow {
     clockIn: Nullable<IsoDateTime>;
     clockOut: Nullable<IsoDateTime>;
     minutes: number;
+    /** For HR only: always empty in a line manager's list of their team. */
+    marks: HrAttendanceMark[];
 }
 
 export interface HrMyAttendance {
@@ -85,6 +91,8 @@ export interface HrMyAttendance {
     weekExpectedMinutes: number;
     timeZone: string;
     capturesClockLocation: boolean;
+    /** The rules the company has on, so that nobody is marked by a rule they were not shown. */
+    rules: HrAttendanceRule[];
 }
 
 export interface HrTimesheetDay {
@@ -97,6 +105,8 @@ export interface HrTimesheetDay {
     /** An agreed trip covers the day: hours clocked count, and none are missing. */
     isOnTrip: boolean;
     entries: HrAttendanceEntry[];
+    /** What the company's rules noticed about the shifts that begin on this day. */
+    marks: HrAttendanceMark[];
 }
 
 export interface HrTimesheet {
