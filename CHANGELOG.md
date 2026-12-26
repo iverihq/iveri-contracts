@@ -13,6 +13,7 @@ Breaking changes and how to move across them. Additions are described in the REA
 **Who is affected.** `finance-crm-api` answers the fields before `finance-crm-web` shows them; a client reads a missing one as null or as nobody.
 `finance-crm-web` words every action of the access log in a table over the whole enum and adds the rows. A fixture that builds a client, a job, a
 row of the month or `FinanceCrmMe` adds the field.
+
 ## The next minor after 0.310.0 — somebody removed from a group stays out of its links
 
 **What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's
