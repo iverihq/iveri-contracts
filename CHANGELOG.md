@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — a company calls a delivery off, and the price of a return, in delivery
+
+**What changed.** In `@iveri/contracts/delivery`, required fields join answers: `DeliveryBoardJob.callOff`, `DeliveryBoardJob.returnPrice` and
+`DeliveryDailyTotals.returnFees`. New: `DeliveryCallOffReason`, `DeliveryReturnPriceKind` and the types around them.
+
+**Who is affected.** `delivery-api` answers them before the clients show them; a client reads a missing one as null or empty. A fixture that builds a
+`DeliveryBoardJob` or a `DeliveryDailyTotals` adds them.
+
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 
 **What changed.** In `@iveri/contracts/unibox` three required fields join answers: `Message.failureCause`, `Message.failedAt` and
