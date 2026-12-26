@@ -134,6 +134,11 @@ export interface GymMyBooking {
     weeklyBookingId: Nullable<UUID>;
     /** What the gym tells everybody booked on this class or waiting for it; null when nothing is, and once called off. */
     note: Nullable<LocalizedText>;
+    /**
+     * Why the gym called this class off, in the words it wrote for its members. Null when it wrote none, on a class still
+     * on, and for somebody who had given up their place before.
+     */
+    reasonForMembers: Nullable<LocalizedText>;
 }
 
 /**
