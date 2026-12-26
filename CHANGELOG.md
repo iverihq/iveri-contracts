@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — who finished a visit at a clinic
+
+**What changed.** In `@iveri/contracts/clinic` two required fields join `ClinicAppointment`: `completedAt` and `completedBy`. `ClinicRefusal`
+gains `not-own-visit`. New: `ClinicCompletionSource`.
+
+**Who is affected.** `clinic-api` answers the fields before `clinic-tenant-admin-web` shows them; a client reads a missing one as null. A fixture
+that builds a `ClinicAppointment` adds them.
+
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 
 **What changed.** In `@iveri/contracts/unibox` three required fields join answers: `Message.failureCause`, `Message.failedAt` and
