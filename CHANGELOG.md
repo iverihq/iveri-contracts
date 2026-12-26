@@ -2,6 +2,25 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — a stand-in for an accountant who is away
+
+**What changed.** In `@iveri/contracts/finance-crm` four required fields join answers: `FinanceCrmClient.standIn`, `FinanceCrmJob.standIn`,
+`FinanceCrmMonthRow.standIn` and `FinanceCrmMe.standingInFor`. `FinanceCrmAccessAction` gains `stand-in-set` and `stand-in-ended`,
+`FinanceCrmRefusal` gains `stand-in-overlap`, `stand-in-same-person`, `stand-in-days`, `stand-in-too-long` and `stand-in-keeps-name`. New:
+`FinanceCrmStandIn`, `FinanceCrmStandIns`, `CreateFinanceCrmStandInBody`, `FinanceCrmStandInNow`, `FinanceCrmStandingInFor` and
+`FINANCE_CRM_LIMITS.standInDays`.
+
+**Who is affected.** `finance-crm-api` answers the fields before `finance-crm-web` shows them; a client reads a missing one as null or as nobody.
+`finance-crm-web` words every action of the access log in a table over the whole enum and adds the rows. A fixture that builds a client, a job, a
+row of the month or `FinanceCrmMe` adds the field.
+
+## The next minor after 0.311.0 — a company calls a delivery off, and the price of a return, in delivery
+
+**What changed.** In `@iveri/contracts/delivery`, required fields join answers: `DeliveryBoardJob.callOff`, `DeliveryBoardJob.returnPrice` and
+`DeliveryDailyTotals.returnFees`. New: `DeliveryCallOffReason`, `DeliveryReturnPriceKind` and the types around them.
+
+**Who is affected.** `delivery-api` answers them before the clients show them; a client reads a missing one as null or empty. A fixture that builds a
+`DeliveryBoardJob` or a `DeliveryDailyTotals` adds them.
 ## The next minor after 0.310.0 — somebody removed from a group stays out of its links
 
 **What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's

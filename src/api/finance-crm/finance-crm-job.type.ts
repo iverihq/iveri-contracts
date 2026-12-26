@@ -6,6 +6,7 @@ import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { FinanceCrmFiledNotice } from './finance-crm-filed-notice.type.js';
 import type { FinanceCrmJobState } from './finance-crm-job-state.enum.js';
+import type { FinanceCrmStandInNow } from './finance-crm-stand-in.type.js';
 
 /** One piece of work for one client: a deadline's period, or a one-off. */
 export interface FinanceCrmJob {
@@ -51,6 +52,9 @@ export interface FinanceCrmJob {
 
     /** The person named on the job itself, null while it follows the client's accountant. */
     ownAssigneeUserId: Nullable<UUID>;
+
+    /** Who stands in now for `assigneeUserId`. Only while that person is the client's accountant. */
+    standIn: Nullable<FinanceCrmStandInNow>;
 
     reviewerUserId: Nullable<UUID>;
 

@@ -4,8 +4,9 @@ import type { LocalizedText } from '../clinic/localized-text.type.js';
 
 import type { FinanceCrmJobState } from './finance-crm-job-state.enum.js';
 import type { FinanceCrmJob } from './finance-crm-job.type.js';
+import type { FinanceCrmStandInNow } from './finance-crm-stand-in.type.js';
 
-/** `GET /today`: the caller's own work. */
+/** `GET /today`: the caller's own work, and that of the accountants they stand in for now. */
 export interface FinanceCrmToday {
     today: string;
 
@@ -64,6 +65,10 @@ export interface FinanceCrmMonthRow {
     clientId: UUID;
     clientName: string;
     accountantUserId: Nullable<UUID>;
+
+    /** Who stands in now for the accountant. */
+    standIn: Nullable<FinanceCrmStandInNow>;
+
     cells: FinanceCrmMonthCell[];
 
     /** The client's one-off jobs due this month. */

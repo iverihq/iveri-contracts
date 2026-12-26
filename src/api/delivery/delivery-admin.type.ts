@@ -3,6 +3,7 @@ import type { Nullable } from '../../type/nil.type.js';
 import type { Paginated } from '../../type/paginated.type.js';
 import type { UUID } from '../../type/uuid.type.js';
 
+import type { DeliveryBoardCallOff } from './delivery-call-off.type.js';
 import type { DeliveryCodeState } from './delivery-code-state.enum.js';
 import type { DeliveryJobHandBack } from './delivery-hand-back.type.js';
 import type { DeliveryHandoverWish } from './delivery-handover-wish.enum.js';
@@ -10,6 +11,7 @@ import type { DeliveryJobStatus } from './delivery-job-status.enum.js';
 import type { DeliveryParcelCare } from './delivery-parcel-care.enum.js';
 import type { DeliveryParcelSize } from './delivery-parcel-size.enum.js';
 import type { DeliveryReceiverAnswer } from './delivery-receiver-answer.enum.js';
+import type { DeliveryJobReturnPrice, DeliveryReturnFeeTotal } from './delivery-return-price.type.js';
 import type { DeliveryUndeliveredReason } from './delivery-undelivered-reason.enum.js';
 
 /** A stop as the sender gave it. There is no address search, so it is coordinates only. */
@@ -65,6 +67,8 @@ export interface DeliveryBoardJob {
     receiverAnsweredAt: Nullable<IsoDateTime>;
     /** The couriers who gave it back before collecting it, the first one first; empty when nobody did. */
     handBacks: DeliveryJobHandBack[];
+    /** Set when the company called it off while a courier had it; null for every other end, a sender's own included. */
+    callOff: Nullable<DeliveryBoardCallOff>;
     createdAt: IsoDateTime;
     assignedAt: Nullable<IsoDateTime>;
     /** When the courier said they were at the pickup and waiting for the parcel; null when they never said so. */
@@ -86,6 +90,8 @@ export interface DeliveryBoardJob {
     undeliveredNote: Nullable<string>;
     /** When the parcel was back at the pickup. */
     returnedAt: Nullable<IsoDateTime>;
+    /** What a return costs the sender under the rule they asked with; null when it costs nothing. */
+    returnPrice: Nullable<DeliveryJobReturnPrice>;
 }
 
 /**
@@ -177,6 +183,8 @@ export interface DeliveryDailyTotals {
     returned: number;
     /** Sum of the quoted fees of that day's delivered jobs, per currency. */
     deliveredQuotedFees: DeliveryQuotedFeeTotal[];
+    /** Sum of what that day's returned jobs cost their senders, per currency. Never part of the quoted fees. */
+    returnFees: DeliveryReturnFeeTotal[];
 }
 
 /** `GET /company/reports/daily?days=&timeZone=`: oldest day first, every day present, zeroes included. */
