@@ -71,8 +71,16 @@ export interface GymSession {
     bookedCount: number;
     waitlistCount: number;
     status: GymSessionStatus;
-    /** What a person typed when calling the session off. Null when nobody did, as when its one place was given up. */
+    /**
+     * What a person typed when calling the session off. Null when nobody did, as when its one place was given up.
+     * For staff only: it never reaches a member. What members read is `reasonForMembers`.
+     */
     cancelReason: Nullable<string>;
+    /**
+     * What everybody who was booked on a called-off class, or waited for it, reads about it. Null when the gym wrote
+     * nothing for them, on personal training, and on a session still on.
+     */
+    reasonForMembers: Nullable<LocalizedText>;
     /**
      * Who gave up a personal session's one place, which called it off. Null on a session still on and on one the gym
      * called off as a whole, which carries `cancelReason`. Clients translate it; they never match reason text.
@@ -136,7 +144,19 @@ export interface UpdateGymSessionRequest {
 }
 
 export interface CancelGymSessionRequest {
+    /** For staff only. */
     reason: string;
+    /**
+     * For everybody booked or waiting, with their booking and in the email. Only a class takes one. Up to
+     * `GYM_REASON_FOR_MEMBERS_MAX_LENGTH` in each language; left out or null: they read only that it was called off.
+     */
+    reasonForMembers?: Nullable<LocalizedText>;
+}
+
+/** `PUT /sessions/:id/reason-for-members`, on a class already called off. No message is sent again. */
+export interface WriteGymReasonForMembersRequest {
+    /** Replaces what is there; null takes it off. */
+    reasonForMembers: Nullable<LocalizedText>;
 }
 
 export interface CreateGymPersonalSessionRequest {

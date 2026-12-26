@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — why a gym class was called off, for its members
+
+**What changed.** In `@iveri/contracts/gym` one required field joins two answers: `GymSession.reasonForMembers` and
+`GymMyBooking.reasonForMembers`. `CancelGymSessionRequest` gains the optional `reasonForMembers`. New: `WriteGymReasonForMembersRequest`,
+`GYM_REASON_FOR_MEMBERS_MAX_LENGTH`. `cancelReason` stays what it was: for staff only.
+
+**Who is affected.** `gym-api` must know the field before the panel sends it. A fixture that builds a `GymSession` or a `GymMyBooking` adds it.
+
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 
 **What changed.** In `@iveri/contracts/unibox` three required fields join answers: `Message.failureCause`, `Message.failedAt` and
