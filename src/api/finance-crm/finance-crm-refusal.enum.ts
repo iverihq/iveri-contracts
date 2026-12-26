@@ -126,4 +126,14 @@ export enum FinanceCrmRefusal {
     NOTICE_FOR_NOBODY = 'notice-for-nobody',
     /** The last day to show it has passed already. */
     SHOWN_UNTIL_PASSED = 'shown-until-passed',
+    /** Somebody stands in for this accountant on some of these days already. Carries `firstDay` and `lastDay` when known. */
+    STAND_IN_OVERLAP = 'stand-in-overlap',
+    /** Nobody stands in for themselves. */
+    STAND_IN_SAME_PERSON = 'stand-in-same-person',
+    /** The last day is before the first, or the first has passed. Carries `today`. */
+    STAND_IN_DAYS = 'stand-in-days',
+    /** Longer than `standInDays`. Carries `limit`. */
+    STAND_IN_TOO_LONG = 'stand-in-too-long',
+    /** Who only stands in cannot put a job in their own name: they would lose sight of it on the last day. */
+    STAND_IN_KEEPS_NAME = 'stand-in-keeps-name',
 }
