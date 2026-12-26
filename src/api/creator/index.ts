@@ -7,4 +7,5 @@ export * from './creator-money.type.js';
 export * from './creator-public.type.js';
 export * from './creator-refusal.enum.js';
 export * from './creator-role-permission.constant.js';
+export * from './creator-sign-up.type.js';
 export * from './creator-text.type.js';

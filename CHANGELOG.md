@@ -2,6 +2,15 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.310.0 — a creator signs up with an invitation
+
+**What changed.** `CreatorRefusal` in `@iveri/contracts/creator` gains `invitation-needed`, `invitation-invalid`, `sign-up-running`,
+`already-invited` and `invitation-state`. New: `CreatorSignUpMode`, `CreatorInvitation` with its states, and what the panel's and the back
+office's BFFs answer.
+
+**Who is affected.** `POST /channel` can answer `invitation-needed` to a company that has no channel, so `creator-tenant-admin-web` words it
+before `creator-api` sends it. A table that is complete over `CreatorRefusal` needs five rows.
+
 ## The next minor after 0.310.0 — somebody removed from a group stays out of its links
 
 **What changed.** `ChatRefusal` in `@iveri/contracts/chat` gains `removed-from-group`, the answer to opening or accepting a group's
