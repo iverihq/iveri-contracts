@@ -8,6 +8,13 @@ Breaking changes and how to move across them. Additions are described in the REA
 invitation link after an owner or admin removed this person. Adding them again ends it.
 
 **Who is affected.** A client gives the reason its sentence before `chat-api` sends it. A table that is complete over `ChatRefusal` needs a row.
+## The next minor after 0.310.0 — who finished a visit at a clinic
+
+**What changed.** In `@iveri/contracts/clinic` two required fields join `ClinicAppointment`: `completedAt` and `completedBy`. `ClinicRefusal`
+gains `not-own-visit`. New: `ClinicCompletionSource`.
+
+**Who is affected.** `clinic-api` answers the fields before `clinic-tenant-admin-web` shows them; a client reads a missing one as null. A fixture
+that builds a `ClinicAppointment` adds them.
 
 ## The next minor after 0.308.0 — why a reply in Unibox did not arrive
 

@@ -5,6 +5,7 @@ import {
     ClinicAppointmentStatus,
     ClinicCallbackTopic,
     ClinicCancellationDeposit,
+    ClinicCompletionSource,
     ClinicConfirmationOutcome,
     ClinicConfirmationSource,
     ClinicDepositOnCancel,
@@ -147,6 +148,7 @@ describe('clinic contract', () => {
             'callback-answered',
             'notices-full',
             'earlier-wish-closed',
+            'not-own-visit',
         ]);
     });
 
@@ -177,6 +179,11 @@ describe('clinic contract', () => {
         expect(Object.values(ClinicConfirmationSource)).toEqual(['client', 'desk']);
         expect(Object.values(ClinicConfirmationOutcome)).toEqual(['confirmed', 'no-answer', 'cleared']);
         expect(CLINIC_CONFIRM_HOURS_BEFORE).toBe(48);
+    });
+
+    it('keeps who can have finished a visit', () => {
+        expect(Object.values(ClinicCompletionSource)).toEqual(['desk', 'specialist']);
+        expect(ClinicRefusal.NOT_OWN_VISIT).toBe('not-own-visit');
     });
 
     it('keeps the wire values and limits of asking a client to move a visit', () => {
