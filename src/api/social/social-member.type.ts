@@ -111,6 +111,11 @@ export interface SocialPreferences {
     hiddenWords: string[];
     /** Whose acts they are told about, by sort. */
     notices: SocialNoticeChoices;
+    /**
+     * Whether this member's own photographs of the day are kept for them alone once the day is over. Off until they
+     * turn it on, and it reaches only photographs put up from then on.
+     */
+    keepsDayPhotos: boolean;
 }
 
 /** Only what is given changes, one sort of notice at a time as well. */

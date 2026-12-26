@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    SOCIAL_DAY_PHOTO_SIZES,
     SOCIAL_HANDLE_PATTERN,
     SOCIAL_LIMITS,
     SOCIAL_MUTED_WORD_DAYS,
@@ -50,6 +51,10 @@ describe('social contract', () => {
 
     it('keeps the kinds of thing that can be reported', () => {
         expect(Object.values(SocialReportTarget)).toEqual(['post', 'comment', 'story', 'member']);
+    });
+
+    it('keeps the sizes a kept day photograph is asked for in', () => {
+        expect(SOCIAL_DAY_PHOTO_SIZES).toEqual(['small', 'medium', 'large']);
     });
 
     it('keeps the decisions a moderator has', () => {

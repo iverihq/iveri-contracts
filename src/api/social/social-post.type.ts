@@ -10,6 +10,7 @@ import type { SocialNamingState } from './social-naming-state.enum.js';
 import type { CreateSocialPollRequest, SocialPoll } from './social-poll.type.js';
 import type { SocialPostAudience } from './social-post-audience.enum.js';
 import type { SocialPostPerson } from './social-post-person.type.js';
+import type { SocialStaffHiding } from './social-staff-hiding.type.js';
 import type { SocialVideo } from './social-video.type.js';
 
 export interface SocialPost {
@@ -65,6 +66,8 @@ export interface SocialPost {
      * unarchiving. Others never receive one, so for them this is always null.
      */
     archivedAt: Nullable<IsoDateTime>;
+    /** Staff hid it. Only its author ever receives one like this; for everybody else it does not exist. */
+    hiddenByStaff: Nullable<SocialStaffHiding>;
     likeCount: number;
     commentCount: number;
     viewerLiked: boolean;
@@ -172,6 +175,8 @@ export interface SocialComment {
      * everybody else either does not see the comment or, for its own writer, sees it as usual.
      */
     isHidden: boolean;
+    /** Staff hid it. Only its writer ever receives one like this, the post's author not included. */
+    hiddenByStaff: Nullable<SocialStaffHiding>;
     createdAt: IsoDateTime;
     /** When its writer last changed its words, if they did. */
     editedAt: Nullable<IsoDateTime>;
