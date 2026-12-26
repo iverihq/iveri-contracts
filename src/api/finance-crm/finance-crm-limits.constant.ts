@@ -20,6 +20,8 @@ export const FINANCE_CRM_LIMITS = Object.freeze({
     importRows: 1_000,
     importFileBytes: 2_097_152,
     movedClients: 500,
+    /** The longest one person stands in for another at a time, in days. */
+    standInDays: 366,
     acceptedDates: 500,
     contactNameLength: 120,
     contactJobTitleLength: 120,

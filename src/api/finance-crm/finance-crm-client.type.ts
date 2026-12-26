@@ -7,6 +7,7 @@ import type { FinanceCrmAccountingProgram } from './finance-crm-accounting-progr
 import type { FinanceCrmClientStatus } from './finance-crm-client-status.enum.js';
 import type { FinanceCrmLegalForm } from './finance-crm-legal-form.enum.js';
 import type { FinanceCrmSizeCategory } from './finance-crm-size-category.enum.js';
+import type { FinanceCrmStandInNow } from './finance-crm-stand-in.type.js';
 
 /** What decides which deadlines a client has. */
 export interface FinanceCrmClientFacts {
@@ -39,6 +40,10 @@ export interface FinanceCrmClient extends FinanceCrmClientFacts, FinanceCrmClien
     servedUntil: Nullable<string>;
 
     note: Nullable<string>;
+
+    /** Who stands in now for its accountant, who is away. Null otherwise, and when it has no accountant. */
+    standIn: Nullable<FinanceCrmStandInNow>;
+
     createdAt: IsoDateTime;
     updatedAt: IsoDateTime;
 }

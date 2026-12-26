@@ -6,6 +6,9 @@ export enum FinanceCrmAccessAction {
     CLIENTS_IMPORTED = 'clients-imported',
     PEOPLE_CHANGED = 'people-changed',
     CLIENTS_MOVED = 'clients-moved',
+    /** Names no client: it covers whichever clients the absent accountant has. */
+    STAND_IN_SET = 'stand-in-set',
+    STAND_IN_ENDED = 'stand-in-ended',
     DUTY_CHANGED = 'duty-changed',
     JOB_OPENED = 'job-opened',
     JOB_ADDED = 'job-added',

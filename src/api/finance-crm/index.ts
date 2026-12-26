@@ -52,6 +52,7 @@ export * from './finance-crm-refusal.enum.js';
 export * from './finance-crm-request-item-state.enum.js';
 export * from './finance-crm-size-category.enum.js';
 export * from './finance-crm-staff.type.js';
+export * from './finance-crm-stand-in.type.js';
 export * from './finance-crm-stuck-notice-kind.enum.js';
 export * from './finance-crm-time.type.js';
 export type { LocalizedText } from '../clinic/localized-text.type.js';

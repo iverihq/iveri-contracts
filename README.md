@@ -310,6 +310,8 @@ What an accounting firm's staff read and send in `finance-crm-web`: clients and 
   a job says so in `isDateUnconfirmed`.
 - **Late and waiting are never states.** Both are worked out when a job is read.
 - **Filed is a person's statement.** A job says who marked it filed and when, never that the tax office took it.
+- **A stand-in covers an absent accountant's clients and never becomes their accountant** (`FinanceCrmStandIn`). Answers name
+  both: `accountantUserId` stays, `standIn` says who covers now and through which day.
 - **`FinanceCrmRefusal` is the refusals staff can act on**, sent as `details.reason`.
 - `FINANCE_CRM_LIMITS` holds the sizes both sides check.
 - **Keeping times are the firm's settings, never a statement of the law** (`keepYears`, `FinanceCrmKeptClient.keptUntil`).
