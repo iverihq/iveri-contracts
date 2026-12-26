@@ -72,6 +72,14 @@ export interface CreateHrLocationRequest {
     deskCount?: Nullable<number>;
 }
 
+/**
+ * `PUT /company/start`. The panel says that somebody of the company opened HR while its first steps are still open. The
+ * first time is the day the company began; a week later its owner gets one email in this language.
+ */
+export interface StartHrCompanyRequest {
+    localeCode: string;
+}
+
 export interface UpdateHrCompanyRequest {
     companyName?: string;
     countryCode?: string;

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { UserPermission } from '../../enum/index.js';
 
 import {
+    HR_ATTENDANCE_RULE_MINUTES,
     HrApplicationSource,
     HrAvailabilityKind,
     HrBankChangeStatus,
@@ -19,6 +20,8 @@ import {
     HrInterviewClashKind,
     HrInterviewStatus,
     HrInterviewVerdict,
+    HrAttendanceMarkKind,
+    HrAttendanceRuleKind,
     HrLeaveLedgerKind,
     HrLeaveRequestStatus,
     HrLanguage,
@@ -216,6 +219,21 @@ describe('hr contract', () => {
     it('keeps what may go by SMS, and how', () => {
         expect(Object.values(HrSmsMessageKind)).toEqual(['shift-changed', 'time-off-answered', 'interview']);
         expect(Object.values(HrSmsWay)).toEqual(['email', 'sms', 'both']);
+    });
+
+    it('keeps the attendance rules and marks, and usual minutes inside their limits', () => {
+        expect(Object.values(HrAttendanceRuleKind)).toEqual(['late', 'missing', 'overtime']);
+        expect(Object.values(HrAttendanceMarkKind)).toEqual([
+            'late',
+            'missing-clock-in',
+            'missing-clock-out',
+            'overtime',
+        ]);
+        expect(
+            Object.values(HR_ATTENDANCE_RULE_MINUTES).every(
+                ({ min, max, usual }) => min >= 0 && min <= usual && usual <= max,
+            ),
+        ).toBe(true);
     });
 
     it('keeps the work place wire values', () => {

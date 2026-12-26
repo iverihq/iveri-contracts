@@ -6,13 +6,16 @@ import {
     CREATOR_IBAN_PATTERN,
     CREATOR_MONTH_PATTERN,
     CREATOR_ROLE_PERMISSIONS,
+    CREATOR_SIGN_UP_SLUG_PATTERN,
     CREATOR_SLUG_PATTERN,
     CreatorBackofficeViewGap,
     CreatorChannelState,
     CreatorGiftState,
+    CreatorInvitationAction,
     CreatorMembershipState,
     CreatorMessageState,
     CreatorRole,
+    CreatorSignUpMode,
 } from './index.js';
 
 describe('creator contract', () => {
@@ -21,6 +24,17 @@ describe('creator contract', () => {
         expect(Object.values(CreatorGiftState)).toEqual(['pending', 'paid', 'failed', 'refunded']);
         expect(Object.values(CreatorMessageState)).toEqual(['waiting', 'shown', 'hidden']);
         expect(Object.values(CreatorMembershipState)).toEqual(['pending', 'active', 'overdue', 'cancelled', 'ended']);
+        expect(Object.values(CreatorSignUpMode)).toEqual(['by-invitation', 'open']);
+        expect(Object.values(CreatorInvitationAction)).toEqual(['created', 'sent-again', 'withdrawn']);
+    });
+
+    it('takes for a new creator only an address that a channel and a sign-in word can both be', () => {
+        for (const slug of ['nino', 'abc', '3d-lab', 'a'.repeat(40)]) {
+            expect(slug).toMatch(CREATOR_SIGN_UP_SLUG_PATTERN);
+            expect(slug).toMatch(CREATOR_SLUG_PATTERN);
+        }
+        for (const slug of ['ab', 'a--b', '-abc', 'abc-', 'Abc', 'a_c', 'a'.repeat(41)])
+            expect(slug).not.toMatch(CREATOR_SIGN_UP_SLUG_PATTERN);
     });
 
     it('names both reasons a part of a back office screen is missing', () => {
