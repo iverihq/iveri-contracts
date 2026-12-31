@@ -2,6 +2,14 @@
 
 Breaking changes and how to move across them. Additions are described in the README.
 
+## The next minor after 0.315.0 — the emails about an order called off, in commerce
+
+**What changed.** In `@iveri/contracts/commerce`, `OrderMessageKind` gains `called-off` and `refunded`. `OrderMessageWays` keeps its one key, `sent`:
+the two new kinds go by email only.
+
+**Who is affected.** `commerce-tenant-admin-web` words every kind in a table over the whole enum and adds two rows; it is live before
+`commerce-api` lists them, because an older panel cannot show a kind it does not know.
+
 ## The next minor after 0.310.0 — a stand-in for an accountant who is away
 
 **What changed.** In `@iveri/contracts/finance-crm` four required fields join answers: `FinanceCrmClient.standIn`, `FinanceCrmJob.standIn`,

@@ -7,7 +7,8 @@ import type { NotificationSmsOutcome, NotificationSmsReadiness } from '../notifi
 import type { OrderMessageKind } from './order-message-kind.enum.js';
 import type { OrderMessageWay } from './order-message-way.enum.js';
 
-export type OrderMessageWays = Record<OrderMessageKind, OrderMessageWay>;
+/** Only the kinds a shop chooses a way for; every other goes by email. */
+export type OrderMessageWays = Record<OrderMessageKind.SENT, OrderMessageWay>;
 
 /** `GET /sms-settings`. Whether and how the shop writes to its shoppers by SMS. Off until the shop turns it on. */
 export interface ShopSmsSettings {

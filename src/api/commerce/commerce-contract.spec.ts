@@ -133,7 +133,7 @@ describe('commerce contract', () => {
     });
 
     it('keeps the words of the messages about an order', () => {
-        expect(Object.values(OrderMessageKind)).toEqual(['sent']);
+        expect(Object.values(OrderMessageKind)).toEqual(['sent', 'called-off', 'refunded']);
         expect(Object.values(OrderMessageWay)).toEqual(['email', 'sms', 'both']);
     });
 });
