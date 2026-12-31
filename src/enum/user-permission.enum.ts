@@ -83,6 +83,18 @@ export enum UserPermission {
      */
     PROFILE_DIRECTORY_READ_ANY = 'profile:directory:read-any',
 
+    /**
+     * Read the address one person signs in with and when they confirmed it, and nothing else. For a product that is about
+     * to write to somebody: deliberately narrower than {@link UserPermission.USER_READ}, which adds a membership and roles.
+     */
+    USER_EMAIL_READ = 'user:email:read',
+
+    /**
+     * Read that address of somebody in a company the request names in `tenantId`. A platform permission, held beside
+     * {@link UserPermission.USER_EMAIL_READ} only by a service credential in Iveri's operator workspace.
+     */
+    USER_EMAIL_READ_ANY = 'user:email:read-any',
+
     // ── Membership ──────────────────────────────────────────────────────────
     MEMBERSHIP_READ = 'membership:read',
     /** Suspend or reactivate someone's access without deleting their account. */
@@ -1331,6 +1343,7 @@ export const PLATFORM_PERMISSIONS: readonly UserPermission[] = Object.freeze([
     UserPermission.CHAT_EMBED_MANAGE_ANY,
     UserPermission.PROFILE_READ_ANY,
     UserPermission.PROFILE_DIRECTORY_READ_ANY,
+    UserPermission.USER_EMAIL_READ_ANY,
     UserPermission.USER_TWO_FACTOR_RESET_ANY,
     UserPermission.REALTIME_SUBSCRIPTION_GRANT_ISSUE_ANY,
     UserPermission.REALTIME_EVENT_PUBLISH_ANY,

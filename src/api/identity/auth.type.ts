@@ -279,6 +279,19 @@ export interface PublicProfile {
 }
 
 /**
+ * The address one person signs in with. Returned by `GET /users/:userId/email` behind
+ * {@link UserPermission.USER_EMAIL_READ}, to a service that is about to write to them.
+ *
+ * **Write to nobody whose `confirmedAt` is null**: whoever registered may have typed a stranger's address.
+ */
+export interface UserEmailAddress {
+    email: string;
+
+    /** When they pressed the link sent to this address; null while they have not. */
+    confirmedAt: Nullable<IsoDateTime>;
+}
+
+/**
  * `GET /users/profiles?permission=`: the public profiles of a company's **active** members whose roles grant
  * `permission`, ordered by name. Behind {@link UserPermission.PROFILE_DIRECTORY_READ}; `tenantId` names another company
  * only beside `profile:directory:read-any` from Iveri's operator workspace.

@@ -639,3 +639,5 @@ Scanning the declarations matters: `import type` disappears from JavaScript and 
   `CreateChatInviteLinkRequest`, `ChatInviteLinkRefusal`, `CHAT_INVITE_LINKS_PER_GROUP`, `CHAT_INVITE_LINK_NAME_MAX_LENGTH`,
   `CHAT_INVITE_LINK_MAX_HOURS` and `CHAT_INVITE_LINK_MAX_USES`. `ChatConversation.inviteCode` stays, and is now the oldest link
   that still lets people in.
+- The next minor after `0.313.0` adds `user:email:read` and `user:email:read-any`, and `UserEmailAddress` under
+  `@iveri/contracts/identity`: the address a person signs in with and when they confirmed it, for a product about to write to them.
