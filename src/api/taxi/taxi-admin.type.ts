@@ -53,6 +53,12 @@ export interface TaxiBoardRide {
     isMovable: boolean;
     /** The last time the company suggested to the passenger instead; null when there is none. */
     timeSuggestion: Nullable<TaxiTimeSuggestion>;
+    /**
+     * Whether the passenger is emailed when the company calls this ride off or suggests another time: their own ride,
+     * booked ahead, on a deployment that sends. An address nobody confirmed is not written to, which only shows when the
+     * email goes.
+     */
+    isPassengerEmailed: boolean;
     createdAt: IsoDateTime;
     driverArrivingAt: Nullable<IsoDateTime>;
     /** When the driver said they were at the pickup and waiting; with `startedAt` it is how long they waited. */
